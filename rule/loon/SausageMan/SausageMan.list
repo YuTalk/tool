@@ -1,6 +1,6 @@
-# 最后修改：2026-11-24 14:40
+# 最后修改：2026-11-29 01:43
 # 香肠派对
-# 总共 15 条
+# 总共 16 条
 # 用法：Loon 分流 -> DIRECT
 DOMAIN-SUFFIX,xd.com,DIRECT
 DOMAIN-SUFFIX,taptap.com,DIRECT
@@ -17,3 +17,4 @@ DOMAIN-SUFFIX,taptap.cn,DIRECT
 DOMAIN-SUFFIX,xd.cn,DIRECT
 DOMAIN-SUFFIX,tap.io,DIRECT
 DOMAIN-SUFFIX,sausageman.com,DIRECT
+DOMAIN-SUFFIX,anticheatexpert.com,DIRECT

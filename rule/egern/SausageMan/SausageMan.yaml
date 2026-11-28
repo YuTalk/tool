@@ -1,6 +1,6 @@
-# 最后修改：2026-11-24 06:13
+# 最后修改：2026-11-29 01:43
 # 香肠派对
-# 总共 15 条
+# 总共 16 条
 # 用法：Egern DNS 转发 -> 国内，或分流 -> DIRECT
 domain_suffix_set:
   - xd.com
@@ -18,3 +18,4 @@ domain_suffix_set:
   - xd.cn
   - tap.io
   - sausageman.com
+  - anticheatexpert.com
