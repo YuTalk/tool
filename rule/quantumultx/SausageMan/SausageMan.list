@@ -1,6 +1,6 @@
-# 最后修改：2026-11-29 01:43
+# 最后修改：2026-11-29 01:46
 # 香肠派对
-# 总共 16 条
+# 总共 17 条
 host-suffix, xd.com, direct
 host-suffix, taptap.com, direct
 host-suffix, taptap-api.com, direct
@@ -17,3 +17,4 @@ host-suffix, xd.cn, direct
 host-suffix, tap.io, direct
 host-suffix, sausageman.com, direct
 host-suffix, anticheatexpert.com, direct
+host-suffix, xindong.com, direct
