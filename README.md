@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/YuTalk/tool/main/GeoIpCN.mmdb
 | 图标 | 13 个（13 套图标库的预览图，都是从别人家搬过来的原图） |
 | 域名总数 | 745 条（去重后，12 套合计 746 条） |
 | GeoIP 库 | 1 个版本：IPv4 版 6,606 条约 138KB |
-| 自动检查 | 每 6 小时，0:00、6:00、12:00、18:00 |
+| 自动检查 | 每天一次，早上 8:00 |
 
 <details>
 <summary><b>规则集</b></summary>
@@ -240,9 +240,9 @@ Telegram、Telegraph、Telegram Desktop、Telegram下载、Swiftgram、Telega、
 
 | 任务 | 频率 |
 | --- | --- |
-| 仓库检查 | 每 6 小时 |
+| 仓库检查 | 每天一次，早上 8:00 |
 
-每天 0:00、6:00、12:00、18:00 各检查一次。这个检查不是仓库自带的 GitHub Actions，仓库里没有 .github/workflows，是外部定时任务在跑。
+每天早上 8:00 检查一次。这个检查不是仓库自带的 GitHub Actions，仓库里没有 .github/workflows，是外部定时任务在跑。
 
 每次检查分三遍，三遍都通过才推到仓库：
 - 第一遍：发现变化、动手改、记下要问主人的事。
