@@ -132,16 +132,14 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         const text = (colorLyricsResponseObj.lyrics.lines || []).map(function (l) { return l.words || ''; }).join('');
         return /[\u4e00-\u9fff]/.test(text);
     })();
-    // 简体歌跳过翻译（省额度）：歌词里有简体特有字、且没有繁体特有字，就是简体，不用翻；
-    // 有繁体特有字、或两者都有、或两者都没有（全是共用字），都送翻译（宁可多翻，不漏翻繁体歌）。
+    // 简体歌跳过翻译（省额度）：歌词里只要有一个简体特有字，就是简体，不用翻；
+    // 没有简体特有字，一律送翻译（繁体歌、或全是简繁共用字分不清的，都翻，宁可多翻、不漏翻）。
     // 只在主流程（targetStatus 未传）跳过；补词流程（targetStatus=200）不跳过，否则会丢掉网易云补来的歌词。
+    // 注意：简体字表里不含“面”（面在繁体里也用，表示“脸”，如“面对”），避免繁体歌被误判跳过。
     if (isChinese && targetStatus !== 200) {
         const allText = (colorLyricsResponseObj.lyrics.lines || []).map(function (l) { return l.words || ''; }).join('');
-        const TRADITIONAL_ONLY = /[愛樂氣雲電車馬魚鳥門問間聽親靈應興舉處號廠廣廳廚厭厲參廢廟彈慶懷戀歡權觀觸讀讚麵點黨龜齊雙陽陰隨際離難願夢憶淚聲體餘餓館認識講許該課論證關開閉閱實寶寵寬審尋導報執掃揚換揮損捨搶護擔擁擇擊擋歸竊憲態團圖圍國園圓辭辯遼遷錄錢鐵鈴鉛錦鏡鐘閃聞閒嬌與寫兒幾機殺雜雞邊進遠運連適選遺葉舊疊頭臉後來發龍時對個還這說話書萬歲學會們傳經東長風]/;
-        const SIMPLIFIED_ONLY = /[爱乐气云电车马鱼鸟门问间听亲灵应兴举处号厂广厅厨厌厉参废庙弹庆怀恋欢权观触读赞面点党龟齐双阳阴随际离难愿梦忆泪声体余饿馆认识讲许该课论证关开闭阅实宝宠宽审寻导报执扫扬换挥损舍抢护担拥择击挡归窃宪态团图围国园圆辞辩辽迁录钱铁铃铅锦镜钟闪闻闲娇与写儿几机杀杂鸡边进远运连适选遗叶旧叠头脸后来发龙时对个还这说话书万岁学会们传经东长风]/;
-        const hasTraditional = TRADITIONAL_ONLY.test(allText);
-        const hasSimplified = SIMPLIFIED_ONLY.test(allText);
-        if (hasSimplified && !hasTraditional) {
+        const SIMPLIFIED_ONLY = /[爱乐气云电车马鱼鸟门问间听亲灵应兴举处号厂广厅厨厌厉参废庙弹庆怀恋欢权观触读赞点党龟齐双阳阴随际离难愿梦忆泪声体余饿馆认识讲许该课论证关开闭阅实宝宠宽审寻导报执扫扬换挥损舍抢护担拥择击挡归窃宪态团图围国园圆辞辩辽迁录钱铁铃铅锦镜钟闪闻闲娇与写儿几机杀杂鸡边进远运连适选遗叶旧叠头脸后来发龙时对个还这说话书万岁学会们传经东长风]/;
+        if (SIMPLIFIED_ONLY.test(allText)) {
             console.log('歌词是简体中文，跳过翻译');
             $done({});
             return;
