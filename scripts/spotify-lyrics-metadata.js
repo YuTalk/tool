@@ -37,11 +37,13 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
   const url = String($request.url || "");
 
   // ---- 临时诊断：统计每一步的结果，用通知告诉用户（定位 0 修改的原因，找到后去掉）----
-  const diag = { arrays: 0, kind10: 0, entries: 0, tracks: 0, flipped: 0, gidMismatch: 0, alreadyOne: 0, noGid: 0 };
+  const diag = { arrays: 0, kind10: 0, entries: 0, tracks: 0, flipped: 0, gidMismatch: 0, alreadyOne: 0, noGid: 0, connectFlipped: 0, connectTracks: 0 };
   function diagNotify() {
     const title = "Spotify 元数据翻转";
     let body;
-    if (diag.flipped > 0) body = `已翻转 ${diag.flipped} 首`;
+    if (/\/connect-state\/v1\/devices\//.test(url)) {
+      body = diag.connectFlipped > 0 ? `播放状态已翻转 ${diag.connectFlipped} 首` : `播放状态无曲目（曲目 ${diag.connectTracks}）`;
+    } else if (diag.flipped > 0) body = `已翻转 ${diag.flipped} 首`;
     else if (diag.tracks > 0) body = `找到 ${diag.tracks} 首，未翻转（gid不符 ${diag.gidMismatch}，已有 ${diag.alreadyOne}，无gid ${diag.noGid}）`;
     else body = `无曲目数据（数组 ${diag.arrays}，kind10 ${diag.kind10}，条目 ${diag.entries}）`;
     try {
@@ -205,17 +207,40 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
     });
   }
 
+  // ---- 播放状态翻转：connect-state 里当前曲目的 has_lyrics 是字符串标记 ----
+  // 结构（Reukix js/Spotify-lyrics.js 的 playerState，改成无条件翻转）：
+  // 顶层 field 3（播放状态）→ field 7（曲目）→ field 1 是 spotify:track:...，
+  // field 3 子消息里 field 1="has_lyrics"、field 2="true"/"false"。
+  // 删掉已有的 has_lyrics 标记，末尾追加 field 3（has_lyrics="true"）。
+  // 为什么还要这一路：实测 extended-metadata 响应里根本没有曲目数据（kind10 全是 0），
+  // 翻那条路没用；播放状态里才有当前这首歌的 has_lyrics，翻这里 App 才会去请求歌词。
+  function playerState(input) {
+    return mapMessage(input, state => {
+      if (state.number !== 3 || state.wire !== 2) return;
+      return mapMessage(state.payload, track => {
+        if (track.number !== 7 || track.wire !== 2) return;
+        const list = fields(track.payload), match = /^spotify:track:([A-Za-z0-9]{22})$/.exec(str(list, 1));
+        if (!match) return;
+        diag.connectTracks++;
+        const isFlag = f => f.number === 3 && f.wire === 2 && str(fields(f.payload), 1) === "has_lyrics";
+        if (list.some(f => isFlag(f) && str(fields(f.payload), 2) === "true")) return;
+        diag.connectFlipped++;
+        return join([...list.filter(f => !isFlag(f)).map(f => f.raw), blob(3, join([string(1, "has_lyrics"), string(2, "true")]))]);
+      });
+    });
+  }
+
   // ---- 主流程 ----
 
   try {
-    // 只处理 spclient 域名下的两个元数据接口
+    // 只处理 spclient 域名下的三个接口：元数据（两路）+ 播放状态
     if (!/^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\//.test(url)) return $done({});
-    if (!/\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32})(?:[?#]|$)/i.test(url)) return $done({});
+    if (!/\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/)(?:[?#]|$)/i.test(url)) return $done({});
     const status = Number($response.status || $response.statusCode);
     if (status !== 200) return $done({});
     const isQX = typeof $task !== "undefined";
     const input = isQX ? new Uint8Array($response.bodyBytes || []) : ($response.body === undefined ? new Uint8Array() : bytes($response.body));
-    const output = metadata(input);
+    const output = /\/connect-state\/v1\/devices\//.test(url) ? playerState(input) : metadata(input);
     diagNotify();
     const changed = output && (output.length !== input.length || output.some((b, i) => b !== input[i]));
     if (!changed) return $done({});
