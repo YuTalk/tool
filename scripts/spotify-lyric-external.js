@@ -10,7 +10,7 @@ Spotify 歌词翻译 + 无歌词时从网易云补词（基于 app2smile 原版�
    先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再到网易云搜索并取歌词；
    网易云给了翻译就直接用翻译，没有翻译且原文不是中文就走百度翻译；最后把状态码改回 200 返回。
    补词任何一步失败（搜不到、网易云也没有歌词、网络超时等）都原样放行，不影响正常歌词显示。
-3. 歌词是中文（z1）时也送翻译（简体原样返回，繁体转简体），不再靠繁体字库判断——字库再全也会漏字。
+3. 歌词是中文时：繁体送翻译转简体；简体跳过不翻译（省额度）；分不清的（全是简繁共用字）送翻译，宁可多翻、不漏翻。
 
 需要的模块参数（与原版一致）：
 - appid：百度翻译 APP ID
@@ -132,6 +132,21 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         const text = (colorLyricsResponseObj.lyrics.lines || []).map(function (l) { return l.words || ''; }).join('');
         return /[\u4e00-\u9fff]/.test(text);
     })();
+    // 简体歌跳过翻译（省额度）：歌词里有简体特有字、且没有繁体特有字，就是简体，不用翻；
+    // 有繁体特有字、或两者都有、或两者都没有（全是共用字），都送翻译（宁可多翻，不漏翻繁体歌）。
+    // 只在主流程（targetStatus 未传）跳过；补词流程（targetStatus=200）不跳过，否则会丢掉网易云补来的歌词。
+    if (isChinese && targetStatus !== 200) {
+        const allText = (colorLyricsResponseObj.lyrics.lines || []).map(function (l) { return l.words || ''; }).join('');
+        const TRADITIONAL_ONLY = /[愛樂氣雲電車馬魚鳥門問間聽親靈應興舉處號廠廣廳廚厭厲參廢廟彈慶懷戀歡權觀觸讀讚麵點黨龜齊雙陽陰隨際離難願夢憶淚聲體餘餓館認識講許該課論證關開閉閱實寶寵寬審尋導報執掃揚換揮損捨搶護擔擁擇擊擋歸竊憲態團圖圍國園圓辭辯遼遷錄錢鐵鈴鉛錦鏡鐘閃聞閒嬌與寫兒幾機殺雜雞邊進遠運連適選遺葉舊疊頭臉後來發龍時對個還這說話書萬歲學會們傳經東長風]/;
+        const SIMPLIFIED_ONLY = /[爱乐气云电车马鱼鸟门问间听亲灵应兴举处号厂广厅厨厌厉参废庙弹庆怀恋欢权观触读赞面点党龟齐双阳阴随际离难愿梦忆泪声体余饿馆认识讲许该课论证关开闭阅实宝宠宽审寻导报执扫扬换挥损舍抢护担拥择击挡归窃宪态团图围国园圆辞辩辽迁录钱铁铃铅锦镜钟闪闻闲娇与写儿几机杀杂鸡边进远运连适选遗叶旧叠头脸后来发龙时对个还这说话书万岁学会们传经东长风]/;
+        const hasTraditional = TRADITIONAL_ONLY.test(allText);
+        const hasSimplified = SIMPLIFIED_ONLY.test(allText);
+        if (hasSimplified && !hasTraditional) {
+            console.log('歌词是简体中文，跳过翻译');
+            $done({});
+            return;
+        }
+    }
     const queryLines = colorLyricsResponseObj.lyrics.lines
         .map(x => x.words)
         .filter(words => words && words !== '♪')
