@@ -24,6 +24,24 @@ Spotify 歌词卡片注入（配合“Spotify歌词翻译”模块使用）
 (() => {
   const url = String($request.url || "");
 
+  // ---- 调试开关：模块参数 debug=true 时才弹诊断通知（默认关）----
+  const DEBUG = (() => {
+    try {
+      if (typeof $argument === "undefined" || !$argument) return false;
+      const params = Object.fromEntries(String($argument).split("&").map(s => s.split("=")));
+      return String(params.debug || "").trim().toLowerCase() === "true";
+    } catch (e) { return false; }
+  })();
+  function diagNotify(body) {
+    if (!DEBUG) return;
+    const title = "Spotify 歌词卡片";
+    try {
+      if (typeof $notification !== "undefined") $notification.post(title, "", body);
+      else if (typeof $notify !== "undefined") $notify(title, "", body);
+    } catch (e) {}
+    console.log(`${title}：${body}`);
+  }
+
   // ---- protobuf 字段遍历器（与 spotify-lyrics-metadata.js 同一套）----
 
   function bytes(value) {
@@ -104,22 +122,23 @@ Spotify 歌词卡片注入（配合“Spotify歌词翻译”模块使用）
 
   function scroll(input) {
     const top = fields(input), wrapper = top.filter(f => f.number === 1 && f.wire === 2);
-    if (wrapper.length !== 1) return input;
+    if (wrapper.length !== 1) { diagNotify("无滚动数据"); return input; }
     const kept = [], list = fields(wrapper[0].payload);
-    let hasLyrics = false;
+    let hasLyrics = false, removed = 0;
     for (const f of list) {
       if (f.number === 1 && f.wire === 2) {
         const section = fields(f.payload);
-        if (section.some(s => s.number === 30 && s.wire === 2)) continue;
+        if (section.some(s => s.number === 30 && s.wire === 2)) { removed++; continue; }
         if (section.some(s => s.number === 5 && s.wire === 2)) hasLyrics = true;
       }
       kept.push(f.raw);
     }
     const id = /\/scrollsita\/v1\/scroll\/spotify:track:([A-Za-z0-9]{22})(?:[?#]|$)/.exec(url)?.[1];
-    if (!id) return input;
-    if (hasLyrics) return input;
+    if (!id) { diagNotify("取不到曲目 ID"); return input; }
+    if (hasLyrics) { diagNotify("已有歌词卡片"); return input; }
     // 无条件加卡片：field 5 曲目 URI + field 23 固定歌词 section ID，插最前面
     kept.unshift(blob(1, join([blob(5, string(1, "spotify:track:" + id)), blob(23, string(1, "spotify:section:0JQ5DB6s3cssW5Bo6cGq21"))])));
+    diagNotify(`歌词卡片已注入（去掉 ${removed} 个）`);
     return join(top.map(f => f === wrapper[0] ? blob(1, join(kept)) : f.raw));
   }
 

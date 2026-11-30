@@ -36,6 +36,31 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
 (() => {
   const url = String($request.url || "");
 
+  // ---- 调试开关：模块参数 debug=true 时才弹诊断通知（默认关）----
+  const DEBUG = (() => {
+    try {
+      if (typeof $argument === "undefined" || !$argument) return false;
+      const params = Object.fromEntries(String($argument).split("&").map(s => s.split("=")));
+      return String(params.debug || "").trim().toLowerCase() === "true";
+    } catch (e) { return false; }
+  })();
+  const diag = { arrays: 0, kind10: 0, entries: 0, tracks: 0, flipped: 0, gidMismatch: 0, alreadyOne: 0, noGid: 0, connectFlipped: 0, connectTracks: 0 };
+  function diagNotify() {
+    if (!DEBUG) return;
+    const title = "Spotify 元数据翻转";
+    let body;
+    if (/\/connect-state\/v1\/devices\//.test(url)) {
+      body = diag.connectFlipped > 0 ? `播放状态已翻转 ${diag.connectFlipped} 首` : `播放状态无曲目（曲目 ${diag.connectTracks}）`;
+    } else if (diag.flipped > 0) body = `已翻转 ${diag.flipped} 首`;
+    else if (diag.tracks > 0) body = `找到 ${diag.tracks} 首，未翻转（gid不符 ${diag.gidMismatch}，已有 ${diag.alreadyOne}，无gid ${diag.noGid}）`;
+    else body = `无曲目数据（数组 ${diag.arrays}，kind10 ${diag.kind10}，条目 ${diag.entries}）`;
+    try {
+      if (typeof $notification !== "undefined") $notification.post(title, "", body);
+      else if (typeof $notify !== "undefined") $notify(title, "", body);
+    } catch (e) {}
+    console.log(`${title}：${body}`);
+  }
+
     // ---- protobuf 字段遍历器（借鉴 Reukix js/Spotify-lyrics.js）----
 
   // 把响应体统一转成 Uint8Array（Egern/Surge/Loon 是 Uint8Array，QX 用 bodyBytes）
@@ -150,9 +175,10 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
   function flipTrack(track, expectedId) {
     const list = fields(track);
     const gid = one(list, 1)?.payload;
-    if (gid?.length !== 16) return track; // field 1 不是 16 字节 gid：不是 Track，原样返回
-    if (expectedId && base62(gid) !== expectedId) return track; // gid 对不上 entity_uri 里的曲目 id，原样返回
-    if (one(list, 18, 0)?.value === 1) return track; // field 18 已经是 1，不用再翻
+    if (gid?.length !== 16) { diag.noGid++; return track; } // field 1 不是 16 字节 gid：不是 Track，原样返回
+    if (expectedId && base62(gid) !== expectedId) { diag.gidMismatch++; return track; } // gid 对不上 entity_uri 里的曲目 id，原样返回
+    if (one(list, 18, 0)?.value === 1) { diag.alreadyOne++; return track; } // field 18 已经是 1，不用再翻
+    diag.flipped++;
     // 无条件翻转：删掉已有的 field 18（wire 0），末尾追加 scalar(18, 1)，即字节 90 01 01
     return join([...list.filter(f => !(f.number === 18 && f.wire === 0)).map(f => f.raw), scalar(18, 1)]);
   }
@@ -163,16 +189,21 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
       // 经典接口：响应体本身就是 Track；校验 gid 的 hex 是否等于 URL 里的
       const gid = one(fields(input), 1)?.payload;
       if (gid?.length !== 16 || Array.from(gid, b => b.toString(16).padStart(2, "0")).join("") !== classic[1].toLowerCase()) return input;
+      diag.tracks++;
       return flipTrack(input);
     }
     // extended-metadata：BatchedExtensionResponse，逐层剥到 Any 里的 Track
     return mapMessage(input, array => {
       if (array.number !== 2 || array.wire !== 2) return;
+      diag.arrays++;
       if (one(fields(array.payload), 2, 0)?.value !== 10) return; // extension_kind == 10（TRACK_V4）才是曲目数据
+      diag.kind10++;
       return mapMessage(array.payload, entry => {
         if (entry.number !== 3 || entry.wire !== 2) return;
+        diag.entries++;
         const match = /^spotify:track:([A-Za-z0-9]{22})$/.exec(str(fields(entry.payload), 2));
         if (!match) return;
+        diag.tracks++;
         return mapMessage(entry.payload, any => {
           if (any.number !== 3 || any.wire !== 2) return;
           // 额外校验：Any 的 type_url 应为 spotify.metadata.Track；写了别的类型就跳过，没写就不拦
@@ -191,6 +222,7 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
   // 原因：v8 的固定路径在用户真机上一次都没命中（修改数一直是 0），实际响应结构与 Reukix 假定的
   // field 3 → field 7 对不上；递归找不依赖字段号，结构变了也能翻。
   function playerState(input) {
+    let flipped = 0;
     function processMessage(b) {
       let list;
       try { list = fields(b); } catch (e) { return [b, false]; }
@@ -208,6 +240,7 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
       }
       if (isFlag) {
         if (flagVal === "true") return [b, false];
+        flipped++;
         return [join(list.map(f => (f.number === 2 && f.wire === 2) ? string(2, "true") : f.raw)), true];
       }
       // 再看是不是曲目消息
@@ -224,6 +257,7 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
         return f.raw;
       });
       if (isTrack) {
+        diag.connectTracks++;
         const hasFlag = list.some(f => {
           if (f.number !== 3 || f.wire !== 2) return false;
           try {
@@ -232,12 +266,14 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
           } catch (e) { return false; }
         });
         if (!hasFlag) {
+          flipped++;
           return [join([...out, blob(3, join([string(1, "has_lyrics"), string(2, "true")]))]), true];
         }
       }
       return changed ? [join(out), true] : [b, false];
     }
     const r = processMessage(input);
+    diag.connectFlipped = flipped;
     return r[0];
   }
 
@@ -254,6 +290,7 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
     const isQX = typeof $task !== "undefined";
     const input = isQX ? new Uint8Array($response.bodyBytes || []) : ($response.body === undefined ? new Uint8Array() : bytes($response.body));
     const output = /\/connect-state\/v1\/devices\//.test(url) ? playerState(input) : metadata(input);
+    diagNotify();
     const changed = output && (output.length !== input.length || output.some((b, i) => b !== input[i]));
     if (!changed) return $done({});
     // body 长度变了，删掉会过期的响应头，改回 protobuf 类型
