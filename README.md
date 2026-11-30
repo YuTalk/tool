@@ -7,3 +7,9 @@
 ```
 https://raw.githubusercontent.com/YuTalk/tool/main/GeoIpCN.mmdb
 ```
+
+## 图标
+
+```
+https://raw.githubusercontent.com/Koolson/Qure/master/Other/QureColor.json
+```
