@@ -172,6 +172,13 @@ function finishWithBody(body, targetStatus) {
     }
 }
 
+// 繁转简补丁：谷歌/百度/微软翻译都不把「妳」转成「你」（妳是女性专用的「你」，简体里没有这个字，一律用「你」）
+// 实测：clients5 无论 sl=auto 还是 sl=zh-TW，緒/執/義等都正常转简体，唯独妳原样返回
+// 翻译结果里残留的妳/妳們一律转成你/你们；只动译文（大字），原文（小字 alternatives）不动
+function simplifyPronoun(s) {
+    return String(s).replace(/妳們/g, '你们').replace(/妳/g, '你');
+}
+
 // ============ 翻译（三源切换：Google 免费免密钥 / Microsoft / Baidu）============
 // 入参：已构造好的 ColorLyricsResponse 对象；targetStatus：补词流程传 200，正常流程不传
 // 翻译源由模块参数 vendor 决定，默认 Google；各翻译源回调回一个 Map（原文行 -> 译文行），失败回 null
@@ -194,7 +201,7 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         // 译文直接替换原文：逐行写回 lines[i].words（时间戳 startTimeMs/endTimeMs 不动），
         // language 改成目标语言代码（中文 z1，其他语言小写 ISO 代码）；原文放进 alternatives（大字译文 + 小字原文，Spotify 翻译按钮可切换）
         colorLyricsResponseObj.lyrics.lines.forEach(line => {
-            line.words = transMap.get(line.words) || line.words || '';
+            line.words = simplifyPronoun(transMap.get(line.words) || line.words || '');
         });
         colorLyricsResponseObj.lyrics.language = spotifyLangCode();
         colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
