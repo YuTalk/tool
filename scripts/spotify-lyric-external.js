@@ -156,9 +156,10 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
 // 返回格式：[[["译文","原文",...],["译文","原文",...]],null,"en",...]，每段是一对 [译文, 原文]
 // 主接口被限流（429）时自动走备用接口 clients5（谷歌词典插件用的）
 // 中文歌词要明确指定 sl=zh-TW&tl=zh-CN，否则接口可能把繁体原样返回
+// 注意：中文直接走 clients5 备用接口，不走主接口——实测主接口对中文可能返回 200 但原样返回繁体（不触发备用），clients5 才会真正繁转简
 function translateGoogle(query, cb, isChinese) {
-    const langPair = isChinese ? "sl=zh-TW&tl=zh-CN" : "sl=auto&tl=zh";
-    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&" + langPair + "&dt=t&q=" + encodeURIComponent(query);
+    if (isChinese) { tryGoogleFallback(query, cb, true); return; }
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh&dt=t&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
         if (!error && response && response.status === 200) {
             let result;
