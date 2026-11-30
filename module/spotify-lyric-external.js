@@ -228,39 +228,46 @@ function detectLanguage(lines) {
 }
 
 // 无官方歌词时从网易云补词；任何一步失败都调用 onFail() 原样放行
-function fillLyricsFromNetEase(onFail) {
-    // a. 从请求 URL 取 track ID，从请求头取 Spotify 登录 token
-    // 注意：这个 token 是 Spotify App 自己的登录凭证，只用来当场查一次曲目信息，
-    // 不保存、不发给百度翻译或网易云
-    const urlMatch = ($request.url || "").match(/\/track\/([^/?#]+)/);
-    const trackId = urlMatch ? urlMatch[1] : "";
-    const auth = getHeader($request.headers, "Authorization");
-    if (!trackId || !auth) {
-        console.log(`补词：拿不到 track ID 或 Authorization，放弃补词`);
-        onFail();
-        return;
-    }
-    // b. 查 Spotify 曲目信息，拿歌名和第一歌手
+// 免登录取歌名：请求 Spotify 播放页，从返回的 HTML 里提取歌名和第一歌手
+// 不用 Authorization，是读不到 token 时的备用方案
+function fetchTrackInfoViaEmbed(trackId, callback) {
     commonApi.get({
-        url: "https://api.spotify.com/v1/tracks/" + trackId,
-        headers: { "Authorization": auth },
+        url: "https://open.spotify.com/embed/track/" + trackId,
+        headers: {
+            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+        },
         timeout: NET_TIMEOUT,
     }, (error, response, data) => {
-        if (error || !response || response.status !== 200) {
-            console.log(`补词：查曲目信息失败，放弃补词`);
-            onFail();
+        if (error || !response || response.status !== 200 || !data) {
+            console.log(`补词：播放页请求失败`);
+            callback(null);
             return;
         }
-        let trackInfo;
-        try { trackInfo = JSON.parse(data); } catch (e) { onFail(); return; }
-        const title = trackInfo && trackInfo.name;
-        const artist = trackInfo && trackInfo.artists && trackInfo.artists[0] && trackInfo.artists[0].name;
-        if (!title || !artist) {
-            console.log(`补词：曲目信息里没有歌名或歌手，放弃补词`);
-            onFail();
+        const titleMatch = data.match(/"title":"([^"]+)"/);
+        const artistMatch = data.match(/"artists":\[\{"name":"([^"]+)"/);
+        if (!titleMatch || !artistMatch) {
+            console.log(`补词：播放页里没找到歌名或歌手`);
+            callback(null);
             return;
         }
+        // 反转义：歌名歌手里可能含 \" 或 \\
+        const unescape = s => s.replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+        callback({ title: unescape(titleMatch[1]), artist: unescape(artistMatch[1]) });
+    });
+}
+
+// 无官方歌词时从网易云补词；任何一步失败都调用 onFail() 原样放行
+function fillLyricsFromNetEase(onFail) {
+    // 失败时先发一条调试通知，再原样放行
+    function failFill(reason) {
+        console.log(`补词失败：${reason}`);
+        commonApi.msg(notifyName, "补词失败", reason);
+        onFail();
+    }
+    // 拿到歌名歌手后走网易云搜索 + 取词（两级取歌名方案共用）
+    function fillWithTitleArtist(title, artist) {
         console.log(`补词：${title} - ${artist}`);
+        commonApi.msg(notifyName, "补词：找到歌", `${title} - ${artist}`);
         // c. 网易云搜索，只取第一条（可能补错翻唱版，后面再加打分筛选）
         const q = encodeURIComponent(title + " " + artist);
         commonApi.get({
@@ -272,16 +279,14 @@ function fillLyricsFromNetEase(onFail) {
             timeout: NET_TIMEOUT,
         }, (error2, response2, data2) => {
             if (error2 || !response2 || response2.status !== 200) {
-                console.log(`补词：网易云搜索失败，放弃补词`);
-                onFail();
+                failFill("网易云搜索失败");
                 return;
             }
             let searchResult;
-            try { searchResult = JSON.parse(data2); } catch (e) { onFail(); return; }
+            try { searchResult = JSON.parse(data2); } catch (e) { failFill("网易云搜索结果解析失败"); return; }
             const song = searchResult && searchResult.result && searchResult.result.songs && searchResult.result.songs[0];
             if (!song || !song.id) {
-                console.log(`补词：网易云没搜到这首歌，放弃补词`);
-                onFail();
+                failFill("网易云搜不到这首歌");
                 return;
             }
             // d. 取歌词：lrc 原文 + tlyric 翻译
@@ -294,24 +299,21 @@ function fillLyricsFromNetEase(onFail) {
                 timeout: NET_TIMEOUT,
             }, (error3, response3, data3) => {
                 if (error3 || !response3 || response3.status !== 200) {
-                    console.log(`补词：网易云取歌词失败，放弃补词`);
-                    onFail();
+                    failFill("网易云取歌词失败");
                     return;
                 }
                 let lyricResult;
-                try { lyricResult = JSON.parse(data3); } catch (e) { onFail(); return; }
+                try { lyricResult = JSON.parse(data3); } catch (e) { failFill("网易云歌词解析失败"); return; }
                 const lrcText = lyricResult && lyricResult.lrc && lyricResult.lrc.lyric;
                 const tlyricText = lyricResult && lyricResult.tlyric && lyricResult.tlyric.lyric;
                 if (isEmptyLyric(lrcText)) {
-                    console.log(`补词：网易云也没有这首歌的歌词，放弃补词`);
-                    onFail();
+                    failFill("网易云没有这首歌的歌词");
                     return;
                 }
                 // e. 解析 LRC
                 const lines = parseLrc(lrcText);
                 if (!lines.length) {
-                    console.log(`补词：歌词解析出来是空的，放弃补词`);
-                    onFail();
+                    failFill("歌词解析出来是空的");
                     return;
                 }
                 // f. 构造 lyrics 对象
@@ -324,6 +326,7 @@ function fillLyricsFromNetEase(onFail) {
                     }
                 });
                 console.log(`补词成功：${lines.length} 行，语言 ${lang}`);
+                commonApi.msg(notifyName, "补词成功", `共 ${lines.length} 行，语言 ${lang}`);
                 // g. 有网易云翻译直接用；没有翻译且原文不是中文，走百度翻译
                 if (!isEmptyLyric(tlyricText)) {
                     const tLines = parseLrc(tlyricText);
@@ -343,7 +346,56 @@ function fillLyricsFromNetEase(onFail) {
                 }
             });
         });
-    });
+    }
+
+    // a. 从请求 URL 取 track ID
+    const urlMatch = ($request.url || "").match(/\/track\/([^/?#]+)/);
+    const trackId = urlMatch ? urlMatch[1] : "";
+    if (!trackId) {
+        failFill("拿不到歌曲 ID");
+        return;
+    }
+    // b. 取歌名：两级备用
+    // 第一级：读得到 Authorization 就调 Spotify 接口查曲目信息
+    // （这个 token 是 Spotify App 自己的登录凭证，只用来当场查一次曲目信息，
+    // 不保存、不发给百度翻译或网易云）
+    // 第二级：读不到或调失败，就改调播放页（免登录）拿歌名歌手
+    const auth = getHeader($request.headers, "Authorization");
+    if (auth) {
+        commonApi.msg(notifyName, "补词开始", "用 token 查歌名");
+        console.log(`补词开始：用 token 查歌名`);
+        commonApi.get({
+            url: "https://api.spotify.com/v1/tracks/" + trackId,
+            headers: { "Authorization": auth },
+            timeout: NET_TIMEOUT,
+        }, (error, response, data) => {
+            let title = "";
+            let artist = "";
+            if (!error && response && response.status === 200) {
+                try {
+                    const trackInfo = JSON.parse(data);
+                    title = trackInfo && trackInfo.name;
+                    artist = trackInfo && trackInfo.artists && trackInfo.artists[0] && trackInfo.artists[0].name;
+                } catch (e) { /* 解析失败就走第二级 */ }
+            }
+            if (title && artist) {
+                fillWithTitleArtist(title, artist);
+            } else {
+                console.log(`补词：token 查曲目失败，改用播放页`);
+                fetchTrackInfoViaEmbed(trackId, (info) => {
+                    if (info) fillWithTitleArtist(info.title, info.artist);
+                    else failFill("拿不到歌名（token 和播放页都失败）");
+                });
+            }
+        });
+    } else {
+        commonApi.msg(notifyName, "补词开始", "读不到 token，改用播放页查歌名");
+        console.log(`补词开始：读不到 Authorization，改用播放页查歌名`);
+        fetchTrackInfoViaEmbed(trackId, (info) => {
+            if (info) fillWithTitleArtist(info.title, info.artist);
+            else failFill("拿不到歌名（读不到 token，播放页也失败）");
+        });
+    }
 }
 
 // ============ 主流程 ============
