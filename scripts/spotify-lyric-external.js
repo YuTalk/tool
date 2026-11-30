@@ -149,24 +149,50 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
 
 // Google 免费接口（translate.googleapis.com），不用密钥
 // 返回格式：[[["译文","原文",...],["译文","原文",...]],null,"en",...]，每段是一对 [译文, 原文]
+// 主接口被限流（429）时自动走备用接口 clients5（谷歌词典插件用的）
 function translateGoogle(query, cb) {
     const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh&dt=t&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
-        if (error) { commonApi.msg(notifyName, '谷歌翻译', `error错误${error}`); cb(null); return; }
-        if (!response || response.status !== 200) { commonApi.msg(notifyName, '谷歌翻译', `响应不为200:${response && response.status}`); cb(null); return; }
-        let result;
-        try { result = JSON.parse(data); } catch (e) { commonApi.msg(notifyName, '谷歌翻译', '返回解析失败'); cb(null); return; }
-        const sentences = result && result[0];
-        if (!Array.isArray(sentences)) { commonApi.msg(notifyName, '谷歌翻译', '返回格式不对'); cb(null); return; }
-        const transMap = new Map();
-        for (const seg of sentences) {
-            if (Array.isArray(seg) && seg[1] != null && seg[0] != null) {
-                const src = String(seg[1]).trim();
-                const dst = String(seg[0]).trim();
-                if (src && dst) transMap.set(src, dst);
+        if (!error && response && response.status === 200) {
+            let result;
+            try { result = JSON.parse(data); } catch (e) { return tryGoogleFallback(query, cb); }
+            const sentences = result && result[0];
+            if (!Array.isArray(sentences)) { return tryGoogleFallback(query, cb); }
+            const transMap = new Map();
+            for (const seg of sentences) {
+                if (Array.isArray(seg) && seg[1] != null && seg[0] != null) {
+                    const src = String(seg[1]).trim();
+                    const dst = String(seg[0]).trim();
+                    if (src && dst) transMap.set(src, dst);
+                }
             }
+            if (!transMap.size) { return tryGoogleFallback(query, cb); }
+            cb(transMap);
+            return;
         }
-        if (!transMap.size) { commonApi.msg(notifyName, '谷歌翻译', '没有译文'); cb(null); return; }
+        // 主接口失败（限流 429 等），静默走备用接口，不弹报错
+        tryGoogleFallback(query, cb);
+    });
+}
+
+// 谷歌备用接口（clients5.google.com，谷歌词典插件用的），返回格式：[["译文行1\n译文行2","en"]]
+function tryGoogleFallback(query, cb) {
+    const url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=zh&q=" + encodeURIComponent(query);
+    commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
+        if (error) { commonApi.msg(notifyName, '谷歌翻译', `备用接口error错误${error}`); cb(null); return; }
+        if (!response || response.status !== 200) { commonApi.msg(notifyName, '谷歌翻译', `备用接口响应不为200:${response && response.status}`); cb(null); return; }
+        let result;
+        try { result = JSON.parse(data); } catch (e) { commonApi.msg(notifyName, '谷歌翻译', '备用接口返回解析失败'); cb(null); return; }
+        const translated = result && result[0] && result[0][0];
+        if (typeof translated !== 'string' || !translated.trim()) { commonApi.msg(notifyName, '谷歌翻译', '备用接口没有译文'); cb(null); return; }
+        const queryLines = query.split('\n');
+        const transLines = translated.split('\n');
+        const transMap = new Map();
+        queryLines.forEach((line, i) => {
+            const dst = (transLines[i] || '').trim();
+            if (line.trim() && dst) transMap.set(line.trim(), dst);
+        });
+        if (!transMap.size) { commonApi.msg(notifyName, '谷歌翻译', '备用接口没有译文'); cb(null); return; }
         cb(transMap);
     });
 }
