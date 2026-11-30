@@ -400,17 +400,27 @@ function fillLyricsFromNetEase(onFail) {
 
 // ============ 主流程 ============
 
+// 诊断通知：每次拦截到歌词请求都弹一条，显示返回的状态码（临时定位用，找到原因后去掉）
+commonApi.msg(notifyName, "歌词请求", `状态码:${resStatus}`);
+
 if (resStatus === 200) {
     const binaryBody = isQX ? new Uint8Array($response.bodyBytes) : $response.body;
 
-    const colorLyricsResponseObj = ColorLyricsResponse.fromBinary(binaryBody, {readUnknownField: true});
+    let colorLyricsResponseObj = null;
+    let decodeFailed = false;
+    try {
+        colorLyricsResponseObj = ColorLyricsResponse.fromBinary(binaryBody, {readUnknownField: true});
+    } catch (e) {
+        decodeFailed = true;
+        console.log(`200 但歌词数据解析失败:${e}`);
+    }
     // lyrics 字段本身可能不存在，先判空再读 language 和 lines
-    const lyricsObj = colorLyricsResponseObj.lyrics;
+    const lyricsObj = colorLyricsResponseObj && colorLyricsResponseObj.lyrics;
     const originLanguage = lyricsObj && lyricsObj.language;
     const lineCount = lyricsObj && lyricsObj.lines ? lyricsObj.lines.length : 0;
-    if (!originLanguage || lineCount === 0) {
-        // 200 但没有语言信息，或者有语言但一行歌词都没有：当作无官方歌词，走补词流程
-        console.log(`200 但无可用歌词（语言:${originLanguage || '无'}，行数:${lineCount}），尝试从网易云补词`);
+    if (decodeFailed || !originLanguage || lineCount === 0) {
+        // 200 但解析失败、没有语言信息，或者有语言但一行歌词都没有：当作无官方歌词，走补词流程
+        console.log(`200 但无可用歌词（解析失败:${decodeFailed}，语言:${originLanguage || '无'}，行数:${lineCount}），尝试从网易云补词`);
         fillLyricsFromNetEase(() => $done({}));
     } else if ('z1' !== originLanguage) {
         console.log(`歌词语言为:${originLanguage}`);
