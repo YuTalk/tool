@@ -536,7 +536,7 @@ if (resStatus === 200) {
     } else {
         // 语言是中文(z1)，但可能是繁体：检查歌词里有没有繁体字，有就翻译成简体
         const allWords = (lyricsObj.lines || []).map(l => l.words || '').join('');
-        if (/[個這們還讓對說話來過會學變麼頭發龍書萬歲]/u.test(allWords)) {
+        if (/[個這們還讓對說話來過會學變麼頭發龍書萬歲愛樂氣雲電車馬魚鳥門問間聽親靈應興舉處號廠廣廳廚厭厲參廢廟彈慶懷戀歡權觀觸讀讚麵點黨鼓龜齊雙陽陰隨際離難願夢憶淚聲體餘餓館嬌與寫兒幾機殺雜雞邊進遠運連適選遺]/u.test(allWords)) {
             console.log('歌词为繁体中文，翻译成简体');
             translateLyrics(colorLyricsResponseObj);
         } else {
