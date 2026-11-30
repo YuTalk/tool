@@ -1,0 +1,10 @@
+#!name=Spotify歌词翻译
+#!desc=Spotify歌词翻译为中文，翻译替换原文显示（点翻译按钮只看中文）。脚本来源：app2smile。需自行申请百度翻译API（免费）。
+#!arguments=appid:"",securityKey:""
+#!arguments-desc=appid：百度翻译APP ID；securityKey：百度翻译密钥。申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看。
+
+[MITM]
+hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
+
+[Script]
+Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-lyric.js,argument=appid={{{appid}}}&securityKey={{{securityKey}}}
