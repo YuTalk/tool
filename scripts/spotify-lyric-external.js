@@ -195,6 +195,9 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
     const onResult = (transMap) => {
         if (!transMap) { $done({}); return; }
         console.log('翻译成功');
+        // 翻译来源通知：每次翻译成功都弹一条，告诉用户这首歌是谁翻的（谷歌/微软/百度），方便确认参数改没改对
+        const vendorCN = { 'google': '谷歌', 'microsoft': '微软', 'baidu': '百度' }[vendor] || vendor;
+        commonApi.msg(notifyName, '歌词翻译', '来自' + vendorCN + '翻译');
         // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
         const origLanguage = colorLyricsResponseObj.lyrics.language;
         const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
