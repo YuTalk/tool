@@ -1,5 +1,5 @@
 #!name=Spotify歌词翻译
-#!desc=Spotify歌词翻译为中文 v27;翻译API需自行到设置里添加（google不用)
+#!desc=Spotify歌词翻译为中文 v28;翻译API需自行到设置里添加（google不用)
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!arguments=vendor:"Google",msKey:"",msRegion:"",appid:"",securityKey:"",debug:"false"
 #!arguments-desc=vendor：翻译来源，填 Google / Microsoft / Baidu（默认 Google，免费不用填密钥）。\n选 Microsoft 要填 msKey（微软翻译密钥）和 msRegion（地区，如 eastasia）。\n选 Baidu 要填 appid 和 securityKey（百度翻译，申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看）。\ndebug：调试模式，填 true 显示调试通知，false（默认）只在出错时通知。
