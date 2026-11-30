@@ -132,19 +132,6 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         const text = (colorLyricsResponseObj.lyrics.lines || []).map(function (l) { return l.words || ''; }).join('');
         return /[\u4e00-\u9fff]/.test(text);
     })();
-    // 简体歌跳过翻译（省额度）：歌词里只要有一个简体特有字，就是简体，不用翻；
-    // 没有简体特有字，一律送翻译（繁体歌、或全是简繁共用字分不清的，都翻，宁可多翻、不漏翻）。
-    // 只在主流程（targetStatus 未传）跳过；补词流程（targetStatus=200）不跳过，否则会丢掉网易云补来的歌词。
-    // 注意：简体字表里不含“面”（面在繁体里也用，表示“脸”，如“面对”）、“后”（后在繁体里也用，表示“皇后”）、“余”（余在繁体里也用作姓氏），避免繁体歌被误判跳过。
-    if (isChinese && targetStatus !== 200) {
-        const allText = (colorLyricsResponseObj.lyrics.lines || []).map(function (l) { return l.words || ''; }).join('');
-        const SIMPLIFIED_ONLY = /[爱乐气云电车马鱼鸟门问间听亲灵应兴举处号厂广厅厨厌厉参废庙弹庆怀恋欢权观触读赞点党龟齐双阳阴随际离难愿梦忆泪声体饿馆认识讲许该课论证关开闭阅实宝宠宽审寻导报执扫扬换挥损舍抢护担拥择击挡归窃宪态团图围国园圆辞辩辽迁录钱铁铃铅锦镜钟闪闻闲娇与写儿几机杀杂鸡边进远运连适选遗叶旧叠头脸来发龙时对个还这说话书万岁学会们传经东长风]/;
-        if (SIMPLIFIED_ONLY.test(allText)) {
-            console.log('歌词是简体中文，跳过翻译');
-            $done({});
-            return;
-        }
-    }
     const queryLines = colorLyricsResponseObj.lyrics.lines
         .map(x => x.words)
         .filter(words => words && words !== '♪')
@@ -175,8 +162,8 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
 // Google 免费接口（translate.googleapis.com），不用密钥
 // 返回格式：[[["译文","原文",...],["译文","原文",...]],null,"en",...]，每段是一对 [译文, 原文]
 // 主接口被限流（429）时自动走备用接口 clients5（谷歌词典插件用的）
-// 中文歌词要明确指定 sl=zh-TW&tl=zh-CN，否则接口可能把繁体原样返回
-// 注意：中文直接走 clients5 备用接口，不走主接口——实测主接口对中文可能返回 200 但原样返回繁体（不触发备用），clients5 才会真正繁转简
+// 跟 DualSubs 一样，统一用 sl=auto&tl=zh，让接口自己识别和转换，不再明确指定繁转简
+// 注意：中文直接走 clients5 备用接口，不走主接口——实测主接口对中文可能返回 200 但原样返回繁体（不触发备用）
 function translateGoogle(query, cb, isChinese) {
     if (isChinese) { tryGoogleFallback(query, cb, true); return; }
     const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh&dt=t&q=" + encodeURIComponent(query);
@@ -205,15 +192,14 @@ function translateGoogle(query, cb, isChinese) {
 
 // 谷歌备用接口（clients5.google.com，谷歌词典插件用的），返回格式：[["译文行1\n译文行2","en"]]
 function tryGoogleFallback(query, cb, isChinese) {
-    const langPair = isChinese ? "sl=zh-TW&tl=zh-CN" : "sl=auto&tl=zh";
+    const langPair = "sl=auto&tl=zh";
     const url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&" + langPair + "&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
         if (error) { commonApi.msg(notifyName, '谷歌翻译', `备用接口error错误${error}`); cb(null); return; }
         if (!response || response.status !== 200) { commonApi.msg(notifyName, '谷歌翻译', `备用接口响应不为200:${response && response.status}`); cb(null); return; }
         let result;
         try { result = JSON.parse(data); } catch (e) { commonApi.msg(notifyName, '谷歌翻译', '备用接口返回解析失败'); cb(null); return; }
-        // 备用接口返回格式有两种：sl=auto 时是 [["译文","en"]]（result[0][0] 是译文）；
-        // sl=zh-TW 时是 ["译文"]（result[0] 本身就是译文）
+        // 备用接口返回格式：sl=auto 时是 [["译文","en"]]（result[0][0] 是译文）；兼容 ["译文"] 这种格式（result[0] 本身就是译文）
         let translated = null;
         if (Array.isArray(result) && result.length) {
             if (typeof result[0] === 'string') translated = result[0];
