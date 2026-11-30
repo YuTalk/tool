@@ -1,6 +1,6 @@
-# 最后修改：2026-11-27 18:47
+# 最后修改：2026-11-30 15:58
 # 微软 / Outlook
-# 总共 17 条
+# 总共 18 条
 host-suffix, microsoft.com, 微软服务
 host-suffix, live.com, 微软服务
 host-suffix, outlook.com, 微软服务
@@ -18,3 +18,4 @@ host-suffix, msn.com, 微软服务
 host-suffix, bing.com, 微软服务
 host-suffix, windows.net, 微软服务
 host-suffix, azure.com, 微软服务
+host-suffix, microsofttranslator.com, 微软服务

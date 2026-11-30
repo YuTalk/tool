@@ -1,6 +1,6 @@
-# 最后修改：2026-11-27 18:47
+# 最后修改：2026-11-30 15:58
 # 微软 / Outlook
-# 总共 17 条
+# 总共 18 条
 # 用法：Loon 分流 -> PROXY
 DOMAIN-SUFFIX,microsoft.com,PROXY
 DOMAIN-SUFFIX,live.com,PROXY
@@ -19,3 +19,4 @@ DOMAIN-SUFFIX,msn.com,PROXY
 DOMAIN-SUFFIX,bing.com,PROXY
 DOMAIN-SUFFIX,windows.net,PROXY
 DOMAIN-SUFFIX,azure.com,PROXY
+DOMAIN-SUFFIX,microsofttranslator.com,PROXY
