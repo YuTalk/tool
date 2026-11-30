@@ -208,34 +208,75 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
   }
 
   // ---- 播放状态翻转：connect-state 里当前曲目的 has_lyrics 是字符串标记 ----
-  // 结构（Reukix js/Spotify-lyrics.js 的 playerState，改成无条件翻转）：
-  // 顶层 field 3（播放状态）→ field 7（曲目）→ field 1 是 spotify:track:...，
-  // field 3 子消息里 field 1="has_lyrics"、field 2="true"/"false"。
-  // 删掉已有的 has_lyrics 标记，末尾追加 field 3（has_lyrics="true"）。
-  // 为什么还要这一路：实测 extended-metadata 响应里根本没有曲目数据（kind10 全是 0），
-  // 翻那条路没用；播放状态里才有当前这首歌的 has_lyrics，翻这里 App 才会去请求歌词。
+  // v9 改成递归翻转：不再假设固定路径（顶层 field 3 → field 7），而是在整棵 protobuf 树里
+  // 找 has_lyrics 标记（field 1="has_lyrics" 的子消息）和曲目消息（field 1 是 spotify:track:...）。
+  // 找到标记就把 field 2 改成 "true"；找到曲目但它没有标记，就给它补一个 field 3（has_lyrics="true"）。
+  // 原因：v8 的固定路径在用户真机上一次都没命中（修改数一直是 0），实际响应结构与 Reukix 假定的
+  // field 3 → field 7 对不上；递归找不依赖字段号，结构变了也能翻。
   function playerState(input) {
-    return mapMessage(input, state => {
-      if (state.number !== 3 || state.wire !== 2) return;
-      return mapMessage(state.payload, track => {
-        if (track.number !== 7 || track.wire !== 2) return;
-        const list = fields(track.payload), match = /^spotify:track:([A-Za-z0-9]{22})$/.exec(str(list, 1));
-        if (!match) return;
-        diag.connectTracks++;
-        const isFlag = f => f.number === 3 && f.wire === 2 && str(fields(f.payload), 1) === "has_lyrics";
-        if (list.some(f => isFlag(f) && str(fields(f.payload), 2) === "true")) return;
-        diag.connectFlipped++;
-        return join([...list.filter(f => !isFlag(f)).map(f => f.raw), blob(3, join([string(1, "has_lyrics"), string(2, "true")]))]);
+    let flipped = 0;
+    function processMessage(b) {
+      let list;
+      try { list = fields(b); } catch (e) { return [b, false]; }
+      // 先看这条消息本身是不是 has_lyrics 标记
+      const f1 = one(list, 1);
+      let isFlag = false, flagVal = "";
+      if (f1 && f1.wire === 2) {
+        try {
+          if (text(f1.payload) === "has_lyrics") {
+            isFlag = true;
+            const f2 = one(list, 2);
+            if (f2 && f2.wire === 2) flagVal = text(f2.payload);
+          }
+        } catch (e) {}
+      }
+      if (isFlag) {
+        if (flagVal === "true") return [b, false];
+        flipped++;
+        return [join(list.map(f => (f.number === 2 && f.wire === 2) ? string(2, "true") : f.raw)), true];
+      }
+      // 再看是不是曲目消息
+      let isTrack = false;
+      if (f1 && f1.wire === 2) {
+        try { if (/^spotify:track:[A-Za-z0-9]{22}$/.test(text(f1.payload))) isTrack = true; } catch (e) {}
+      }
+      // 递归处理所有 wire 2 子消息
+      let changed = false;
+      const out = list.map(f => {
+        if (f.wire !== 2) return f.raw;
+        const r = processMessage(f.payload);
+        if (r[1]) { changed = true; return blob(f.number, r[0]); }
+        return f.raw;
       });
-    });
+      if (isTrack) {
+        diag.connectTracks++;
+        const hasFlag = list.some(f => {
+          if (f.number !== 3 || f.wire !== 2) return false;
+          try {
+            const sub = fields(f.payload), s1 = one(sub, 1);
+            return s1 && s1.wire === 2 && text(s1.payload) === "has_lyrics";
+          } catch (e) { return false; }
+        });
+        if (!hasFlag) {
+          flipped++;
+          return [join([...out, blob(3, join([string(1, "has_lyrics"), string(2, "true")]))]), true];
+        }
+      }
+      return changed ? [join(out), true] : [b, false];
+    }
+    const r = processMessage(input);
+    diag.connectFlipped = flipped;
+    return r[0];
   }
 
   // ---- 主流程 ----
 
   try {
     // 只处理 spclient 域名下的三个接口：元数据（两路）+ 播放状态
+    // 注意：connect-state 的 URL 在 devices/ 后面还跟一串设备 ID，不能要求路径后紧跟 ?/# 或结尾，
+    // 否则这条会被挡在门外（v8 的 bug：播放状态一次都没跑进去，修改数一直是 0）。
     if (!/^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\//.test(url)) return $done({});
-    if (!/\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/)(?:[?#]|$)/i.test(url)) return $done({});
+    if (!/\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/)/i.test(url)) return $done({});
     const status = Number($response.status || $response.statusCode);
     if (status !== 200) return $done({});
     const isQX = typeof $task !== "undefined";
