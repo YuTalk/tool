@@ -1,5 +1,5 @@
 #!name=Spotify歌词翻译
-#!desc=Spotify歌词翻译为中文 v10;需自行申请百度翻译API到设置里添加
+#!desc=Spotify歌词翻译为中文 v11;需自行申请百度翻译API到设置里添加
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!arguments=appid:"",securityKey:""
 #!arguments-desc=appid：百度翻译APP ID；securityKey：百度翻译密钥。申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看。
@@ -8,6 +8,6 @@
 hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
 
 [Script]
-Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=8,argument=appid={{{appid}}}&securityKey={{{securityKey}}}
-Spotify元数据翻转 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/),requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=9
-Spotify歌词卡片 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22},requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=10
+Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=11,argument=appid={{{appid}}}&securityKey={{{securityKey}}}
+Spotify元数据翻转 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/),requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=11
+Spotify歌词卡片 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22},requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=11

@@ -404,9 +404,6 @@ function fillLyricsFromNetEase(onFail) {
 
 // ============ 主流程 ============
 
-// 诊断通知：每次拦截到歌词请求都弹一条，显示返回的状态码（临时定位用，找到原因后去掉）
-commonApi.msg(notifyName, "歌词请求", `状态码:${resStatus}`);
-
 if (resStatus === 200) {
     const binaryBody = isQX ? new Uint8Array($response.bodyBytes) : $response.body;
 
