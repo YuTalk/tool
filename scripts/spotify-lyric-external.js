@@ -173,11 +173,11 @@ function finishWithBody(body, targetStatus) {
 }
 
 // 繁转简补丁：谷歌/百度/微软翻译都不把「妳」转成「你」（妳是女性专用的「你」，简体里没有这个字，一律用「你」）
-// 实测：clients5 无论 sl=auto 还是 sl=zh-TW，緒/執/義等都正常转简体，唯独妳、姊原样返回
-// 谷歌把妳（女性专用的“你”）、姊（年长的“姐”）当成独立的词，不当繁简字形差异
-// 翻译结果里残留的妳/妳們一律转成你/你们，姊转成姐；只动译文（大字），原文（小字 alternatives）不动
+// 实测：clients5 无论 sl=auto 还是 sl=zh-TW，緒/執/義等都正常转简体，唯独妳、姊、薹原样返回
+// 谷歌把妳（女性专用的“你”）、姊（年长的“姐”）、薹（苔）当成独立的词，不当繁简字形差异
+// 翻译结果里残留的妳/妳們一律转成你/你们，姊转成姐，薹转成苔；只动译文（大字），原文（小字 alternatives）不动
 function simplifyPronoun(s) {
-    return String(s).replace(/妳們/g, '你们').replace(/妳/g, '你').replace(/姊/g, '姐');
+    return String(s).replace(/妳們/g, '你们').replace(/妳/g, '你').replace(/姊/g, '姐').replace(/薹/g, '苔');
 }
 
 // ============ 翻译（三源切换：Google 免费免密钥 / Microsoft / Baidu）============
