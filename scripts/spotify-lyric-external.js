@@ -5,7 +5,7 @@ Spotify 歌词翻译 + 无歌词时从网易云补词（基于 app2smile 原版�
 原版核心逻辑（百度翻译、protobuf 编解码）未动，只抽成函数供两条流程共用。
 
 功能：
-1. 有官方歌词且不是中文：走百度翻译，译文直接替换原文 lines[i].words（只显示中文译文），language 改 z1，alternatives 清空。
+1. 有官方歌词且不是中文：走百度翻译，译文直接替换原文 lines[i].words（大字显示中文译文），language 改 z1，原文放进 alternatives（小字显示原文，Spotify 翻译按钮可切换）。
 2. 无官方歌词（Spotify 返回 404，或 200 但没有语言信息）：自动从网易云音乐补歌词：
    先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再到网易云搜索并取歌词；
    网易云给了翻译就直接用翻译，没有翻译且原文不是中文就走百度翻译；最后把状态码改回 200 返回。
@@ -131,13 +131,16 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
     const onResult = (transMap) => {
         if (!transMap) { $done({}); return; }
         console.log('翻译成功');
+        // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
+        const origLanguage = colorLyricsResponseObj.lyrics.language;
+        const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
         // 译文直接替换原文：逐行写回 lines[i].words（时间戳 startTimeMs/endTimeMs 不动），
-        // language 改成 z1（内容已是中文），alternatives 清空（不再显示原文下面的小字译文）
+        // language 改成 z1（内容已是中文）；原文放进 alternatives（大字译文 + 小字原文，Spotify 翻译按钮可切换）
         colorLyricsResponseObj.lyrics.lines.forEach(line => {
             line.words = transMap.get(line.words) || line.words || '';
         });
         colorLyricsResponseObj.lyrics.language = 'z1';
-        colorLyricsResponseObj.lyrics.alternatives = [];
+        colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
         // 构造新数据
         const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
         finishWithBody(body, targetStatus);
@@ -437,12 +440,15 @@ function fillLyricsFromNetEase(onFail) {
                 if (!isEmptyLyric(tlyricText)) {
                     const tLines = parseLrc(tlyricText);
                     const tMap = new Map(tLines.map(l => [l.startTimeMs, l.words]));
-                    // 译文直接替换原文 lines（只显示中文译文），不再写 alternatives
+                    // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
+                    const origLanguage = colorLyricsResponseObj.lyrics.language;
+                    const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
+                    // 译文直接替换原文 lines（大字译文），原文放进 alternatives（小字原文，可切换）
                     colorLyricsResponseObj.lyrics.lines.forEach(l => {
                         l.words = tMap.get(l.startTimeMs) || l.words || '';
                     });
                     colorLyricsResponseObj.lyrics.language = 'z1';
-                    colorLyricsResponseObj.lyrics.alternatives = [];
+                    colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
                     // h. 编码返回，状态码改回 200
                     const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
                     finishWithBody(body, 200);
