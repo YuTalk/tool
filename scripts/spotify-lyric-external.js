@@ -123,8 +123,15 @@ function finishWithBody(body, targetStatus) {
 function translateLyrics(colorLyricsResponseObj, targetStatus) {
     parseArguments();
     const vendor = vendorName();
-    // 原文是中文（z1）时，翻译要明确指定繁体->简体，否则接口可能原样返回
-    const isChinese = colorLyricsResponseObj.lyrics.language === 'z1';
+    // 原文是中文时，翻译要明确指定繁体->简体，否则接口可能原样返回
+    // Spotify 报的语言码不一致，不能只认 z1：z1、zh 开头（zh/zh-CN/zh-TW/zh-Hant 等）、yue（粤语）、cmn 都算中文；
+    // 语言码不可靠时，再看歌词本身含不含中文字符（CJK 统一表意文字）
+    const isChinese = (function () {
+        const lang = String((colorLyricsResponseObj.lyrics && colorLyricsResponseObj.lyrics.language) || '').toLowerCase();
+        if (lang === 'z1' || lang.indexOf('zh') === 0 || lang === 'yue' || lang === 'cmn') return true;
+        const text = (colorLyricsResponseObj.lyrics.lines || []).map(function (l) { return l.words || ''; }).join('');
+        return /[\u4e00-\u9fff]/.test(text);
+    })();
     const queryLines = colorLyricsResponseObj.lyrics.lines
         .map(x => x.words)
         .filter(words => words && words !== '♪')
