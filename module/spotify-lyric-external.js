@@ -426,8 +426,15 @@ if (resStatus === 200) {
         console.log(`歌词语言为:${originLanguage}`);
         translateWithBaidu(colorLyricsResponseObj);
     } else {
-        console.log('歌词为中文,无需翻译');
-        $done({});
+        // 语言是中文(z1)，但可能是繁体：检查歌词里有没有繁体字，有就翻译成简体
+        const allWords = (lyricsObj.lines || []).map(l => l.words || '').join('');
+        if (/[個這們還讓對說話來過會學變麼頭發龍書萬歲]/u.test(allWords)) {
+            console.log('歌词为繁体中文，翻译成简体');
+            translateWithBaidu(colorLyricsResponseObj);
+        } else {
+            console.log('歌词为简体中文,无需翻译');
+            $done({});
+        }
     }
 } else if (resStatus === 404) {
     // Spotify 没有这首歌的歌词：尝试从网易云补词
