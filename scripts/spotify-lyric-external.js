@@ -10,7 +10,7 @@ Spotify 歌词翻译 + 无歌词时从网易云补词（基于 app2smile 原版�
    先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再到网易云搜索并取歌词；
    网易云给了翻译就直接用翻译，没有翻译且原文不是中文就走百度翻译；最后把状态码改回 200 返回。
    补词任何一步失败（搜不到、网易云也没有歌词、网络超时等）都原样放行，不影响正常歌词显示。
-3. 歌词是中文（z1）时不翻译，直接放行，与原版一致。
+3. 歌词是中文（z1）时也送翻译（简体原样返回，繁体转简体），不再靠繁体字库判断——字库再全也会漏字。
 
 需要的模块参数（与原版一致）：
 - appid：百度翻译 APP ID
@@ -123,6 +123,8 @@ function finishWithBody(body, targetStatus) {
 function translateLyrics(colorLyricsResponseObj, targetStatus) {
     parseArguments();
     const vendor = vendorName();
+    // 原文是中文（z1）时，翻译要明确指定繁体->简体，否则接口可能原样返回
+    const isChinese = colorLyricsResponseObj.lyrics.language === 'z1';
     const queryLines = colorLyricsResponseObj.lyrics.lines
         .map(x => x.words)
         .filter(words => words && words !== '♪')
@@ -145,22 +147,24 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
         finishWithBody(body, targetStatus);
     };
-    if (vendor === 'microsoft') translateMicrosoft(query, queryLines, onResult);
-    else if (vendor === 'baidu') translateBaidu(query, onResult);
-    else translateGoogle(query, onResult); // 默认 Google，免费免密钥
+    if (vendor === 'microsoft') translateMicrosoft(query, queryLines, onResult, isChinese);
+    else if (vendor === 'baidu') translateBaidu(query, onResult, isChinese);
+    else translateGoogle(query, onResult, isChinese); // 默认 Google，免费免密钥
 }
 
 // Google 免费接口（translate.googleapis.com），不用密钥
 // 返回格式：[[["译文","原文",...],["译文","原文",...]],null,"en",...]，每段是一对 [译文, 原文]
 // 主接口被限流（429）时自动走备用接口 clients5（谷歌词典插件用的）
-function translateGoogle(query, cb) {
-    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh&dt=t&q=" + encodeURIComponent(query);
+// 中文歌词要明确指定 sl=zh-TW&tl=zh-CN，否则接口可能把繁体原样返回
+function translateGoogle(query, cb, isChinese) {
+    const langPair = isChinese ? "sl=zh-TW&tl=zh-CN" : "sl=auto&tl=zh";
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&" + langPair + "&dt=t&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
         if (!error && response && response.status === 200) {
             let result;
-            try { result = JSON.parse(data); } catch (e) { return tryGoogleFallback(query, cb); }
+            try { result = JSON.parse(data); } catch (e) { return tryGoogleFallback(query, cb, isChinese); }
             const sentences = result && result[0];
-            if (!Array.isArray(sentences)) { return tryGoogleFallback(query, cb); }
+            if (!Array.isArray(sentences)) { return tryGoogleFallback(query, cb, isChinese); }
             const transMap = new Map();
             for (const seg of sentences) {
                 if (Array.isArray(seg) && seg[1] != null && seg[0] != null) {
@@ -169,24 +173,31 @@ function translateGoogle(query, cb) {
                     if (src && dst) transMap.set(src, dst);
                 }
             }
-            if (!transMap.size) { return tryGoogleFallback(query, cb); }
+            if (!transMap.size) { return tryGoogleFallback(query, cb, isChinese); }
             cb(transMap);
             return;
         }
         // 主接口失败（限流 429 等），静默走备用接口，不弹报错
-        tryGoogleFallback(query, cb);
+        tryGoogleFallback(query, cb, isChinese);
     });
 }
 
 // 谷歌备用接口（clients5.google.com，谷歌词典插件用的），返回格式：[["译文行1\n译文行2","en"]]
-function tryGoogleFallback(query, cb) {
-    const url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=zh&q=" + encodeURIComponent(query);
+function tryGoogleFallback(query, cb, isChinese) {
+    const langPair = isChinese ? "sl=zh-TW&tl=zh-CN" : "sl=auto&tl=zh";
+    const url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&" + langPair + "&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
         if (error) { commonApi.msg(notifyName, '谷歌翻译', `备用接口error错误${error}`); cb(null); return; }
         if (!response || response.status !== 200) { commonApi.msg(notifyName, '谷歌翻译', `备用接口响应不为200:${response && response.status}`); cb(null); return; }
         let result;
         try { result = JSON.parse(data); } catch (e) { commonApi.msg(notifyName, '谷歌翻译', '备用接口返回解析失败'); cb(null); return; }
-        const translated = result && result[0] && result[0][0];
+        // 备用接口返回格式有两种：sl=auto 时是 [["译文","en"]]（result[0][0] 是译文）；
+        // sl=zh-TW 时是 ["译文"]（result[0] 本身就是译文）
+        let translated = null;
+        if (Array.isArray(result) && result.length) {
+            if (typeof result[0] === 'string') translated = result[0];
+            else if (Array.isArray(result[0])) translated = result[0][0];
+        }
         if (typeof translated !== 'string' || !translated.trim()) { commonApi.msg(notifyName, '谷歌翻译', '备用接口没有译文'); cb(null); return; }
         const queryLines = query.split('\n');
         const transLines = translated.split('\n');
@@ -202,14 +213,16 @@ function tryGoogleFallback(query, cb) {
 
 // Microsoft 翻译（Azure Translator），需 msKey + msRegion（地区，如 eastasia；留空只传密钥）
 // 接口返回整段译文，换行保留：按行与去重后的原文行一一对应
-function translateMicrosoft(query, queryLines, cb) {
+// 中文歌词要明确指定 from=zh-Hant&to=zh-Hans，否则可能原样返回
+function translateMicrosoft(query, queryLines, cb, isChinese) {
     const {msKey, msRegion} = options;
     if (!msKey) { commonApi.msg(notifyName, '微软翻译', '没填 msKey（微软翻译密钥）'); cb(null); return; }
     const region = String(msRegion || '').trim();
     const headers = { 'Ocp-Apim-Subscription-Key': msKey, 'Content-Type': 'application/json' };
     if (region) headers['Ocp-Apim-Subscription-Region'] = region;
+    const langParam = isChinese ? "from=zh-Hant&to=zh-Hans" : "to=zh";
     commonApi.post({
-        url: "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=zh",
+        url: "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&" + langParam,
         body: JSON.stringify([{ Text: query }]),
         headers,
         timeout: NET_TIMEOUT,
@@ -232,14 +245,15 @@ function translateMicrosoft(query, queryLines, cb) {
 }
 
 // 百度翻译（原版逻辑抽出）
-function translateBaidu(query, cb) {
+// 中文歌词要明确指定 from=cht（繁体）&to=chs（简体），否则可能原样返回
+function translateBaidu(query, cb, isChinese) {
     const {appid, securityKey} = options;
     if (!appid || !securityKey) { commonApi.msg(notifyName, '百度翻译', '没填 appid 或 securityKey'); cb(null); return; }
     const salt = Date.now();
     const queryObj = {
         q: query,
-        from: 'auto',
-        to: 'zh',
+        from: isChinese ? 'cht' : 'auto',
+        to: isChinese ? 'chs' : 'zh',
         appid,
         salt,
         sign: md5(appid + query + salt + securityKey)
@@ -452,11 +466,10 @@ function fillLyricsFromNetEase(onFail) {
                     // h. 编码返回，状态码改回 200
                     const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
                     finishWithBody(body, 200);
-                } else if (lang !== "z1") {
-                    translateLyrics(colorLyricsResponseObj, 200);
                 } else {
-                    const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
-                    finishWithBody(body, 200);
+                    // 没有网易云翻译：不管中文还是外文都送翻译
+                    // （简体原样返回，繁体转简体；不再靠字库判断）
+                    translateLyrics(colorLyricsResponseObj, 200);
                 }
             });
         });
@@ -540,15 +553,10 @@ if (resStatus === 200) {
         console.log(`歌词语言为:${originLanguage}`);
         translateLyrics(colorLyricsResponseObj);
     } else {
-        // 语言是中文(z1)，但可能是繁体：检查歌词里有没有繁体字，有就翻译成简体
-        const allWords = (lyricsObj.lines || []).map(l => l.words || '').join('');
-        if (/[個這們還讓對說話來過會學變麼頭發龍書萬歲愛樂氣雲電車馬魚鳥門問間聽親靈應興舉處號廠廣廳廚厭厲參廢廟彈慶懷戀歡權觀觸讀讚麵點黨鼓龜齊雙陽陰隨際離難願夢憶淚聲體餘餓館嬌與寫兒幾機殺雜雞邊進遠運連適選遺認識講許該課論證關開閉閱實寶寵寬審尋導報執掃揚換揮損捨搶護擔擁擇擊擋歸竊憲態團圖圍國園圓辭辯遼遷錄錢鐵鈴鉛錦鏡鐘閃聞閒]/u.test(allWords)) {
-            console.log('歌词为繁体中文，翻译成简体');
-            translateLyrics(colorLyricsResponseObj);
-        } else {
-            console.log('歌词为简体中文,无需翻译');
-            $done({});
-        }
+        // 语言是中文(z1)：直接送翻译，不再靠字库判断繁简
+        // （实测：谷歌翻译简体原样返回，繁体转简体；字库再全也会漏字，干脆都送翻译）
+        console.log('歌词为中文，送翻译');
+        translateLyrics(colorLyricsResponseObj);
     }
 } else if (resStatus === 404) {
     // Spotify 没有这首歌的歌词：尝试从网易云补词
