@@ -1,20 +1,27 @@
 /*
-Spotify 歌词翻译 + 无歌词时从网易云补词（基于 app2smile 原版修改）
+Spotify 歌词翻译 + 无歌词时从外部补词（基于 app2smile 原版修改）
 原版仓库：https://github.com/app2smile/rules
-本版改动：在原版"非中文歌词翻译"的基础上，增加"无官方歌词时从网易云音乐补词"功能。
+本版改动：在原版"非中文歌词翻译"的基础上，增加"无官方歌词时从外部补词"功能。
 原版核心逻辑（百度翻译、protobuf 编解码）未动，只抽成函数供两条流程共用。
 
 功能：
-1. 有官方歌词且不是中文：走百度翻译，译文直接替换原文 lines[i].words（大字显示中文译文），language 改 z1，原文放进 alternatives（小字显示原文，Spotify 翻译按钮可切换）。
-2. 无官方歌词（Spotify 返回 404，或 200 但没有语言信息）：自动从网易云音乐补歌词：
-   先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再到网易云搜索并取歌词；
-   网易云给了翻译就直接用翻译，没有翻译且原文不是中文就走百度翻译；最后把状态码改回 200 返回。
-   补词任何一步失败（搜不到、网易云也没有歌词、网络超时等）都原样放行，不影响正常歌词显示。
-3. 歌词是中文时：繁体送翻译转简体；简体跳过不翻译（省额度）；分不清的（全是简繁共用字）送翻译，宁可多翻、不漏翻。
+1. 有官方歌词：按翻译源（Google/Microsoft/Baidu）翻译成目标语言，译文直接替换原文 lines[i].words（大字显示译文），language 改成目标语言代码，原文放进 alternatives（小字显示原文，Spotify 翻译按钮可切换）。
+2. 无官方歌词（Spotify 返回 404，或 200 但没有语言信息）：自动从外部补歌词：
+   先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再按补词来源（网易云/QQ 音乐）搜索并取歌词，先用选的那个，找不到再试另一个；
+   网易云给了翻译就直接用翻译，没有翻译就走翻译源翻译；最后把状态码改回 200 返回。
+   补词任何一步失败（搜不到、两家都没有歌词、网络超时等）都原样放行，不影响正常歌词显示。
+3. 歌词类型 Types：Translate 只翻译不补词，External 只补词不翻译，默认两者都做。
+4. 语言选择：源语言 AUTO 自动（默认）、目标语言 ZH 中文（默认），可选 EN/JA/KO/DE/FR/ES/TR/KM 等；三家翻译接口的语言代码按 DualSubs 的对照表。
+5. 日志等级 LogLevel：OFF 什么都不弹、ERROR 只弹报错、WARN 报错+警告（默认）、INFO 再多弹提示、DEBUG 全都弹、ALL 和 DEBUG 一样。
 
-需要的模块参数（与原版一致）：
-- appid：百度翻译 APP ID
-- securityKey：百度翻译密钥
+需要的模块参数：
+- vendor：翻译源 Google（默认，免费免密钥）/ Microsoft（需 msKey + msRegion）/ Baidu（需 appid + securityKey）
+- appid / securityKey：百度翻译 APP ID 与密钥（选 Baidu 时填）
+- msKey / msRegion：微软翻译密钥与地区（选 Microsoft 时填）
+- types：歌词类型 Translate,External（默认两者都做）
+- sourceLang / targetLang：源语言 AUTO / 目标语言 ZH
+- lrcVendor：补词来源 NeteaseMusic 网易云（默认）/ QQMusic QQ 音乐
+- logLevel：日志等级 WARN（默认）
 
 -----------申请百度翻译(有标准版和高级版 建议申请高级版)api--------------
 标准版(很可能不够用):单次最长请求1000字符,免费调用量5万字符/月,QPS=1
@@ -43,15 +50,27 @@ Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?s
 */
 // 注意: QX用户需要手动填入appid和securityKey密钥, Surge和Loon用户无需填入!!!!
 // 翻译源 vendor：Google（默认，免费免密钥）、Microsoft（需 msKey + msRegion）、Baidu（需 appid + securityKey）
-// 调试开关 debug：true 显示调试通知，false（默认）只在出错时通知
+// 歌词类型 types：Translate 翻译、External 补词，默认两者都做；只写 Translate 就不补词，只写 External 就不翻译
+// 源语言 sourceLang：AUTO 自动（默认），目标语言 targetLang：ZH 中文（默认），可选 EN/JA/KO/DE/FR/ES/TR/KM 等
+// 补词来源 lrcVendor：NeteaseMusic 网易云（默认）、QQMusic QQ 音乐；先用选的那个，找不到再试另一个
+// 日志等级 logLevel：OFF 什么都不弹、ERROR 只弹报错、WARN 报错+警告（默认）、INFO 再多弹提示、DEBUG 全都弹、ALL 和 DEBUG 一样
 const options = {
     appid: '',
     securityKey: '',
     vendor: 'Google',
     msKey: '',
     msRegion: '',
-    debug: 'false'
+    debug: 'false',
+    types: 'Translate,External',
+    sourceLang: 'AUTO',
+    targetLang: 'ZH',
+    lrcVendor: 'NeteaseMusic',
+    logLevel: 'WARN'
 };
+// 语言代码对照表（实读 DualSubs/Universal Translate.mjs 的 #LanguagesCode）
+const LANG_GOOGLE = { 'AUTO': 'auto', 'ZH': 'zh', 'ZH-HANS': 'zh-CN', 'ZH-HANT': 'zh-TW', 'EN': 'en', 'JA': 'ja', 'KO': 'ko', 'DE': 'de', 'FR': 'fr', 'ES': 'es', 'TR': 'tr', 'KM': 'km' };
+const LANG_MICROSOFT = { 'AUTO': '', 'ZH': 'zh-Hans', 'ZH-HANS': 'zh-Hans', 'ZH-HANT': 'zh-Hant', 'EN': 'en', 'JA': 'ja', 'KO': 'ko', 'DE': 'de', 'FR': 'fr', 'ES': 'es', 'TR': 'tr', 'KM': 'km' };
+const LANG_BAIDU = { 'AUTO': 'auto', 'ZH': 'zh', 'ZH-HANS': 'zh', 'ZH-HANT': 'cht', 'EN': 'en', 'JA': 'jp', 'KO': 'kor', 'DE': 'de', 'FR': 'fra', 'ES': 'spa', 'TR': 'tr', 'KM': 'hkm' };
 // text-decoder
 !function(i){"use strict";function _(n,e,i){return e<=n&&n<=i}"undefined"!=typeof module&&module.exports&&!i["encoding-indexes"]&&(i["encoding-indexes"]=require("./encoding-indexes.js")["encoding-indexes"]);var l=Math.floor;function s(n){if(void 0===n)return{};if(n===Object(n))return n;throw TypeError("Could not convert argument to dictionary")}function u(n){return 0<=n&&n<=127}var a=u,b=-1;function c(n){this.tokens=[].slice.call(n),this.tokens.reverse()}c.prototype={endOfStream:function(){return!this.tokens.length},read:function(){return this.tokens.length?this.tokens.pop():b},prepend:function(n){if(Array.isArray(n))for(var e=n;e.length;)this.tokens.push(e.pop());else this.tokens.push(n)},push:function(n){if(Array.isArray(n))for(var e=n;e.length;)this.tokens.unshift(e.shift());else this.tokens.unshift(n)}};var w=-1;function m(n,e){if(n)throw TypeError("Decoder error");return e||65533}function f(n){throw TypeError("The code point "+n+" could not be encoded.")}function r(n){return n=String(n).trim().toLowerCase(),Object.prototype.hasOwnProperty.call(d,n)?d[n]:null}var t,o,n=[{encodings:[{labels:["unicode-1-1-utf-8","utf-8","utf8"],name:"UTF-8"}],heading:"The Encoding"},{encodings:[{labels:["866","cp866","csibm866","ibm866"],name:"IBM866"},{labels:["csisolatin2","iso-8859-2","iso-ir-101","iso8859-2","iso88592","iso_8859-2","iso_8859-2:1987","l2","latin2"],name:"ISO-8859-2"},{labels:["csisolatin3","iso-8859-3","iso-ir-109","iso8859-3","iso88593","iso_8859-3","iso_8859-3:1988","l3","latin3"],name:"ISO-8859-3"},{labels:["csisolatin4","iso-8859-4","iso-ir-110","iso8859-4","iso88594","iso_8859-4","iso_8859-4:1988","l4","latin4"],name:"ISO-8859-4"},{labels:["csisolatincyrillic","cyrillic","iso-8859-5","iso-ir-144","iso8859-5","iso88595","iso_8859-5","iso_8859-5:1988"],name:"ISO-8859-5"},{labels:["arabic","asmo-708","csiso88596e","csiso88596i","csisolatinarabic","ecma-114","iso-8859-6","iso-8859-6-e","iso-8859-6-i","iso-ir-127","iso8859-6","iso88596","iso_8859-6","iso_8859-6:1987"],name:"ISO-8859-6"},{labels:["csisolatingreek","ecma-118","elot_928","greek","greek8","iso-8859-7","iso-ir-126","iso8859-7","iso88597","iso_8859-7","iso_8859-7:1987","sun_eu_greek"],name:"ISO-8859-7"},{labels:["csiso88598e","csisolatinhebrew","hebrew","iso-8859-8","iso-8859-8-e","iso-ir-138","iso8859-8","iso88598","iso_8859-8","iso_8859-8:1988","visual"],name:"ISO-8859-8"},{labels:["csiso88598i","iso-8859-8-i","logical"],name:"ISO-8859-8-I"},{labels:["csisolatin6","iso-8859-10","iso-ir-157","iso8859-10","iso885910","l6","latin6"],name:"ISO-8859-10"},{labels:["iso-8859-13","iso8859-13","iso885913"],name:"ISO-8859-13"},{labels:["iso-8859-14","iso8859-14","iso885914"],name:"ISO-8859-14"},{labels:["csisolatin9","iso-8859-15","iso8859-15","iso885915","iso_8859-15","l9"],name:"ISO-8859-15"},{labels:["iso-8859-16"],name:"ISO-8859-16"},{labels:["cskoi8r","koi","koi8","koi8-r","koi8_r"],name:"KOI8-R"},{labels:["koi8-ru","koi8-u"],name:"KOI8-U"},{labels:["csmacintosh","mac","macintosh","x-mac-roman"],name:"macintosh"},{labels:["dos-874","iso-8859-11","iso8859-11","iso885911","tis-620","windows-874"],name:"windows-874"},{labels:["cp1250","windows-1250","x-cp1250"],name:"windows-1250"},{labels:["cp1251","windows-1251","x-cp1251"],name:"windows-1251"},{labels:["ansi_x3.4-1968","ascii","cp1252","cp819","csisolatin1","ibm819","iso-8859-1","iso-ir-100","iso8859-1","iso88591","iso_8859-1","iso_8859-1:1987","l1","latin1","us-ascii","windows-1252","x-cp1252"],name:"windows-1252"},{labels:["cp1253","windows-1253","x-cp1253"],name:"windows-1253"},{labels:["cp1254","csisolatin5","iso-8859-9","iso-ir-148","iso8859-9","iso88599","iso_8859-9","iso_8859-9:1989","l5","latin5","windows-1254","x-cp1254"],name:"windows-1254"},{labels:["cp1255","windows-1255","x-cp1255"],name:"windows-1255"},{labels:["cp1256","windows-1256","x-cp1256"],name:"windows-1256"},{labels:["cp1257","windows-1257","x-cp1257"],name:"windows-1257"},{labels:["cp1258","windows-1258","x-cp1258"],name:"windows-1258"},{labels:["x-mac-cyrillic","x-mac-ukrainian"],name:"x-mac-cyrillic"}],heading:"Legacy single-byte encodings"},{encodings:[{labels:["chinese","csgb2312","csiso58gb231280","gb2312","gb_2312","gb_2312-80","gbk","iso-ir-58","x-gbk"],name:"GBK"},{labels:["gb18030"],name:"gb18030"}],heading:"Legacy multi-byte Chinese (simplified) encodings"},{encodings:[{labels:["big5","big5-hkscs","cn-big5","csbig5","x-x-big5"],name:"Big5"}],heading:"Legacy multi-byte Chinese (traditional) encodings"},{encodings:[{labels:["cseucpkdfmtjapanese","euc-jp","x-euc-jp"],name:"EUC-JP"},{labels:["csiso2022jp","iso-2022-jp"],name:"ISO-2022-JP"},{labels:["csshiftjis","ms932","ms_kanji","shift-jis","shift_jis","sjis","windows-31j","x-sjis"],name:"Shift_JIS"}],heading:"Legacy multi-byte Japanese encodings"},{encodings:[{labels:["cseuckr","csksc56011987","euc-kr","iso-ir-149","korean","ks_c_5601-1987","ks_c_5601-1989","ksc5601","ksc_5601","windows-949"],name:"EUC-KR"}],heading:"Legacy multi-byte Korean encodings"},{encodings:[{labels:["csiso2022kr","hz-gb-2312","iso-2022-cn","iso-2022-cn-ext","iso-2022-kr"],name:"replacement"},{labels:["utf-16be"],name:"UTF-16BE"},{labels:["utf-16","utf-16le"],name:"UTF-16LE"},{labels:["x-user-defined"],name:"x-user-defined"}],heading:"Legacy miscellaneous encodings"}],d={},h=(n.forEach(function(n){n.encodings.forEach(function(e){e.labels.forEach(function(n){d[n]=e})})}),{}),g={};function y(n,e){return e&&e[n]||null}function p(n,e){e=e.indexOf(n);return-1===e?null:e}function v(n){if("encoding-indexes"in i)return i["encoding-indexes"][n];throw Error("Indexes missing. Did you forget to include encoding-indexes.js first?")}var x="utf-8";function O(n,e){if(!(this instanceof O))throw TypeError("Called as a function. Did you forget 'new'?");n=void 0!==n?String(n):x,e=s(e),this._encoding=null,this._decoder=null,this._ignoreBOM=!1,this._BOMseen=!1,this._error_mode="replacement",this._do_not_flush=!1;var i=r(n);if(null===i||"replacement"===i.name)throw RangeError("Unknown encoding: "+n);if(g[i.name])return(n=this)._encoding=i,Boolean(e.fatal)&&(n._error_mode="fatal"),Boolean(e.ignoreBOM)&&(n._ignoreBOM=!0),Object.defineProperty||(this.encoding=n._encoding.name.toLowerCase(),this.fatal="fatal"===n._error_mode,this.ignoreBOM=n._ignoreBOM),n;throw Error("Decoder not present. Did you forget to include encoding-indexes.js first?")}function k(n,e){if(!(this instanceof k))throw TypeError("Called as a function. Did you forget 'new'?");e=s(e),this._encoding=null,this._encoder=null,this._do_not_flush=!1,this._fatal=Boolean(e.fatal)?"fatal":"replacement";if(Boolean(e.NONSTANDARD_allowLegacyEncoding)){e=r(n=void 0!==n?String(n):x);if(null===e||"replacement"===e.name)throw RangeError("Unknown encoding: "+n);if(!h[e.name])throw Error("Encoder not present. Did you forget to include encoding-indexes.js first?");this._encoding=e}else this._encoding=r("utf-8"),void 0!==n&&"console"in i&&console.warn("TextEncoder constructor called with encoding label, which is ignored.");return Object.defineProperty||(this.encoding=this._encoding.name.toLowerCase()),this}function e(n){var r=n.fatal,t=0,o=0,s=0,l=128,a=191;this.handler=function(n,e){if(e===b&&0!==s)return s=0,m(r);if(e===b)return w;if(0===s){if(_(e,0,127))return e;if(_(e,194,223))s=1,t=31&e;else if(_(e,224,239))224===e&&(l=160),237===e&&(a=159),s=2,t=15&e;else{if(!_(e,240,244))return m(r);240===e&&(l=144),244===e&&(a=143),s=3,t=7&e}return null}var i;return _(e,l,a)?(l=128,a=191,t=t<<6|63&e,(o+=1)!==s?null:(i=t,t=s=o=0,i)):(t=s=o=0,l=128,a=191,n.prepend(e),m(r))}}function E(n){n.fatal;this.handler=function(n,e){if(e===b)return w;if(a(e))return e;_(e,128,2047)?(i=1,r=192):_(e,2048,65535)?(i=2,r=224):_(e,65536,1114111)&&(i=3,r=240);for(var i,r,t=[(e>>6*i)+r];0<i;)t.push(128|63&e>>6*(i-1)),--i;return t}}function j(i,n){var r=n.fatal;this.handler=function(n,e){return e===b?w:u(e)?e:null===(e=i[e-128])?m(r):e}}function B(r,n){n.fatal;this.handler=function(n,e){var i;return e===b?w:a(e)?e:(null===(i=p(e,r))&&f(e),i+128)}}function S(n){var o=n.fatal,s=0,l=0,a=0;this.handler=function(n,e){var i,r,t;return e===b&&0===s&&0===l&&0===a?w:(e!==b||0===s&&0===l&&0===a||(a=l=s=0,m(o)),0!==a?(i=null,_(e,48,57)&&(i=function(n){if(39419<n&&n<189e3||1237575<n)return null;if(7457===n)return 59335;for(var e=0,i=0,r=v("gb18030-ranges"),t=0;t<r.length;++t){var o=r[t];if(!(o[0]<=n))break;e=o[0],i=o[1]}return i+n-e}(10*(126*(10*(s-129)+l-48)+a-129)+e-48)),r=[l,a,e],a=l=s=0,null===i?(n.prepend(r),m(o)):i):0!==l?_(e,129,254)?(a=e,null):(n.prepend([l,e]),l=s=0,m(o)):0!==s?_(e,48,57)?(l=e,null):(r=s,s=0,(t=null)===(i=null===(t=_(e,64,126)||_(e,128,254)?190*(r-129)+(e-(e<127?64:65)):t)?null:y(t,v("gb18030")))&&u(e)&&n.prepend(e),null===i?m(o):i):u(e)?e:128===e?8364:_(e,129,254)?(s=e,null):m(o))}}function T(n,t){n.fatal;this.handler=function(n,e){var i,r;return e===b?w:a(e)?e:58853===e?f(e):t&&8364===e?128:null!==(i=p(e,v("gb18030")))?(r=i%190,[l(i/190)+129,r+(r<63?64:65)]):t?f(e):(i=function(n){if(59335===n)return 7457;for(var e=0,i=0,r=v("gb18030-ranges"),t=0;t<r.length;++t){var o=r[t];if(!(o[1]<=n))break;e=o[1],i=o[0]}return i+n-e}(e),[(r=l(i/10/126/10))+129,(e=l((i-=10*r*126*10)/10/126))+48,(r=l((i-=10*e*126)/10))+129,48+(i-10*r)])}}function I(n){var t=n.fatal,o=0;this.handler=function(n,e){if(e===b&&0!==o)return o=0,m(t);if(e===b&&0===o)return w;if(0===o)return u(e)?e:_(e,129,254)?(o=e,null):m(t);var i=o,r=null;switch(o=0,r=_(e,64,126)||_(e,161,254)?157*(i-129)+(e-(e<127?64:98)):r){case 1133:return[202,772];case 1135:return[202,780];case 1164:return[234,772];case 1166:return[234,780]}i=null===r?null:y(r,v("big5"));return null===i&&u(e)&&n.prepend(e),null===i?m(t):i}}function U(n){n.fatal;this.handler=function(n,e){var i,r;return e===b?w:a(e)?e:(i=e,r=o=o||v("big5").map(function(n,e){return e<5024?null:n}),null===(i=9552===i||9566===i||9569===i||9578===i||21313===i||21317===i?r.lastIndexOf(i):p(i,r))||(r=l(i/157)+129)<161?f(e):[r,(e=i%157)+(e<63?64:98)])}}function C(n){var t=n.fatal,o=!1,s=0;this.handler=function(n,e){var i,r;return e===b&&0!==s?(s=0,m(t)):e===b&&0===s?w:142===s&&_(e,161,223)?(s=0,65216+e):143===s&&_(e,161,254)?(o=!0,s=e,null):0!==s?(i=s,s=0,r=null,_(i,161,254)&&_(e,161,254)&&(r=y(94*(i-161)+(e-161),v(o?"jis0212":"jis0208"))),o=!1,_(e,161,254)||n.prepend(e),null===r?m(t):r):u(e)?e:142===e||143===e||_(e,161,254)?(s=e,null):m(t)}}function P(n){n.fatal;this.handler=function(n,e){var i;return e===b?w:a(e)?e:165===e?92:8254===e?126:_(e,65377,65439)?[142,e-65377+161]:null===(i=p(e=8722===e?65293:e,v("jis0208")))?f(e):[l(i/94)+161,i%94+161]}}function D(n){var t=n.fatal,o=0,s=1,l=2,a=3,u=4,c=5,f=6,d=o,h=o,g=0,p=!1;this.handler=function(n,e){switch(d){default:case o:return 27===e?(d=c,null):_(e,0,127)&&14!==e&&15!==e&&27!==e?(p=!1,e):e===b?w:(p=!1,m(t));case s:return 27===e?(d=c,null):92===e?(p=!1,165):126===e?(p=!1,8254):_(e,0,127)&&14!==e&&15!==e&&27!==e&&92!==e&&126!==e?(p=!1,e):e===b?w:(p=!1,m(t));case l:return 27===e?(d=c,null):_(e,33,95)?(p=!1,65344+e):e===b?w:(p=!1,m(t));case a:return 27===e?(d=c,null):_(e,33,126)?(p=!1,g=e,d=u,null):e===b?w:(p=!1,m(t));case u:if(27===e)d=c;else{if(_(e,33,126))return d=a,null===(i=y(94*(g-33)+e-33,v("jis0208")))?m(t):i;e===b?(d=a,n.prepend(e)):d=a}return m(t);case c:return 36===e||40===e?(g=e,d=f,null):(n.prepend(e),p=!1,d=h,m(t));case f:var i=g,r=(g=0,null);return(40===i&&66===e&&(r=o),40===i&&74===e&&(r=s),40===i&&73===e&&(r=l),null!==(r=36!==i||64!==e&&66!==e?r:a))?(d=r,r=p,p=!0,r?m(t):null):(n.prepend([i,e]),p=!1,d=h,m(t))}}}function F(n){n.fatal;var r=0,t=1,o=2,s=r;this.handler=function(n,e){if(e===b&&s!==r)return n.prepend(e),s=r,[27,40,66];if(e===b&&s===r)return w;if(!(s!==r&&s!==t||14!==e&&15!==e&&27!==e))return f(65533);if(s===r&&a(e))return e;if(s===t&&(a(e)&&92!==e&&126!==e||165==e||8254==e)){if(a(e))return e;if(165===e)return 92;if(8254===e)return 126}var i;return a(e)&&s!==r?(n.prepend(e),s=r,[27,40,66]):165!==e&&8254!==e||s===t?null===(i=p(e=8722===e?65293:e,v("jis0208")))?f(e):s!==o?(n.prepend(e),s=o,[27,36,66]):[l(i/94)+33,i%94+33]:(n.prepend(e),s=t,[27,40,74])}}function J(n){var t=n.fatal,o=0;this.handler=function(n,e){var i,r;return e===b&&0!==o?(o=0,m(t)):e===b&&0===o?w:0!==o?(r=o,i=null,o=0,(_(e,64,126)||_(e,128,252))&&(i=188*(r-(r<160?129:193))+e-(e<127?64:65)),_(i,8836,10715)?48508+i:(null===(r=null===i?null:y(i,v("jis0208")))&&u(e)&&n.prepend(e),null===r?m(t):r)):u(e)||128===e?e:_(e,161,223)?65216+e:_(e,129,159)||_(e,224,252)?(o=e,null):m(t)}}function K(n){n.fatal;this.handler=function(n,e){var i;return e===b?w:a(e)||128===e?e:165===e?92:8254===e?126:_(e,65377,65439)?e-65377+161:(i=e=8722===e?65293:e,null===(i=(t=t||v("jis0208").map(function(n,e){return _(e,8272,8835)?null:n})).indexOf(i))?f(e):[(e=l(i/188))+(e<31?129:193),(e=i%188)+(e<63?64:65)])}}function R(n){var t=n.fatal,o=0;this.handler=function(n,e){var i,r;return e===b&&0!==o?(o=0,m(t)):e===b&&0===o?w:0!==o?(r=o,o=0,r=(i=null)===(i=_(e,65,254)?190*(r-129)+(e-65):i)?null:y(i,v("euc-kr")),null===i&&u(e)&&n.prepend(e),null===r?m(t):r):u(e)?e:_(e,129,254)?(o=e,null):m(t)}}function G(n){n.fatal;this.handler=function(n,e){var i;return e===b?w:a(e)?e:null===(i=p(e,v("euc-kr")))?f(e):[l(i/190)+129,i%190+65]}}function A(n,e){var i=n>>8,n=255&n;return e?[i,n]:[n,i]}function L(r,n){var t=n.fatal,o=null,s=null;this.handler=function(n,e){var i;return e!==b||null===o&&null===s?e===b&&null===o&&null===s?w:null===o?(o=e,null):(e=r?(o<<8)+e:(e<<8)+o,(o=null)!==s?(i=s,s=null,_(e,56320,57343)?65536+1024*(i-55296)+(e-56320):(n.prepend(A(e,r)),m(t))):_(e,55296,56319)?(s=e,null):_(e,56320,57343)?m(t):e):m(t)}}function M(r,n){n.fatal;this.handler=function(n,e){var i;return e===b?w:_(e,0,65535)?A(e,r):(i=A(55296+(e-65536>>10),r),e=A(56320+(e-65536&1023),r),i.concat(e))}}function N(n){n.fatal;this.handler=function(n,e){return e===b?w:u(e)?e:63360+e-128}}function q(n){n.fatal;this.handler=function(n,e){return e===b?w:a(e)?e:_(e,63360,63487)?e-63360+128:f(e)}}Object.defineProperty&&(Object.defineProperty(O.prototype,"encoding",{get:function(){return this._encoding.name.toLowerCase()}}),Object.defineProperty(O.prototype,"fatal",{get:function(){return"fatal"===this._error_mode}}),Object.defineProperty(O.prototype,"ignoreBOM",{get:function(){return this._ignoreBOM}})),O.prototype.decode=function(n,e){n="object"==typeof n&&n instanceof ArrayBuffer?new Uint8Array(n):"object"==typeof n&&"buffer"in n&&n.buffer instanceof ArrayBuffer?new Uint8Array(n.buffer,n.byteOffset,n.byteLength):new Uint8Array(0);e=s(e),this._do_not_flush||(this._decoder=g[this._encoding.name]({fatal:"fatal"===this._error_mode}),this._BOMseen=!1),this._do_not_flush=Boolean(e.stream);for(var i,r=new c(n),t=[];;){var o=r.read();if(o===b)break;if((i=this._decoder.handler(r,o))===w)break;null!==i&&(Array.isArray(i)?t.push.apply(t,i):t.push(i))}if(!this._do_not_flush){for(;(i=this._decoder.handler(r,r.read()))!==w&&(null!==i&&(Array.isArray(i)?t.push.apply(t,i):t.push(i)),!r.endOfStream()););this._decoder=null}return function(n){e=["UTF-8","UTF-16LE","UTF-16BE"],i=this._encoding.name,-1===e.indexOf(i)||this._ignoreBOM||this._BOMseen||(0<n.length&&65279===n[0]?(this._BOMseen=!0,n.shift()):0<n.length&&(this._BOMseen=!0));for(var e,i,r=n,t="",o=0;o<r.length;++o){var s=r[o];s<=65535?t+=String.fromCharCode(s):(s-=65536,t+=String.fromCharCode(55296+(s>>10),56320+(1023&s)))}return t}.call(this,t)},Object.defineProperty&&Object.defineProperty(k.prototype,"encoding",{get:function(){return this._encoding.name.toLowerCase()}}),k.prototype.encode=function(n,e){n=void 0===n?"":String(n),e=s(e),this._do_not_flush||(this._encoder=h[this._encoding.name]({fatal:"fatal"===this._fatal})),this._do_not_flush=Boolean(e.stream);for(var i,r=new c(function(n){for(var e=String(n),i=e.length,r=0,t=[];r<i;){var o,s=e.charCodeAt(r);s<55296||57343<s?t.push(s):56320<=s&&s<=57343?t.push(65533):55296<=s&&s<=56319&&(r!==i-1&&56320<=(o=e.charCodeAt(r+1))&&o<=57343?(t.push(65536+((1023&s)<<10)+(1023&o)),r+=1):t.push(65533)),r+=1}return t}(n)),t=[];;){var o=r.read();if(o===b)break;if((i=this._encoder.handler(r,o))===w)break;Array.isArray(i)?t.push.apply(t,i):t.push(i)}if(!this._do_not_flush){for(;;){if((i=this._encoder.handler(r,r.read()))===w)break;Array.isArray(i)?t.push.apply(t,i):t.push(i)}this._encoder=null}return new Uint8Array(t)},h["UTF-8"]=function(n){return new E(n)},g["UTF-8"]=function(n){return new e(n)},"encoding-indexes"in i&&n.forEach(function(n){"Legacy single-byte encodings"===n.heading&&n.encodings.forEach(function(n){var n=n.name,e=v(n.toLowerCase());g[n]=function(n){return new j(e,n)},h[n]=function(n){return new B(e,n)}})}),g.GBK=function(n){return new S(n)},h.GBK=function(n){return new T(n,!0)},h.gb18030=function(n){return new T(n)},g.gb18030=function(n){return new S(n)},h.Big5=function(n){return new U(n)},g.Big5=function(n){return new I(n)},h["EUC-JP"]=function(n){return new P(n)},g["EUC-JP"]=function(n){return new C(n)},h["ISO-2022-JP"]=function(n){return new F(n)},g["ISO-2022-JP"]=function(n){return new D(n)},h.Shift_JIS=function(n){return new K(n)},g.Shift_JIS=function(n){return new J(n)},h["EUC-KR"]=function(n){return new G(n)},g["EUC-KR"]=function(n){return new R(n)},h["UTF-16BE"]=function(n){return new M(!0,n)},g["UTF-16BE"]=function(n){return new L(!0,n)},h["UTF-16LE"]=function(n){return new M(!1,n)},g["UTF-16LE"]=function(n){return new L(!1,n)},h["x-user-defined"]=function(n){return new q(n)},g["x-user-defined"]=function(n){return new N(n)},i.TextEncoder||(i.TextEncoder=k),i.TextDecoder||(i.TextDecoder=O),"undefined"!=typeof module&&module.exports&&(module.exports={TextEncoder:i.TextEncoder,TextDecoder:i.TextDecoder,EncodingIndexes:i["encoding-indexes"]})}(this||{});
 // protobuf-ts 2.9.0
@@ -87,7 +106,7 @@ function parseArguments() {
             const params = Object.fromEntries($argument.split('&').map(item => item.split('=')));
             Object.assign(options, params);
         } catch (error) {
-            commonApi.msg(notifyName, '$argument解析失败', $argument);
+            errMsg('$argument解析失败', $argument);
         }
     }
 }
@@ -97,12 +116,48 @@ function vendorName() {
     return String(options.vendor || 'Google').trim().toLowerCase();
 }
 
-// 调试开关：debug=true 才弹调试通知；错误通知不受影响，始终显示
-function isDebug() {
-    return String(options.debug || '').trim().toLowerCase() === 'true';
+// 日志等级：OFF(0) 什么都不弹、ERROR(1) 只弹报错、WARN(2) 报错+警告（默认）、INFO(3) 再多弹提示、DEBUG(4) 全都弹、ALL(5) 和 DEBUG 一样
+// 没填 logLevel 时按旧 debug 开关兼容：debug=true 相当于 DEBUG，debug=false 相当于 WARN
+const LOG_LEVELS = { 'OFF': 0, 'ERROR': 1, 'WARN': 2, 'INFO': 3, 'DEBUG': 4, 'ALL': 5 };
+function logLevelNum() {
+    const lv = String(options.logLevel || '').trim().toUpperCase();
+    if (lv in LOG_LEVELS) return LOG_LEVELS[lv];
+    if (String(options.debug || '').trim().toLowerCase() === 'true') return 4;
+    return 2;
 }
-function dbgMsg(title, body) {
-    if (isDebug()) commonApi.msg(notifyName, title, body);
+function logMsg(level, title, body) {
+    if (logLevelNum() >= LOG_LEVELS[level]) commonApi.msg(notifyName, title, body);
+}
+function errMsg(title, body) { logMsg('ERROR', title, body); }
+function infoMsg(title, body) { logMsg('INFO', title, body); }
+function dbgMsg(title, body) { logMsg('DEBUG', title, body); }
+
+// 歌词类型：Types 参数含 Translate 就翻译，含 External 就补词；默认两者都做
+function doTranslate() {
+    return String(options.types || 'Translate,External').toLowerCase().indexOf('translate') >= 0;
+}
+function doExternal() {
+    return String(options.types || 'Translate,External').toLowerCase().indexOf('external') >= 0;
+}
+
+// 源语言 / 目标语言（归一化成大写；写错了默认 AUTO / ZH）
+function sourceLang() {
+    const l = String(options.sourceLang || 'AUTO').trim().toUpperCase();
+    return (l in LANG_GOOGLE) ? l : 'AUTO';
+}
+function targetLang() {
+    const l = String(options.targetLang || 'ZH').trim().toUpperCase();
+    return (l in LANG_GOOGLE) ? l : 'ZH';
+}
+// 目标语言是不是中文（ZH / ZH-HANS / ZH-HANT）
+function targetIsChinese() {
+    const t = targetLang();
+    return t === 'ZH' || t === 'ZH-HANS' || t === 'ZH-HANT';
+}
+// 翻译后写回 lyrics.language：中文一律 z1，其他语言用小写 ISO 代码
+function spotifyLangCode() {
+    if (targetIsChinese()) return 'z1';
+    return targetLang().toLowerCase();
 }
 
 // 按目标状态码返回改写后的 protobuf；不传状态码时保持原状（用于正常 200 流程）
@@ -123,15 +178,8 @@ function finishWithBody(body, targetStatus) {
 function translateLyrics(colorLyricsResponseObj, targetStatus) {
     parseArguments();
     const vendor = vendorName();
-    // 原文是中文时，翻译要明确指定繁体->简体，否则接口可能原样返回
-    // Spotify 报的语言码不一致，不能只认 z1：z1、zh 开头（zh/zh-CN/zh-TW/zh-Hant 等）、yue（粤语）、cmn 都算中文；
-    // 语言码不可靠时，再看歌词本身含不含中文字符（CJK 统一表意文字）
-    const isChinese = (function () {
-        const lang = String((colorLyricsResponseObj.lyrics && colorLyricsResponseObj.lyrics.language) || '').toLowerCase();
-        if (lang === 'z1' || lang.indexOf('zh') === 0 || lang === 'yue' || lang === 'cmn') return true;
-        const text = (colorLyricsResponseObj.lyrics.lines || []).map(function (l) { return l.words || ''; }).join('');
-        return /[\u4e00-\u9fff]/.test(text);
-    })();
+    const src = sourceLang();
+    const tgt = targetLang();
     const queryLines = colorLyricsResponseObj.lyrics.lines
         .map(x => x.words)
         .filter(words => words && words !== '♪')
@@ -144,35 +192,37 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         const origLanguage = colorLyricsResponseObj.lyrics.language;
         const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
         // 译文直接替换原文：逐行写回 lines[i].words（时间戳 startTimeMs/endTimeMs 不动），
-        // language 改成 z1（内容已是中文）；原文放进 alternatives（大字译文 + 小字原文，Spotify 翻译按钮可切换）
+        // language 改成目标语言代码（中文 z1，其他语言小写 ISO 代码）；原文放进 alternatives（大字译文 + 小字原文，Spotify 翻译按钮可切换）
         colorLyricsResponseObj.lyrics.lines.forEach(line => {
             line.words = transMap.get(line.words) || line.words || '';
         });
-        colorLyricsResponseObj.lyrics.language = 'z1';
+        colorLyricsResponseObj.lyrics.language = spotifyLangCode();
         colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
         // 构造新数据
         const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
         finishWithBody(body, targetStatus);
     };
-    if (vendor === 'microsoft') translateMicrosoft(query, queryLines, onResult, isChinese);
-    else if (vendor === 'baidu') translateBaidu(query, onResult, isChinese);
-    else translateGoogle(query, onResult, isChinese); // 默认 Google，免费免密钥
+    if (vendor === 'microsoft') translateMicrosoft(query, queryLines, onResult, src, tgt);
+    else if (vendor === 'baidu') translateBaidu(query, onResult, src, tgt);
+    else translateGoogle(query, onResult, src, tgt); // 默认 Google，免费免密钥
 }
 
 // Google 免费接口（translate.googleapis.com），不用密钥
 // 返回格式：[[["译文","原文",...],["译文","原文",...]],null,"en",...]，每段是一对 [译文, 原文]
 // 主接口被限流（429）时自动走备用接口 clients5（谷歌词典插件用的）
-// 跟 DualSubs 一样，统一用 sl=auto&tl=zh，让接口自己识别和转换，不再明确指定繁转简
-// 注意：中文直接走 clients5 备用接口，不走主接口——实测主接口对中文可能返回 200 但原样返回繁体（不触发备用）
-function translateGoogle(query, cb, isChinese) {
-    if (isChinese) { tryGoogleFallback(query, cb, true); return; }
-    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh&dt=t&q=" + encodeURIComponent(query);
+// 目标语言是中文时直接走 clients5 备用接口，不走主接口——实测主接口对中文可能返回 200 但原样返回繁体（不触发备用）
+// 跟 DualSubs 一样，源语言 AUTO、目标语言按用户选的来，不再明确指定繁转简
+function translateGoogle(query, cb, src, tgt) {
+    const srcCode = LANG_GOOGLE[src] || 'auto';
+    const tgtCode = LANG_GOOGLE[tgt] || 'zh';
+    if (targetIsChinese()) { tryGoogleFallback(query, cb, srcCode, tgtCode); return; }
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + srcCode + "&tl=" + tgtCode + "&dt=t&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
         if (!error && response && response.status === 200) {
             let result;
-            try { result = JSON.parse(data); } catch (e) { return tryGoogleFallback(query, cb, isChinese); }
+            try { result = JSON.parse(data); } catch (e) { return tryGoogleFallback(query, cb, srcCode, tgtCode); }
             const sentences = result && result[0];
-            if (!Array.isArray(sentences)) { return tryGoogleFallback(query, cb, isChinese); }
+            if (!Array.isArray(sentences)) { return tryGoogleFallback(query, cb, srcCode, tgtCode); }
             const transMap = new Map();
             for (const seg of sentences) {
                 if (Array.isArray(seg) && seg[1] != null && seg[0] != null) {
@@ -181,31 +231,31 @@ function translateGoogle(query, cb, isChinese) {
                     if (src && dst) transMap.set(src, dst);
                 }
             }
-            if (!transMap.size) { return tryGoogleFallback(query, cb, isChinese); }
+            if (!transMap.size) { return tryGoogleFallback(query, cb, srcCode, tgtCode); }
             cb(transMap);
             return;
         }
         // 主接口失败（限流 429 等），静默走备用接口，不弹报错
-        tryGoogleFallback(query, cb, isChinese);
+        tryGoogleFallback(query, cb, srcCode, tgtCode);
     });
 }
 
 // 谷歌备用接口（clients5.google.com，谷歌词典插件用的），返回格式：[["译文行1\n译文行2","en"]]
-function tryGoogleFallback(query, cb, isChinese) {
-    const langPair = "sl=auto&tl=zh";
+function tryGoogleFallback(query, cb, srcCode, tgtCode) {
+    const langPair = "sl=" + srcCode + "&tl=" + tgtCode;
     const url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&" + langPair + "&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
-        if (error) { commonApi.msg(notifyName, '谷歌翻译', `备用接口error错误${error}`); cb(null); return; }
-        if (!response || response.status !== 200) { commonApi.msg(notifyName, '谷歌翻译', `备用接口响应不为200:${response && response.status}`); cb(null); return; }
+        if (error) { errMsg('谷歌翻译', `备用接口error错误${error}`); cb(null); return; }
+        if (!response || response.status !== 200) { errMsg('谷歌翻译', `备用接口响应不为200:${response && response.status}`); cb(null); return; }
         let result;
-        try { result = JSON.parse(data); } catch (e) { commonApi.msg(notifyName, '谷歌翻译', '备用接口返回解析失败'); cb(null); return; }
+        try { result = JSON.parse(data); } catch (e) { errMsg('谷歌翻译', '备用接口返回解析失败'); cb(null); return; }
         // 备用接口返回格式：sl=auto 时是 [["译文","en"]]（result[0][0] 是译文）；兼容 ["译文"] 这种格式（result[0] 本身就是译文）
         let translated = null;
         if (Array.isArray(result) && result.length) {
             if (typeof result[0] === 'string') translated = result[0];
             else if (Array.isArray(result[0])) translated = result[0][0];
         }
-        if (typeof translated !== 'string' || !translated.trim()) { commonApi.msg(notifyName, '谷歌翻译', '备用接口没有译文'); cb(null); return; }
+        if (typeof translated !== 'string' || !translated.trim()) { errMsg('谷歌翻译', '备用接口没有译文'); cb(null); return; }
         const queryLines = query.split('\n');
         const transLines = translated.split('\n');
         const transMap = new Map();
@@ -213,54 +263,55 @@ function tryGoogleFallback(query, cb, isChinese) {
             const dst = (transLines[i] || '').trim();
             if (line.trim() && dst) transMap.set(line.trim(), dst);
         });
-        if (!transMap.size) { commonApi.msg(notifyName, '谷歌翻译', '备用接口没有译文'); cb(null); return; }
+        if (!transMap.size) { errMsg('谷歌翻译', '备用接口没有译文'); cb(null); return; }
         cb(transMap);
     });
 }
 
 // Microsoft 翻译（Azure Translator），需 msKey + msRegion（地区，如 eastasia；留空只传密钥）
 // 接口返回整段译文，换行保留：按行与去重后的原文行一一对应
-// 中文歌词要明确指定 from=zh-Hant&to=zh-Hans，否则可能原样返回
-function translateMicrosoft(query, queryLines, cb, isChinese) {
+// 源语言 AUTO 时不传 from 参数，由微软自动检测
+function translateMicrosoft(query, queryLines, cb, src, tgt) {
     const {msKey, msRegion} = options;
-    if (!msKey) { commonApi.msg(notifyName, '微软翻译', '没填 msKey（微软翻译密钥）'); cb(null); return; }
+    if (!msKey) { errMsg('微软翻译', '没填 msKey（微软翻译密钥）'); cb(null); return; }
     const region = String(msRegion || '').trim();
     const headers = { 'Ocp-Apim-Subscription-Key': msKey, 'Content-Type': 'application/json' };
     if (region) headers['Ocp-Apim-Subscription-Region'] = region;
-    const langParam = isChinese ? "from=zh-Hant&to=zh-Hans" : "to=zh";
+    const srcCode = LANG_MICROSOFT[src] || '';
+    const tgtCode = LANG_MICROSOFT[tgt] || 'zh-Hans';
+    const langParam = (srcCode ? "from=" + srcCode + "&" : "") + "to=" + tgtCode;
     commonApi.post({
         url: "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&" + langParam,
         body: JSON.stringify([{ Text: query }]),
         headers,
         timeout: NET_TIMEOUT,
     }, (error, response, data) => {
-        if (error) { commonApi.msg(notifyName, '微软翻译', `error错误${error}`); cb(null); return; }
-        if (!response || response.status !== 200) { commonApi.msg(notifyName, '微软翻译', `响应不为200:${response && response.status}`); cb(null); return; }
+        if (error) { errMsg('微软翻译', `error错误${error}`); cb(null); return; }
+        if (!response || response.status !== 200) { errMsg('微软翻译', `响应不为200:${response && response.status}`); cb(null); return; }
         let result;
-        try { result = JSON.parse(data); } catch (e) { commonApi.msg(notifyName, '微软翻译', '返回解析失败'); cb(null); return; }
+        try { result = JSON.parse(data); } catch (e) { errMsg('微软翻译', '返回解析失败'); cb(null); return; }
         const text = result && result[0] && result[0].translations && result[0].translations[0] && result[0].translations[0].text;
-        if (!text) { commonApi.msg(notifyName, '微软翻译', '没有译文'); cb(null); return; }
+        if (!text) { errMsg('微软翻译', '没有译文'); cb(null); return; }
         const dstLines = String(text).split('\n');
         const transMap = new Map();
         for (let i = 0; i < queryLines.length && i < dstLines.length; i++) {
             const dst = dstLines[i].trim();
             if (dst) transMap.set(queryLines[i], dst);
         }
-        if (!transMap.size) { commonApi.msg(notifyName, '微软翻译', '没有译文'); cb(null); return; }
+        if (!transMap.size) { errMsg('微软翻译', '没有译文'); cb(null); return; }
         cb(transMap);
     });
 }
 
 // 百度翻译（原版逻辑抽出）
-// 中文歌词要明确指定 from=cht（繁体）&to=chs（简体），否则可能原样返回
-function translateBaidu(query, cb, isChinese) {
+function translateBaidu(query, cb, src, tgt) {
     const {appid, securityKey} = options;
-    if (!appid || !securityKey) { commonApi.msg(notifyName, '百度翻译', '没填 appid 或 securityKey'); cb(null); return; }
+    if (!appid || !securityKey) { errMsg('百度翻译', '没填 appid 或 securityKey'); cb(null); return; }
     const salt = Date.now();
     const queryObj = {
         q: query,
-        from: isChinese ? 'cht' : 'auto',
-        to: isChinese ? 'chs' : 'zh',
+        from: LANG_BAIDU[src] || 'auto',
+        to: LANG_BAIDU[tgt] || 'zh',
         appid,
         salt,
         sign: md5(appid + query + salt + securityKey)
@@ -276,17 +327,17 @@ function translateBaidu(query, cb, isChinese) {
         },
         timeout: NET_TIMEOUT,
     }, (error, response, data) => {
-        if (error) { commonApi.msg(notifyName, '百度翻译', `error错误${error}`); cb(null); return; }
-        if (!response || response.status !== 200) { commonApi.msg(notifyName, '百度翻译', `响应不为200:${response && response.status}`); cb(null); return; }
+        if (error) { errMsg('百度翻译', `error错误${error}`); cb(null); return; }
+        if (!response || response.status !== 200) { errMsg('百度翻译', `响应不为200:${response && response.status}`); cb(null); return; }
         let baiduResult;
-        try { baiduResult = JSON.parse(data); } catch (e) { commonApi.msg(notifyName, '百度翻译', '返回解析失败'); cb(null); return; }
+        try { baiduResult = JSON.parse(data); } catch (e) { errMsg('百度翻译', '返回解析失败'); cb(null); return; }
         if (baiduResult.error_code && baiduResult.error_code !== '52000') {
             if (baiduResult.error_code === '54003') {
                 console.log(`访问频率受限:${data}`);
             } else if (baiduResult.error_code === '52003') {
-                commonApi.msg(notifyName, '百度翻译', `未授权用户,请检查appid和密钥配置:${data}`);
+                errMsg('百度翻译', `未授权用户,请检查appid和密钥配置:${data}`);
             } else {
-                commonApi.msg(notifyName, '百度翻译', `其他错误:${data}`);
+                errMsg('百度翻译', `其他错误:${data}`);
             }
             cb(null); return;
         }
@@ -307,7 +358,7 @@ function isEmptyLyric(lrcText) {
 }
 
 // 制作信息行（只在歌词开头过滤）：作词、作曲这类带冒号的标注行
-const META_LINE_RE = /^\s*(作词|作曲|编曲|填词|谱曲|制作人|制作|演唱|原唱|翻唱|监制|混音|母带|录音|吉他|贝斯|鼓|键盘|和声|合声|OP|SP|出品|发行)\s*[:：]/;
+const META_LINE_RE = /^\s*(作词|作曲|编曲|填词|谱曲|制作人|制作|演唱|原唱|翻唱|监制|混音|母带|录音|吉他|贝斯|鼓|键盘|和声|合声|OP|SP|出品|发行|词|曲)\s*[:：]/;
 
 // 解析 LRC 文本 -> [{startTimeMs, words, endTimeMs}]
 // 每行格式 [分:秒.毫秒]歌词；毫秒部分 1 位是十分秒(*100)，2 位是百分秒(*10)，3 位就是毫秒
@@ -391,11 +442,11 @@ function fillLyricsFromNetEase(onFail) {
     // 失败时先发一条调试通知，再原样放行
     function failFill(reason) {
         console.log(`补词失败：${reason}`);
-        commonApi.msg(notifyName, "补词失败", reason);
+        errMsg("补词失败", reason);
         onFail();
     }
     // 拿到歌名歌手后走网易云搜索 + 取词（两级取歌名方案共用）
-    function fillWithTitleArtist(title, artist) {
+    function fillWithNetEase(title, artist, onFail) {
         console.log(`补词：${title} - ${artist}`);
         dbgMsg("补词：找到歌", `${title} - ${artist}`);
         // c. 网易云搜索，只取第一条（可能补错翻唱版，后面再加打分筛选）
@@ -409,14 +460,14 @@ function fillLyricsFromNetEase(onFail) {
             timeout: NET_TIMEOUT,
         }, (error2, response2, data2) => {
             if (error2 || !response2 || response2.status !== 200) {
-                failFill("网易云搜索失败");
+                onFail("网易云搜索失败");
                 return;
             }
             let searchResult;
-            try { searchResult = JSON.parse(data2); } catch (e) { failFill("网易云搜索结果解析失败"); return; }
+            try { searchResult = JSON.parse(data2); } catch (e) { onFail("网易云搜索结果解析失败"); return; }
             const song = searchResult && searchResult.result && searchResult.result.songs && searchResult.result.songs[0];
             if (!song || !song.id) {
-                failFill("网易云搜不到这首歌");
+                onFail("网易云搜不到这首歌");
                 return;
             }
             // d. 取歌词：lrc 原文 + tlyric 翻译
@@ -429,21 +480,21 @@ function fillLyricsFromNetEase(onFail) {
                 timeout: NET_TIMEOUT,
             }, (error3, response3, data3) => {
                 if (error3 || !response3 || response3.status !== 200) {
-                    failFill("网易云取歌词失败");
+                    onFail("网易云取歌词失败");
                     return;
                 }
                 let lyricResult;
-                try { lyricResult = JSON.parse(data3); } catch (e) { failFill("网易云歌词解析失败"); return; }
+                try { lyricResult = JSON.parse(data3); } catch (e) { onFail("网易云歌词解析失败"); return; }
                 const lrcText = lyricResult && lyricResult.lrc && lyricResult.lrc.lyric;
                 const tlyricText = lyricResult && lyricResult.tlyric && lyricResult.tlyric.lyric;
                 if (isEmptyLyric(lrcText)) {
-                    failFill("网易云没有这首歌的歌词");
+                    onFail("网易云没有这首歌的歌词");
                     return;
                 }
                 // e. 解析 LRC
                 const lines = parseLrc(lrcText);
                 if (!lines.length) {
-                    failFill("歌词解析出来是空的");
+                    onFail("歌词解析出来是空的");
                     return;
                 }
                 // f. 构造 lyrics 对象
@@ -456,7 +507,7 @@ function fillLyricsFromNetEase(onFail) {
                     }
                 });
                 console.log(`补词成功：${lines.length} 行，语言 ${lang}`);
-                dbgMsg("补词成功", `共 ${lines.length} 行，语言 ${lang}`);
+                infoMsg("补词成功", `共 ${lines.length} 行，语言 ${lang}`);
                 // g. 有网易云翻译直接用；没有翻译且原文不是中文，走百度翻译
                 if (!isEmptyLyric(tlyricText)) {
                     const tLines = parseLrc(tlyricText);
@@ -480,6 +531,96 @@ function fillLyricsFromNetEase(onFail) {
                 }
             });
         });
+    }
+
+    // ============ QQ 音乐补词（搜歌 + 取词，实测不用登录不用 Cookie）============
+    // base64 解码成 UTF-8 字符串（纯 JS，不依赖 atob；atob 返回 Latin-1 串，中文会乱码）
+    function b64ToUtf8(b64) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+        const bytes = [];
+        let buffer = 0, bits = 0;
+        for (let i = 0; i < b64.length; i++) {
+            const c = b64[i];
+            if (c === '=') break;
+            const v = chars.indexOf(c);
+            if (v < 0) continue;
+            buffer = (buffer << 6) | v;
+            bits += 6;
+            if (bits >= 8) {
+                bits -= 8;
+                bytes.push((buffer >> bits) & 0xff);
+            }
+        }
+        let out = '';
+        for (let i = 0; i < bytes.length;) {
+            const b = bytes[i];
+            if (b < 0x80) { out += String.fromCharCode(b); i++; }
+            else if ((b & 0xe0) === 0xc0) { out += String.fromCharCode(((b & 0x1f) << 6) | (bytes[i + 1] & 0x3f)); i += 2; }
+            else if ((b & 0xf0) === 0xe0) { out += String.fromCharCode(((b & 0x0f) << 12) | ((bytes[i + 1] & 0x3f) << 6) | (bytes[i + 2] & 0x3f)); i += 3; }
+            else { const cp = ((b & 0x07) << 18) | ((bytes[i + 1] & 0x3f) << 12) | ((bytes[i + 2] & 0x3f) << 6) | (bytes[i + 3] & 0x3f); const sq = cp - 0x10000; out += String.fromCharCode(0xd800 + (sq >> 10), 0xdc00 + (sq & 0x3ff)); i += 4; }
+        }
+        return out;
+    }
+    // QQ 音乐搜歌：返回第一条歌名+歌手都匹配的 songmid，没有返回 null（Referer 必需，否则返回空列表）
+    function searchQQMusic(title, artist, cb) {
+        const keyword = encodeURIComponent(title + ' ' + artist);
+        const url = 'https://c.y.qq.com/soso/fcgi-bin/search_for_qq_cp?p=1&n=5&w=' + keyword + '&format=json&inCharset=utf8&outCharset=utf-8&notice=0&platform=yqq.json&needNewCode=0';
+        commonApi.get({ url: url, headers: { 'Referer': 'https://y.qq.com/' }, timeout: NET_TIMEOUT }, (error, response, data) => {
+            if (error || !response || response.status !== 200) { cb(null); return; }
+            try {
+                const list = JSON.parse(data).data.song.list || [];
+                const norm = x => (x || '').replace(/\s+/g, '').toLowerCase();
+                for (const song of list) {
+                    if (norm(song.songname) !== norm(title)) continue;
+                    const singers = (song.singer || []).map(x => x.name);
+                    if (singers.some(n => norm(n) === norm(artist) || norm(artist).indexOf(norm(n)) >= 0 || norm(n).indexOf(norm(artist)) >= 0)) {
+                        cb(song.songmid); return;
+                    }
+                }
+                cb(null);
+            } catch (e) { cb(null); }
+        });
+    }
+    // QQ 音乐取词：返回解码后的 LRC 文本，没有返回 null（Referer 必需，否则 retcode -1310）
+    function fetchQQMusicLyric(songmid, cb) {
+        const url = 'https://c.y.qq.com/lyric/fcgi-bin/fcg_query_lyric_new.fcg?songmid=' + songmid + '&g_tk=5381&loginUin=0&hostUin=0&format=json&inCharset=utf8&outCharset=utf-8&notice=0&platform=yqq.json&needNewCode=0';
+        commonApi.get({ url: url, headers: { 'Referer': 'https://y.qq.com/' }, timeout: NET_TIMEOUT }, (error, response, data) => {
+            if (error || !response || response.status !== 200) { cb(null); return; }
+            try {
+                const body = JSON.parse(data);
+                if (body.retcode !== 0 || !body.lyric) { cb(null); return; }
+                cb(b64ToUtf8(body.lyric));
+            } catch (e) { cb(null); }
+        });
+    }
+    // QQ 音乐补词：搜歌 -> 取词 -> 解析 -> 构造歌词对象；失败走 onFail（由调度器决定是否试网易云）
+    function fillWithQQMusic(title, artist, onFail) {
+        console.log(`补词（QQ 音乐）：${title} - ${artist}`);
+        searchQQMusic(title, artist, (songmid) => {
+            if (!songmid) { onFail("QQ 音乐搜不到这首歌"); return; }
+            fetchQQMusicLyric(songmid, (lrcText) => {
+                if (isEmptyLyric(lrcText)) { onFail("QQ 音乐没有这首歌的歌词"); return; }
+                const lines = parseLrc(lrcText);
+                if (!lines.length) { onFail("QQ 音乐歌词解析出来是空的"); return; }
+                const lang = detectLanguage(lines);
+                const colorLyricsResponseObj = ColorLyricsResponse.create({
+                    lyrics: { lines: lines, language: lang, alternatives: [] }
+                });
+                console.log(`补词成功（QQ 音乐）：${lines.length} 行，语言 ${lang}`);
+                infoMsg("补词成功", `QQ 音乐，共 ${lines.length} 行，语言 ${lang}`);
+                // QQ 音乐一般没有翻译：不管中文还是外文都送翻译
+                translateLyrics(colorLyricsResponseObj, 200);
+            });
+        });
+    }
+    // 调度器：按 lrcVendor 选优先来源，失败自动试另一个；两个都失败才真正放弃
+    function fillWithTitleArtist(title, artist) {
+        const vendor = String(options.lrcVendor || 'NeteaseMusic').trim().toLowerCase();
+        if (vendor.indexOf('qq') >= 0) {
+            fillWithQQMusic(title, artist, () => fillWithNetEase(title, artist, () => failFill("网易云和 QQ 音乐都没有这首歌的歌词")));
+        } else {
+            fillWithNetEase(title, artist, () => fillWithQQMusic(title, artist, () => failFill("网易云和 QQ 音乐都没有这首歌的歌词")));
+        }
     }
 
     // a. 从请求 URL 取 track ID
@@ -553,22 +694,21 @@ if (resStatus === 200) {
     const originLanguage = lyricsObj && lyricsObj.language;
     const lineCount = lyricsObj && lyricsObj.lines ? lyricsObj.lines.length : 0;
     if (decodeFailed || !originLanguage || lineCount === 0) {
-        // 200 但解析失败、没有语言信息，或者有语言但一行歌词都没有：当作无官方歌词，走补词流程
-        console.log(`200 但无可用歌词（解析失败:${decodeFailed}，语言:${originLanguage || '无'}，行数:${lineCount}），尝试从网易云补词`);
-        fillLyricsFromNetEase(() => $done({}));
-    } else if ('z1' !== originLanguage) {
-        console.log(`歌词语言为:${originLanguage}`);
-        translateLyrics(colorLyricsResponseObj);
+        // 200 但解析失败、没有语言信息，或者有语言但一行歌词都没有：当作无官方歌词
+        console.log(`200 但无可用歌词（解析失败:${decodeFailed}，语言:${originLanguage || '无'}，行数:${lineCount}），尝试从外部补词`);
+        if (doExternal()) fillLyricsFromNetEase(() => $done({}));
+        else $done({}); // Types 只开了 Translate，不补词
     } else {
-        // 语言是中文(z1)：直接送翻译，不再靠字库判断繁简
-        // （实测：谷歌翻译简体原样返回，繁体转简体；字库再全也会漏字，干脆都送翻译）
-        console.log('歌词为中文，送翻译');
-        translateLyrics(colorLyricsResponseObj);
+        // 有官方歌词：按 Types 决定翻不翻译
+        console.log(`歌词语言为:${originLanguage}`);
+        if (doTranslate()) translateLyrics(colorLyricsResponseObj);
+        else $done({}); // Types 只开了 External，原样返回不翻译
     }
 } else if (resStatus === 404) {
-    // Spotify 没有这首歌的歌词：尝试从网易云补词
-    console.log(`官方无歌词(404)，尝试从网易云补词`);
-    fillLyricsFromNetEase(() => $done({}));
+    // Spotify 没有这首歌的歌词：按 Types 决定补不补词
+    console.log(`官方无歌词(404)，尝试从外部补词`);
+    if (doExternal()) fillLyricsFromNetEase(() => $done({}));
+    else $done({}); // Types 只开了 Translate，不补词
 } else {
     console.log(`$response.status不为200:${resStatus}`);
     $done({});
