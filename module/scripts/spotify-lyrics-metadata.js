@@ -1,0 +1,215 @@
+/*
+Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使用）
+
+为什么需要它：
+- 没官方歌词的歌，Spotify App 在元数据阶段就认定“这首歌没歌词”，根本不发 color-lyrics 请求，
+  歌词翻译/补词脚本（spotify-lyric-external.js）等不到请求，补词触发不了。
+- 这个脚本拦住元数据响应，把里面“有没有歌词”的标记翻成真，App 以为有歌词，就会去请求
+  color-lyrics，补词脚本就能接上（200 翻译、404 从网易云补词）。
+
+标记位置（已查实）：
+- spotify.metadata.Track 里的 has_lyrics，字段号 18，bool 类型，wire type 0。
+- 翻转方法：删掉 Track 里已有的 field 18（wire 0），在末尾追加 scalar(18, 1)，即三字节 90 01 01。
+
+拦截的两个接口：
+- POST /extended-metadata/v0/extended-metadata：响应是 BatchedExtensionResponse，嵌套路径
+  field 2（EntityExtensionDataArray）→ extension_kind == 10（TRACK_V4）的条目
+  → field 3（EntityExtensionData）→ entity_uri 是 spotify:track:... 的条目
+  → field 3（google.protobuf.Any）→ field 2（value，序列化后的 Track）→ 改 field 18。
+- GET /metadata/4/track/<32 位十六进制 gid>：响应顶层直接就是 Track，不用剥洋葱。
+
+校验（对不上就原样放行，绝不硬改）：
+- Track 的 field 1（gid，16 字节）转 base62 后，应等于 entity_uri 里的曲目 id；
+  经典接口则校验 gid 的 hex 是否等于 URL 里的 32 位 gid。
+- Any 的 type_url 如果写了、且不是 spotify.metadata.Track，也跳过。
+
+与 Reukix 的区别：
+- Reukix（js/Spotify-lyrics.js）只在外部歌词已缓存时才翻转（先有鸡还是先有蛋）；
+  这个脚本无条件翻转所有曲目——翻完后 App 会请求 color-lyrics，补词脚本会处理；
+  确实没有歌词的歌只是多一次 404 请求，可以接受。
+- 字段遍历器 fields() / mapMessage() / scalar() / blob() / base62() 借鉴自 Reukix 同文件，
+  未改动的字段用原始字节拼回，避免重编码丢未知字段。
+
+匹配不上、校验失败、解析出错时一律原样放行，不影响正常播放。
+本脚本不需要任何模块参数。
+*/
+(() => {
+  const url = String($request.url || "");
+
+  // ---- protobuf 字段遍历器（借鉴 Reukix js/Spotify-lyrics.js）----
+
+  // 把响应体统一转成 Uint8Array（Egern/Surge/Loon 是 Uint8Array，QX 用 bodyBytes）
+  function bytes(value) {
+    if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+    if (value instanceof ArrayBuffer) return new Uint8Array(value);
+    if (typeof value === "string") return utf8(value);
+    throw new Error("unsupported body");
+  }
+
+  function utf8(value) {
+    const out = [];
+    for (const character of String(value)) {
+      let c = character.codePointAt(0);
+      if (c >= 0xd800 && c <= 0xdfff) c = 0xfffd;
+      if (c < 128) out.push(c);
+      else if (c < 2048) out.push(192 | c >> 6, 128 | c & 63);
+      else if (c < 65536) out.push(224 | c >> 12, 128 | c >> 6 & 63, 128 | c & 63);
+      else out.push(240 | c >> 18, 128 | c >> 12 & 63, 128 | c >> 6 & 63, 128 | c & 63);
+    }
+    return new Uint8Array(out);
+  }
+
+  function text(value) {
+    if (value.length > 131072) throw new Error("oversized text");
+    return decodeURIComponent(Array.from(value, c => "%" + c.toString(16).padStart(2, "0")).join(""));
+  }
+
+  function join(parts) {
+    const out = new Uint8Array(parts.reduce((n, part) => n + part.length, 0));
+    let offset = 0;
+    for (const part of parts) { out.set(part, offset); offset += part.length; }
+    return out;
+  }
+
+  // varint 编码（字段号、长度、varint 值都用它）
+  function integer(value) {
+    if (!Number.isSafeInteger(value) || value < 0) throw new Error("invalid integer");
+    const out = [];
+    do { const b = value % 128; value = Math.floor(value / 128); out.push(b | (value ? 128 : 0)); } while (value);
+    return new Uint8Array(out);
+  }
+
+  // 长度分隔字段（wire 2）：tag + 长度 + 内容
+  const blob = (n, value) => join([integer(n * 8 + 2), integer(value.length), value]);
+
+  const string = (n, value) => blob(n, utf8(value));
+
+  // varint 字段（wire 0）：tag + 值
+  const scalar = (n, value) => join([integer(n * 8), integer(value)]);
+
+  // 把一段 protobuf 字节解析成字段列表，每项带原始字节 raw（拼回去时用）
+  function fields(input) {
+    let offset = 0;
+    function read(limit) {
+      let value = 0;
+      for (let i = 0; i < limit; i++) {
+        if (offset >= input.length) throw new Error("truncated protobuf");
+        const b = input[offset++];
+        if (i === 9 && b > 1) throw new Error("scalar overflow");
+        value += (b & 127) * 2 ** (7 * i);
+        if (b < 128) return value;
+      }
+      throw new Error("invalid varint");
+    }
+    const result = [];
+    while (offset < input.length) {
+      const start = offset, tag = read(5), number = Math.floor(tag / 8), wire = tag % 8;
+      if (!number || tag > 0xffffffff) throw new Error("invalid tag");
+      let payload, value;
+      if (wire === 0) value = read(10);
+      else if (wire === 1 || wire === 5) offset += wire === 1 ? 8 : 4;
+      else if (wire === 2) {
+        const length = read(5);
+        if (length > input.length - offset) throw new Error("invalid length");
+        payload = input.subarray(offset, offset + length); offset += length;
+      } else throw new Error("unsupported protobuf wire");
+      if (offset > input.length) throw new Error("truncated field");
+      result.push({ number, wire, value, payload, raw: input.subarray(start, offset) });
+    }
+    return result;
+  }
+
+  const one = (list, n, wire = 2) => list.find(f => f.number === n && f.wire === wire);
+
+  const str = (list, n) => { const f = one(list, n); return f ? text(f.payload) : ""; };
+
+  // 重建一段消息：visit 返回新内容就替换该字段（按 wire 2 重包），返回 undefined 就保留原始字节
+  function mapMessage(input, visit) {
+    return join(fields(input).map(f => {
+      const value = visit(f);
+      return value === undefined ? f.raw : blob(f.number, value);
+    }));
+  }
+
+  // 16 字节 gid 转 22 位 base62 曲目 id
+  function base62(gid) {
+    const alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", digits = Array.from(gid);
+    let output = "";
+    while (digits.some(Boolean)) {
+      let carry = 0;
+      for (let i = 0; i < digits.length; i++) {
+        const n = carry * 256 + digits[i]; digits[i] = Math.floor(n / 62); carry = n % 62;
+      }
+      output = alphabet[carry] + output;
+    }
+    return output.padStart(22, "0");
+  }
+
+  // ---- 核心：翻转 Track 里的 has_lyrics（field 18）----
+
+  function flipTrack(track, expectedId) {
+    const list = fields(track);
+    const gid = one(list, 1)?.payload;
+    if (gid?.length !== 16) return track; // field 1 不是 16 字节 gid：不是 Track，原样返回
+    if (expectedId && base62(gid) !== expectedId) return track; // gid 对不上 entity_uri 里的曲目 id，原样返回
+    // 无条件翻转：删掉已有的 field 18（wire 0），末尾追加 scalar(18, 1)，即字节 90 01 01
+    return join([...list.filter(f => !(f.number === 18 && f.wire === 0)).map(f => f.raw), scalar(18, 1)]);
+  }
+
+  function metadata(input) {
+    const classic = /\/metadata\/4\/track\/([a-f0-9]{32})(?:[?#]|$)/i.exec(url);
+    if (classic) {
+      // 经典接口：响应体本身就是 Track；校验 gid 的 hex 是否等于 URL 里的
+      const gid = one(fields(input), 1)?.payload;
+      if (gid?.length !== 16 || Array.from(gid, b => b.toString(16).padStart(2, "0")).join("") !== classic[1].toLowerCase()) return input;
+      return flipTrack(input);
+    }
+    // extended-metadata：BatchedExtensionResponse，逐层剥到 Any 里的 Track
+    return mapMessage(input, array => {
+      if (array.number !== 2 || array.wire !== 2) return;
+      if (one(fields(array.payload), 2, 0)?.value !== 10) return; // extension_kind == 10（TRACK_V4）才是曲目数据
+      return mapMessage(array.payload, entry => {
+        if (entry.number !== 3 || entry.wire !== 2) return;
+        const match = /^spotify:track:([A-Za-z0-9]{22})$/.exec(str(fields(entry.payload), 2));
+        if (!match) return;
+        return mapMessage(entry.payload, any => {
+          if (any.number !== 3 || any.wire !== 2) return;
+          // 额外校验：Any 的 type_url 应为 spotify.metadata.Track；写了别的类型就跳过，没写就不拦
+          const typeUrl = str(fields(any.payload), 1);
+          if (typeUrl && typeUrl.indexOf("spotify.metadata.Track") === -1) return;
+          return mapMessage(any.payload, f => f.number === 2 && f.wire === 2 ? flipTrack(f.payload, match[1]) : undefined);
+        });
+      });
+    });
+  }
+
+  // ---- 主流程 ----
+
+  try {
+    // 只处理 spclient 域名下的两个元数据接口
+    if (!/^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\//.test(url)) return $done({});
+    if (!/\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32})(?:[?#]|$)/i.test(url)) return $done({});
+    const status = Number($response.status || $response.statusCode);
+    if (status !== 200) return $done({});
+    const isQX = typeof $task !== "undefined";
+    const input = isQX ? new Uint8Array($response.bodyBytes || []) : ($response.body === undefined ? new Uint8Array() : bytes($response.body));
+    const output = metadata(input);
+    const changed = output && (output.length !== input.length || output.some((b, i) => b !== input[i]));
+    if (!changed) return $done({});
+    // body 长度变了，删掉会过期的响应头，改回 protobuf 类型
+    const headers = { ...($response.headers || {}) };
+    for (const key of Object.keys(headers)) {
+      if (["content-length", "content-encoding", "transfer-encoding", "content-type", "etag"].includes(key.toLowerCase())) delete headers[key];
+    }
+    headers["Content-Type"] = "application/x-protobuf";
+    headers["Cache-Control"] = "private, no-store";
+    if (isQX) {
+      $done({ status: 200, headers, bodyBytes: output.buffer.slice(output.byteOffset, output.byteOffset + output.byteLength) });
+    } else {
+      $done({ status: 200, headers, body: output });
+    }
+  } catch (e) {
+    console.log(`Spotify 元数据翻转失败，原样放行:${e}`);
+    $done({});
+  }
+})();
