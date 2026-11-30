@@ -1,5 +1,5 @@
 #!name=Spotify歌词翻译
-#!desc=Spotify歌词翻译为中文;需自行申请百度翻译API到设置里添加
+#!desc=Spotify歌词翻译为中文 v2;需自行申请百度翻译API到设置里添加
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!arguments=appid:"",securityKey:""
 #!arguments-desc=appid：百度翻译APP ID；securityKey：百度翻译密钥。申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看。
