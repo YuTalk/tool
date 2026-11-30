@@ -1,5 +1,5 @@
 name: Spotify歌词翻译
-description: Spotify歌词翻译为中文 v26;翻译API需自行到设置里添加（google不用）
+description: Spotify歌词翻译为中文 v27;翻译API需自行到设置里添加（google不用）
 icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 compat_arguments:
   vendor: Google
@@ -7,21 +7,12 @@ compat_arguments:
   msRegion: ''
   appid: ''
   securityKey: ''
-  types: 'Translate,External'
-  sourceLang: AUTO
-  targetLang: ZH
-  lrcVendor: NeteaseMusic
-  logLevel: WARN
+  debug: 'false'
 compat_arguments_desc: |
   vendor：翻译来源，点选 Google / Microsoft / Baidu（默认 Google，免费不用填密钥）。
   选 Microsoft 要填 msKey（微软翻译密钥）和 msRegion（地区，如 eastasia）。
   选 Baidu 要填 appid 和 securityKey（百度翻译，申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看）。
-  types：歌词类型，点选 Translate,External（两者都做，默认）/ Translate（只翻译不补词）/ External（只补词不翻译）。
-  sourceLang：源语言，点选 AUTO（自动识别，默认）/ ZH / ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。
-  targetLang：目标语言，点选 ZH（中文，默认）/ ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。
-  lrcVendor：补词来源，点选 NeteaseMusic（网易云，默认）/ QQMusic（QQ 音乐）；先用选的那个，找不到再试另一个。
-  logLevel：日志等级，点选 OFF / ERROR / WARN / INFO / DEBUG / ALL（默认 WARN）。
-  OFF 什么都不弹，ERROR 只弹报错，WARN 报错加警告，INFO 再多弹提示，DEBUG 全都弹，ALL 和 DEBUG 一样。平时用 WARN 就行，出问题想查原因再调到 DEBUG。
+  debug：调试模式，开关打开显示调试通知，关闭（默认）只在出错时通知。
 env_schema:
   vendor:
     name: 翻译来源
@@ -43,89 +34,37 @@ env_schema:
   securityKey:
     name: 百度翻译密钥
     description: 选 Baidu 时填
-  types:
-    name: 歌词类型
-    description: 两者都做 / 只翻译 / 只补词
+  debug:
+    name: 调试模式
+    description: 打开显示调试通知，关闭只在出错时通知
     options:
-      - 'Translate,External'
-      - Translate
-      - External
-    default_value: 'Translate,External'
-  sourceLang:
-    name: 源语言
-    description: AUTO 自动识别
-    options:
-      - AUTO
-      - ZH
-      - ZH-HANS
-      - ZH-HANT
-      - EN
-      - JA
-      - KO
-      - DE
-      - FR
-      - ES
-      - TR
-      - KM
-    default_value: AUTO
-  targetLang:
-    name: 目标语言
-    description: 翻译成哪种语言，默认中文
-    options:
-      - ZH
-      - ZH-HANS
-      - ZH-HANT
-      - EN
-      - JA
-      - KO
-      - DE
-      - FR
-      - ES
-      - TR
-      - KM
-    default_value: ZH
-  lrcVendor:
-    name: 补词来源
-    description: 无歌词时从哪里补，先用选的那个，找不到再试另一个
-    options:
-      - NeteaseMusic
-      - QQMusic
-    default_value: NeteaseMusic
-  logLevel:
-    name: 日志等级
-    description: OFF 什么都不弹，ERROR 只弹报错，WARN 报错加警告（默认），INFO 再多弹提示，DEBUG 全都弹，ALL 和 DEBUG 一样
-    options:
-      - 'OFF'
-      - ERROR
-      - WARN
-      - INFO
-      - DEBUG
-      - ALL
-    default_value: WARN
+      - 'true'
+      - 'false'
+    default_value: 'false'
 scriptings:
   - http_response:
       name: Spotify歌词翻译
       match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/'
-      script_url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=26
+      script_url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=27
       env:
-        _compat.$argument: 'vendor="{{{vendor}}}"&msKey="{{{msKey}}}"&msRegion="{{{msRegion}}}"&appid="{{{appid}}}"&securityKey="{{{securityKey}}}"&types="{{{types}}}"&sourceLang="{{{sourceLang}}}"&targetLang="{{{targetLang}}}"&lrcVendor="{{{lrcVendor}}}"&logLevel="{{{logLevel}}}"'
+        _compat.$argument: 'vendor="{{{vendor}}}"&msKey="{{{msKey}}}"&msRegion="{{{msRegion}}}"&appid="{{{appid}}}"&securityKey="{{{securityKey}}}"&debug="{{{debug}}}"'
       body_required: true
       binary_body: true
       max_size: 0
   - http_response:
       name: Spotify元数据翻转
       match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/)'
-      script_url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=13
+      script_url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=12
       env:
-        _compat.$argument: 'logLevel="{{{logLevel}}}"'
+        _compat.$argument: 'debug="{{{debug}}}"'
       body_required: true
       binary_body: true
   - http_response:
       name: Spotify歌词卡片
       match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22}'
-      script_url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=13
+      script_url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=12
       env:
-        _compat.$argument: 'logLevel="{{{logLevel}}}"'
+        _compat.$argument: 'debug="{{{debug}}}"'
       body_required: true
       binary_body: true
 mitm:

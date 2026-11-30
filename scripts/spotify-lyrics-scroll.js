@@ -24,14 +24,11 @@ Spotify 歌词卡片注入（配合“Spotify歌词翻译”模块使用）
 (() => {
   const url = String($request.url || "");
 
-  // ---- 日志等级：logLevel=DEBUG/ALL 时才弹诊断通知（默认 WARN，不弹）；没填 logLevel 时按旧 debug 开关兼容 ----
+  // ---- 调试开关：模块参数 debug=true 时才弹诊断通知（默认关）----
   const DEBUG = (() => {
     try {
       if (typeof $argument === "undefined" || !$argument) return false;
       const params = Object.fromEntries(String($argument).split("&").map(s => s.split("=")));
-      const lv = String(params.logLevel || "").trim().toUpperCase();
-      if (lv === "DEBUG" || lv === "ALL") return true;
-      if (lv) return false;
       return String(params.debug || "").trim().toLowerCase() === "true";
     } catch (e) { return false; }
   })();
