@@ -1,0 +1,47 @@
+#!name=Spotify去广告会员
+#!desc=Spotify去广告与会员配置 v1；首页、搜索页、播放页去广告，会员配置
+#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
+#!category=去广告
+
+[Rule]
+
+AND,((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)),REJECT
+
+DOMAIN,aet.spotify.com,REJECT
+
+
+[Header Rewrite]
+
+http-request 
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$
+ header-del if-none-match
+
+
+[URL Rewrite]
+
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon - reject
+
+^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/ - reject
+
+^https:\/\/.*37i9dQZF1EYkqdzj48dyYq - reject
+
+
+[Map Local]
+
+^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service data-type=text data="" status-code=200 
+header="Cache-Control:no-cache|Content-Length:0"
+
+
+[Script]
+
+Spotify去广告首页 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-home.js?v=1,timeout=5
+
+Spotify去广告搜索 = type=http-response,pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse,requires-body=1,binary-body-mode=1,max-size=2097152,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-search.js?v=1,timeout=5
+
+Spotify会员配置 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-proto.js?v=1,script-update-interval=86400,timeout=5
+
+
+[MITM]
+
+hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
+
