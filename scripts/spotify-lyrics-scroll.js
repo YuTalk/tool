@@ -27,8 +27,15 @@ Spotify 歌词卡片注入（配合“Spotify歌词翻译”模块使用）
   // ---- 日志等级：logLevel=DEBUG/ALL 时才弹诊断通知（默认 WARN，不弹）；没填 logLevel 时按旧 debug 开关兼容 ----
   const DEBUG = (() => {
     try {
-      if (typeof $argument === "undefined" || !$argument) return false;
-      const params = Object.fromEntries(String($argument).split("&").map(s => s.split("=")));
+      let params = {};
+      if (typeof $argument !== "undefined" && $argument) {
+        params = Object.fromEntries(String($argument).split("&").map(s => s.split("=")));
+      } else if (typeof $environment !== "undefined" && $environment.variables) {
+        // Quantumult X：参数在脚本 URL 的 # 后面
+        params = $environment.variables;
+      } else {
+        return false;
+      }
       const lv = String(params.logLevel || "").trim().toUpperCase();
       if (lv === "DEBUG" || lv === "ALL") return true;
       if (lv) return false;

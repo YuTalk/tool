@@ -100,13 +100,20 @@ function getHeader(headers, name) {
 }
 
 // 解析模块参数 appid / securityKey（与原版一致）
+// QX：参数在脚本 URL 的 # 后面，QX 放到 $environment.variables
 function parseArguments() {
-    if (typeof $argument !== 'undefined') {
+    if (typeof $argument !== 'undefined' && $argument) {
         try {
             const params = Object.fromEntries($argument.split('&').map(item => item.split('=')));
             Object.assign(options, params);
         } catch (error) {
             errMsg('$argument解析失败', $argument);
+        }
+    } else if (typeof $environment !== 'undefined' && $environment.variables) {
+        try {
+            Object.assign(options, $environment.variables);
+        } catch (error) {
+            errMsg('$environment.variables解析失败', JSON.stringify($environment.variables));
         }
     }
 }
