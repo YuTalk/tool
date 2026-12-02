@@ -2,7 +2,7 @@
 
 ## 📋 GeoIP 库直链
 
-**IPv4 版**（只含中国 IPv4，6,606 条，约 138KB）：
+**IPv4 版**（只含中国 IPv4，6,637 条，约 140KB）：
 
 ```
 https://raw.githubusercontent.com/YuTalk/tool/main/GeoIpCN.mmdb
