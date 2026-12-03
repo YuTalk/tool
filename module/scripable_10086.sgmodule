@@ -1,10 +1,11 @@
 #!name=中国移动 Scriptable 桥接（Egern）
-#!desc=将中国移动请求捕获与 Scriptable 查询接口转换为 Egern 可导入的 Surge 模块脚本格式
+#!desc=v1；将中国移动请求捕获与 Scriptable 查询接口转换为 Egern 可导入的 Surge 模块脚本格式
+#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile.png
 #!date=2026-12-04
 #!arguments=CHINA_MOBILE_SILENT:"false", CHINA_MOBILE_BARK_KEY:"", CHINA_MOBILE_DEBUG:"false", CHINA_MOBILE_NOTIFY_MODE:"first"
 #!arguments-desc=CHINA_MOBILE_NOTIFY_MODE：通知模式，填 first（默认，只通知第一次抓取，之后不再弹通知）/ all（每次抓取都通知）。\nCHINA_MOBILE_SILENT：通知总开关，填 false（默认，允许通知）/ true（静默，什么通知都不弹）。\nCHINA_MOBILE_BARK_KEY：Bark 推送密钥，填你的 Bark Key 后通知会推送到 Bark；不填则只在 App 内弹通知。\nCHINA_MOBILE_DEBUG：调试日志，填 false（默认）/ true（显示调试信息）。
 
-# 最后修改：2026-12-04 02:24
+# 最后修改：2026-12-04 02:27
 
 [Script]
 # Scriptable 查询入口：必须保持 /10086/query 结尾，不要追加查询参数
