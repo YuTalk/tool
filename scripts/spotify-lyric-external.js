@@ -1,4 +1,4 @@
-// 最后修改：2026-12-03 21:18
+// 最后修改：2026-12-03 21:22
 /*
 Spotify 歌词翻译 + 无歌词时从外部补词（基于 app2smile 原版修改）
 原版仓库：https://github.com/app2smile/rules
@@ -176,8 +176,10 @@ function bilingualEnabled() {
 // Spotify 会当成同一种语言，不显示原文小字。这时把繁体原文标成 zh-Hant，
 // 让 Spotify 当成另一种语言显示出来（只有原文和译文文字不一样时才标）。
 function altLanguage(origLang, origWords, transWords) {
-    if (origLang === 'z1' && targetIsChinese()) {
-        if (origWords.join('') !== transWords.join('')) return 'zh-Hant';
+    if (targetIsChinese()) {
+        const origText = origWords.join('');
+        const transText = transWords.join('');
+        if (origText && transText && origText !== transText && /[\u4e00-\u9fff]/.test(origText)) return 'zh-Hant';
     }
     return origLang;
 }
