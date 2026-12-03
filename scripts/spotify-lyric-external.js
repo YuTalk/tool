@@ -1,4 +1,4 @@
-// 最后修改：2026-12-03 21:22
+// 最后修改：2026-12-03 21:24
 /*
 Spotify 歌词翻译 + 无歌词时从外部补词（基于 app2smile 原版修改）
 原版仓库：https://github.com/app2smile/rules
@@ -172,15 +172,11 @@ function bilingualEnabled() {
     const v = String(options.bilingual || 'ON').trim().toUpperCase();
     return v !== 'OFF' && v !== 'FALSE' && v !== '0' && v !== 'NO';
 }
-// 原文小字的语言代码：中文歌原文是繁体、译文是简体时，两边语言代码都是 z1，
-// Spotify 会当成同一种语言，不显示原文小字。这时把繁体原文标成 zh-Hant，
-// 让 Spotify 当成另一种语言显示出来（只有原文和译文文字不一样时才标）。
-function altLanguage(origLang, origWords, transWords) {
-    if (targetIsChinese()) {
-        const origText = origWords.join('');
-        const transText = transWords.join('');
-        if (origText && transText && origText !== transText && /[\u4e00-\u9fff]/.test(origText)) return 'zh-Hant';
-    }
+// 原文小字的语言代码：不用管翻译没翻译、文字是不是一样。
+// 目标是中文、原文语言代码和主歌词一样时（中文歌两边都是 z1），Spotify 会当成同一种语言不显示小字，
+// 直接把原文标成 zh-Hant，让 Spotify 当成另一种语言，把原文小字显示出来。
+function altLanguage(origLang) {
+    if (targetIsChinese() && origLang === spotifyLangCode()) return 'zh-Hant';
     return origLang;
 }
 
@@ -233,7 +229,7 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
             line.words = simplifyPronoun(transMap.get(line.words) || line.words || '');
         });
         colorLyricsResponseObj.lyrics.language = spotifyLangCode();
-        colorLyricsResponseObj.lyrics.alternatives = bilingualEnabled() ? [{ language: altLanguage(origLanguage, origWords, colorLyricsResponseObj.lyrics.lines.map(l => l.words)), lines: origWords }] : [];
+        colorLyricsResponseObj.lyrics.alternatives = bilingualEnabled() ? [{ language: altLanguage(origLanguage), lines: origWords }] : [];
         // 构造新数据
         const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
         finishWithBody(body, targetStatus);
@@ -556,7 +552,7 @@ function fillLyricsFromNetEase(onFail) {
                         l.words = tMap.get(l.startTimeMs) || l.words || '';
                     });
                     colorLyricsResponseObj.lyrics.language = 'z1';
-                    colorLyricsResponseObj.lyrics.alternatives = bilingualEnabled() ? [{ language: altLanguage(origLanguage, origWords, colorLyricsResponseObj.lyrics.lines.map(l => l.words)), lines: origWords }] : [];
+                    colorLyricsResponseObj.lyrics.alternatives = bilingualEnabled() ? [{ language: altLanguage(origLanguage), lines: origWords }] : [];
                     // h. 编码返回，状态码改回 200
                     const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
                     finishWithBody(body, 200);
