@@ -1,10 +1,10 @@
 #!name=Spotify歌词翻译
 #!desc=Spotify歌词翻译为中文 v36;翻译API需自行到设置里添加（google不用）
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
-#!arguments=vendor:"Google",msKey:"",msRegion:"",appid:"",securityKey:"",types:"Translate,External",sourceLang:"AUTO",targetLang:"ZH",lrcVendor:"NeteaseMusic",logLevel:"WARN",bilingual:"ON"
-#!arguments-desc=vendor：翻译来源，填 Google / Microsoft / Baidu（默认 Google，免费不用填密钥）。\n选 Microsoft 要填 msKey（微软翻译密钥）和 msRegion（地区，如 eastasia）。\n选 Baidu 要填 appid 和 securityKey（百度翻译，申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看）。\ntypes：歌词类型，填 Translate,External（翻译加补词，默认）/ Translate（只翻译不补词）/ External（只补词不翻译）。\nsourceLang：源语言，填 AUTO（自动识别，默认）/ ZH / ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。\ntargetLang：目标语言，填 ZH（中文，默认）/ ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。\nlrcVendor：补词来源，填 NeteaseMusic（网易云，默认）/ QQMusic（QQ 音乐）；先用选的那个，找不到再试另一个。\nlogLevel：日志等级，只填这三个：WARN（默认，只弹报错）/ INFO（默认 + 每次翻译完告诉你来自哪个翻译）/ DEBUG（全部，报错、翻译来源、调试信息都弹）。\nbilingual：双语显示，填 ON（默认，译文大字 + 原文小字一起显示）/ OFF（只显示译文，不显示原文小字）。
+#!arguments=vendor:"Google",msKey:"",msRegion:"",appid:"",securityKey:"",types:"Translate,External",sourceLang:"AUTO",targetLang:"ZH",lrcVendor:"NeteaseMusic",bilingual:"ON",logLevel:"WARN"
+#!arguments-desc=vendor：翻译来源，填 Google / Microsoft / Baidu（默认 Google，免费不用填密钥）。\n选 Microsoft 要填 msKey（微软翻译密钥）和 msRegion（地区，如 eastasia）。\n选 Baidu 要填 appid 和 securityKey（百度翻译，申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看）。\ntypes：歌词类型，填 Translate,External（翻译加补词，默认）/ Translate（只翻译不补词）/ External（只补词不翻译）。\nsourceLang：源语言，填 AUTO（自动识别，默认）/ ZH / ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。\ntargetLang：目标语言，填 ZH（中文，默认）/ ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。\nlrcVendor：补词来源，填 NeteaseMusic（网易云，默认）/ QQMusic（QQ 音乐）；先用选的那个，找不到再试另一个。\nbilingual：双语显示，填 ON（默认，译文大字 + 原文小字一起显示）/ OFF（只显示译文，不显示原文小字）。\nlogLevel：日志等级，只填这三个：WARN（默认，只弹报错）/ INFO（默认 + 每次翻译完告诉你来自哪个翻译）/ DEBUG（全部，报错、翻译来源、调试信息都弹）。
 
-# 最后修改：2026-12-03 21:08
+# 最后修改：2026-12-03 21:12
 
 [MITM]
 hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
