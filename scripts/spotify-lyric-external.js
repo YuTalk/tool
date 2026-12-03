@@ -1,3 +1,4 @@
+// 最后修改：2026-12-01 18:28
 /*
 Spotify 歌词翻译 + 无歌词时从外部补词（基于 app2smile 原版修改）
 原版仓库：https://github.com/app2smile/rules
