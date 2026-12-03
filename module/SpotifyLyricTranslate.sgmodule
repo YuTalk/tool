@@ -1,15 +1,15 @@
 #!name=Spotify歌词翻译
-#!desc=Spotify歌词翻译为中文 v37;翻译API需自行到设置里添加（google不用）
+#!desc=Spotify歌词翻译为中文 v35;翻译API需自行到设置里添加（google不用）
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!arguments=vendor:"Google",msKey:"",msRegion:"",appid:"",securityKey:"",types:"Translate,External",sourceLang:"AUTO",targetLang:"ZH",lrcVendor:"NeteaseMusic",logLevel:"WARN"
 #!arguments-desc=vendor：翻译来源，填 Google / Microsoft / Baidu（默认 Google，免费不用填密钥）。\n选 Microsoft 要填 msKey（微软翻译密钥）和 msRegion（地区，如 eastasia）。\n选 Baidu 要填 appid 和 securityKey（百度翻译，申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看）。\ntypes：歌词类型，填 Translate,External（翻译加补词，默认）/ Translate（只翻译不补词）/ External（只补词不翻译）。\nsourceLang：源语言，填 AUTO（自动识别，默认）/ ZH / ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。\ntargetLang：目标语言，填 ZH（中文，默认）/ ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。\nlrcVendor：补词来源，填 NeteaseMusic（网易云，默认）/ QQMusic（QQ 音乐）；先用选的那个，找不到再试另一个。\nlogLevel：日志等级，只填这三个：WARN（默认，只弹报错）/ INFO（默认 + 每次翻译完告诉你来自哪个翻译）/ DEBUG（全部，报错、翻译来源、调试信息都弹）。
 
-# 最后修改：2026-12-03 20:55
+# 最后修改：2026-12-03 20:59
 
 [MITM]
 hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
 
 [Script]
-Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=37,argument=vendor={{{vendor}}}&msKey={{{msKey}}}&msRegion={{{msRegion}}}&appid={{{appid}}}&securityKey={{{securityKey}}}&types={{{types}}}&sourceLang={{{sourceLang}}}&targetLang={{{targetLang}}}&lrcVendor={{{lrcVendor}}}&logLevel={{{logLevel}}}
+Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=35,argument=vendor={{{vendor}}}&msKey={{{msKey}}}&msRegion={{{msRegion}}}&appid={{{appid}}}&securityKey={{{securityKey}}}&types={{{types}}}&sourceLang={{{sourceLang}}}&targetLang={{{targetLang}}}&lrcVendor={{{lrcVendor}}}&logLevel={{{logLevel}}}
 Spotify元数据翻转 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/),requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30,argument=logLevel={{{logLevel}}}
 Spotify歌词卡片 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22},requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=30,argument=logLevel={{{logLevel}}}
