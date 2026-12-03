@@ -1,22 +1,29 @@
 // ===== 通知控制（YuTalk/tool 自定义，不改动下方官方脚本）=====
 // 模块参数 notify：off（没有通知）/ first（默认，只通知第一次抓取）/ all（每次抓取都通知）
 // 模块参数 debug：false（默认，关闭调试日志）/ true（打开调试日志）
+// 注意：$argument 可能是字符串（notify=first&debug=false），先解析再读
 (function(){
   try {
-    var notifyMode = "first";
-    if (typeof $argument !== "undefined" && $argument) {
-      var n = $argument.notify || $argument.CHINA_MOBILE_NOTIFY_MODE;
-      if (n) notifyMode = String(n).toLowerCase();
+    function getArg(name) {
       try {
-        if ($argument.notify !== undefined) $argument.CHINA_MOBILE_NOTIFY_MODE = $argument.notify;
-        if ($argument.debug !== undefined) $argument.CHINA_MOBILE_DEBUG = $argument.debug;
+        if (typeof $argument === "undefined" || !$argument) return null;
+        if (typeof $argument === "object") return $argument[name];
+        if (typeof $argument === "string") {
+          var parts = $argument.split("&");
+          for (var i = 0; i < parts.length; i++) {
+            var kv = parts[i].split("=");
+            if (kv[0] === name) return decodeURIComponent(kv[1] || "");
+          }
+        }
       } catch(e) {}
+      return null;
     }
+    var notifyMode = "first";
+    var n = getArg("notify") || getArg("CHINA_MOBILE_NOTIFY_MODE");
+    if (n) notifyMode = String(n).toLowerCase();
     var silent = false;
-    if (typeof $argument !== "undefined" && $argument) {
-      var s = $argument.CHINA_MOBILE_SILENT;
-      if (s === true || String(s).toLowerCase() === "true") silent = true;
-    }
+    var s = getArg("CHINA_MOBILE_SILENT");
+    if (s === true || String(s).toLowerCase() === "true") silent = true;
     if (notifyMode === "off" || notifyMode === "none" || notifyMode === "0" || silent) {
       if (typeof $notification !== "undefined" && $notification && $notification.post) {
         $notification.post = function(){};
