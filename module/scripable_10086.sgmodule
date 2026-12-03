@@ -2,10 +2,10 @@
 #!desc=v1；将中国移动请求捕获与 Scriptable 查询接口转换为 Egern 可导入的 Surge 模块脚本格式
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile.png
 #!date=2026-12-04
-#!arguments=CHINA_MOBILE_NOTIFY_MODE:"first", CHINA_MOBILE_SILENT:"false"
-#!arguments-desc=通知模式：只通知第一次抓取（first，默认）/ 每次抓取都通知（all）。\n通知总开关：允许通知（false，默认）/ 静默不弹通知（true）。
+#!arguments=notify:"first", debug:"false"
+#!arguments-desc=通知：没有通知（off）/ 只通知第一次抓取（first，默认）/ 每次抓取都通知（all）。\n调试日志：关闭（false，默认）/ 打开（true）。
 
-# 最后修改：2026-12-04 02:28
+# 最后修改：2026-12-04 02:35
 
 [Script]
 # Scriptable 查询入口：必须保持 /10086/query 结尾，不要追加查询参数

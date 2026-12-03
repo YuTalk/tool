@@ -1,15 +1,28 @@
-// ===== 通知模式控制（YuTalk/tool 自定义，不改动下方官方脚本）=====
-// 由模块参数 CHINA_MOBILE_NOTIFY_MODE 控制：
-//   first（默认）：只通知第一次抓取，之后抓取不再弹通知
-//   all：每次抓取都通知
+// ===== 通知控制（YuTalk/tool 自定义，不改动下方官方脚本）=====
+// 模块参数 notify：off（没有通知）/ first（默认，只通知第一次抓取）/ all（每次抓取都通知）
+// 模块参数 debug：false（默认，关闭调试日志）/ true（打开调试日志）
 (function(){
   try {
-    var mode = "first";
+    var notifyMode = "first";
     if (typeof $argument !== "undefined" && $argument) {
-      var m = $argument.CHINA_MOBILE_NOTIFY_MODE || $argument.notifyMode;
-      if (m) mode = String(m).toLowerCase();
+      var n = $argument.notify || $argument.CHINA_MOBILE_NOTIFY_MODE;
+      if (n) notifyMode = String(n).toLowerCase();
+      try {
+        if ($argument.notify !== undefined) $argument.CHINA_MOBILE_NOTIFY_MODE = $argument.notify;
+        if ($argument.debug !== undefined) $argument.CHINA_MOBILE_DEBUG = $argument.debug;
+      } catch(e) {}
     }
-    if (mode === "first" || mode === "1" || mode === "once") {
+    var silent = false;
+    if (typeof $argument !== "undefined" && $argument) {
+      var s = $argument.CHINA_MOBILE_SILENT;
+      if (s === true || String(s).toLowerCase() === "true") silent = true;
+    }
+    if (notifyMode === "off" || notifyMode === "none" || notifyMode === "0" || silent) {
+      if (typeof $notification !== "undefined" && $notification && $notification.post) {
+        $notification.post = function(){};
+      }
+      if (typeof $notify !== "undefined") { $notify = function(){}; }
+    } else if (notifyMode === "first" || notifyMode === "1" || notifyMode === "once") {
       var KEY = "china_mobile_notified";
       var notified = false;
       try { notified = !!$persistentStore.read(KEY); } catch(e) {}
