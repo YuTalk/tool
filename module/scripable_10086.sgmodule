@@ -1,0 +1,9 @@
+#!name=中国移动 Scriptable 桥接
+#!desc=官方 10086 规则 + Scriptable 组件接口
+
+[Rewrite]
+^https?://api\.example\.com/10086/query url script-analyze-echo-response https://github.com/ChinaTelecomOperators/ChinaMobile/releases/download/Prerelease-Alpha/10086.js
+^https?://client\.app\.coc\.10086\.cn/biz-orange/[LD]N/(uam(onekey|randcode)login|realPersonAuthentication)/autoLogin url script-request-body https://github.com/ChinaTelecomOperators/ChinaMobile/releases/download/Prerelease-Alpha/10086.js
+
+[MITM]
+hostname = %APPEND% api.example.com, client.app.coc.10086.cn
