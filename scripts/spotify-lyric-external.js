@@ -1,4 +1,4 @@
-// 最后修改：2026-12-01 18:28
+// 最后修改：2026-12-03 20:50
 /*
 Spotify 歌词翻译 + 无歌词时从外部补词（基于 app2smile 原版修改）
 原版仓库：https://github.com/app2smile/rules
@@ -208,16 +208,16 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         // 走 INFO 级：日志等级 INFO（默认+来源）与 DEBUG（全部）时显示，WARN（默认）时不显示
         const vendorCN = { 'google': '谷歌', 'microsoft': '微软', 'baidu': '百度' }[vendor] || vendor;
         infoMsg('歌词翻译', '来自' + vendorCN + '翻译');
-        // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
-        const origLanguage = colorLyricsResponseObj.lyrics.language;
+        // 译文放进 alternatives（不替换原文 lines）：原文留在 lines 里、language 保持原文，
+        // 这样 Spotify 的「翻译歌词」选单才能正常切换（点「关闭」回原文，点某个语言看那个语言），
+        // 而且原有的官方译文（alternatives 里已有的）不会被删掉
         const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
-        // 译文直接替换原文：逐行写回 lines[i].words（时间戳 startTimeMs/endTimeMs 不动），
-        // language 改成目标语言代码（中文 z1，其他语言小写 ISO 代码）；原文放进 alternatives（大字译文 + 小字原文，Spotify 翻译按钮可切换）
-        colorLyricsResponseObj.lyrics.lines.forEach(line => {
-            line.words = simplifyPronoun(transMap.get(line.words) || line.words || '');
-        });
-        colorLyricsResponseObj.lyrics.language = spotifyLangCode();
-        colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
+        const translatedWords = origWords.map(w => simplifyPronoun(transMap.get(w) || w || ''));
+        const existingAlts = colorLyricsResponseObj.lyrics.alternatives || [];
+        colorLyricsResponseObj.lyrics.alternatives = [
+            { language: spotifyLangCode(), lines: translatedWords },
+            ...existingAlts
+        ];
         // 构造新数据
         const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
         finishWithBody(body, targetStatus);
@@ -532,15 +532,14 @@ function fillLyricsFromNetEase(onFail) {
                 if (!isEmptyLyric(tlyricText)) {
                     const tLines = parseLrc(tlyricText);
                     const tMap = new Map(tLines.map(l => [l.startTimeMs, l.words]));
-                    // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
-                    const origLanguage = colorLyricsResponseObj.lyrics.language;
-                    const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
-                    // 译文直接替换原文 lines（大字译文），原文放进 alternatives（小字原文，可切换）
-                    colorLyricsResponseObj.lyrics.lines.forEach(l => {
-                        l.words = tMap.get(l.startTimeMs) || l.words || '';
-                    });
-                    colorLyricsResponseObj.lyrics.language = 'z1';
-                    colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
+                    // 译文放进 alternatives（不替换原文 lines）：原文留在 lines 里、language 保持原文，
+                    // 这样 Spotify 的「翻译歌词」选单才能正常切换，官方译文也不会被删掉
+                    const translatedWords = colorLyricsResponseObj.lyrics.lines.map(l => tMap.get(l.startTimeMs) || l.words || '');
+                    const existingAlts = colorLyricsResponseObj.lyrics.alternatives || [];
+                    colorLyricsResponseObj.lyrics.alternatives = [
+                        { language: 'z1', lines: translatedWords },
+                        ...existingAlts
+                    ];
                     // h. 编码返回，状态码改回 200
                     const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
                     finishWithBody(body, 200);
