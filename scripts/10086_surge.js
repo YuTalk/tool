@@ -22,7 +22,10 @@ const KEY = {
   phone: 'cm_phone_backup',
   lastKeepalive: 'cm_last_keepalive',
   lastStatus: 'cm_last_status',
-  captureNotified: 'cm_surge_capture_notified'
+  captureNotified: 'cm_surge_capture_notified',
+  fee: 'cm_fee_cache',
+  plan: 'cm_plan_cache',
+  health: 'cm_query_health'
 };
 
 const REQ_KEY = {
@@ -119,14 +122,28 @@ function normalizeHeaders(headers) {
   }
   return out;
 }
-function cookiePairs(setCookieHeaders) {
-  const pairs = [];
-  setCookieHeaders.forEach(line => {
-    const first = String(line).split(';')[0].trim();
-    const i = first.indexOf('=');
-    if (i > 0) pairs.push([first.slice(0, i).trim(), first.slice(i + 1).trim()]);
-  });
-  return pairs;
+function parseSetCookieLine(line) {
+  const parts = String(line).split(';');
+  const first = parts[0].trim();
+  const i = first.indexOf('=');
+  if (i <= 0) return null;
+  const name = first.slice(0, i).trim();
+  const value = first.slice(i + 1).trim();
+  let expired = false;
+  for (let j = 1; j < parts.length; j++) {
+    const attr = parts[j].trim();
+    const eq = attr.indexOf('=');
+    const aName = (eq < 0 ? attr : attr.slice(0, eq)).trim().toLowerCase();
+    const aVal = eq < 0 ? '' : attr.slice(eq + 1).trim();
+    if (aName === 'max-age') {
+      const n = parseInt(aVal, 10);
+      if (!isNaN(n) && n <= 0) expired = true;
+    } else if (aName === 'expires') {
+      const t = Date.parse(aVal);
+      if (!isNaN(t) && t <= Date.now()) expired = true;
+    }
+  }
+  return { name, value, expired };
 }
 function mergeCookie(current, setCookieHeaders) {
   const map = {};
@@ -134,7 +151,12 @@ function mergeCookie(current, setCookieHeaders) {
     const p = item.trim(), i = p.indexOf('=');
     if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
   });
-  cookiePairs(setCookieHeaders).forEach(([k, v]) => { map[k] = v; });
+  setCookieHeaders.forEach(line => {
+    const parsed = parseSetCookieLine(line);
+    if (!parsed) return;
+    if (parsed.expired) delete map[parsed.name];
+    else map[parsed.name] = parsed.value;
+  });
   return Object.keys(map).map(k => k + '=' + map[k]).join('; ');
 }
 function absorbSetCookie(headers) {
@@ -142,7 +164,7 @@ function absorbSetCookie(headers) {
   if (!lines.length) return false;
   const before = read(KEY.cookie);
   const after = mergeCookie(before, lines);
-  if (after && after !== before) {
+  if (after !== before) {
     write(KEY.cookie, after);
     return true;
   }
@@ -336,6 +358,47 @@ async function fetchBoth() {
   return { fee, plan };
 }
 
+function saveActiveResults(result, trigger) {
+  const capturedAt = Date.now();
+  writeJSON(KEY.fee, {
+    data: result.fee, capturedAt, httpStatus: 200,
+    source: 'Surge 后台主动查询', trigger: trigger || 'cron'
+  });
+  writeJSON(KEY.plan, {
+    data: result.plan, capturedAt, httpStatus: 200,
+    source: 'Surge 后台主动查询', trigger: trigger || 'cron'
+  });
+  const health = readJSON(KEY.health, {}) || {};
+  health.lastSuccessAt = capturedAt;
+  health.lastStatus = 'ok';
+  health.lastError = '';
+  health.successCount = Number(health.successCount || 0) + 1;
+  writeJSON(KEY.health, health);
+}
+
+function cacheEntry(key) {
+  const entry = readJSON(key, null);
+  return entry && entry.data !== undefined && entry.capturedAt ? entry : null;
+}
+
+function responseFromCache(feeEntry, planEntry, health) {
+  const updatedAt = feeEntry && planEntry
+    ? Math.min(Number(feeEntry.capturedAt), Number(planEntry.capturedAt)) : 0;
+  return {
+    fee: feeEntry ? feeEntry.data : null,
+    plan: planEntry ? planEntry.data : null,
+    updatedAt: updatedAt || null,
+    meta: {
+      source: 'Surge 本机 $persistentStore 持久化缓存',
+      feeCapturedAt: feeEntry ? feeEntry.capturedAt : null,
+      planCapturedAt: planEntry ? planEntry.capturedAt : null,
+      stale: !updatedAt || Date.now() - updatedAt > 120 * 60 * 1000,
+      lastQueryStatus: health.lastStatus || 'unknown',
+      lastQueryError: health.lastError || ''
+    }
+  };
+}
+
 async function resignHeaders(base, url, xk, jsid) {
   const ts = Date.now();
   const nonce = randomDigits(8);
@@ -461,37 +524,57 @@ async function handleResponseCapture() {
 }
 
 async function handleBridge() {
-  try {
-    const result = await fetchBoth();
-    write(KEY.lastStatus, 'ok');
-    const payload = { fee: result.fee, plan: result.plan, updatedAt: Date.now() };
-    $done({ response: { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: JSON.stringify(payload) } });
-    return;
-  } catch (e) {
-    let err = e;
-    if (err && err.stage === 'session') {
-      const renewed = await autoRefreshSession();
-      if (renewed) {
-        try {
-          const retry = await fetchBoth();
-          const payload = { fee: retry.fee, plan: retry.plan, updatedAt: Date.now() };
-          write(KEY.lastStatus, 'ok');
-          $done({ response: { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: JSON.stringify(payload) } });
-          return;
-        } catch (retryError) { err = retryError; }
-      }
+  let feeEntry = cacheEntry(KEY.fee);
+  let planEntry = cacheEntry(KEY.plan);
+  let health = readJSON(KEY.health, {}) || {};
+  const oldestAt = feeEntry && planEntry
+    ? Math.min(Number(feeEntry.capturedAt), Number(planEntry.capturedAt)) : 0;
+  const lastAttempt = Number(health.lastAttemptAt || 0);
+  const needsRefresh = !feeEntry || !planEntry || Date.now() - oldestAt >= 20 * 60 * 1000;
+
+  if (needsRefresh && Date.now() - lastAttempt >= 5 * 60 * 1000) {
+    health.lastAttemptAt = Date.now();
+    health.lastStatus = 'querying';
+    writeJSON(KEY.health, health);
+    try {
+      const result = await fetchBoth();
+      saveActiveResults(result, 'scriptable_bridge');
+    } catch (error) {
+      health = readJSON(KEY.health, {}) || {};
+      health.lastStatus = 'error';
+      health.lastError = String(error && error.message || error).slice(0, 240);
+      health.lastErrorAt = Date.now();
+      writeJSON(KEY.health, health);
     }
-    const stage = err && err.stage ? err.stage : 'unknown';
-    write(KEY.lastStatus, stage);
-    const status = stage === 'phone' || stage === 'capture' ? 401 : 502;
-    const payload = { error: String(err && err.message || err), stage, updatedAt: Date.now() };
-    $done({ response: { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: JSON.stringify(payload) } });
+    feeEntry = cacheEntry(KEY.fee);
+    planEntry = cacheEntry(KEY.plan);
+    health = readJSON(KEY.health, {}) || {};
   }
+
+  if (feeEntry && planEntry) {
+    $done({ response: {
+      status: 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+      body: JSON.stringify(responseFromCache(feeEntry, planEntry, health))
+    }});
+    return;
+  }
+
+  const status = health.lastStatus === 'error' ? 502 : 401;
+  $done({ response: {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    body: JSON.stringify({
+      error: health.lastError || '尚无成功的中国移动查询缓存；请填写手机号并先在中国移动 App 登录一次。',
+      stage: health.lastStatus || 'not_ready', updatedAt: Date.now()
+    })
+  }});
 }
 async function handleKeepAlive() {
   write(KEY.lastKeepalive, String(Date.now()));
   try {
-    await fetchBoth();
+    const result = await fetchBoth();
+    saveActiveResults(result, 'cron_20m');
     write(KEY.expireFails, '0');
     write(KEY.expireNotify, '0');
     write(KEY.lastStatus, 'ok');
@@ -500,6 +583,11 @@ async function handleKeepAlive() {
   } catch (e) {
     const stage = e && e.stage ? e.stage : 'unknown';
     write(KEY.lastStatus, stage);
+    const health = readJSON(KEY.health, {}) || {};
+    health.lastStatus = 'error';
+    health.lastError = String(e && e.message || e).slice(0, 240);
+    health.lastErrorAt = Date.now();
+    writeJSON(KEY.health, health);
     if (stage === 'session') {
       const fails = parseInt(read(KEY.expireFails) || '0', 10) + 1;
       write(KEY.expireFails, String(fails));
@@ -511,7 +599,7 @@ async function handleKeepAlive() {
       log('保活检测到会话失效，连续次数：' + fails);
       const ok = await autoRefreshSession();
       if (ok) {
-        try { await fetchBoth(); write(KEY.expireFails, '0'); write(KEY.lastStatus, 'ok'); log('自动续期后复查成功。'); }
+        try { const retryResult = await fetchBoth(); saveActiveResults(retryResult, 'cron_20m_renew'); write(KEY.expireFails, '0'); write(KEY.lastStatus, 'ok'); log('自动续期后复查成功。'); }
         catch (retryError) { log('续期后复查仍失败：' + String(retryError.message || retryError).slice(0, 80)); }
       }
     } else {
