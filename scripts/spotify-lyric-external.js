@@ -1,12 +1,13 @@
-// 最后修改：2026-12-03 21:30
+// 最后修改：2026-12-04 16:38
 /*
 Spotify 歌词翻译 + 无歌词时从外部补词（基于 app2smile 原版修改）
 原版仓库：https://github.com/app2smile/rules
 本版改动：在原版"非中文歌词翻译"的基础上，增加"无官方歌词时从外部补词"功能。
 原版核心逻辑（百度翻译、protobuf 编解码）未动，只抽成函数供两条流程共用。
+v36（2026-12-04）：双语新版——原文留在 lines（大字原文），译文放进 alternatives（小字译文），language 保持原文语言不变；与旧 v36-v39 的双语开关不同，本版不加开关、不改选单逻辑。
 
 功能：
-1. 有官方歌词：按翻译源（Google/Microsoft/Baidu）翻译成目标语言，译文直接替换原文 lines[i].words（大字显示译文），language 改成目标语言代码，原文放进 alternatives（小字显示原文，Spotify 翻译按钮可切换）。
+1. 有官方歌词：按翻译源（Google/Microsoft/Baidu）翻译成目标语言，双语显示：原文留在 lines（大字显示原文），译文放进 alternatives（小字显示译文），language 保持原文语言不变，Spotify 翻译按钮可切换。
 2. 无官方歌词（Spotify 返回 404，或 200 但没有语言信息）：自动从外部补歌词：
    先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再按补词来源（网易云/QQ 音乐）搜索并取歌词，先用选的那个，找不到再试另一个；
    网易云给了翻译就直接用翻译，没有翻译就走翻译源翻译；最后把状态码改回 200 返回。
@@ -183,7 +184,7 @@ function finishWithBody(body, targetStatus) {
 // 繁转简补丁：谷歌/百度/微软翻译都不把「妳」转成「你」（妳是女性专用的「你」，简体里没有这个字，一律用「你」）
 // 实测：clients5 无论 sl=auto 还是 sl=zh-TW，緒/執/義等都正常转简体，唯独妳、姊、薹原样返回
 // 谷歌把妳（女性专用的“你”）、姊（年长的“姐”）、薹（苔）当成独立的词，不当繁简字形差异
-// 翻译结果里残留的妳/妳們一律转成你/你们，姊转成姐，薹转成苔；只动译文（大字），原文（小字 alternatives）不动
+// 翻译结果里残留的妳/妳們一律转成你/你们，姊转成姐，薹转成苔；只动译文（小字 alternatives），原文（大字 lines）不动
 function simplifyPronoun(s) {
     return String(s).replace(/妳們/g, '你们').replace(/妳/g, '你').replace(/姊/g, '姐').replace(/薹/g, '苔');
 }
@@ -208,16 +209,9 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         // 走 INFO 级：日志等级 INFO（默认+来源）与 DEBUG（全部）时显示，WARN（默认）时不显示
         const vendorCN = { 'google': '谷歌', 'microsoft': '微软', 'baidu': '百度' }[vendor] || vendor;
         infoMsg('歌词翻译', '来自' + vendorCN + '翻译');
-        // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
-        const origLanguage = colorLyricsResponseObj.lyrics.language;
-        const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
-        // 译文直接替换原文：逐行写回 lines[i].words（时间戳 startTimeMs/endTimeMs 不动），
-        // language 改成目标语言代码（中文 z1，其他语言小写 ISO 代码）；原文放进 alternatives（大字译文 + 小字原文，Spotify 翻译按钮可切换）
-        colorLyricsResponseObj.lyrics.lines.forEach(line => {
-            line.words = simplifyPronoun(transMap.get(line.words) || line.words || '');
-        });
-        colorLyricsResponseObj.lyrics.language = spotifyLangCode();
-        colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
+        // 双语：原文留在 lines（大字原文），译文放进 alternatives（小字译文）；language 保持原文语言不变
+        const transWords = colorLyricsResponseObj.lyrics.lines.map(l => simplifyPronoun(transMap.get(l.words) || l.words || ''));
+        colorLyricsResponseObj.lyrics.alternatives = [{ language: spotifyLangCode(), lines: transWords }];
         // 构造新数据
         const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
         finishWithBody(body, targetStatus);
@@ -532,15 +526,9 @@ function fillLyricsFromNetEase(onFail) {
                 if (!isEmptyLyric(tlyricText)) {
                     const tLines = parseLrc(tlyricText);
                     const tMap = new Map(tLines.map(l => [l.startTimeMs, l.words]));
-                    // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
-                    const origLanguage = colorLyricsResponseObj.lyrics.language;
-                    const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
-                    // 译文直接替换原文 lines（大字译文），原文放进 alternatives（小字原文，可切换）
-                    colorLyricsResponseObj.lyrics.lines.forEach(l => {
-                        l.words = tMap.get(l.startTimeMs) || l.words || '';
-                    });
-                    colorLyricsResponseObj.lyrics.language = 'z1';
-                    colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
+                    // 双语：原文留在 lines（大字原文），网易云译文放进 alternatives（小字译文）；language 保持原文语言不变
+                    const transWords = colorLyricsResponseObj.lyrics.lines.map(l => tMap.get(l.startTimeMs) || l.words || '');
+                    colorLyricsResponseObj.lyrics.alternatives = [{ language: 'z1', lines: transWords }];
                     // h. 编码返回，状态码改回 200
                     const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
                     finishWithBody(body, 200);
