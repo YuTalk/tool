@@ -1,0 +1,30 @@
+#!name=中国移动 Scriptable 桥接增强版（Surge）
+#!desc=Surge 专用：保留 Scriptable 虚拟查询入口，增加登录请求捕获、Cookie 响应捕获、20 分钟保活、登录状态检测和条件自动续期。
+#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile.png
+#!date=2026-12-04
+#!arguments=phone:"", capture:"true", notify:"first", debug:"false"
+#!arguments-desc=手机号：填写 11 位中国移动号码，仅保存在本机；自动捕获：true/false；通知：off（关闭）/first（首次捕获）/all（每次捕获）；调试日志：false/true。
+
+# ============================================================
+# 中国移动 Scriptable 桥接增强版 · Surge
+# 配套脚本：scripts/10086_surge.js
+# Scriptable 查询入口保持：
+# https://api.example.com/10086/query
+# ============================================================
+
+[Script]
+
+# Scriptable 查询：直接返回 { fee, plan } JSON，不访问虚拟域名上游服务器
+中国移动_Scriptable查询 = type=http-request,pattern=^https?://api\.example\.com/10086/query$,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_surge.js,script-update-interval=86400,timeout=60,engine=webview,argument=action=bridge&phone={{{phone}}}&capture={{{capture}}}&notify={{{notify}}}&debug={{{debug}}}
+
+# 捕获中国移动登录请求：读取加密 body、x-qen、登录 URL、请求头和 Cookie
+中国移动_登录请求捕获 = type=http-request,pattern=^https?://(?:client\.app\.coc\.10086\.cn/biz-orange/[A-Z]{2}/.*(?:autoLogin|refreshSession)|10086\.online-cmcc\.cn/.*(?:autoLogin|refreshSession|/login)),requires-body=true,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_surge.js,script-update-interval=86400,timeout=30,engine=webview,argument=action=capture&phone={{{phone}}}&capture={{{capture}}}&notify={{{notify}}}&debug={{{debug}}}
+
+# 捕获登录响应中的 Set-Cookie；full-header-mode 保留多个 Set-Cookie 字段
+中国移动_登录响应Cookie更新 = type=http-response,pattern=^https?://(?:client\.app\.coc\.10086\.cn/biz-orange/[A-Z]{2}/.*(?:autoLogin|refreshSession)|10086\.online-cmcc\.cn/.*(?:autoLogin|refreshSession|/login)),full-header-mode=true,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_surge.js,script-update-interval=86400,timeout=15,engine=webview,argument=action=response&phone={{{phone}}}&capture={{{capture}}}&notify={{{notify}}}&debug={{{debug}}}
+
+# 每 20 分钟查询一次；iOS 使用 wake-system 尽量唤醒 Surge 执行
+中国移动_20分钟后台保活 = type=cron,cronexp="*/20 * * * *",wake-system=true,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_surge.js,script-update-interval=86400,timeout=60,engine=webview,argument=action=keepalive&phone={{{phone}}}&capture={{{capture}}}&notify={{{notify}}}&debug={{{debug}}}
+
+[MITM]
+hostname = %APPEND% api.example.com, client.app.coc.10086.cn, 10086.online-cmcc.cn
