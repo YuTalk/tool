@@ -1,409 +1,415 @@
-// 中国移动 Scriptable 桥接增强版 — Egern 原生后台脚本
-// 文件：scripts/10086_egern.js
-// 对应模块：module/scripable_10086.yaml（中国移动 Scriptable 桥接增强版）
-// 最后修改：2026-12-04
-//
-// 说明：
-// - Egern 原生脚本，只用 ctx.* API（ctx.request / ctx.response / ctx.http /
-//   ctx.storage / ctx.notify / ctx.respond / ctx.env），不用任何 Surge 全局
-//   （$request / $persistentStore / $httpClient / $notification / $done）。
-// - 用 env 里的 CM_ACTION 区分四个动作：bridge / capture / response / keepalive。
-//   没传 CM_ACTION 时按 URL 自动判断。
-// - 手机号只从 ctx.env.CM_PHONENUMBER 读，绝不写进脚本或仓库。
-// - 调试日志（CM_DEBUG=true）只记阶段和状态，绝不记录手机号、Cookie、
-//   请求正文或解密参数。
-//
-// 已知缺口（真机验证前请注意）：
-// - 查询接口（getRealFee / getNewPlanRemainQry）的请求体加密格式未能从官方
-//   混淆脚本可靠还原。官方脚本用 AES（REQUEST_CRYPT）加密请求体、RSA 生成
-//   x-qen；本脚本复用已存的 Cookie 与 x-qen，用 JSON 请求体调用接口。
-//   如果移动返回加密相关错误，需要补官方加密模块（该模块因执行风险检查
-//   未通过，需用户确认后才能引入）。
-// - 捕获与响应 Cookie 更新两个动作不需要加密，已完整实现。
-// - bridge / keepalive 的接口返回如果也是加密体，同样需要官方解密模块。
+/**
+ * 中国移动 · Egern 桥接 V2（真实请求/响应捕获版）
+ *
+ * 设计目标：
+ * 1) 捕获中国移动 App 实际请求中的 Cookie / x-qen；
+ * 2) 捕获 App 实际查询话费、套餐余量时返回的响应；
+ * 3) 通过 https://api.example.com/10086/query 向 Scriptable 返回最近一次捕获的数据；
+ * 4) 每 20 分钟执行一次状态巡检，发现缓存过旧时通知。
+ *
+ * 重要：本版本不会伪造 AES/RSA 请求，也不会重放旧加密请求。
+ * 因此定时任务是“状态巡检”，并不等同于服务器端会话保活。
+ * 要实现主动实时查询/真正保活，必须先有当前中国移动 App 协议的完整签名加密实现。
+ */
 
-// ===== 存储键（与旧版 10086.js 保持一致，方便平滑过渡）=====
 const STORE = {
-  params: 'china_mobile_params',       // 登录参数（JSON）：{ url, method, body, headers, capturedAt }
-  cookie: 'china_mobile_cookie',       // Cookie 字符串
-  xqen: 'china_mobile_x_qen',          // x-qen 请求头
-  url: 'china_mobile_url',             // 登录 URL
-  phone: 'china_mobile_phonenumber',  // 手机号（只作记录，不写仓库）
-  notified: 'china_mobile_notified',  // 是否已通知过首次捕获（"1"）
-  state: 'china_mobile_login_state',   // 登录状态（JSON）：{ status, updatedAt }
-  lastQuery: 'china_mobile_last_query',// 上次查询成功时间（毫秒时间戳字符串）
+  session: "cm10086_v2_session",
+  fee: "cm10086_v2_fee",
+  plan: "cm10086_v2_plan",
+  health: "cm10086_v2_health",
 };
 
-// ===== 中国移动接口 =====
-const API = {
-  fee: 'https://app.10086.cn/biz-orange/BN/realFeeQuery/getRealFee',
-  plan: 'https://app.10086.cn/biz-orange/BH/newPlanRemainQry/getNewPlanRemainQry',
-};
+const QUERY_FEE_RE = /\/realFeeQuery\/getRealFee(?:[/?#]|$)/i;
+const QUERY_PLAN_RE = /\/newPlanRemainQry\/getNewPlanRemainQry(?:[/?#]|$)/i;
 
-// ===== 入口 =====
-export default async function(ctx) {
-  const env = (ctx && ctx.env) || {};
-  const action = String(env.CM_ACTION || '').trim().toLowerCase();
-  const debug = String(env.CM_DEBUG || '').toLowerCase() === 'true';
-  const log = function(stage, ok) {
-    // 只记阶段和状态，不记任何敏感内容
-    if (!debug) return;
-    try { console.log('[10086-egern] ' + stage + ' ' + (ok ? 'ok' : 'fail')); } catch (e) {}
+function now() {
+  return Date.now();
+}
+
+function env(ctx, key, fallback) {
+  const value = ctx && ctx.env ? ctx.env[key] : undefined;
+  return value === undefined || value === null || value === "" ? fallback : value;
+}
+
+function bool(value, fallback = false) {
+  if (value === undefined || value === null || value === "") return fallback;
+  return String(value).toLowerCase() === "true" || String(value) === "1";
+}
+
+function numberEnv(ctx, key, fallback, min = 1, max = 1000000) {
+  const parsed = Number.parseInt(String(env(ctx, key, fallback)), 10);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.min(max, Math.max(min, parsed));
+}
+
+function readJSON(ctx, key, fallback = null) {
+  try {
+    if (ctx.storage && typeof ctx.storage.getJSON === "function") {
+      const value = ctx.storage.getJSON(key);
+      if (value !== null && value !== undefined) return value;
+    }
+  } catch (_) {}
+
+  try {
+    const raw = ctx.storage.get(key);
+    if (raw === null || raw === undefined || raw === "") return fallback;
+    return JSON.parse(raw);
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function writeJSON(ctx, key, value) {
+  // 使用最基础的 get/set 字符串接口，兼容不同 Egern 版本。
+  ctx.storage.set(key, JSON.stringify(value));
+}
+
+function parseJSON(text) {
+  try {
+    return { parsed: true, value: JSON.parse(text) };
+  } catch (_) {
+    return { parsed: false, value: text };
+  }
+}
+
+function getHost(url) {
+  const match = String(url || "").match(/^https?:\/\/([^/:?#]+)/i);
+  return match ? match[1].toLowerCase() : "unknown";
+}
+
+function getHeader(headers, name) {
+  try {
+    return headers && typeof headers.get === "function" ? headers.get(name) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function getHeaderAll(headers, name) {
+  try {
+    if (headers && typeof headers.getAll === "function") return headers.getAll(name) || [];
+    const one = getHeader(headers, name);
+    return one ? [one] : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function parseCookieHeader(cookieHeader) {
+  const result = {};
+  if (!cookieHeader) return result;
+
+  for (const segment of String(cookieHeader).split(";")) {
+    const item = segment.trim();
+    const index = item.indexOf("=");
+    if (index <= 0) continue;
+    const name = item.slice(0, index).trim();
+    const value = item.slice(index + 1).trim();
+    if (name) result[name] = value;
+  }
+  return result;
+}
+
+function applySetCookie(cookieJar, setCookieLine) {
+  if (!setCookieLine) return;
+  const parts = String(setCookieLine).split(";");
+  const first = (parts.shift() || "").trim();
+  const index = first.indexOf("=");
+  if (index <= 0) return;
+
+  const name = first.slice(0, index).trim();
+  const value = first.slice(index + 1).trim();
+  if (!name) return;
+
+  let remove = false;
+  for (const part of parts) {
+    const attr = part.trim();
+    const separator = attr.indexOf("=");
+    const attrName = (separator >= 0 ? attr.slice(0, separator) : attr).trim().toLowerCase();
+    const attrValue = separator >= 0 ? attr.slice(separator + 1).trim() : "";
+
+    if (attrName === "max-age") {
+      const seconds = Number.parseInt(attrValue, 10);
+      if (Number.isFinite(seconds) && seconds <= 0) remove = true;
+    }
+    if (attrName === "expires") {
+      const expiresAt = Date.parse(attrValue);
+      if (Number.isFinite(expiresAt) && expiresAt <= now()) remove = true;
+    }
+  }
+
+  if (remove) delete cookieJar[name];
+  else cookieJar[name] = value;
+}
+
+function readSession(ctx) {
+  const value = readJSON(ctx, STORE.session, null);
+  if (!value || typeof value !== "object") return { hosts: {}, lastActivityAt: null };
+  if (!value.hosts || typeof value.hosts !== "object") value.hosts = {};
+  return value;
+}
+
+function saveSession(ctx, session) {
+  writeJSON(ctx, STORE.session, session);
+}
+
+function captureRequest(ctx) {
+  if (!bool(env(ctx, "CM_CAPTURE", "true"), true)) return;
+  const request = ctx.request;
+  if (!request || !request.url) return;
+
+  const host = getHost(request.url);
+  const headers = request.headers;
+  const cookie = getHeader(headers, "cookie");
+  const xQen = getHeader(headers, "x-qen");
+  const authorization = getHeader(headers, "authorization");
+  const session = readSession(ctx);
+  const hostState = session.hosts[host] || { cookies: {} };
+
+  if (!hostState.cookies || typeof hostState.cookies !== "object") hostState.cookies = {};
+  if (cookie) {
+    Object.assign(hostState.cookies, parseCookieHeader(cookie));
+    hostState.cookieCapturedAt = now();
+  }
+  if (xQen) {
+    hostState.xQen = xQen;
+    hostState.xQenCapturedAt = now();
+  }
+  if (authorization) {
+    hostState.authorization = authorization;
+    hostState.authorizationCapturedAt = now();
+  }
+
+  hostState.lastRequestAt = now();
+  hostState.lastRequestPath = String(request.url).split("?")[0];
+  session.hosts[host] = hostState;
+  session.lastActivityAt = now();
+  saveSession(ctx, session);
+}
+
+function captureSetCookies(ctx) {
+  if (!bool(env(ctx, "CM_CAPTURE", "true"), true)) return;
+  const request = ctx.request;
+  const response = ctx.response;
+  if (!request || !response) return;
+
+  const host = getHost(request.url);
+  const setCookies = getHeaderAll(response.headers, "set-cookie");
+  if (!setCookies.length) return;
+
+  const session = readSession(ctx);
+  const hostState = session.hosts[host] || { cookies: {} };
+  if (!hostState.cookies || typeof hostState.cookies !== "object") hostState.cookies = {};
+
+  for (const line of setCookies) applySetCookie(hostState.cookies, line);
+  hostState.setCookieCapturedAt = now();
+  hostState.lastResponseStatus = Number(response.status || 0);
+  session.hosts[host] = hostState;
+  session.lastActivityAt = now();
+  saveSession(ctx, session);
+}
+
+function saveQueryResponse(ctx, kind, bodyText) {
+  const parsed = parseJSON(bodyText);
+  const response = ctx.response;
+  const request = ctx.request;
+  const entry = {
+    data: parsed.value,
+    isJSON: parsed.parsed,
+    httpStatus: Number(response && response.status ? response.status : 0),
+    contentType: getHeader(response && response.headers, "content-type") || "",
+    capturedAt: now(),
+    sourceURL: request && request.url ? String(request.url).split("?")[0] : "",
   };
 
-  try {
-    if (action === 'bridge') return await doBridge(ctx, env, log);
-    if (action === 'capture') return await doCapture(ctx, env, log);
-    if (action === 'response') return await doResponse(ctx, env, log);
-    if (action === 'keepalive') return await doKeepalive(ctx, env, log);
+  writeJSON(ctx, kind === "fee" ? STORE.fee : STORE.plan, entry);
 
-    // 没传 CM_ACTION 时按上下文自动判断（兼容）
-    const url = (ctx && ctx.request && ctx.request.url) || '';
-    if (url.indexOf('api.example.com/10086/query') !== -1) return await doBridge(ctx, env, log);
-    if (ctx && ctx.response) return await doResponse(ctx, env, log);
-    if (ctx && ctx.request) return await doCapture(ctx, env, log);
-    return await doKeepalive(ctx, env, log);
-  } catch (e) {
-    log('fatal:' + action, false);
-    if (action === 'bridge') return respondJson(ctx, 200, { fee: null, plan: null, error: 'SCRIPT_ERROR' });
-    return undefined;
+  const health = readJSON(ctx, STORE.health, {}) || {};
+  health.lastQueryCaptureAt = entry.capturedAt;
+  health[kind + "CapturedAt"] = entry.capturedAt;
+  health[kind + "HttpStatus"] = entry.httpStatus;
+  writeJSON(ctx, STORE.health, health);
+
+  if (bool(env(ctx, "CM_CAPTURE_NOTIFY", "false"), false)) {
+    try {
+      ctx.notify({
+        title: "中国移动数据已捕获",
+        body: kind === "fee" ? "已更新话费查询响应缓存。" : "已更新套餐余量响应缓存。",
+        sound: false,
+      });
+    } catch (_) {}
   }
 }
 
-// ===== 通用：返回 JSON =====
-function respondJson(ctx, status, obj) {
+async function captureQueryResponse(ctx) {
+  const response = ctx.response;
+  const request = ctx.request;
+  if (!response || !request) return;
+  if (!bool(env(ctx, "CM_CAPTURE", "true"), true)) return;
+
+  const url = String(request.url || "");
+  let kind = null;
+  if (QUERY_FEE_RE.test(url)) kind = "fee";
+  else if (QUERY_PLAN_RE.test(url)) kind = "plan";
+  if (!kind) return;
+
+  // 必须先读取文本，再以同一文本回传，避免消费响应流后导致 App 收不到正文。
+  let bodyText;
   try {
-    return ctx.respond({ status: status, headers: { 'Content-Type': 'application/json' }, body: obj });
-  } catch (e) {
-    return undefined;
+    bodyText = await response.text();
+  } catch (_) {
+    return;
   }
-}
 
-// ===== 通用：安全读存储 =====
-function storeGet(ctx, key) {
-  try { return ctx.storage.get(key); } catch (e) { return null; }
-}
-function storeGetJSON(ctx, key) {
-  try { return ctx.storage.getJSON(key); } catch (e) { return null; }
-}
-function storeSet(ctx, key, value) {
-  try { ctx.storage.set(key, value); } catch (e) {}
-}
-function storeSetJSON(ctx, key, value) {
-  try { ctx.storage.setJSON(key, value); } catch (e) {}
-}
-function storeDelete(ctx, key) {
-  try { ctx.storage.delete(key); } catch (e) {}
-}
-
-// ===== 通用：通知（只发固定文案，不带敏感内容）=====
-function notifyCapture(ctx, env, recovered) {
   try {
-    const every = String(env.CM_CAPTURE_NOTIFY || '').toLowerCase() === 'true';
-    const notified = storeGet(ctx, STORE.notified);
-    if (every) {
-      ctx.notify({ title: '中国移动', body: recovered ? '登录已恢复，登录信息已更新' : '已捕获登录信息' });
+    saveQueryResponse(ctx, kind, bodyText);
+    captureSetCookies(ctx);
+  } catch (_) {
+    // 缓存失败不能影响中国移动 App 原请求。
+  }
+
+  // text() 读取后正文已被消费；同时移除压缩/长度头，避免回传解压后的文本时头部不匹配。
+  try {
+    if (response.headers && typeof response.headers.delete === "function") {
+      response.headers.delete("content-encoding");
+      response.headers.delete("content-length");
+    }
+  } catch (_) {}
+
+  return { body: bodyText, headers: response.headers };
+}
+
+function cacheEntry(ctx, key) {
+  const value = readJSON(ctx, key, null);
+  if (!value || typeof value !== "object" || !Object.prototype.hasOwnProperty.call(value, "data")) return null;
+  return value;
+}
+
+function isStale(entry, staleMs) {
+  if (!entry || !entry.capturedAt) return true;
+  return now() - Number(entry.capturedAt) > staleMs;
+}
+
+function respondJSON(ctx, payload) {
+  return ctx.respond({
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "Pragma": "no-cache",
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+function bridge(ctx) {
+  const feeEntry = cacheEntry(ctx, STORE.fee);
+  const planEntry = cacheEntry(ctx, STORE.plan);
+  const staleMinutes = numberEnv(ctx, "CM_STALE_MINUTES", 120, 1, 10080);
+  const staleMs = staleMinutes * 60 * 1000;
+  const session = readSession(ctx);
+  const hasFee = !!feeEntry;
+  const hasPlan = !!planEntry;
+  const feeStale = isStale(feeEntry, staleMs);
+  const planStale = isStale(planEntry, staleMs);
+  const latestAt = Math.max(
+    feeEntry ? Number(feeEntry.capturedAt || 0) : 0,
+    planEntry ? Number(planEntry.capturedAt || 0) : 0,
+  ) || null;
+
+  const payload = {
+    ok: hasFee || hasPlan,
+    code: !hasFee && !hasPlan ? "NO_CAPTURED_DATA" : (hasFee && hasPlan ? "OK" : "PARTIAL_DATA"),
+    message: !hasFee && !hasPlan
+      ? "尚未捕获到中国移动 App 的话费/套餐查询响应。请先打开中国移动 App，分别刷新话费余额和套餐余量，再刷新 Scriptable。"
+      : "返回最近一次由中国移动 App 实际请求所捕获的数据；这不是后台主动实时查询。",
+    fee: hasFee ? feeEntry.data : null,
+    plan: hasPlan ? planEntry.data : null,
+    meta: {
+      source: "Egern 捕获的中国移动 App 实际响应",
+      feeCapturedAt: hasFee ? feeEntry.capturedAt : null,
+      planCapturedAt: hasPlan ? planEntry.capturedAt : null,
+      feeHttpStatus: hasFee ? feeEntry.httpStatus : null,
+      planHttpStatus: hasPlan ? planEntry.httpStatus : null,
+      feeIsStale: feeStale,
+      planIsStale: planStale,
+      staleAfterMinutes: staleMinutes,
+      latestCapturedAt: latestAt,
+      lastSessionActivityAt: session.lastActivityAt || null,
+    },
+  };
+
+  return respondJSON(ctx, payload);
+}
+
+function watchdog(ctx) {
+  const feeEntry = cacheEntry(ctx, STORE.fee);
+  const planEntry = cacheEntry(ctx, STORE.plan);
+  const session = readSession(ctx);
+  const health = readJSON(ctx, STORE.health, {}) || {};
+  const alertAfterMinutes = numberEnv(ctx, "CM_ALERT_AFTER_MINUTES", 240, 20, 10080);
+  const alertAfterMs = alertAfterMinutes * 60 * 1000;
+  const latestAt = Math.max(
+    feeEntry ? Number(feeEntry.capturedAt || 0) : 0,
+    planEntry ? Number(planEntry.capturedAt || 0) : 0,
+  );
+  const lastQueryAt = latestAt || 0;
+  const ageMs = lastQueryAt ? now() - lastQueryAt : Number.POSITIVE_INFINITY;
+
+  health.watchdogLastRunAt = now();
+  health.watchdogAgeMinutes = Number.isFinite(ageMs) ? Math.floor(ageMs / 60000) : null;
+
+  // 只巡检查询响应时间，不调用中国移动接口，也不重放可能过期/带一次性签名的旧请求。
+  if (ageMs >= alertAfterMs) {
+    const lastAlertAt = Number(health.watchdogLastAlertAt || 0);
+    const cooldownMs = 12 * 60 * 60 * 1000;
+    if (now() - lastAlertAt >= cooldownMs) {
+      try {
+        ctx.notify({
+          title: "中国移动数据可能已过期",
+          body: lastQueryAt
+            ? `已超过 ${alertAfterMinutes} 分钟没有捕获到新的话费/套餐查询响应。打开中国移动 App 分别刷新话费和套餐后，Scriptable 缓存才会更新。`
+            : "还没有捕获到中国移动 App 的话费/套餐查询响应。请先打开 App 并刷新话费、套餐。",
+          sound: false,
+        });
+      } catch (_) {}
+      health.watchdogLastAlertAt = now();
+    }
+  }
+
+  writeJSON(ctx, STORE.health, health);
+}
+
+export default async function (ctx) {
+  const action = String(env(ctx, "CM_ACTION", "") || "").toLowerCase();
+
+  try {
+    if (action === "bridge") return bridge(ctx);
+    if (action === "capture_request") {
+      captureRequest(ctx);
       return;
     }
-    // 默认：只通知第一次，或登录恢复时
-    if (!notified || recovered) {
-      ctx.notify({ title: '中国移动', body: recovered ? '登录已恢复，登录信息已更新' : '已捕获登录信息' });
-      storeSet(ctx, STORE.notified, '1');
+    if (action === "capture_cookie") {
+      captureSetCookies(ctx);
+      return;
     }
-  } catch (e) {}
-}
-function notifyExpired(ctx) {
-  try {
-    ctx.notify({ title: '中国移动', body: '登录已过期，请打开中国移动 App 重新登录' });
-  } catch (e) {}
-}
-
-// ===== 动作一：bridge —— Scriptable 查询入口，返回 { fee, plan } =====
-async function doBridge(ctx, env, log) {
-  log('bridge:start', true);
-  const phone = String(env.CM_PHONENUMBER || '').trim();
-  const stored = storeGetJSON(ctx, STORE.params);
-
-  if (!stored || typeof stored !== 'object') {
-    log('bridge:no-login', false);
-    return respondJson(ctx, 200, {
-      fee: null,
-      plan: null,
-      error: 'NO_LOGIN',
-      message: '未捕获到登录信息，请先打开中国移动 App 登录一次',
-    });
-  }
-
-  const result = await queryFeeAndPlan(ctx, stored, phone, log);
-  if (result.error) {
-    log('bridge:query-fail', false);
-    return respondJson(ctx, 200, {
-      fee: result.fee || null,
-      plan: result.plan || null,
-      error: result.error,
-    });
-  }
-
-  log('bridge:done', true);
-  try { storeSet(ctx, STORE.lastQuery, String(Date.now())); } catch (e) {}
-  return respondJson(ctx, 200, { fee: result.fee, plan: result.plan });
-}
-
-// ===== 查询话费与套餐余量 =====
-async function queryFeeAndPlan(ctx, stored, phone, log) {
-  const out = { fee: null, plan: null, error: null };
-  const headers = buildApiHeaders(ctx, stored);
-  const body = buildQueryBody(stored, phone);
-
-  try {
-    const feeResp = await ctx.http.post(API.fee, { headers: headers, body: body, timeout: 15000 });
-    out.fee = await parseApiResponse(feeResp);
-    log('bridge:fee', true);
-  } catch (e) {
-    log('bridge:fee', false);
-    out.error = 'FEE_QUERY_FAILED';
-  }
-
-  try {
-    const planResp = await ctx.http.post(API.plan, { headers: headers, body: body, timeout: 15000 });
-    out.plan = await parseApiResponse(planResp);
-    log('bridge:plan', true);
-  } catch (e) {
-    log('bridge:plan', false);
-    if (!out.error) out.error = 'PLAN_QUERY_FAILED';
-  }
-
-  // 两个都失败且返回里带加密特征，提示需要官方加密模块
-  if (out.error && !out.fee && !out.plan) {
-    out.error = 'QUERY_FAILED_NEED_CRYPTO';
-  }
-  return out;
-}
-
-// ===== 构造接口请求头：复用已存 Cookie 与 x-qen =====
-function buildApiHeaders(ctx, stored) {
-  const headers = { 'Content-Type': 'application/json' };
-  const cookie = storeGet(ctx, STORE.cookie);
-  const xqen = storeGet(ctx, STORE.xqen);
-  if (cookie) headers['Cookie'] = cookie;
-  if (xqen) headers['x-qen'] = xqen;
-  try {
-    const h = (stored && stored.headers) || {};
-    const ua = h['user-agent'] || h['User-Agent'];
-    if (ua) headers['User-Agent'] = ua;
-  } catch (e) {}
-  return headers;
-}
-
-// ===== 构造接口请求体（最佳推测格式，真机验证）=====
-// 注意：官方脚本用 AES（REQUEST_CRYPT）加密请求体、RSA 生成 x-qen。
-// 这里复用已存登录参数里的可用字段 + 手机号拼 JSON 体；如果移动返回
-// 加密相关错误，说明必须补官方加密模块（见文件头“已知缺口”）。
-function buildQueryBody(stored, phone) {
-  const body = {};
-  if (phone) body.phone = phone;
-  try {
-    const s = stored || {};
-    // 登录参数里如有现成的请求字段，原样带上
-    if (s.params && typeof s.params === 'object') {
-      for (const k of Object.keys(s.params)) {
-        if (!(k in body)) body[k] = s.params[k];
-      }
+    if (action === "capture_data") {
+      return await captureQueryResponse(ctx);
     }
-    if (s.body && typeof s.body === 'string' && s.body.length > 0) {
-      // 已存请求体是加密串时不直接复用，只记一个标记位
-      body._hasStoredBody = true;
+    if (action === "watchdog") {
+      watchdog(ctx);
+      return;
     }
-  } catch (e) {}
-  return body;
-}
-
-// ===== 解析接口返回：优先 JSON，失败返回原始文本 =====
-async function parseApiResponse(resp) {
-  const text = await resp.text();
-  if (!text) return null;
-  try {
-    return JSON.parse(text);
-  } catch (e) {
-    return { _raw: text, _status: resp.status };
-  }
-}
-
-// ===== 动作二：capture —— 捕获登录请求，保存登录参数与 Cookie =====
-async function doCapture(ctx, env, log) {
-  log('capture:start', true);
-  if (String(env.CM_CAPTURE || '').toLowerCase() === 'false') {
-    log('capture:disabled', true);
-    return undefined; // 不抓，直接放行
-  }
-
-  const req = ctx.request || {};
-  // 读请求体（必须读完后原样还回去，否则 App 登录请求会丢正文）
-  let bodyText = '';
-  let bodyOk = false;
-  try {
-    if (typeof req.text === 'function') {
-      bodyText = await req.text();
-      bodyOk = true;
-    } else if (typeof req.body === 'string') {
-      bodyText = req.body;
-      bodyOk = true;
+  } catch (_) {
+    // 所有捕获/巡检异常均 fail-open：不阻断中国移动 App 的正常网络请求。
+    if (action === "bridge") {
+      return respondJSON(ctx, {
+        ok: false,
+        code: "BRIDGE_ERROR",
+        message: "Egern 桥接脚本执行失败，请检查模块是否更新成功。",
+        fee: null,
+        plan: null,
+      });
     }
-  } catch (e) {
-    bodyOk = false;
   }
-  if (!bodyOk) {
-    log('capture:read-body', false);
-    return undefined; // 读不到正文时不改请求，直接放行
-  }
-
-  const headers = readHeaders(req.headers);
-  const prevState = storeGetJSON(ctx, STORE.state);
-  const recovered = !!(prevState && (prevState.status === 'expired' || prevState.status === 'invalid'));
-
-  const params = {
-    url: req.url || '',
-    method: req.method || 'POST',
-    body: bodyText,
-    headers: {
-      'x-qen': headers['x-qen'] || '',
-      'cookie': headers['cookie'] || '',
-      'user-agent': headers['user-agent'] || '',
-    },
-    capturedAt: Date.now(),
-  };
-  storeSetJSON(ctx, STORE.params, params);
-  if (params.headers['cookie']) storeSet(ctx, STORE.cookie, params.headers['cookie']);
-  if (params.headers['x-qen']) storeSet(ctx, STORE.xqen, params.headers['x-qen']);
-  if (params.url) storeSet(ctx, STORE.url, params.url);
-  const phone = String(env.CM_PHONENUMBER || '').trim();
-  if (phone) storeSet(ctx, STORE.phone, phone);
-  storeSetJSON(ctx, STORE.state, { status: 'ok', updatedAt: Date.now() });
-
-  log('capture:stored', true);
-  notifyCapture(ctx, env, recovered);
-
-  // 把请求体原样还回去，保证 App 登录请求不受影响
-  return { body: bodyText };
-}
-
-// ===== 读请求头：只取需要的三个字段 =====
-function readHeaders(headers) {
-  const out = {};
-  if (!headers) return out;
-  try {
-    const q = typeof headers.get === 'function' ? headers.get('x-qen') : headers['x-qen'];
-    const c = typeof headers.get === 'function' ? headers.get('cookie') : headers['cookie'];
-    const u = typeof headers.get === 'function' ? headers.get('user-agent') : headers['user-agent'];
-    if (q) out['x-qen'] = q;
-    if (c) out['cookie'] = c;
-    if (u) out['user-agent'] = u;
-  } catch (e) {}
-  return out;
-}
-
-// ===== 动作三：response —— 只读响应头 Set-Cookie，更新存储，不改正文 =====
-async function doResponse(ctx, env, log) {
-  log('response:start', true);
-  if (String(env.CM_CAPTURE || '').toLowerCase() === 'false') {
-    log('response:disabled', true);
-    return undefined;
-  }
-
-  const res = ctx.response || {};
-  const headers = res.headers;
-  if (!headers) {
-    log('response:no-headers', false);
-    return undefined;
-  }
-
-  let setCookies = [];
-  try {
-    if (typeof headers.getAll === 'function') {
-      setCookies = headers.getAll('set-cookie') || [];
-    } else if (typeof headers.get === 'function') {
-      const v = headers.get('set-cookie');
-      if (v) setCookies = [v];
-    } else if (headers['set-cookie']) {
-      const v = headers['set-cookie'];
-      setCookies = Array.isArray(v) ? v : [v];
-    }
-  } catch (e) {
-    setCookies = [];
-  }
-
-  if (!setCookies.length) {
-    log('response:no-set-cookie', true);
-    return undefined; // 没有 Set-Cookie，不改响应
-  }
-
-  const merged = mergeCookies(storeGet(ctx, STORE.cookie) || '', setCookies);
-  if (merged) {
-    storeSet(ctx, STORE.cookie, merged);
-    // 同步更新已存登录参数里的 Cookie
-    try {
-      const params = storeGetJSON(ctx, STORE.params);
-      if (params && typeof params === 'object') {
-        params.headers = params.headers || {};
-        params.headers['cookie'] = merged;
-        storeSetJSON(ctx, STORE.params, params);
-      }
-    } catch (e) {}
-    log('response:cookie-updated', true);
-  }
-
-  return undefined; // 不改响应正文，直接放行
-}
-
-// ===== 合并 Cookie：同名以新值为准 =====
-function mergeCookies(oldCookie, setCookies) {
-  const map = {};
-  const order = [];
-  function put(pair) {
-    const eq = pair.indexOf('=');
-    if (eq <= 0) return;
-    const name = pair.slice(0, eq).trim();
-    const value = pair.slice(eq + 1).trim();
-    if (!name) return;
-    if (!(name in map)) order.push(name);
-    map[name] = value;
-  }
-  try {
-    if (oldCookie) {
-      oldCookie.split(';').forEach(function(p) { put(p.trim()); });
-    }
-    setCookies.forEach(function(sc) {
-      // Set-Cookie 第一节是 name=value，后面是属性（Path/Expires 等），只取第一节
-      const first = String(sc).split(';')[0].trim();
-      put(first);
-    });
-  } catch (e) {}
-  if (!order.length) return '';
-  return order.map(function(n) { return n + '=' + map[n]; }).join('; ');
-}
-
-// ===== 动作四：keepalive —— 保活与会话维护 =====
-async function doKeepalive(ctx, env, log) {
-  log('keepalive:start', true);
-  const stored = storeGetJSON(ctx, STORE.params);
-  if (!stored || typeof stored !== 'object') {
-    log('keepalive:no-login', false);
-    storeSetJSON(ctx, STORE.state, { status: 'no_login', updatedAt: Date.now() });
-    return undefined; // 没登录过，什么都不做，不弹登录
-  }
-
-  const phone = String(env.CM_PHONENUMBER || '').trim();
-  // 轻量保活：只查话费一个接口，成功即会话有效
-  const result = await queryFeeAndPlan(ctx, stored, phone, log);
-  if (!result.error && result.fee) {
-    storeSetJSON(ctx, STORE.state, { status: 'ok', updatedAt: Date.now() });
-    try { storeSet(ctx, STORE.lastQuery, String(Date.now())); } catch (e) {}
-    log('keepalive:alive', true);
-  } else {
-    // 失败只标记过期，不自动弹登录、不触发需要用户交互的操作
-    storeSetJSON(ctx, STORE.state, { status: 'expired', updatedAt: Date.now() });
-    log('keepalive:expired', false);
-    notifyExpired(ctx);
-  }
-  return undefined;
 }

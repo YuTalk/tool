@@ -1,93 +1,104 @@
-name: "中国移动 Scriptable 桥接增强版"
-description: "保留 Scriptable 的 /10086/query 查询地址；增加登录请求捕获、Set-Cookie 更新、20 分钟保活、登录状态检测和条件自动续期。"
-icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile.png"
+name: "中国移动 Scriptable 桥接 V2"
+description: "捕获中国移动 App 的实际话费/套餐查询响应，向 Scriptable 提供本地缓存查询入口；包含 Cookie 更新和数据过期巡检。"
 author: "Yu Talk"
 
-# 手机号只在 Egern 本机模块设置中填写；不要把真实号码写入公开仓库。
+# 仅用于控制本模块行为。Cookie、x-qen 和业务响应保存在 Egern 本地存储，不写入仓库。
 env_schema:
-  CM_PHONENUMBER:
-    name: "中国移动手机号"
-    description: "填写 11 位移动手机号。留空时无法查询；此值仅用于本机请求，不要提交真实号码到 GitHub。"
-    default_value: ""
   CM_CAPTURE:
-    name: "自动捕获登录信息"
-    description: "打开中国移动 App 登录时，捕获加密登录参数和请求 Cookie。"
+    name: "捕获中国移动 App 流量"
+    description: "开启后捕获中国移动 App 的会话请求头、Set-Cookie，以及话费/套餐查询响应。"
     default_value: "true"
     options: ["true", "false"]
   CM_CAPTURE_NOTIFY:
-    name: "每次捕获都通知"
-    description: "默认关闭；首次捕获或登录恢复时仍会通知。"
+    name: "捕获成功时通知"
+    description: "每次捕获到话费或套餐响应时发送通知，默认关闭。"
     default_value: "false"
     options: ["true", "false"]
-  CM_DEBUG:
-    name: "调试日志"
-    description: "开启后只记录阶段和状态，不记录手机号、Cookie、请求正文或解密参数。"
-    default_value: "false"
-    options: ["true", "false"]
+  CM_STALE_MINUTES:
+    name: "数据过期判定分钟数"
+    description: "Scriptable 返回的数据超过此时间会标记为过期，不会伪装成最新数据。"
+    default_value: "120"
+  CM_ALERT_AFTER_MINUTES:
+    name: "数据过期提醒分钟数"
+    description: "连续这么久没有捕获到新的 App 活动时提醒一次，默认 240 分钟。"
+    default_value: "240"
 
 mitm:
   hostnames:
     includes:
       - api.example.com
+      - app.10086.cn
+      - clientaccess.10086.cn
       - client.app.coc.10086.cn
       - 10086.online-cmcc.cn
 
 scriptings:
-  # Scriptable 唯一查询入口：返回兼容的 { fee, plan } JSON。
+  # A. Scriptable 虚拟查询入口。
+  # Scriptable 继续请求 https://api.example.com/10086/query，不会访问真实 api.example.com。
   - http_request:
-      name: "中国移动 Scriptable 查询桥接"
+      name: "中国移动 Scriptable 本地数据桥接"
       match: "^https?://api\\.example\\.com/10086/query/?$"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
-      timeout: 60
+      timeout: 15
       body_required: false
       env:
         CM_ACTION: "bridge"
-        CM_PHONENUMBER: ""
         CM_CAPTURE: "true"
         CM_CAPTURE_NOTIFY: "false"
-        CM_DEBUG: "false"
+        CM_STALE_MINUTES: "120"
+        CM_ALERT_AFTER_MINUTES: "240"
 
-  # 登录请求捕获：保存加密请求体、x-qen、登录 URL、必要请求头和初始 Cookie。
+  # B. 捕获中国移动 App 实际发出的登录、话费和套餐请求头。
+  # 不读取/修改请求体，不会影响 App 原始加密请求。
   - http_request:
-      name: "中国移动登录请求捕获"
-      match: "^https?://(?:client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(:\\d+)?/.*(?:autoLogin|refreshSession|realPersonAuthentication|/login)"
+      name: "中国移动请求会话捕获"
+      match: "^https?://(?:app\\.10086\\.cn|clientaccess\\.10086\\.cn|client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(?::\\d+)?/.*(?:autoLogin|refreshSession|realPersonAuthentication|/login|realFeeQuery/getRealFee|newPlanRemainQry/getNewPlanRemainQry)(?:[?#].*)?$"
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
+      update_interval: 3600
+      timeout: 15
+      body_required: false
+      env:
+        CM_ACTION: "capture_request"
+        CM_CAPTURE: "true"
+        CM_CAPTURE_NOTIFY: "false"
+
+  # C. 捕获登录/会话响应中的 Set-Cookie，支持 Max-Age=0 / Expires 删除旧 Cookie。
+  - http_response:
+      name: "中国移动登录 Cookie 自动更新"
+      match: "^https?://(?:app\\.10086\\.cn|clientaccess\\.10086\\.cn|client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(?::\\d+)?/.*(?:autoLogin|refreshSession|realPersonAuthentication|/login)(?:[?#].*)?$"
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
+      update_interval: 3600
+      timeout: 15
+      body_required: false
+      env:
+        CM_ACTION: "capture_cookie"
+        CM_CAPTURE: "true"
+
+  # D. 捕获 App 真正查询话费/套餐时的响应正文，并原样回传给 App。
+  - http_response:
+      name: "中国移动话费套餐响应缓存"
+      match: "^https?://(?:app\\.10086\\.cn|clientaccess\\.10086\\.cn|client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(?::\\d+)?/.*(?:realFeeQuery/getRealFee|newPlanRemainQry/getNewPlanRemainQry)(?:[?#].*)?$"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
       timeout: 30
       body_required: true
+      max_size: 1048576
       env:
-        CM_ACTION: "capture"
-        CM_PHONENUMBER: ""
+        CM_ACTION: "capture_data"
         CM_CAPTURE: "true"
         CM_CAPTURE_NOTIFY: "false"
-        CM_DEBUG: "false"
 
-  # 登录响应捕获：只读取响应头中的 Set-Cookie，不消费响应正文。
-  - http_response:
-      name: "中国移动登录响应 Cookie 更新"
-      match: "^https?://(?:client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(:\\d+)?/.*(?:autoLogin|refreshSession|realPersonAuthentication|/login)"
-      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
-      update_interval: 3600
-      timeout: 20
-      body_required: false
-      env:
-        CM_ACTION: "response"
-        CM_PHONENUMBER: ""
-        CM_CAPTURE: "true"
-        CM_CAPTURE_NOTIFY: "false"
-        CM_DEBUG: "false"
-
-  # Egern 原生定时任务。*/20 * * * * = 每 20 分钟运行一次。
+  # E. 每 20 分钟巡检本地缓存/会话活动时间。
+  # 注意：这是过期监测，不是主动请求中国移动服务器的真正保活。
   - schedule:
-      name: "中国移动每 20 分钟保活与会话维护"
+      name: "中国移动每 20 分钟数据状态巡检"
       cron: "*/20 * * * *"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
-      timeout: 60
+      timeout: 15
       env:
-        CM_ACTION: "keepalive"
-        CM_PHONENUMBER: ""
+        CM_ACTION: "watchdog"
         CM_CAPTURE: "true"
         CM_CAPTURE_NOTIFY: "false"
-        CM_DEBUG: "false"
+        CM_ALERT_AFTER_MINUTES: "240"
