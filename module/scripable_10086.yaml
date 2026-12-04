@@ -1,27 +1,50 @@
-name: "中国移动 Scriptable 桥接 V2"
-description: "捕获中国移动 App 的实际话费/套餐查询响应，向 Scriptable 提供本地缓存查询入口；包含 Cookie 更新和数据过期巡检。"
+name: "中国移动 Scriptable 主动查询增强版（Egern）"
+description: "Egern 原生主动查询版：捕获登录参数与 Cookie，每 20 分钟主动查询话费和套餐，将成功结果持久化供 Scriptable 读取；保留 App 被动捕获作为补充。"
 author: "Yu Talk"
 
-# 仅用于控制本模块行为。Cookie、x-qen 和业务响应保存在 Egern 本地存储，不写入仓库。
+# 模块设置页环境变量。CM_PHONE 必须填写本人中国移动手机号，留空时不会发起主动查询。
 env_schema:
+  CM_PHONE:
+    name: "中国移动手机号"
+    description: "用于查询本人话费与套餐余量，保存在 Egern 本机模块设置中，不写入仓库。填写 11 位手机号。"
+    default_value: ""
   CM_CAPTURE:
-    name: "捕获中国移动 App 流量"
-    description: "开启后捕获中国移动 App 的会话请求头、Set-Cookie，以及话费/套餐查询响应。"
+    name: "捕获 App 登录与响应"
+    description: "开启后捕获中国移动 App 登录参数、Cookie，以及 App 自己查询时的响应。首次启用建议保持开启。"
     default_value: "true"
     options: ["true", "false"]
-  CM_CAPTURE_NOTIFY:
-    name: "捕获成功时通知"
-    description: "每次捕获到话费或套餐响应时发送通知，默认关闭。"
-    default_value: "false"
+  CM_AUTO_QUERY:
+    name: "后台主动查询"
+    description: "开启后每 20 分钟主动请求中国移动话费和套餐接口，并保存最新成功结果。"
+    default_value: "true"
     options: ["true", "false"]
+  CM_ONDEMAND_QUERY:
+    name: "Scriptable 刷新时补查"
+    description: "缓存超过设定间隔时，Scriptable 请求桥接地址会尝试主动查询一次；失败时仍返回上次缓存。"
+    default_value: "true"
+    options: ["true", "false"]
+  CM_ONDEMAND_MINUTES:
+    name: "补查间隔分钟数"
+    description: "默认 20 分钟，避免 Scriptable 频繁刷新时重复请求运营商。"
+    default_value: "20"
   CM_STALE_MINUTES:
     name: "数据过期判定分钟数"
-    description: "Scriptable 返回的数据超过此时间会标记为过期，不会伪装成最新数据。"
+    description: "超过此时间后，桥接结果会标记为过期；不会把旧缓存伪装成最新数据。"
     default_value: "120"
   CM_ALERT_AFTER_MINUTES:
-    name: "数据过期提醒分钟数"
-    description: "连续这么久没有捕获到新的 App 活动时提醒一次，默认 240 分钟。"
+    name: "失败提醒分钟数"
+    description: "持续这么久没有成功主动查询时，发送一次提醒。默认 240 分钟。"
     default_value: "240"
+  CM_CAPTURE_NOTIFY:
+    name: "被动捕获成功时通知"
+    description: "捕获到 App 的话费或套餐响应时发送通知，默认关闭。"
+    default_value: "false"
+    options: ["true", "false"]
+  CM_DEBUG:
+    name: "调试日志"
+    description: "开启后仅记录执行阶段和错误，不记录手机号、Cookie、加密请求正文或接口完整响应。"
+    default_value: "false"
+    options: ["true", "false"]
 
 mitm:
   hostnames:
@@ -33,40 +56,44 @@ mitm:
       - 10086.online-cmcc.cn
 
 scriptings:
-  # A. Scriptable 虚拟查询入口。
-  # Scriptable 继续请求 https://api.example.com/10086/query，不会访问真实 api.example.com。
+  # A. Scriptable 虚拟查询入口：优先读取 Egern 本地持久化结果。
+  # 缓存超过 CM_ONDEMAND_MINUTES 时可触发一次补查，避免每次刷新都请求运营商。
   - http_request:
-      name: "中国移动 Scriptable 本地数据桥接"
+      name: "中国移动 Scriptable 主动查询数据桥接"
       match: "^https?://api\\.example\\.com/10086/query/?$"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
-      timeout: 15
+      timeout: 60
       body_required: false
       env:
         CM_ACTION: "bridge"
         CM_CAPTURE: "true"
-        CM_CAPTURE_NOTIFY: "false"
+        CM_AUTO_QUERY: "true"
+        CM_ONDEMAND_QUERY: "true"
+        CM_ONDEMAND_MINUTES: "20"
         CM_STALE_MINUTES: "120"
         CM_ALERT_AFTER_MINUTES: "240"
+        CM_CAPTURE_NOTIFY: "false"
+        CM_DEBUG: "false"
 
-  # B. 捕获中国移动 App 实际发出的登录、话费和套餐请求头。
-  # 不读取/修改请求体，不会影响 App 原始加密请求。
+  # B. 捕获 App 的登录请求正文。加密 body 只在本机 Egern storage 内保存，用于生成后续查询参数。
   - http_request:
-      name: "中国移动请求会话捕获"
-      match: "^https?://(?:app\\.10086\\.cn|clientaccess\\.10086\\.cn|client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(?::\\d+)?/.*(?:autoLogin|refreshSession|realPersonAuthentication|/login|realFeeQuery/getRealFee|newPlanRemainQry/getNewPlanRemainQry)(?:[?#].*)?$"
+      name: "中国移动登录参数与 Cookie 捕获"
+      match: "^https?://(?:app\\.10086\\.cn|clientaccess\\.10086\\.cn|client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(?::\\d+)?/.*(?:autoLogin|refreshSession|/login)(?:[?#].*)?$"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
-      timeout: 15
-      body_required: false
+      timeout: 30
+      body_required: true
+      max_size: 1048576
       env:
-        CM_ACTION: "capture_request"
+        CM_ACTION: "capture_login"
         CM_CAPTURE: "true"
-        CM_CAPTURE_NOTIFY: "false"
+        CM_DEBUG: "false"
 
-  # C. 捕获登录/会话响应中的 Set-Cookie，支持 Max-Age=0 / Expires 删除旧 Cookie。
+  # C. 捕获登录/续期响应中的 Set-Cookie，更新本机 Cookie。
   - http_response:
       name: "中国移动登录 Cookie 自动更新"
-      match: "^https?://(?:app\\.10086\\.cn|clientaccess\\.10086\\.cn|client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(?::\\d+)?/.*(?:autoLogin|refreshSession|realPersonAuthentication|/login)(?:[?#].*)?$"
+      match: "^https?://(?:app\\.10086\\.cn|clientaccess\\.10086\\.cn|client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(?::\\d+)?/.*(?:autoLogin|refreshSession|/login)(?:[?#].*)?$"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
       timeout: 15
@@ -74,10 +101,11 @@ scriptings:
       env:
         CM_ACTION: "capture_cookie"
         CM_CAPTURE: "true"
+        CM_DEBUG: "false"
 
-  # D. 捕获 App 真正查询话费/套餐时的响应正文，并原样回传给 App。
+  # D. 捕获 App 自己的查询响应作为补充数据源；原样回传，不影响 App。
   - http_response:
-      name: "中国移动话费套餐响应缓存"
+      name: "中国移动 App 话费套餐响应备用缓存"
       match: "^https?://(?:app\\.10086\\.cn|clientaccess\\.10086\\.cn|client\\.app\\.coc\\.10086\\.cn|10086\\.online-cmcc\\.cn)(?::\\d+)?/.*(?:realFeeQuery/getRealFee|newPlanRemainQry/getNewPlanRemainQry)(?:[?#].*)?$"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
@@ -88,17 +116,18 @@ scriptings:
         CM_ACTION: "capture_data"
         CM_CAPTURE: "true"
         CM_CAPTURE_NOTIFY: "false"
+        CM_DEBUG: "false"
 
-  # E. 每 20 分钟巡检本地缓存/会话活动时间。
-  # 注意：这是过期监测，不是主动请求中国移动服务器的真正保活。
+  # E. 真正的后台主动查询：每 20 分钟分别请求话费与套餐接口并写入本机缓存。
   - schedule:
-      name: "中国移动每 20 分钟数据状态巡检"
+      name: "中国移动每 20 分钟主动查询话费与流量"
       cron: "*/20 * * * *"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
-      timeout: 15
+      timeout: 60
       env:
-        CM_ACTION: "watchdog"
+        CM_ACTION: "scheduled_query"
         CM_CAPTURE: "true"
-        CM_CAPTURE_NOTIFY: "false"
+        CM_AUTO_QUERY: "true"
         CM_ALERT_AFTER_MINUTES: "240"
+        CM_DEBUG: "false"
