@@ -1,162 +1,119 @@
 /*
- * 中国移动 · Quantumult X 登录响应 Cookie 捕获
- *
- * 作用：
- * 1. 读取中国移动 autoLogin 响应中的 Set-Cookie。
- * 2. 将 Set-Cookie 中的 cookie-name=cookie-value 合并到 QX 持久化 Cookie。
- * 3. 写入官方 ChinaMobile 10086.js 使用的键：china_mobile_cookie。
- *
- * 不记录手机号、Cookie 值、请求正文或登录参数。
+ * 中国移动 · Quantumult X Cookie 持久化修正版
+ * 保存键：china_mobile_cookie
+ * 修复：Max-Age<=0、任意过去时间的 Expires、Cookie 全部失效后的清空。
  */
-
 (function () {
   "use strict";
 
   var COOKIE_KEY = "china_mobile_cookie";
 
   function log(message) {
-    try {
-      console.log("[中国移动 QX Cookie] " + message);
-    } catch (e) {}
+    try { console.log("[中国移动 QX Cookie] " + message); } catch (e) {}
   }
 
   function readSetCookie(headers) {
     if (!headers) return [];
-
     var value = null;
-    var keys = Object.keys(headers);
-
-    for (var i = 0; i < keys.length; i++) {
-      if (String(keys[i]).toLowerCase() === "set-cookie") {
-        value = headers[keys[i]];
-        break;
+    Object.keys(headers).some(function (key) {
+      if (String(key).toLowerCase() === "set-cookie") {
+        value = headers[key];
+        return true;
       }
-    }
-
+      return false;
+    });
     if (value == null || value === "") return [];
-
     if (Array.isArray(value)) {
-      return value.map(function (item) {
-        return String(item || "").trim();
-      }).filter(Boolean);
+      return value.map(function (item) { return String(item || "").trim(); }).filter(Boolean);
     }
-
-    value = String(value);
-
-    /*
-     * 少数环境会把多条 Set-Cookie 合并成一个字符串。
-     * 仅在逗号后面紧跟新的 name=value 时切分，
-     * 不会按 Expires 日期中的逗号直接切分。
-     */
-    return value.split(/,(?=\s*[^;,=\s]+=)/).map(function (item) {
+    return String(value).split(/,(?=\s*[^;,=\s]+=)/).map(function (item) {
       return item.trim();
     }).filter(Boolean);
   }
 
   function parseCookieHeader(cookieHeader) {
-    var result = {};
+    var map = {};
     String(cookieHeader || "").split(";").forEach(function (part) {
       var item = part.trim();
-      var equal = item.indexOf("=");
-      if (equal <= 0) return;
-
-      var name = item.slice(0, equal).trim();
-      var value = item.slice(equal + 1).trim();
-
-      if (!name) return;
-      result[name] = value;
+      var index = item.indexOf("=");
+      if (index <= 0) return;
+      var name = item.slice(0, index).trim();
+      if (name) map[name] = item.slice(index + 1).trim();
     });
-    return result;
+    return map;
   }
 
-  function applySetCookie(cookieMap, line) {
-    line = String(line || "").trim();
-    if (!line) return false;
-
-    var parts = line.split(";");
+  function applySetCookie(map, line) {
+    var parts = String(line || "").split(";");
     var first = (parts.shift() || "").trim();
-    var equal = first.indexOf("=");
-    if (equal <= 0) return false;
+    var index = first.indexOf("=");
+    if (index <= 0) return false;
 
-    var name = first.slice(0, equal).trim();
-    var value = first.slice(equal + 1).trim();
-
+    var name = first.slice(0, index).trim();
+    var value = first.slice(index + 1).trim();
     if (!name) return false;
 
-    // Set-Cookie 的后续属性只用于控制 Cookie，不应放进 Cookie 请求头。
-    var attrs = {};
+    var expired = false;
     parts.forEach(function (part) {
-      var p = part.trim();
-      var i = p.indexOf("=");
-      if (i > 0) {
-        attrs[p.slice(0, i).trim().toLowerCase()] = p.slice(i + 1).trim();
-      } else if (p) {
-        attrs[p.toLowerCase()] = true;
+      var attr = part.trim();
+      var pos = attr.indexOf("=");
+      var key = (pos >= 0 ? attr.slice(0, pos) : attr).trim().toLowerCase();
+      var val = pos >= 0 ? attr.slice(pos + 1).trim() : "";
+      if (key === "max-age") {
+        var seconds = Number(val);
+        if (val !== "" && isFinite(seconds) && seconds <= 0) expired = true;
+      } else if (key === "expires") {
+        var time = Date.parse(val);
+        if (isFinite(time) && time <= Date.now()) expired = true;
       }
     });
 
-    var expired = attrs["max-age"] === "0" ||
-      (typeof attrs.expires === "string" &&
-       /1970|Thu,\s*01 Jan 1970/i.test(attrs.expires));
-
     if (expired) {
-      if (Object.prototype.hasOwnProperty.call(cookieMap, name)) {
-        delete cookieMap[name];
+      if (Object.prototype.hasOwnProperty.call(map, name)) {
+        delete map[name];
         return true;
       }
       return false;
     }
 
-    if (cookieMap[name] !== value) {
-      cookieMap[name] = value;
+    if (map[name] !== value) {
+      map[name] = value;
       return true;
     }
-
     return false;
   }
 
   try {
     if (typeof $response === "undefined" || !$response.headers) {
-      log("没有取得响应头，跳过");
       $done({});
       return;
     }
 
-    var setCookies = readSetCookie($response.headers);
-    if (!setCookies.length) {
+    var lines = readSetCookie($response.headers);
+    if (!lines.length) {
       $done({});
       return;
     }
 
-    var oldCookie = "";
-    try {
-      oldCookie = $prefs.valueForKey(COOKIE_KEY) || "";
-    } catch (e) {}
-
-    var cookieMap = parseCookieHeader(oldCookie);
+    var previous = "";
+    try { previous = $prefs.valueForKey(COOKIE_KEY) || ""; } catch (e) {}
+    var map = parseCookieHeader(previous);
     var changed = false;
-
-    setCookies.forEach(function (line) {
-      if (applySetCookie(cookieMap, line)) changed = true;
+    lines.forEach(function (line) {
+      if (applySetCookie(map, line)) changed = true;
     });
 
-    var merged = Object.keys(cookieMap).map(function (name) {
-      return name + "=" + cookieMap[name];
-    }).join("; ");
+    if (changed) {
+      var merged = Object.keys(map).map(function (name) {
+        return name + "=" + map[name];
+      }).join("; ");
 
-    if (changed && merged) {
-      var saved = false;
-      try {
-        saved = $prefs.setValueForKey(merged, COOKIE_KEY);
-      } catch (e) {}
+      var saved;
+      if (merged) saved = $prefs.setValueForKey(merged, COOKIE_KEY);
+      else saved = $prefs.removeValueForKey(COOKIE_KEY);
 
-      if (saved) {
-        log("已更新 Cookie，字段数：" + Object.keys(cookieMap).length);
-      } else {
-        log("Cookie 写入 QX 持久化存储失败");
-      }
+      log(saved ? "已更新持久化 Cookie，字段数：" + Object.keys(map).length : "Cookie 持久化写入失败");
     }
-
     $done({});
   } catch (error) {
     log("处理异常：" + String(error && error.message ? error.message : error));

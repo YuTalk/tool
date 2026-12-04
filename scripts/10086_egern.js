@@ -20,6 +20,8 @@ const STORE = {
   session: "cm10086_v2_session", // 兼容旧版按 host 保存的 Cookie
   fee: "cm10086_v2_fee",
   plan: "cm10086_v2_plan",
+  feePassive: "cm10086_v3_fee_passive",
+  planPassive: "cm10086_v3_plan_passive",
   health: "cm10086_v2_health",
   auth: "cm10086_v3_auth",
 };
@@ -351,25 +353,43 @@ function savePassiveQueryResponse(ctx, kind, bodyText) {
   const parsed = parseJSON(bodyText);
   const response = ctx.response;
   const request = ctx.request;
+  const httpStatus = Number(response && response.status ? response.status : 0);
+
+  // 只接受成功 HTTP 响应和 JSON 对象；错误响应不得覆盖旧数据。
+  if (httpStatus < 200 || httpStatus >= 300 || !parsed.parsed || !parsed.value || typeof parsed.value !== "object") {
+    return false;
+  }
+
+  const retCode = String(
+    parsed.value.retCode ||
+    (parsed.value.body && parsed.value.body.retCode) ||
+    (parsed.value.rspBody && parsed.value.rspBody.retCode) || ""
+  );
+  if (retCode && !["0", "000000", "200"].includes(retCode)) return false;
+
   const entry = {
     data: parsed.value,
-    isJSON: parsed.parsed,
-    httpStatus: Number(response && response.status ? response.status : 0),
+    isJSON: true,
+    httpStatus,
     contentType: getHeader(response && response.headers, "content-type") || "",
     capturedAt: now(),
-    source: "Egern 捕获的中国移动 App 实际响应",
+    source: "Egern 捕获的中国移动 App 实际响应（被动备用）",
     sourceURL: request && request.url ? String(request.url).split("?")[0] : "",
   };
-  writeJSON(ctx, kind === "fee" ? STORE.fee : STORE.plan, entry);
+
+  // 被动响应单独保存，不允许覆盖主动查询结果。
+  writeJSON(ctx, kind === "fee" ? STORE.feePassive : STORE.planPassive, entry);
+
   const health = readJSON(ctx, STORE.health, {}) || {};
   health.lastQueryCaptureAt = entry.capturedAt;
-  health[kind + "CapturedAt"] = entry.capturedAt;
-  health[kind + "HttpStatus"] = entry.httpStatus;
+  health[kind + "PassiveCapturedAt"] = entry.capturedAt;
+  health[kind + "PassiveHttpStatus"] = entry.httpStatus;
   writeJSON(ctx, STORE.health, health);
 
   if (bool(env(ctx, "CM_CAPTURE_NOTIFY", "false"), false)) {
-    notify(ctx, "中国移动数据已捕获", kind === "fee" ? "已更新话费查询响应缓存。" : "已更新套餐余量响应缓存。");
+    notify(ctx, "中国移动数据已捕获", kind === "fee" ? "已更新话费备用缓存。" : "已更新套餐备用缓存。");
   }
+  return true;
 }
 
 async function captureAppQueryResponse(ctx) {
@@ -871,6 +891,21 @@ function cacheEntry(ctx, key) {
   return value;
 }
 
+function preferredCacheEntry(ctx, kind) {
+  const activeKey = kind === "fee" ? STORE.fee : STORE.plan;
+  const passiveKey = kind === "fee" ? STORE.feePassive : STORE.planPassive;
+  const activeOrLegacy = cacheEntry(ctx, activeKey);
+  const passive = cacheEntry(ctx, passiveKey);
+  const isActive = entry => !!(entry && /主动查询/.test(String(entry.source || "")));
+
+  if (isActive(activeOrLegacy)) return activeOrLegacy;
+  if (!activeOrLegacy) return passive;
+  if (!passive) return activeOrLegacy;
+  // 兼容旧版本把被动数据写在主键中的情况。
+  return Number(passive.capturedAt || 0) > Number(activeOrLegacy.capturedAt || 0)
+    ? passive : activeOrLegacy;
+}
+
 function isStale(entry, staleMs) {
   if (!entry || !entry.capturedAt) return true;
   return now() - Number(entry.capturedAt) > staleMs;
@@ -891,25 +926,24 @@ function respondJSON(ctx, payload, status = 200) {
 async function bridge(ctx) {
   const staleMinutes = numberEnv(ctx, "CM_STALE_MINUTES", 120, 1, 10080);
   const staleMs = staleMinutes * 60 * 1000;
-  let feeEntry = cacheEntry(ctx, STORE.fee);
-  let planEntry = cacheEntry(ctx, STORE.plan);
-  const latestAt = Math.max(
-    feeEntry ? Number(feeEntry.capturedAt || 0) : 0,
-    planEntry ? Number(planEntry.capturedAt || 0) : 0,
-  );
+  let feeEntry = preferredCacheEntry(ctx, "fee");
+  let planEntry = preferredCacheEntry(ctx, "plan");
+  const oldestAt = feeEntry && planEntry
+    ? Math.min(Number(feeEntry.capturedAt || 0), Number(planEntry.capturedAt || 0))
+    : 0;
   const onDemandMinutes = numberEnv(ctx, "CM_ONDEMAND_MINUTES", 20, 5, 1440);
   const health = readJSON(ctx, STORE.health, {}) || {};
   const lastAttempt = Number(health.lastActiveQueryAttemptAt || 0);
   const shouldTry = bool(env(ctx, "CM_ONDEMAND_QUERY", "true"), true)
     && bool(env(ctx, "CM_AUTO_QUERY", "true"), true)
-    && (latestAt === 0 || now() - latestAt >= onDemandMinutes * 60 * 1000)
+    && (!feeEntry || !planEntry || now() - oldestAt >= onDemandMinutes * 60 * 1000)
     && (now() - lastAttempt >= 5 * 60 * 1000);
 
   if (shouldTry) {
     try { await runActiveQuery(ctx, "scriptable_bridge"); }
-    catch (_) { /* 失败时继续返回上一次成功缓存 */ }
-    feeEntry = cacheEntry(ctx, STORE.fee);
-    planEntry = cacheEntry(ctx, STORE.plan);
+    catch (_) { /* 补查失败继续返回最近一次成功缓存 */ }
+    feeEntry = preferredCacheEntry(ctx, "fee");
+    planEntry = preferredCacheEntry(ctx, "plan");
   }
 
   const hasFee = !!feeEntry;

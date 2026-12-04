@@ -124,7 +124,7 @@ scriptings:
       cron: "*/20 * * * *"
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/10086_egern.js"
       update_interval: 3600
-      timeout: 60
+      timeout: 120
       env:
         CM_ACTION: "scheduled_query"
         CM_CAPTURE: "true"
