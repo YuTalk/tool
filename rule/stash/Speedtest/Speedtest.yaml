@@ -1,0 +1,15 @@
+# 最后修改：2026-12-06 05:07
+# 测速 Speedtest
+# 来源：blackmatrix7/ios_rule_script rule/Surge/Speedtest/Speedtest.list
+# 总共 9 条
+# 用法：Stash 规则集 -> SpeedTest
+payload:
+  - DOMAIN-SUFFIX,fast.com
+  - DOMAIN-SUFFIX,ooklaserver.net
+  - DOMAIN-SUFFIX,speed.cloudflare.com
+  - DOMAIN-SUFFIX,speed.dler.io
+  - DOMAIN-SUFFIX,speedtest.co
+  - DOMAIN-SUFFIX,speedtest.net
+  - DOMAIN-SUFFIX,speedtestcustom.com
+  - DOMAIN-KEYWORD,speedtest
+  - USER-AGENT,SpeedTest*

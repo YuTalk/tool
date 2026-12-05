@@ -1,0 +1,6 @@
+# 最后修改：2026-12-06 05:07
+# GeoIP_CN
+# 总共 1 条
+# 用法：Stash 规则集 -> DIRECT（Stash 用自带 GeoIP 库）
+payload:
+  - GEOIP,CN

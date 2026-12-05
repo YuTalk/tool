@@ -1,0 +1,22 @@
+# 最后修改：2026-12-06 05:07
+# 香肠派对
+# 总共 17 条
+# 用法：Stash 规则集 -> DIRECT（Egern 里只做 DNS 转发）
+payload:
+  - DOMAIN-SUFFIX,xd.com
+  - DOMAIN-SUFFIX,taptap.com
+  - DOMAIN-SUFFIX,taptap-api.com
+  - DOMAIN-SUFFIX,tapdb.net
+  - DOMAIN-SUFFIX,tlivesdk.com
+  - DOMAIN-SUFFIX,my-imcloud.com
+  - DOMAIN-SUFFIX,imcloud.com
+  - DOMAIN-SUFFIX,tencent-cloud.com
+  - DOMAIN-SUFFIX,taptapdada.com
+  - DOMAIN-SUFFIX,tapimg.com
+  - DOMAIN-SUFFIX,tapsvc.com
+  - DOMAIN-SUFFIX,taptap.cn
+  - DOMAIN-SUFFIX,xd.cn
+  - DOMAIN-SUFFIX,tap.io
+  - DOMAIN-SUFFIX,sausageman.com
+  - DOMAIN-SUFFIX,anticheatexpert.com
+  - DOMAIN-SUFFIX,xindong.com
