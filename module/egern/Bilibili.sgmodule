@@ -4,15 +4,15 @@
 #!author=kokoryh
 #!homepage=https://hub.kelee.one
 #!category=egern
-#!version=1
-#!arguments=displayUpList:"show",purifyComment:"true",optimizeRequest:"true",sponsorBlock:"false",logLevel:"off",PROXY:"PROXY"
-#!arguments-desc=displayUpList:"[动态]中[最常访问]的显示方式。auto：仅当列表中存在直播状态时显示；show：始终显示；hide：始终隐藏。",purifyComment:"移除评论区置顶广告",optimizeRequest:"尝试解决评论区加载异常的问题",sponsorBlock:"用于跳过视频中的广告",logLevel:"脚本的日志输出等级",PROXY:"代理规则使用的策略（bsbsb.top 规则用的策略名，改成自己的代理组名）"
+#!version=2
+#!arguments=displayUpList:"show",purifyComment:"true",optimizeRequest:"true",sponsorBlock:"false",logLevel:"off"
+#!arguments-desc=displayUpList:"[动态]中[最常访问]的显示方式。auto：仅当列表中存在直播状态时显示；show：始终显示；hide：始终隐藏。",purifyComment:"移除评论区置顶广告",optimizeRequest:"尝试解决评论区加载异常的问题",sponsorBlock:"用于跳过视频中的广告",logLevel:"脚本的日志输出等级"
 
-# 注意：PROXY 是占位策略名。bsbsb.top 那条规则走 PROXY，请把规则里的 PROXY 改成你自己的代理组名。
+# bsbsb.top 那条规则默认走兜底后备策略，不用改。
 # optimizeRequest 参数只在源文件里声明，没有脚本用它；sponsorBlock 默认关闭，空降助手那条脚本默认停用。
 
 [Rule]
-DOMAIN,bsbsb.top,PROXY
+DOMAIN,bsbsb.top,兜底后备策略
 DOMAIN,api.biliapi.com,REJECT
 DOMAIN,app.biliapi.com,REJECT
 DOMAIN,api.biliapi.net,REJECT
