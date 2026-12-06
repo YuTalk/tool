@@ -1,10 +1,10 @@
-#!name=中国移动去广告@Yuheng
+#!name=中国移动去广告
 #!desc=应用净化
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
 #!author=Yuheng0101
 #!homepage=https://github.com/Yuheng0101/X
 #!category=egern
-#!version=4
+#!version=5
 
 # 中国移动去广告 · Egern 模块
 # 来源：Yuheng0101 NoAds.js
