@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "工具"
 icon: "antenna.radiowaves.left.and.right"
-version: "1.0.3"
+version: "1.0.5"
 author: "YuTalk"
 
 arguments-version: 1
@@ -438,18 +438,16 @@ script-providers:
           const hint=result.stage==='decrypt'?'接口响应解密失败，请重新登录捕获参数':result.stage==='network'?'网络请求失败，请检查 Stash 网络和代理':result.stage==='session'?'登录可能过期，请重新打开中国移动 App 登录':'暂无可用数据';
           return {title,content:hint+'\n'+(result.error||''),icon:'exclamationmark.triangle.fill',backgroundColor:'#633A22'};
         }
-        const ds=result.ds,ins=insights(ds,showUsed),stale=ds.stale?' · '+ds.stale:'';
-        const phone=getPhone(),masked=/^1\d{10}$/.test(phone)?phone.slice(0,3)+' **** '+phone.slice(7):'手机号未设置';
+        const ds=result.ds,ins=insights(ds,showUsed);
         const usedLabel=showUsed?'已用':'剩余';
-        const feeLine='💰 话费  ¥'+ds.fee.number;
-        const flowLine='📶 通用 '+usedLabel+' '+ds.flow.number+' '+ds.flow.unit+'   其他 '+ds.otherFlow.number+' '+ds.otherFlow.unit;
+        const feeLine=(ins.lowFee?'⚠️ ':'')+'💰 话费  ¥'+ds.fee.number;
+        const otherPart=ds.otherFlow.number!=='--'?('  其他 '+ds.otherFlow.number+' '+ds.otherFlow.unit):'';
+        const flowLine='📶 通用 '+usedLabel+' '+ds.flow.number+' '+ds.flow.unit+otherPart;
         const voiceLine='📞 语音 '+ds.voice.number+' '+ds.voice.unit;
-        const insightLine='📊 今日已用 '+fmtMB(ins.todayMB)+'  ·  日均可用 '+fmtMB(ins.dailyMB);
-        const forecastLine='📅 '+ins.forecast+'  ·  本月还剩 '+ins.daysLeft+' 天';
-        const historyLine='近7天  '+spark(ins.hist);
-        const statusLine='更新 '+fmtTime(ds.updatedAt||Date.now())+'  ·  '+masked+stale;
-        const alert=ins.lowFee?'⚠️ 话费低于 ¥10，请留意余额\n':'';
-        return {title,content:alert+feeLine+'\n'+flowLine+'\n'+voiceLine+'\n'+insightLine+'\n'+forecastLine+'\n'+historyLine+'\n'+statusLine,icon:'antenna.radiowaves.left.and.right',backgroundColor:ins.lowFee?'#60401C':'#153A58'};
+        const infoLine='📅 今日已用 '+fmtMB(ins.todayMB)+' · '+ins.forecast+(ds.stale?' · '+ds.stale:'');
+        const upd=new Date(ds.updatedAt||Date.now());
+        const titleWithTime=title+' '+pad2(upd.getHours())+':'+pad2(upd.getMinutes());
+        return {title:titleWithTime,content:feeLine+'\n'+flowLine+'\n'+voiceLine+'\n'+infoLine,icon:'antenna.radiowaves.left.and.right',backgroundColor:ins.lowFee?'#60401C':'#153A58'};
       }
 
       /* -------------------- Scheduled keepalive -------------------- */
