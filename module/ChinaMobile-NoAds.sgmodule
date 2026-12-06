@@ -1,0 +1,36 @@
+#!name=中国移动去广告
+#!desc=中国移动官方 App（10086）去广告与净化：6 个接口走响应脚本清理广告，弹窗接口直接返回 200 空响应。来源：Yuheng0101 NoAds.js。注意：开屏 startInit 响应是 AES 加密，未搬解密逻辑，开屏可能还在。
+#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
+#!category=egern
+#!author=YuTalk
+#!date=2026-12-06
+#!version=1.0.0
+
+# 中国移动去广告 · Egern 模块
+# 来源：Yuheng0101 NoAds.js
+#   https://raw.githubusercontent.com/Yuheng0101/X/refs/heads/main/Scripts/ChinaMobile/NoAds.js
+# 规则：7 条，与 NoAds.js 文件头一致，顺序不变（6 条响应脚本 + 1 条 reject-200）
+# 做法：Script-Hub 转换链接打不开，改为手工按 NoAds.js 文件头 7 条 QX 规则改写成 Surge 模块格式
+# 注意：开屏 startInit 响应是 AES 加密，未搬解密逻辑，开屏可能还在；支付时请暂停（和包支付会扫描网络接口）
+# 导入：Egern「模块」→ 添加此文件链接
+
+[URL Rewrite]
+# 弹窗
+^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail - reject-200
+
+[Script]
+# 启动页
+noads-startinit = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
+# 首页 - 下拉
+noads-newtop-pull = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newTopPullSecond\/getNewTopPullList,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
+# 首页 - 悬浮广告
+noads-emotion-market = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/emotionMarket\/getEmotionMarketNew,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
+# 首页 - 悬浮广告
+noads-top-area = type=http-response,pattern=^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/homeArea\/getTopAreaList,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
+# 办理 - 横幅
+noads-navigation = type=http-response,pattern=^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/navigation\/getNavigationNewInfo,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
+# 我的 - 弹窗
+noads-friend-shake = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/friendShake\/getShakeList,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
+
+[MITM]
+hostname = %APPEND% client.app.coc.10086.cn, h.app.coc.10086.cn

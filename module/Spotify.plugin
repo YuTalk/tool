@@ -1,0 +1,35 @@
+#!name=Spotify Premium
+#!desc=会员配置、首页与播放页去广告
+#!author=Reukix
+#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
+#!tag=Spotify
+#!date=2026-12-06
+#!version=2026.12.02.1
+
+# Spotify 会员 + 去广告（Reukix 原版转 Loon 格式，已去掉歌词翻译/补词）
+# 来源：https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule
+# 对照：仓库 module/Spotify.sgmodule（Egern 版）、module/Spotify.qx.conf（QX 版）、module/Spotify.stoverride（Stash 版）
+# 注意：
+# 1. QX 版去掉的 header-del（删 if-none-match 防 304），Loon [Rewrite] 支持 header-del，已按原版恢复
+# 2. QX 版去掉的 [Rule] 里 QUIC 和 aet.spotify.com 两条，Loon [Rule] 支持，已按原版保留（Loon 3.1.7+ 支持逻辑规则与协议规则）
+# 3. 脚本链接沿用 Egern/Stash 版带 ?v= 参数的版本，未改脚本本身
+# 4. Loon 3.5.1 起有新版 Script/Rewrite 语法，本文件用旧版语法（legacy），兼容性更好
+
+[Rule]
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+
+[Rewrite]
+^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ header-del if-none-match
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon reject
+^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/ reject
+^https:\/\/.*37i9dQZF1EYkqdzj48dyYq reject
+^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service reject-200
+
+[Script]
+http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-home.js?v=0e4692c6dc47, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-home
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-search.js?v=511d67b05081, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-search
+http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-proto.js?v=c43b7098ce22, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
+
+[Mitm]
+hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
