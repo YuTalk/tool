@@ -1,0 +1,146 @@
+name: 'Spotify歌词翻译'
+desc: 'Spotify歌词翻译为中文 v35；翻译 API 需自行在参数里添加（Google 不用）'
+author: 'app2smile'
+homepage: 'https://github.com/app2smile'
+icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png'
+category: 'stash'
+date: '2026-12-06'
+version: '35'
+arguments-version: 1
+arguments:
+  vendor:
+    type: select
+    title: 翻译来源
+    description: 'Google 免费不用填密钥；Microsoft 要填密钥和地区；Baidu 要填 appid 和密钥'
+    default: Google
+    options:
+      - value: Google
+        label: Google（免费免密钥）
+      - value: Microsoft
+        label: Microsoft
+      - value: Baidu
+        label: Baidu
+  msKey:
+    type: input
+    title: 微软翻译密钥
+    description: '选 Microsoft 时填'
+    default: ''
+  msRegion:
+    type: input
+    title: 微软翻译地区
+    description: '选 Microsoft 时填，如 eastasia'
+    default: ''
+  appid:
+    type: input
+    title: 百度翻译 appid
+    description: '选 Baidu 时填'
+    default: ''
+  securityKey:
+    type: input
+    title: 百度翻译密钥
+    description: '选 Baidu 时填'
+    default: ''
+  types:
+    type: select
+    title: 歌词类型
+    default: 'Translate,External'
+    options:
+      - value: 'Translate,External'
+        label: 翻译加补词（默认）
+      - value: Translate
+        label: 只翻译不补词
+      - value: External
+        label: 只补词不翻译
+  sourceLang:
+    type: select
+    title: 源语言
+    default: AUTO
+    options:
+      - value: AUTO
+      - value: ZH
+      - value: ZH-HANS
+      - value: ZH-HANT
+      - value: EN
+      - value: JA
+      - value: KO
+      - value: DE
+      - value: FR
+      - value: ES
+      - value: TR
+      - value: KM
+  targetLang:
+    type: select
+    title: 目标语言
+    default: ZH
+    options:
+      - value: ZH
+      - value: ZH-HANS
+      - value: ZH-HANT
+      - value: EN
+      - value: JA
+      - value: KO
+      - value: DE
+      - value: FR
+      - value: ES
+      - value: TR
+      - value: KM
+  lrcVendor:
+    type: select
+    title: 补词来源
+    default: NeteaseMusic
+    options:
+      - value: NeteaseMusic
+        label: 网易云（默认）
+      - value: QQMusic
+        label: QQ 音乐
+  logLevel:
+    type: select
+    title: 日志等级
+    default: WARN
+    options:
+      - value: WARN
+        label: WARN（默认，只弹报错）
+      - value: INFO
+        label: INFO（翻译完告诉你来源）
+      - value: DEBUG
+        label: DEBUG（全部）
+http:
+  mitm:
+    - spclient.wg.spotify.com
+    - '*spclient.spotify.com'
+    - '*-spclient.wg.spotify.com'
+  script:
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/color-lyrics/v2/track/'
+      name: spotify-lyric-translate
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 2097152
+      timeout: 5
+      argument: 'vendor=${args.vendor}&msKey=${args.msKey}&msRegion=${args.msRegion}&appid=${args.appid}&securityKey=${args.securityKey}&types=${args.types}&sourceLang=${args.sourceLang}&targetLang=${args.targetLang}&lrcVendor=${args.lrcVendor}&logLevel=${args.logLevel}'
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:extended-metadata/v0/extended-metadata|metadata/4/track/[a-f0-9]{32}|connect-state/v1/devices/)'
+      name: spotify-lyrics-metadata
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 2097152
+      timeout: 5
+      argument: 'logLevel=${args.logLevel}'
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/scrollsita/v1/scroll/spotify:track:[A-Za-z0-9]{22}'
+      name: spotify-lyrics-scroll
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 2097152
+      timeout: 5
+      argument: 'logLevel=${args.logLevel}'
+script-providers:
+  spotify-lyric-translate:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=35"
+    interval: 86400
+  spotify-lyrics-metadata:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30"
+    interval: 86400
+  spotify-lyrics-scroll:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=30"
+    interval: 86400

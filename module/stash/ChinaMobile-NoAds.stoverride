@@ -1,0 +1,169 @@
+name: "中国移动去广告 · Stash 覆写"
+desc: |-
+  中国移动官方 App（10086）去广告与净化：拦截广告 SDK 与埋点上报域名，拒绝纯广告接口，清理首页轮播、弹窗、我的卡片与底栏无用入口。
+  覆盖超过 Yuheng0101 NoAds.js（只改 7 个接口、0 个第三方域名，且代码混淆过看不见逻辑）：本模块另拦 50 个广告/埋点域名与通用 SDK，接口清理代码全部明文。
+  注意：支付时请暂停 Stash（和包支付会扫描网络接口）；拦截极光推送后收不到 10086 推送通知，介意请删掉 jiguang.coc.10086.cn 那一行；查话费、办业务、登录不受影响。
+category: "stash"
+icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
+version: "1.0.0"
+author: "YuTalk"
+
+http:
+  mitm:
+    - client.app.coc.10086.cn
+    - h.app.coc.10086.cn
+    - app.10086.cn
+    - app.jf.10086.cn
+  script:
+    - match: '^https?:\/\/(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn|app\.10086\.cn|app\.jf\.10086\.cn)\/biz-orange\/(?:DN|DA|DH)\/(?:baseServiceFunction\/getAdverList|homePage\/getTopAreaList|homeArea\/getTopAreaList|myPageNew\/getMyPageNew|multipleInterfaces\/aggregationData|bottomNavigationService\/getNavigationInfo|commonBoard\/getCommonBoard|MyPage\/getFamilyCube|myCardVoucher\/getBannerList|newTopPullSecond\/getNewTopPullList|emotionMarket\/getEmotionMarketNew|navigation\/getNavigationNewInfo|friendShake\/getShakeList)'
+      name: china-mobile-noads
+      type: response
+      require-body: true
+      timeout: 10
+      max-size: 1048576
+
+url-rewrite:
+  - '(?i)^https?://h\.app\.coc\.10086\.cn/biz-orange/DH/popupWindow/getDetail - reject-200'
+  - '(?i)^https?://(?:client\.app\.coc\.10086\.cn|app\.10086\.cn)/biz-orange/(?:DN|DA)/(?:explorePage/.*|emotionMarket) - reject'
+  - '(?i)^https?://client\.app\.coc\.10086\.cn/biz-orange/(?:DN/(?:dropsAdver.*|homepagePopup/getSortInfo|homePage/getPopupInfo|detainment/.*)|DH/(?:detainment/.*|facePopup/.*|livePopup/.*)|DA/liveSuspension/getPageCode) - reject-dict'
+  - '(?i)^https?://app\.jf\.10086\.cn/cmcc-h5-shop/cms/(?:advertisePosition|advertisePage|globalIcon) - reject-dict'
+
+rules:
+  # 移动自有 APM 与埋点上报
+  - DOMAIN-SUFFIX,cmicapm.com,REJECT
+  - DOMAIN-SUFFIX,dc.cmicapm.com,REJECT
+  - DOMAIN-SUFFIX,jiguang.coc.10086.cn,REJECT
+  - DOMAIN-SUFFIX,uba.cmft.com.cn,REJECT
+  - DOMAIN-SUFFIX,yxfk.market.chinamobile.com,REJECT
+  - DOMAIN-SUFFIX,uem.migu.cn,REJECT
+  - DOMAIN-SUFFIX,da.mmarket.com,REJECT
+  - DOMAIN-SUFFIX,dfp.cmft.com.cn,REJECT
+  - DOMAIN-SUFFIX,mtm.online-cmcc.cn,REJECT
+  # 第三方广告 SDK：腾讯优量汇、字节穿山甲、移动云 MCloud
+  - DOMAIN,ad.mcloud.139.com,REJECT
+  - DOMAIN-SUFFIX,gdt.qq.com,REJECT
+  - DOMAIN-SUFFIX,e.qq.com,REJECT
+  - DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+  - DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+  - DOMAIN-SUFFIX,bytegoofy.com,REJECT
+  - DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
+  - DOMAIN-SUFFIX,video-cn.snssdk.com,REJECT
+  - DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+  - DOMAIN-SUFFIX,dm.toutiao.com,REJECT
+  - DOMAIN-SUFFIX,dsp.toutiao.com,REJECT
+  - DOMAIN-SUFFIX,track.toutiao.com,REJECT
+  - DOMAIN-SUFFIX,nativeapp.toutiao.com,REJECT
+  - DOMAIN-SUFFIX,partner.toutiao.com,REJECT
+  - DOMAIN-SUFFIX,dm.pstatp.com,REJECT
+  - DOMAIN-SUFFIX,pb3.pstatp.com,REJECT
+  - DOMAIN-SUFFIX,s3a.pstatp.com,REJECT
+  - DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+  - DOMAIN-SUFFIX,applog.zijieapi.com,REJECT
+  - DOMAIN-SUFFIX,miaozhen.com,REJECT
+  - DOMAIN-SUFFIX,log.aliyuncs.com,REJECT
+  - DOMAIN-KEYWORD,umeng,REJECT
+  # 第三方广告配置 SDK（只拦配置子域，不碰 upc.zztfly.com 合规接口）
+  - DOMAIN,cfgc.zztfly.com,REJECT
+  - DOMAIN,cfgc.flysleep.cn,REJECT
+  # 另一接入网关与省公司开屏
+  - DOMAIN,clientaccess.10086.cn,REJECT
+  - DOMAIN,m.sd.10086.cn,REJECT
+  - DOMAIN,gx.10086.cn,REJECT
+  - DOMAIN,gd.10086.cn,REJECT
+  # 营销 H5 与云盘广告
+  - DOMAIN,wap.js.10086.cn,REJECT
+  - DOMAIN,mcmm.caiyun.feixin.10086.cn,REJECT
+  - DOMAIN,mrp.mcloud.139.com,REJECT
+  - DOMAIN,middle.yun.139.com,REJECT
+  # 通用广告监测（未证实 10086 App 内嵌，通用拦截）
+  - DOMAIN-SUFFIX,growingio.com,REJECT
+  - DOMAIN-SUFFIX,api.growingio.com,REJECT
+  - DOMAIN-SUFFIX,giocdn.com,REJECT
+  - DOMAIN-SUFFIX,t.growingio.com,REJECT
+  - DOMAIN-SUFFIX,tags.growingio.com,REJECT
+  - DOMAIN-SUFFIX,getui.com,REJECT
+  - DOMAIN-SUFFIX,getui.net,REJECT
+  - DOMAIN-SUFFIX,gepush.com,REJECT
+  - DOMAIN-SUFFIX,igexin.com,REJECT
+  # 中国移动广告 IP
+  - IP-CIDR,120.240.95.37/32,REJECT,no-resolve
+
+script-providers:
+  china-mobile-noads:
+    payload: |
+      /* 中国移动 App 去广告 · JSON 清理脚本（Stash response script）
+       * 只处理已知广告接口；解析失败或结构不符时原样放行，绝不中断请求。
+       * 不碰业务接口：查话费、办业务、登录用的接口不在处理范围。
+       * 开屏 startInit 响应是 AES 加密，脚本解不开，不处理；
+       * 开屏广告靠 cfgc 配置网关与广告 SDK 域名拦截。
+       */
+      var AD_KEYS = /^(adver|advert|banner|popup|splash|startimg|startimgurl|actionurl|floatad)/i;
+      var HIDE_AREA_IDS = {
+        '20230721008': 1, // 我的-签到浮窗
+        '20230721030': 1, // 我的-我的优选
+        '20251230002': 1, // 我的-彩铃
+        '20230721044': 1, // 我的-百宝箱
+        '20230928004': 1, // 我的-生活服务
+        '20240528002': 1, // 我的-生活服务
+        '20230721040': 1, // 我的-特色业务
+        '20260423002': 1, // 我的-我的视频
+        '20260508004': 1, // 我的-专属服务
+        '20260610004': 1  // 我的-新通话
+      };
+      var HIDE_NAV_IDS = { 'CT00115': 1, 'CT00108': 1, 'CT00032': 1 }; // 底栏 视频/探索/娱乐
+      function isObj(v) { return v !== null && typeof v === 'object'; }
+      function cleanAdKeys(v, depth) {
+        if (depth > 6 || !isObj(v)) return v;
+        if (Array.isArray(v)) return v.map(function (x) { return cleanAdKeys(x, depth + 1); });
+        var out = {};
+        for (var k in v) {
+          if (AD_KEYS.test(k)) {
+            if (Array.isArray(v[k])) out[k] = [];
+          } else {
+            out[k] = cleanAdKeys(v[k], depth + 1);
+          }
+        }
+        return out;
+      }
+      function walk(v, fn, depth) {
+        if (depth > 6 || !isObj(v)) return;
+        if (Array.isArray(v)) {
+          for (var i = v.length - 1; i >= 0; i--) {
+            if (fn(v[i]) === 'remove') v.splice(i, 1);
+            else walk(v[i], fn, depth + 1);
+          }
+          return;
+        }
+        for (var k in v) walk(v[k], fn, depth + 1);
+      }
+      (function () {
+        var url = $request.url;
+        var body = $response.body;
+        if (!body || typeof body !== 'string') { $done({}); return; }
+        var json = null;
+        try { json = JSON.parse(body); } catch (e) { json = null; }
+        if (json === null) { $done({}); return; }
+        try {
+          if (/getMyPageNew/.test(url)) {
+            walk(json, function (item) {
+              if (isObj(item)) {
+                var id = String(item.areaId || item.cubeId || item.id || '');
+                if (HIDE_AREA_IDS[id]) return 'remove';
+              }
+            }, 0);
+          } else if (/getNavigationInfo/.test(url)) {
+            walk(json, function (item) {
+              if (isObj(item) && HIDE_NAV_IDS[String(item.navigationId || '')]) {
+                if (item.navigationFunc) return; // 原生 tab 永不删
+                item.navigationUrl = '';
+                item.navigationType = '';
+                if ('title' in item) item.title = '';
+                if ('navigationTitle' in item) item.navigationTitle = '';
+              }
+            }, 0);
+          } else {
+            json = cleanAdKeys(json, 0);
+          }
+          $done({ body: JSON.stringify(json) });
+        } catch (e) { $done({}); }
+      })();
