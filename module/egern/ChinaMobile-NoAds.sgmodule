@@ -1,36 +1,49 @@
 #!name=中国移动去广告
-#!desc=中国移动官方 App（10086）去广告与净化：6 个接口走响应脚本清理广告，弹窗接口直接返回 200 空响应。来源：Yuheng0101 NoAds.js。注意：开屏 startInit 响应是 AES 加密，未搬解密逻辑，开屏可能还在。
+#!desc=中国移动 10086 App 去广告增强版。保留旧版 NoAds.js 处理旧接口；新增可处理加密响应的页面净化脚本，覆盖首页瀑布流、我的页面营销卡片、聚合弹窗、横幅及部分 H5 营销接口。保留原有个人中心卡片隐藏项与底栏视频/娱乐入口软隐藏策略；正常查询、账单、登录和常用业务卡优先保留。为避免牵连其他 App，移除通用第三方广告 SDK 的全局拦截，仅保留中国移动相关域名。注意：应用内部分活动由动态 WebView/H5 加载，无法保证全部清除；支付时建议暂时关闭此覆写，推送异常时检查极光域名规则。
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
 #!category=egern
 #!author=YuTalk
-#!date=2026-12-06
-#!version=1
+#!date=2026-12-07
+#!version=3
 
-# 中国移动去广告 · Egern 模块
-# 来源：Yuheng0101 NoAds.js
-#   https://raw.githubusercontent.com/Yuheng0101/X/refs/heads/main/Scripts/ChinaMobile/NoAds.js
-# 规则：7 条，与 NoAds.js 文件头一致，顺序不变（6 条响应脚本 + 1 条 reject-200）
-# 做法：Script-Hub 转换链接打不开，改为手工按 NoAds.js 文件头 7 条 QX 规则改写成 Surge 模块格式
-# 注意：开屏 startInit 响应是 AES 加密，未搬解密逻辑，开屏可能还在；支付时请暂停（和包支付会扫描网络接口）
+# 中国移动去广告 · Egern 模块（v3，按 Stash 增强覆写转换）
+# 来源：Yuheng0101 NoAds.js（旧接口）与 TomCatXue remove_ads.js（增强脚本，可处理加密响应，含开屏 startInit）
+#   https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js
+#   https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js
+# 脚本：4 条（noads-demo 2 条 + cmcc-enhanced 2 条）；重写：4 条；规则：17 条（只留中国移动相关域名，通用第三方广告 SDK 拦截已移除）
+# 注意：支付时请暂停（和包支付会扫描网络接口）；拦截极光推送后收不到 10086 推送，介意请删掉 jiguang.coc.10086.cn 那一行
 # 导入：Egern「模块」→ 添加此文件链接
 
 [URL Rewrite]
-# 弹窗
-^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail - reject-200
+(?i)^https?://h\.app\.coc\.10086\.cn/biz-orange/DH/popupWindow/getDetail(?:\?.*)?$ - reject-200
+(?i)^https?://(?:client\.app\.coc\.10086\.cn|app\.10086\.cn)/biz-orange/(?:DN|DA)/explorePage/.* - reject
+(?i)^https?://client\.app\.coc\.10086\.cn/biz-orange/(?:DN/(?:dropsAdver.*|homepagePopup/getSortInfo|homePage/getPopupInfo|detainment/.*)|DH/(?:detainment/.*|facePopup/.*|livePopup/.*)|DA/liveSuspension/getPageCode) - reject-dict
+(?i)^https?://app\.jf\.10086\.cn/cmcc-h5-shop/cms/(?:advertisePosition|advertisePage|globalIcon) - reject-dict
 
 [Script]
-# 启动页
-noads-startinit = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
-# 首页 - 下拉
-noads-newtop-pull = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newTopPullSecond\/getNewTopPullList,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
-# 首页 - 悬浮广告
-noads-emotion-market = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/emotionMarket\/getEmotionMarketNew,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
-# 首页 - 悬浮广告
-noads-top-area = type=http-response,pattern=^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/homeArea\/getTopAreaList,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
-# 办理 - 横幅
-noads-navigation = type=http-response,pattern=^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/navigation\/getNavigationNewInfo,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
-# 我的 - 弹窗
-noads-friend-shake = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/friendShake\/getShakeList,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10
+noads-demo-client = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:newTopPullSecond\/getNewTopPullList|emotionMarket\/getEmotionMarketNew|friendShake\/getShakeList)(?:\?.*)?$,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10,max-size=2097152
+noads-demo-h = type=http-response,pattern=^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/(?:homeArea\/getTopAreaList|navigation\/getNavigationNewInfo)(?:\?.*)?$,requires-body=1,script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js,timeout=10,max-size=2097152
+cmcc-enhanced-core = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/(?:homePage\/getTopAreaList|myPageNew\/getMyPageNew|multipleInterfaces\/aggregationData|init\/(?:startInit|getNavigation)|bottomNavigationService\/getNavigationInfo|searchWord\/getSearchWordInfo|titleBar\/getIcon)|DH\/toast\/august\/getToast|DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$,requires-body=1,script-path=https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js,timeout=15,max-size=4194304,argument="{\"HideBottomVideo\":true,\"HideMyCheckIn\":true,\"HideMySelections\":true,\"HideMyRingtone\":true,\"HideMyToolbox\":true,\"HideMyLifeServices\":true,\"HideMySpecialServices\":true,\"HideMyVideo\":true,\"HideMyExclusiveServices\":true,\"HideMyNewCall\":true}"
+cmcc-enhanced-h5 = type=http-response,pattern=^https?:\/\/(?:h\.app\.coc\.10086\.cn\/biz-orange\/(?:DH\/(?:message_query\/message\/query\/list|myCardVoucher\/getBannerList|MyPage\/getFamilyCube)|DA\/(?:commonBoard\/getCommonBoard|baseServiceFunction\/getAdverList))|app\.10086\.cn\/biz-orange\/DA\/(?:commonBoard\/getCommonBoard|baseServiceFunction\/getAdverList)|app\.jf\.10086\.cn\/cmcc-h5-shop\/.*)(?:\?.*)?$,requires-body=1,script-path=https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js,timeout=15,max-size=4194304,argument="{\"HideBottomVideo\":true,\"HideMyCheckIn\":true,\"HideMySelections\":true,\"HideMyRingtone\":true,\"HideMyToolbox\":true,\"HideMyLifeServices\":true,\"HideMySpecialServices\":true,\"HideMyVideo\":true,\"HideMyExclusiveServices\":true,\"HideMyNewCall\":true}"
+
+[Rule]
+DOMAIN-SUFFIX,cmicapm.com,REJECT
+DOMAIN,jiguang.coc.10086.cn,REJECT
+DOMAIN,uba.cmft.com.cn,REJECT
+DOMAIN,yxfk.market.chinamobile.com,REJECT
+DOMAIN,uem.migu.cn,REJECT
+DOMAIN,da.mmarket.com,REJECT
+DOMAIN,dfp.cmft.com.cn,REJECT
+DOMAIN,mtm.online-cmcc.cn,REJECT
+DOMAIN,ad.mcloud.139.com,REJECT
+DOMAIN,clientaccess.10086.cn,REJECT
+DOMAIN,m.sd.10086.cn,REJECT
+DOMAIN,gx.10086.cn,REJECT
+DOMAIN,gd.10086.cn,REJECT
+DOMAIN,wap.js.10086.cn,REJECT
+DOMAIN,mcmm.caiyun.feixin.10086.cn,REJECT
+DOMAIN,mrp.mcloud.139.com,REJECT
+DOMAIN,middle.yun.139.com,REJECT
 
 [MITM]
-hostname = %APPEND% client.app.coc.10086.cn, h.app.coc.10086.cn
+hostname = %APPEND% client.app.coc.10086.cn, h.app.coc.10086.cn, app.10086.cn, app.jf.10086.cn
