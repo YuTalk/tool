@@ -2,10 +2,13 @@ name: 中国移动去广告
 desc: 应用净化
 category: stash
 icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
-version: "6"
+version: "7"
 author: Yuheng0101
 homepage: https://github.com/Yuheng0101/X
 rules:
+  - 'DOMAIN,jiguang.coc.10086.cn,REJECT'
+  - 'DOMAIN,cfgc.zztfly.com,REJECT'
+  - 'DOMAIN,ad.mcloud.139.com,REJECT'
   - 'DOMAIN-SUFFIX,10086.cn,DIRECT'
 http:
   mitm:

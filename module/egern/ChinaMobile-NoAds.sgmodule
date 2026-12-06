@@ -4,7 +4,7 @@
 #!author=Yuheng0101
 #!homepage=https://github.com/Yuheng0101/X
 #!category=egern
-#!version=6
+#!version=7
 
 # 中国移动去广告 · Egern 模块
 # 来源：Yuheng0101 NoAds.js
@@ -13,6 +13,10 @@
 # 导入：Egern「模块」→ 添加此文件链接
 
 [Rule]
+# 抓包发现的广告/推送请求（REJECT 必须写在 DIRECT 前面，否则极光那条会被直连规则先匹配）
+DOMAIN,jiguang.coc.10086.cn,REJECT
+DOMAIN,cfgc.zztfly.com,REJECT
+DOMAIN,ad.mcloud.139.com,REJECT
 # 10086.cn 全站直连（登录不认代理）
 DOMAIN-SUFFIX,10086.cn,DIRECT
 
