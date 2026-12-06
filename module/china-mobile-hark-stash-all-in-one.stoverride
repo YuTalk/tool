@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "工具"
 icon: "antenna.radiowaves.left.and.right"
-version: "1.0.1"
+version: "1.0.2"
 author: "YuTalk"
 
 arguments-version: 1
@@ -14,8 +14,6 @@ arguments:
     title: 中国移动手机号
     description: 请输入 11 位中国移动手机号。该号码用于查询套餐信息。
     default: ""
-    required: true
-    min-length: 11
     max-length: 11
   show_used_flow:
     type: switch
