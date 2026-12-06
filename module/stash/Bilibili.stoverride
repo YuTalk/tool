@@ -1,164 +1,179 @@
-name: 哔哩哔哩去广告
+name: "📺 BiliBili: 🛡️ ADBlock · Stash 优化版"
 desc: |-
-  过滤哔哩哔哩广告、移除青少年模式弹窗和交互式弹幕、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议iOS 15以上设备使用，且必须启用MitM-over-HTTP/2功能。
-  空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。
-category: stash
-icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
-version: "5"
-author: kokoryh
-homepage: https://hub.kelee.one
-arguments-version: 1
-arguments:
-  displayUpList:
-    type: select
-    title: "[动态]中[最常访问]的显示方式"
-    options:
-      - value: show
-      - value: hide
-      - value: auto
-    default: show
-    description: "auto：仅当列表中存在直播状态时显示；show：始终显示；hide：始终隐藏。"
-  purifyComment:
-    type: switch
-    title: 移除评论区置顶广告
-    default: true
-    description: 移除评论区置顶广告
-  optimizeRequest:
-    type: switch
-    title: 优化评论区加载异常
-    default: true
-    description: 尝试解决评论区加载异常的问题
-  sponsorBlock:
-    type: switch
-    title: 空降助手
-    default: false
-    description: 用于跳过视频中的广告
-  logLevel:
-    type: select
-    title: 日志等级
-    options:
-      - value: "off"
-      - value: "error"
-      - value: "warn"
-      - value: "info"
-      - value: "debug"
-    default: "off"
-    description: 脚本的日志输出等级
-  PROXY:
-    type: input
-    title: PROXY
-    default: "PROXY"
-    description: 代理规则使用的策略（bsbsb.top 规则用的策略名，改成自己的代理组名）
-rules:
-  - 'DOMAIN,bsbsb.top,${args.PROXY}'
-  - 'DOMAIN,api.biliapi.com,REJECT'
-  - 'DOMAIN,app.bilibili.com,REJECT'
-  - 'DOMAIN,api.biliapi.net,REJECT'
-  - 'DOMAIN,app.biliapi.net,REJECT'
-  - 'AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker),(DOMAIN-KEYWORD,p2p)))),REJECT'
+  基于 Biliverse ADBlock v0.7.5 官方 Stash 模板整理。
+  覆盖开屏、首页推荐、搜索、动态、视频页、评论/弹幕、番剧及直播广告过滤。
+  移除旧配置中会误拦 B 站核心 API 的整域 REJECT、重复 Mock、激进 jq 白名单和会员字段伪修改。
+  使用官方固定版本脚本，默认规则优先保留正常视频、搜索、评论与播放数据。
+openUrl: "http://boxjs.com/#/app/BiliBili.ADBlock"
+author: |-
+  ClydeTime[https://github.com/ClydeTime]
+  VirgilClyne[https://github.com/VirgilClyne]
+  app2smile[https://github.com/app2smile]
+  RuCu6[https://github.com/RuCu6]
+  Maasea[https://github.com/Maasea]
+homepage: "https://biliverse.github.io/guide/ad-block"
+icon: "https://github.com/Biliverse/ADBlock/raw/main/src/assets/icon_rounded.png"
+category: "stash"
+date: "2026-10-17"
+version: "0.7.5-stash-v6"
+
 http:
   mitm:
-    - grpc.biliapi.net
-    - app.bilibili.com
-    - api.bilibili.com
-    - api.live.bilibili.com
-    - line3-h5-mobile-api.biligame.com
-  header-rewrite:
-    - '(?i)^https://grpc\.biliapi\.net/bilibili\.app\.(interface\.v1\.(Teenagers/ModeStatus|Search/DefaultWords)|view\.v1\.View/TFInfo|viewunite\.v1\.View/(PlayPause|ViewEndPage))$ response-add grpc-status 0'
-  body-rewrite:
-    - '(?i)^https://api\.bilibili\.com/x/pd-proxy/tracker\? response-jq .data[][]?="stun.chat.bilibili.com:3478"'
-    - '(?i)^https://app\.bilibili\.com/x/v2/splash/(show|event/list2)\? response-jq .data.show = [] | .data.event_list = []'
-    - '(?i)^https://app\.bilibili\.com/x/v2/feed/index\? response-jq if .data.items then .data.items |= map(select(.banner_item == null and .ad_info == null and .card_goto == "av" and (.card_type | IN("small_cover_v2", "large_cover_single_v9", "large_cover_v1")))) end'
-    - '(?i)^https://api\.bilibili\.com/pgc/view/v2/app/season\? response-jq del(.data.payment)'
-    - '(?i)^https://api\.bilibili\.com/pgc/page/channel\? response-jq .data.modules |= map(select(.type != "TIP") | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)'
-    - '(?i)^https://app\.bilibili\.com/x/v2/feed/index/story\? response-jq if .data.items then .data.items |= map(select(.ad_info == null and (.card_goto | IN("vertical_ad_av", "vertical_ad_live", "vertical_ad_picture") | not)) | del(.story_cart_icon, .free_flow_toast, .image_infos, .course_info, .game_info)) end'
-    - '(?i)^https://api\.live\.bilibili\.com/xlive/open-interface/v2/tracker/conf\? response-jq .data.domains=["wss://tracker.chat.bilibili.com"]'
-    - '(?i)^https://app\.bilibili\.com/x/resource/show/skin\? response-jq del(.data.common_equip)'
-    - '(?i)^https://app\.bilibili\.com/x/v2/account/myinfo\? response-jq .data.vip |= if .status == 0 then . + { status: 1, type: 2, due_date: 9005270400000, role: 15 } else . end'
-    # 下面两条是远程 jq 文件：Stash 的 body-rewrite 只支持内联 response-jq，不支持引用远程 jq 文件，
-    # 所以这里先留空占位。等 kelee.one 恢复后，把文件内容取下来写成内联 response-jq 再补上：
-    # tab: https://kelee.one/Resource/JQLang/Bilibili/tab_Bilibili_remove_ads.jq
-    # mine: https://kelee.one/Resource/JQLang/Bilibili/mine_Bilibili_remove_ads.jq
+    - "biliverse.github.io"
+    - "manga.bilibili.com"
+    - "api.live.bilibili.com"
+    - "api.vc.bilibili.com"
+    - "app.bilibili.com"
+    - "app.biliapi.net"
+    - "app.biliapi.com"
+    - "api.bilibili.com"
+    - "api.biliapi.net"
+    - "grpc.biliapi.net"
+    - "cm.bilibili.com"
+    - "adtrack.qianwen.com"
+    - "tkio-redirect.solar-engine.com"
+
+  url-rewrite:
+    # 搜索推荐词由原生 Mock 返回合法的空 gRPC 响应，不再直接拒绝核心搜索请求
+    - ^https?:\/\/api\.vc\.bilibili\.com\/search_svr\/v\d\/Search\/recommend_words - reject-dict
+    # 动态页热门话题与最常访问内容
+    - ^https?:\/\/api\.vc\.bilibili\.com\/topic_svr\/v1\/topic_svr - reject-dict
+    - ^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/mix_uplist - reject-dict
+    # 漫画广告位
+    - ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/Flash - reject-dict
+    - ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/ListFlash - reject-dict
+    # 直播间购物推广信息
+    - ^https?:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\? - reject-dict
+
   mock:
-    - match: '(?i)^https://app\.bilibili\.com/x/v2/splash/list\?'
-      text: '{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}'
+    # 搜索默认词：返回合法的空 gRPC 帧，避免拒绝请求造成搜索初始化异常
+    - match: ^https?:\/\/(grpc\.biliapi\.net|app\.biliapi\.net|app\.bilibili\.com|app\.biliapi\.com)\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$
+      base64: "AAAAAAA="
       status-code: 200
       headers:
-        Content-Type: text/plain
-    - match: '(?i)^https://api\.bilibili\.com/pgc/activity/deliver/material/receive\?'
-      text: '{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}'
-      status-code: 200
-      headers:
-        Content-Type: text/plain
-    - match: '(?i)^https://ap[ip]\.bilibili\.com/x/(resource/(top/activity|patch/tab(/v2)?)|v2/search/square|vip/ads/materials)\?'
-      text: '{"code":-404,"message":"-404","ttl":1,"data":null}'
-      status-code: 200
-      headers:
-        Content-Type: text/plain
-    - match: '(?i)^https://line3-h5-mobile-api\.biligame\.com/game/live/large_card_material\?'
-      text: '{}'
-      status-code: 200
-      headers:
-        Content-Type: application/json
-    - match: '(?i)^https://api\.live\.bilibili\.com/xlive/e-commerce-interface/v1/ecommerce-user/get_shopping_info\?'
-      text: '{}'
-      status-code: 200
-      headers:
-        Content-Type: application/json
-    - match: '(?i)^https://grpc\.biliapi\.net/bilibili\.app\.interface\.v1\.Teenagers/ModeStatus$'
-      base64: 'AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA'
-      status-code: 200
-      headers:
-        Content-Type: text/plain
-    - match: '(?i)^https://grpc\.biliapi\.net/bilibili\.app\.interface\.v1\.Search/DefaultWords$'
-      base64: 'AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE='
-      status-code: 200
-      headers:
-        Content-Type: text/plain
-    - match: '(?i)^https://grpc\.biliapi\.net/bilibili\.app\.(view\.v1\.View/TFInfo|viewunite\.v1\.View/(PlayPause|ViewEndPage))$'
-      base64: 'AAAAAAA='
-      status-code: 200
-      headers:
-        Content-Type: text/plain
+        Content-Type: "application/grpc"
+        grpc-status: "0"
+
   script:
-    # 空降助手：源文件里就是停用的（disabled: true）。下面这条已注释，需要时取消注释启用，
-    # 并把 ProtoBuf 脚本参数里的 sponsorBlock 改成 true。
-    # - match: '(?i)^https://(?:grpc\.biliapi\.net|app\.bilibili\.com)/bilibili\.community\.service\.dm\.v1\.DM/DmSegMobile$'
-    #   name: bilibili-airborne
-    #   type: request
-    #   require-body: true
-    #   binary-mode: true
-    #   timeout: 10
-    #   argument: '{"logLevel":${args.logLevel|json}}'
-    - match: '(?i)^https://(?:grpc\.biliapi\.net|app\.bilibili\.com)/bilibili\.(?:app\.viewunite\.v1\.View/View|main\.community\.reply\.v1\.Reply/MainList)$'
-      name: bilibili-request
+    # Biliverse 偏好配置接口
+    - match: ^https:\/\/(?:biliverse\.github\.io|app\.bilibili\.com)\/api\/ADBlock(?:\?.*)?$
+      name: PreferencePanes.Config.ADBlock
       type: request
+      require-body: false
+
+    # 首页推荐请求参数净化
+    - match: ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/feed\/index\?
+      name: 📺 BiliBili.ADBlock.request.json
+      type: request
+      require-body: false
+
+    # 广告归因与商业上报请求
+    - match: ^https?:\/\/(cm\.bilibili\.com\/cm\/api\/(conversion\/mobile\/v2|fees\/wise)|adtrack\.qianwen\.com\/v3\/ad\/(show\/)?bilibili|tkio-redirect\.solar-engine\.com\/receive\/turl\/)
+      name: 📺 BiliBili.ADBlock.request.json
+      type: request
+      require-body: false
+
+    # 开屏、首页信息流/Story、搜索页广告
+    - match: ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/(splash\/(brand\/list|event\/list2|list|show)|feed\/index(\/(relate\/)?story)?|search\/square)
+      name: 📺 BiliBili.ADBlock.response.json
+      type: response
       require-body: true
-      binary-mode: true
-      timeout: 10
-      argument: '{"purifyComment":${args.purifyComment|json},"logLevel":${args.logLevel|json}}'
-    - match: '(?i)^https://(grpc\.biliapi\.net|app\.bilibili\.com)/bilibili\.(app\.(show\.v1\.Popular/Index|dynamic\.v2\.Dynamic/DynAll|view(unite)?\.v1\.View/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL/PlayView|playerunite\.v1\.Player/PlayViewUnite)|polymer\.app\.search\.v1\.Search/SearchAll|community\.service\.dm\.v1\.DM/DmView|main\.community\.reply\.v1\.Reply/MainList|pgc\.gateway\.player\.v2\.PlayURL/PlayView)$'
-      name: bilibili-protobuf
+
+    # Web 推荐与会员广告素材
+    - match: ^https?:\/\/api\.bili(bili\.com|api\.net)\/x\/(web-interface\/wbi\/index\/top\/feed\/rcmd|vip\/ads\/materials)\?
+      name: 📺 BiliBili.ADBlock.response.json
+      type: response
+      require-body: true
+
+    # 番剧/影视页面广告
+    - match: ^https?:\/\/api\.bili(bili\.com|api\.net)\/pgc\/page\/(bangumi|cinema\/tab\?)
+      name: 📺 BiliBili.ADBlock.response.json
+      type: response
+      require-body: true
+
+    # 直播首页、直播间推荐和直播间广告
+    - match: ^https?:\/\/api\.live\.bilibili\.com\/xlive\/(app-room\/v1\/index\/getInfoByRoom|app-interface\/v2\/(index\/feed|room\/recList))
+      name: 📺 BiliBili.ADBlock.response.json
+      type: response
+      require-body: true
+
+    # 视频页、相关推荐、播放页标签与异步相关推荐
+    - match: ^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.(view\.v1\.View\/(View|TFInfo|RelatesFeed|PlayerRelates|ViewProgress)|viewunite\.v1\.View\/(View|RelatesFeed|AIRelateAsync|ViewProgress|PlayPause|ViewEndPage)|playerunite\.v1\.Player\/PlayViewUnite)$
+      name: 📺 BiliBili.ADBlock.response.grpc
       type: response
       require-body: true
       binary-mode: true
-      timeout: 20
-      argument: '{"displayUpList":${args.displayUpList|json},"purifyComment":${args.purifyComment|json},"sponsorBlock":${args.sponsorBlock|json},"logLevel":${args.logLevel|json}}'
-    - match: '(?i)^https://api\.live\.bilibili\.com/xlive/(?:app-interface/v2/index/feed|app-room/v1/index/getInfoBy(?:Room|User))\?'
-      name: bilibili-live
+      max-size: 262144
+
+    # 动态综合页与动态视频页
+    - match: ^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.dynamic\.v2\.Dynamic\/Dyn(All|Video)(Personal)?$
+      name: 📺 BiliBili.ADBlock.response.grpc
       type: response
       require-body: true
-      timeout: 20
-  script-providers:
-    bilibili-airborne:
-      url: https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js
-      interval: 86400
-    bilibili-request:
-      url: https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js
-      interval: 86400
-    bilibili-protobuf:
-      url: https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js
-      interval: 86400
-    bilibili-live:
-      url: https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_json_kokoryh.js
-      interval: 86400
+      binary-mode: true
+
+    # 播放页协议：只由官方脚本识别并过滤广告字段，不拦截播放域名
+    - match: ^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.playurl\.v1\.PlayURL\/PlayView$
+      name: 📺 BiliBili.ADBlock.response.grpc
+      type: response
+      require-body: true
+      binary-mode: true
+
+    # Protobuf 搜索结果广告
+    - match: ^https?:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$
+      name: 📺 BiliBili.ADBlock.response.grpc
+      type: response
+      require-body: true
+      binary-mode: true
+
+    # 弹幕：过滤交互式/商业化内容，保留普通弹幕请求
+    - match: ^https:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.community\.service\.dm\.v1\.DM\/(DmView|DmSegMobile)
+      name: 📺 BiliBili.ADBlock.response.grpc
+      type: response
+      require-body: true
+      binary-mode: true
+
+    # 青少年模式提示仅交由官方脚本按协议结构处理，不再静态伪造响应
+    - match: ^https:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus
+      name: 📺 BiliBili.ADBlock.response.grpc
+      type: response
+      require-body: true
+      binary-mode: true
+
+    # 评论区置顶商业卡片与评论广告
+    - match: ^https:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.main\.community\.reply\.v1\.Reply\/(MainList|DetailList|ReplyInfo)$
+      name: 📺 BiliBili.ADBlock.response.grpc
+      type: response
+      require-body: true
+      binary-mode: true
+
+    # 评论主题描述中的商业入口
+    - match: ^https:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.main\.community\.reply\.v2\.Reply\/SubjectDescription$
+      name: 📺 BiliBili.ADBlock.response.grpc
+      type: response
+      require-body: true
+      binary-mode: true
+
+    # 番剧播放器提示栏广告；不改会员状态、不伪造付费权限
+    - match: ^https:\/\/(grpc|app)\.bili(bili\.com|api\.net)\/bilibili\.pgc\.gateway\.player\.v2\.PlayURL\/PlayView$
+      name: 📺 BiliBili.ADBlock.response.grpc
+      type: response
+      require-body: true
+      binary-mode: true
+
+script-providers:
+  PreferencePanes.Config.ADBlock:
+    url: https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/config.bundle.js
+    interval: 86400
+
+  📺 BiliBili.ADBlock.request.json:
+    url: https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/request.bundle.js
+    interval: 86400
+
+  📺 BiliBili.ADBlock.response.json:
+    url: https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js
+    interval: 86400
+
+  📺 BiliBili.ADBlock.response.grpc:
+    url: https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js
+    interval: 86400
