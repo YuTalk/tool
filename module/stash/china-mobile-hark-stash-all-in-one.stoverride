@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "1.0.12"
+version: "1.0.13"
 author: "YuTalk"
 
 arguments-version: 1
@@ -450,11 +450,12 @@ script-providers:
         const feeLine2='话费 ¥'+ds.fee.number;
         const flowVoice='流量'+usedLabel+' '+ds.flow.number+' '+ds.flow.unit+(ds.voice.number&&ds.voice.number!=='--'?' · 语音 '+ds.voice.number+' '+ds.voice.unit:'');
         const sparkStr=spark(ins.hist);
-        const infoLine='今日已用 '+fmtMB(ins.todayMB)+' · '+ins.forecast+(sparkStr&&sparkStr!=='暂无完整历史'?' · 近7天 '+sparkStr:'')+(ds.stale?' · '+ds.stale:'');
+        const infoLine='今日已用 '+fmtMB(ins.todayMB)+' · '+ins.forecast+(ds.stale?' · '+ds.stale:'');
+        const sparkLine=(sparkStr&&sparkStr!=='暂无完整历史')?'近7天 '+sparkStr:'';
         const avgLine='每天平均可用 '+fmtMB(ins.dailyMB)+' · 还剩 '+ins.daysLeft+' 天';
         const upd=new Date(ds.updatedAt||Date.now());
         const titleWithTime=title+' '+fmtTime(upd);
-        return {title:titleWithTime,content:feeLine2+'\n'+flowVoice+'\n'+infoLine+'\n'+avgLine,icon:'https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png',backgroundColor:ins.lowFee?'#B3261E':'#0085D0'};
+        return {title:titleWithTime,content:feeLine2+'\n'+flowVoice+'\n'+infoLine+(sparkLine?'\n'+sparkLine:'')+'\n'+avgLine,icon:'https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png',backgroundColor:ins.lowFee?'#B3261E':'#0085D0'};
       }
 
       /* -------------------- Scheduled keepalive -------------------- */
