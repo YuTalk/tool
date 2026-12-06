@@ -5,7 +5,7 @@ homepage: 'https://github.com/Reukix/ukix'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png'
 category: 'stash'
 date: '2026-12-06'
-version: '2026.12.02.1'
+version: '1'
 http:
   mitm:
     - spclient.wg.spotify.com

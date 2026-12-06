@@ -4,7 +4,7 @@
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
 #!tag=去广告
 #!date=2026-12-06
-#!version=1.0.0
+#!version=1
 
 # 中国移动去广告 · Loon 插件
 # 来源：Yuheng0101 NoAds.js（规则思路）与自研清理脚本（Stash 版平移，未照搬 TomCatXue 插件原文）
