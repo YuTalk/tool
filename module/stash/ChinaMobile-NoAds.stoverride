@@ -1,11 +1,12 @@
 name: "中国移动去广告 · Stash 覆写"
 desc: |-
   中国移动官方 App（10086）去广告与净化：拦截广告 SDK 与埋点上报域名，拒绝纯广告接口，清理首页轮播、弹窗、我的卡片与底栏无用入口。
-  覆盖超过 Yuheng0101 NoAds.js（只改 7 个接口、0 个第三方域名，且代码混淆过看不见逻辑）：本模块另拦 50 个广告/埋点域名与通用 SDK，接口清理代码全部明文。
+  直接跑 Yuheng0101 的示范脚本 NoAds.js（7 个接口，含开屏 startInit），另加自写脚本清示范没覆盖的 8 个接口；再拦 50 个广告/埋点域名与通用 SDK，弹窗接口直接返回空响应。
+  示范脚本是原作者的代码（混淆过，看不见逻辑），Stash 用远程链接引用，不改它一字；自写脚本只处理示范没覆盖的 8 个接口，代码全部明文。
   注意：支付时请暂停 Stash（和包支付会扫描网络接口）；拦截极光推送后收不到 10086 推送通知，介意请删掉 jiguang.coc.10086.cn 那一行；查话费、办业务、登录不受影响。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "1"
+version: "2"
 author: "YuTalk"
 
 http:
@@ -15,7 +16,14 @@ http:
     - app.10086.cn
     - app.jf.10086.cn
   script:
-    - match: '^https?:\/\/(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn|app\.10086\.cn|app\.jf\.10086\.cn)\/biz-orange\/(?:DN|DA|DH)\/(?:baseServiceFunction\/getAdverList|homePage\/getTopAreaList|homeArea\/getTopAreaList|myPageNew\/getMyPageNew|multipleInterfaces\/aggregationData|bottomNavigationService\/getNavigationInfo|commonBoard\/getCommonBoard|MyPage\/getFamilyCube|myCardVoucher\/getBannerList|newTopPullSecond\/getNewTopPullList|emotionMarket\/getEmotionMarketNew|navigation\/getNavigationNewInfo|friendShake\/getShakeList)'
+    - match: '^https?:\/\/(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)\/biz-orange\/(?:DN|DH)\/(?:init\/startInit|newTopPullSecond\/getNewTopPullList|emotionMarket\/getEmotionMarketNew|homeArea\/getTopAreaList|navigation\/getNavigationNewInfo|friendShake\/getShakeList)'
+      name: noads-demo
+      type: response
+      require-body: true
+      timeout: 10
+      max-size: 1048576
+
+    - match: '^https?:\/\/(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn|app\.10086\.cn|app\.jf\.10086\.cn)\/biz-orange\/(?:DN|DA|DH)\/(?:baseServiceFunction\/getAdverList|homePage\/getTopAreaList|myPageNew\/getMyPageNew|multipleInterfaces\/aggregationData|bottomNavigationService\/getNavigationInfo|commonBoard\/getCommonBoard|MyPage\/getFamilyCube|myCardVoucher\/getBannerList)'
       name: china-mobile-noads
       type: response
       require-body: true
@@ -89,13 +97,16 @@ rules:
   - IP-CIDR,120.240.95.37/32,REJECT,no-resolve
 
 script-providers:
+  noads-demo:
+    url: 'https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js'
+    interval: 86400
+
   china-mobile-noads:
     payload: |
       /* 中国移动 App 去广告 · JSON 清理脚本（Stash response script）
        * 只处理已知广告接口；解析失败或结构不符时原样放行，绝不中断请求。
        * 不碰业务接口：查话费、办业务、登录用的接口不在处理范围。
-       * 开屏 startInit 响应是 AES 加密，脚本解不开，不处理；
-       * 开屏广告靠 cfgc 配置网关与广告 SDK 域名拦截。
+        * 开屏 startInit 由示范脚本 NoAds.js 处理，本脚本只管示范没覆盖的 8 个接口。
        */
       var AD_KEYS = /^(adver|advert|banner|popup|splash|startimg|startimgurl|actionurl|floatad)/i;
       var HIDE_AREA_IDS = {
