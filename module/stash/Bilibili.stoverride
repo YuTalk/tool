@@ -4,7 +4,7 @@ desc: |-
   空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。
 category: stash
 icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
-version: "3"
+version: "4"
 author: kokoryh
 homepage: https://hub.kelee.one
 arguments-version: 1
@@ -44,13 +44,8 @@ arguments:
       - value: "debug"
     default: "off"
     description: 脚本的日志输出等级
-  PROXY:
-    type: input
-    title: PROXY
-    default: "兜底后备策略"
-    description: 代理规则使用的策略，默认走兜底后备策略，可改成其他代理组名
 rules:
-  - 'DOMAIN,bsbsb.top,${args.PROXY}'
+  - 'DOMAIN,bsbsb.top,兜底后备策略'
   - 'DOMAIN,api.biliapi.com,REJECT'
   - 'DOMAIN,app.bilibili.com,REJECT'
   - 'DOMAIN,api.biliapi.net,REJECT'
