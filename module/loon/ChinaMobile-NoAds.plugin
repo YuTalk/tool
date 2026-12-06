@@ -1,49 +1,32 @@
-#!name=中国移动去广告
-#!desc=中国移动 10086 App 去广告增强版。保留旧版 NoAds.js 处理旧接口；新增可处理加密响应的页面净化脚本，覆盖首页瀑布流、我的页面营销卡片、聚合弹窗、横幅及部分 H5 营销接口。保留原有个人中心卡片隐藏项与底栏视频/娱乐入口软隐藏策略；正常查询、账单、登录和常用业务卡优先保留。为避免牵连其他 App，移除通用第三方广告 SDK 的全局拦截，仅保留中国移动相关域名。注意：应用内部分活动由动态 WebView/H5 加载，无法保证全部清除；支付时建议暂时关闭此覆写，推送异常时检查极光域名规则。
-#!author=YuTalk
+#!name=中国移动去广告@Yuheng
+#!desc=应用净化
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
-#!tag=去广告
-#!date=2026-12-07
+#!author=Yuheng0101
+#!homepage=https://github.com/Yuheng0101/X
 
-# 中国移动去广告 · Loon 插件（v3，按 Stash 增强覆写转换）
-# 来源：Yuheng0101 NoAds.js（旧接口）与 TomCatXue remove_ads.js（增强脚本，可处理加密响应，含开屏 startInit）
-# 脚本：4 条（noads-demo 2 条 + cmcc-enhanced 2 条）；重写：4 条；规则：17 条（只留中国移动相关域名，通用第三方广告 SDK 拦截已移除）
-# 注意：支付时请暂停（和包支付会扫描网络接口）；拦截极光推送后收不到 10086 推送，介意请删掉 jiguang.coc.10086.cn 那一行
+# 中国移动去广告 · Loon 插件
+# 来源：Yuheng0101 NoAds.js
+#   https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js
+# 内容：6 条响应脚本 + 1 条 reject-200；支付时请暂停（和包支付会扫描网络接口）
 # 导入：Loon「插件」→ 添加此文件链接
 
-[Rule]
-# 中国移动自有埋点 / 广告域名
-DOMAIN-SUFFIX,cmicapm.com,REJECT
-DOMAIN,jiguang.coc.10086.cn,REJECT
-DOMAIN,uba.cmft.com.cn,REJECT
-DOMAIN,yxfk.market.chinamobile.com,REJECT
-DOMAIN,uem.migu.cn,REJECT
-DOMAIN,da.mmarket.com,REJECT
-DOMAIN,dfp.cmft.com.cn,REJECT
-DOMAIN,mtm.online-cmcc.cn,REJECT
-
-# 中国移动及移动云广告入口
-DOMAIN,ad.mcloud.139.com,REJECT
-DOMAIN,clientaccess.10086.cn,REJECT
-DOMAIN,m.sd.10086.cn,REJECT
-DOMAIN,gx.10086.cn,REJECT
-DOMAIN,gd.10086.cn,REJECT
-DOMAIN,wap.js.10086.cn,REJECT
-DOMAIN,mcmm.caiyun.feixin.10086.cn,REJECT
-DOMAIN,mrp.mcloud.139.com,REJECT
-DOMAIN,middle.yun.139.com,REJECT
-
 [Rewrite]
-(?i)^https?://h\.app\.coc\.10086\.cn/biz-orange/DH/popupWindow/getDetail(?:\?.*)?$ _ reject-200
-(?i)^https?://(?:client\.app\.coc\.10086\.cn|app\.10086\.cn)/biz-orange/(?:DN|DA)/explorePage/.* _ reject
-(?i)^https?://client\.app\.coc\.10086\.cn/biz-orange/(?:DN/(?:dropsAdver.*|homepagePopup/getSortInfo|homePage/getPopupInfo|detainment/.*)|DH/(?:detainment/.*|facePopup/.*|livePopup/.*)|DA/liveSuspension/getPageCode) _ reject-dict
-(?i)^https?://app\.jf\.10086\.cn/cmcc-h5-shop/cms/(?:advertisePosition|advertisePage|globalIcon) _ reject-dict
+# 弹窗
+^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail reject-200
 
 [Script]
-http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:newTopPullSecond\/getNewTopPullList|emotionMarket\/getEmotionMarketNew|friendShake\/getShakeList)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=10, max-size=2097152, tag=中国移动去广告-NoAds
-http-response ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/(?:homeArea\/getTopAreaList|navigation\/getNavigationNewInfo)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=10, max-size=2097152, tag=中国移动去广告-NoAds
-http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/(?:homePage\/getTopAreaList|myPageNew\/getMyPageNew|multipleInterfaces\/aggregationData|init\/(?:startInit|getNavigation)|bottomNavigationService\/getNavigationInfo|searchWord\/getSearchWordInfo|titleBar\/getIcon)|DH\/toast\/august\/getToast|DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js, requires-body=true, timeout=15, max-size=4194304, argument="HideBottomVideo=true&HideMyCheckIn=true&HideMySelections=true&HideMyRingtone=true&HideMyToolbox=true&HideMyLifeServices=true&HideMySpecialServices=true&HideMyVideo=true&HideMyExclusiveServices=true&HideMyNewCall=true", tag=中国移动去广告-增强核心
-http-response ^https?:\/\/(?:h\.app\.coc\.10086\.cn\/biz-orange\/(?:DH\/(?:message_query\/message\/query\/list|myCardVoucher\/getBannerList|MyPage\/getFamilyCube)|DA\/(?:commonBoard\/getCommonBoard|baseServiceFunction\/getAdverList))|app\.10086\.cn\/biz-orange\/DA\/(?:commonBoard\/getCommonBoard|baseServiceFunction\/getAdverList)|app\.jf\.10086\.cn\/cmcc-h5-shop\/.*)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js, requires-body=true, timeout=15, max-size=4194304, argument="HideBottomVideo=true&HideMyCheckIn=true&HideMySelections=true&HideMyRingtone=true&HideMyToolbox=true&HideMyLifeServices=true&HideMySpecialServices=true&HideMyVideo=true&HideMyExclusiveServices=true&HideMyNewCall=true", tag=中国移动去广告-增强H5
+# 启动页
+http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$ script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-startInit
+# 首页 - 下拉
+http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newTopPullSecond\/getNewTopPullList script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-newtop-pull
+# 首页 - 悬浮广告
+http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/emotionMarket\/getEmotionMarketNew script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-emotion-market
+# 首页 - 悬浮广告
+http-response ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/homeArea\/getTopAreaList script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-top-area
+# 办理 - 横幅
+http-response ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/navigation\/getNavigationNewInfo script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-navigation
+# 我的 - 弹窗
+http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/friendShake\/getShakeList script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-friend-shake
 
 [MitM]
-hostname = client.app.coc.10086.cn, h.app.coc.10086.cn, app.10086.cn, app.jf.10086.cn
+hostname = client.app.coc.10086.cn, h.app.coc.10086.cn

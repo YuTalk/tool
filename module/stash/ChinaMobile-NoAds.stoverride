@@ -1,91 +1,48 @@
-name: "中国移动去广告 · Stash 增强覆写"
-desc: |-
-  中国移动 10086 App 去广告增强版。
-  保留旧版 NoAds.js 处理旧接口；新增可处理加密响应的页面净化脚本，覆盖首页瀑布流、我的页面营销卡片、聚合弹窗、横幅及部分 H5 营销接口。
-  保留原有个人中心卡片隐藏项与底栏视频/娱乐入口软隐藏策略；正常查询、账单、登录和常用业务卡优先保留。
-  为避免牵连其他 App，移除通用第三方广告 SDK 的全局拦截，仅保留中国移动相关域名。
-  注意：应用内部分活动由动态 WebView/H5 加载，无法保证全部清除；支付时建议暂时关闭此覆写，推送异常时检查极光域名规则。
-category: "stash"
-icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "3"
-author: "YuTalk"
-
+name: 中国移动去广告@Yuheng
+desc: 应用净化
+category: stash
+icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
+version: "4"
+author: Yuheng0101
+homepage: https://github.com/Yuheng0101/X
 http:
   mitm:
     - client.app.coc.10086.cn
     - h.app.coc.10086.cn
-    - app.10086.cn
-    - app.jf.10086.cn
-
   script:
-    # 旧接口：继续使用原作者脚本，但不再与增强脚本重复处理 startInit
-    - match: '^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:newTopPullSecond\/getNewTopPullList|emotionMarket\/getEmotionMarketNew|friendShake\/getShakeList)(?:\?.*)?$'
+    - match: '^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$'
       name: noads-demo
       type: response
       require-body: true
-      timeout: 10
-      max-size: 2097152
-
-    - match: '^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/(?:homeArea\/getTopAreaList|navigation\/getNavigationNewInfo)(?:\?.*)?$'
+      timeout: 60
+    - match: '^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newTopPullSecond\/getNewTopPullList'
       name: noads-demo
       type: response
       require-body: true
-      timeout: 10
-      max-size: 2097152
-
-    # 核心接口：解密并净化首页、我的页面、聚合弹窗、导航和业务专区响应
-    - match: '^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/(?:homePage\/getTopAreaList|myPageNew\/getMyPageNew|multipleInterfaces\/aggregationData|init\/(?:startInit|getNavigation)|bottomNavigationService\/getNavigationInfo|searchWord\/getSearchWordInfo|titleBar\/getIcon)|DH\/toast\/august\/getToast|DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$'
-      name: cmcc-enhanced
+      timeout: 60
+    - match: '^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/emotionMarket\/getEmotionMarketNew'
+      name: noads-demo
       type: response
       require-body: true
-      timeout: 15
-      max-size: 4194304
-      argument: '{"HideBottomVideo":true,"HideMyCheckIn":true,"HideMySelections":true,"HideMyRingtone":true,"HideMyToolbox":true,"HideMyLifeServices":true,"HideMySpecialServices":true,"HideMyVideo":true,"HideMyExclusiveServices":true,"HideMyNewCall":true}'
-
-    # H5 页面、卡券横幅、家庭页和营销看板
-    - match: '^https?:\/\/(?:h\.app\.coc\.10086\.cn\/biz-orange\/(?:DH\/(?:message_query\/message\/query\/list|myCardVoucher\/getBannerList|MyPage\/getFamilyCube)|DA\/(?:commonBoard\/getCommonBoard|baseServiceFunction\/getAdverList))|app\.10086\.cn\/biz-orange\/DA\/(?:commonBoard\/getCommonBoard|baseServiceFunction\/getAdverList)|app\.jf\.10086\.cn\/cmcc-h5-shop\/.*)(?:\?.*)?$'
-      name: cmcc-enhanced
+      timeout: 60
+    - match: '^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/homeArea\/getTopAreaList'
+      name: noads-demo
       type: response
       require-body: true
-      timeout: 15
-      max-size: 4194304
-      argument: '{"HideBottomVideo":true,"HideMyCheckIn":true,"HideMySelections":true,"HideMyRingtone":true,"HideMyToolbox":true,"HideMyLifeServices":true,"HideMySpecialServices":true,"HideMyVideo":true,"HideMyExclusiveServices":true,"HideMyNewCall":true}'
-
-url-rewrite:
-  # 已确认的纯广告/弹窗接口
-  - '(?i)^https?://h\.app\.coc\.10086\.cn/biz-orange/DH/popupWindow/getDetail(?:\?.*)?$ - reject-200'
-  - '(?i)^https?://(?:client\.app\.coc\.10086\.cn|app\.10086\.cn)/biz-orange/(?:DN|DA)/explorePage/.* - reject'
-  - '(?i)^https?://client\.app\.coc\.10086\.cn/biz-orange/(?:DN/(?:dropsAdver.*|homepagePopup/getSortInfo|homePage/getPopupInfo|detainment/.*)|DH/(?:detainment/.*|facePopup/.*|livePopup/.*)|DA/liveSuspension/getPageCode) - reject-dict'
-  - '(?i)^https?://app\.jf\.10086\.cn/cmcc-h5-shop/cms/(?:advertisePosition|advertisePage|globalIcon) - reject-dict'
-
-rules:
-  # 中国移动自有埋点 / 广告域名
-  - DOMAIN-SUFFIX,cmicapm.com,REJECT
-  - DOMAIN,jiguang.coc.10086.cn,REJECT
-  - DOMAIN,uba.cmft.com.cn,REJECT
-  - DOMAIN,yxfk.market.chinamobile.com,REJECT
-  - DOMAIN,uem.migu.cn,REJECT
-  - DOMAIN,da.mmarket.com,REJECT
-  - DOMAIN,dfp.cmft.com.cn,REJECT
-  - DOMAIN,mtm.online-cmcc.cn,REJECT
-
-  # 中国移动及移动云广告入口
-  - DOMAIN,ad.mcloud.139.com,REJECT
-  - DOMAIN,clientaccess.10086.cn,REJECT
-  - DOMAIN,m.sd.10086.cn,REJECT
-  - DOMAIN,gx.10086.cn,REJECT
-  - DOMAIN,gd.10086.cn,REJECT
-  - DOMAIN,wap.js.10086.cn,REJECT
-  - DOMAIN,mcmm.caiyun.feixin.10086.cn,REJECT
-  - DOMAIN,mrp.mcloud.139.com,REJECT
-  - DOMAIN,middle.yun.139.com,REJECT
-
+      timeout: 60
+    - match: '^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/navigation\/getNavigationNewInfo'
+      name: noads-demo
+      type: response
+      require-body: true
+      timeout: 60
+    - match: '^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/friendShake\/getShakeList'
+      name: noads-demo
+      type: response
+      require-body: true
+      timeout: 60
+  url-rewrite:
+    - '(?i)^https?://h\.app\.coc\.10086\.cn/biz-orange/DH/popupWindow/getDetail - reject-200'
 script-providers:
   noads-demo:
     url: 'https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js'
-    interval: 86400
-
-  # 增强脚本：支持中国移动部分 x-pen 加密响应的解密、过滤与重新签名
-  cmcc-enhanced:
-    url: 'https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js'
     interval: 86400
