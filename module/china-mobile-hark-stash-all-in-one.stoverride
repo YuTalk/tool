@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "工具"
 icon: "antenna.radiowaves.left.and.right"
-version: "1.0.2"
+version: "1.0.3"
 author: "YuTalk"
 
 arguments-version: 1
@@ -465,8 +465,8 @@ script-providers:
       async function main(){
         const type=(typeof $script!=='undefined'&&$script.type)||'tile';
         try{
-          if(type==='request'){if(ARG.capture!==false)captureRequest();return;}
-          if(type==='response'){if(ARG.capture!==false)captureResponse();return;}
+          if(type==='request'){if(ARG.capture!==false)captureRequest();$done({});return 'DONE_CALLED';}
+          if(type==='response'){if(ARG.capture!==false)captureResponse();$done({});return 'DONE_CALLED';}
           if(type==='cron'){await keepAlive();return;}
           const showUsed=ARG.showUsedFlow===true;
           const r=await loadData(showUsed);
@@ -474,4 +474,4 @@ script-providers:
           $done(tile);return 'DONE_CALLED';
         }catch(e){log('运行异常：'+String(e&&e.stack||e));if(type==='tile'){$done({title:'中国移动',content:'脚本运行异常\n'+String(e&&e.message||e),icon:'exclamationmark.triangle.fill',backgroundColor:'#633A22'});return 'DONE_CALLED';}}
       }
-      main().then(v=>{if(v!=='DONE_CALLED')$done();}).catch(e=>{log('未处理异常：'+String(e));try{$done();}catch(_){}});
+      main().then(v=>{if(v!=='DONE_CALLED')$done({});}).catch(e=>{log('未处理异常：'+String(e));try{$done({});}catch(_){}});
