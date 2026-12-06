@@ -3,7 +3,7 @@ desc: 'Spotify歌词翻译为中文 v35；翻译 API 需自行在参数里添加
 author: 'app2smile'
 homepage: 'https://github.com/app2smile'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png'
-category: 'Spotify'
+category: 'Spotify Translate'
 date: '2026-12-06'
 version: '35'
 arguments-version: 1

@@ -2,7 +2,7 @@ name: "中国移动 Hark 融合版 · Stash 单文件模块"
 desc: |-
   中国移动话费 / 流量 / 语音查询，自动捕获登录参数与 Cookie，
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
-category: "工具"
+category: "10086"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
 version: "1.0.11"
 author: "YuTalk"
