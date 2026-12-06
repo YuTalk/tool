@@ -3,7 +3,7 @@ desc: |-
   中国移动官方 App（10086）去广告与净化：拦截广告 SDK 与埋点上报域名，拒绝纯广告接口，清理首页轮播、弹窗、我的卡片与底栏无用入口。
   覆盖超过 Yuheng0101 NoAds.js（只改 7 个接口、0 个第三方域名，且代码混淆过看不见逻辑）：本模块另拦 50 个广告/埋点域名与通用 SDK，接口清理代码全部明文。
   注意：支付时请暂停 Stash（和包支付会扫描网络接口）；拦截极光推送后收不到 10086 推送通知，介意请删掉 jiguang.coc.10086.cn 那一行；查话费、办业务、登录不受影响。
-category: "10086"
+category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
 version: "1.0.0"
 author: "YuTalk"
