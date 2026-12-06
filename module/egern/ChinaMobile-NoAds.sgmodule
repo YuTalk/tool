@@ -4,13 +4,17 @@
 #!author=Yuheng0101
 #!homepage=https://github.com/Yuheng0101/X
 #!category=egern
-#!version=5
+#!version=6
 
 # 中国移动去广告 · Egern 模块
 # 来源：Yuheng0101 NoAds.js
 #   https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js
 # 内容：6 条响应脚本 + 1 条 reject-200；支付时请暂停（和包支付会扫描网络接口）
 # 导入：Egern「模块」→ 添加此文件链接
+
+[Rule]
+# 10086.cn 全站直连（登录不认代理）
+DOMAIN-SUFFIX,10086.cn,DIRECT
 
 [URL Rewrite]
 # 弹窗
