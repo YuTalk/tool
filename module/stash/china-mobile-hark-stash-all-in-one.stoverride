@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "14"
+version: "15"
 author: "YuTalk"
 
 arguments-version: 1
@@ -434,9 +434,9 @@ script-providers:
         return {hist,todayMB,dailyMB:flowMB!=null?flowMB/daysLeft:null,daysLeft,forecast,lowFee:Number.isFinite(fee)&&fee<10};
       }
       function spark(hist){
-        const glyph=['⣀','⡄','⣤','⡆','⣶','⡇','⣿'],vals=hist||[];
+        const glyph=['▂','▄','▆','█'],vals=hist||[];
         const have=vals.filter(v=>v!=null);if(!have.length)return '暂无完整历史';
-        const max=Math.max(1,...have);return vals.map(v=>v==null?'⡀':glyph[Math.min(6,Math.floor((v/max)*6))]).join('');
+        const max=Math.max(1,...have);return vals.map(v=>v==null?'▁':glyph[Math.min(3,Math.floor((v/max)*3))]).join('');
       }
       function renderTile(result,showUsed){
         const title=String(ARG.title||'中国移动').trim()||'中国移动';
