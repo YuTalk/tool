@@ -1,0 +1,51 @@
+# 中国移动 Hark 融合版 · Stash Tile 覆写
+# 将本文件与 scripts/china-mobile-hark-stash.js 放在同一个 Stash 配置目录结构中。
+# 注意：本文件是 override 片段，不是完整代理配置文件。
+
+http:
+  mitm:
+    - client.app.coc.10086.cn
+    - 10086.online-cmcc.cn
+  script:
+    # 捕获中国移动 App 的 autoLogin / refreshSession 请求参数
+    - match: '^https?:\/\/(?:client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(?::\d+)?\/.*(?:autoLogin|refreshSession|\/login)'
+      name: china-mobile-hark-stash
+      type: request
+      require-body: true
+      timeout: 10
+      engine: jsc
+      argument: '{"capture":true,"notifyEachCapture":false}'
+      max-size: 1048576
+
+    # 捕获登录响应中的 Set-Cookie，滚动更新 JSESSIONID
+    - match: '^https?:\/\/(?:client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(?::\d+)?\/.*(?:autoLogin|refreshSession|\/login)'
+      name: china-mobile-hark-stash
+      type: response
+      require-body: false
+      timeout: 10
+      engine: jsc
+      argument: '{"capture":true,"notifyEachCapture":false}'
+
+# Stash 首页 Tile 面板
+# 只需在 argument.phone 中填写一次 11 位手机号。
+tiles:
+  - name: china-mobile-hark-stash
+    interval: 1800
+    title: 中国移动
+    content: 首次使用：打开中国移动 App 并短信登录
+    icon: antenna.radiowaves.left.and.right
+    backgroundColor: '#153A58'
+    argument: '{"phone":"","showUsedFlow":false,"title":"中国移动"}'
+
+# 每 20 分钟保活；手机号从 Tile 首次运行时写入的本地持久化存储读取
+cron:
+  script:
+    - name: china-mobile-hark-stash
+      cron: '*/20 * * * *'
+      timeout: 30
+      engine: jsc
+
+# 使用本地脚本文件。将 JS 放到配置目录下的 scripts 子目录。
+script-providers:
+  china-mobile-hark-stash:
+    path: ./scripts/china-mobile-hark-stash.js
