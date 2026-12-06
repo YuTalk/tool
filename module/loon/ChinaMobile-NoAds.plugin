@@ -5,9 +5,10 @@
 #!homepage=https://github.com/Yuheng0101/X
 
 # 中国移动去广告 · Loon 插件
-# 来源：Yuheng0101 NoAds.js
+# 来源：Yuheng0101 NoAds.js 与 TomCatXue remove_ads.js（增强脚本，可处理 x-pen 加密响应，含开屏 startInit 与首页 getTopAreaList）
 #   https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js
-# 内容：6 条响应脚本 + 1 条 reject-200；支付时请暂停（和包支付会扫描网络接口）
+#   https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js
+# 内容：5 条 NoAds 响应脚本 + 2 条增强脚本 + 1 条 reject-200；支付时请暂停（和包支付会扫描网络接口）
 # 导入：Loon「插件」→ 添加此文件链接
 
 [Rewrite]
@@ -15,8 +16,6 @@
 ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail reject-200
 
 [Script]
-# 启动页
-http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$ script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-startInit
 # 首页 - 下拉
 http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newTopPullSecond\/getNewTopPullList script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-newtop-pull
 # 首页 - 悬浮广告
@@ -27,6 +26,10 @@ http-response ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/homeArea\/getT
 http-response ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/navigation\/getNavigationNewInfo script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-navigation
 # 我的 - 弹窗
 http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/friendShake\/getShakeList script-path=https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js, requires-body=true, timeout=60, tag=NoAds-friend-shake
+# 增强脚本 - 核心接口（解 x-pen 加密响应，含开屏 startInit 与首页 getTopAreaList）
+http-response ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/(?:homePage\/getTopAreaList|myPageNew\/getMyPageNew|multipleInterfaces\/aggregationData|init\/(?:startInit|getNavigation)|bottomNavigationService\/getNavigationInfo|searchWord\/getSearchWordInfo|titleBar\/getIcon)|DH\/toast\/august\/getToast|DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js, requires-body=true, timeout=15, max-size=4194304, argument="HideBottomVideo=true&HideMyCheckIn=true&HideMySelections=true&HideMyRingtone=true&HideMyToolbox=true&HideMyLifeServices=true&HideMySpecialServices=true&HideMyVideo=true&HideMyExclusiveServices=true&HideMyNewCall=true", tag=中国移动去广告-增强核心
+# 增强脚本 - H5 页面、卡券横幅、家庭页
+http-response ^https?:\/\/(?:h\.app\.coc\.10086\.cn\/biz-orange\/(?:DH\/(?:message_query\/message\/query\/list|myCardVoucher\/getBannerList|MyPage\/getFamilyCube)|DA\/(?:commonBoard\/getCommonBoard|baseServiceFunction\/getAdverList))|app\.10086\.cn\/biz-orange\/DA\/(?:commonBoard\/getCommonBoard|baseServiceFunction\/getAdverList)|app\.jf\.10086\.cn\/cmcc-h5-shop\/.*)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/main/scripts/cmcc/remove_ads.js, requires-body=true, timeout=15, max-size=4194304, argument="HideBottomVideo=true&HideMyCheckIn=true&HideMySelections=true&HideMyRingtone=true&HideMyToolbox=true&HideMyLifeServices=true&HideMySpecialServices=true&HideMyVideo=true&HideMyExclusiveServices=true&HideMyNewCall=true", tag=中国移动去广告-增强H5
 
 [Rule]
 # 抓包发现的广告/推送请求（REJECT 必须写在 DIRECT 前面，否则极光那条会被直连规则先匹配）
@@ -37,4 +40,4 @@ DOMAIN,ad.mcloud.139.com,REJECT
 DOMAIN-SUFFIX,10086.cn,DIRECT
 
 [MitM]
-hostname = client.app.coc.10086.cn, h.app.coc.10086.cn
+hostname = client.app.coc.10086.cn, h.app.coc.10086.cn, app.10086.cn, app.jf.10086.cn
