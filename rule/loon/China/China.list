@@ -1,6 +1,6 @@
-# 最后修改：2026-12-05 08:15
+# 最后修改：2026-12-06 11:35
 # 中国常用域名 - 经常用到的
-# 总共 467 条
+# 总共 468 条
 # 用法：Loon 分流 -> DIRECT
 # 第一段：应用/网站域名
 DOMAIN-SUFFIX,baidu.com,DIRECT
@@ -372,6 +372,7 @@ DOMAIN-SUFFIX,wahlap.net,DIRECT
 DOMAIN-SUFFIX,maimai.wahlap.com,DIRECT
 DOMAIN-SUFFIX,chunithm.wahlap.com,DIRECT
 DOMAIN-SUFFIX,tgk-wcaime.wahlap.com,DIRECT
+DOMAIN-SUFFIX,wandafilm.com,DIRECT
 # 第二段：CDN/后台/接口域名
 DOMAIN-SUFFIX,alicdn.com,DIRECT
 DOMAIN-SUFFIX,tencentcloud.com,DIRECT

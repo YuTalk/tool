@@ -1,8 +1,8 @@
-# 最后修改：2026-12-06 05:07
+# 最后修改：2026-12-06 11:35
 # 中国常用域名 - 经常用到的
 # 第一段：应用/网站域名
 # 第二段：CDN/后台/接口域名
-# 总共 467 条
+# 总共 468 条
 # 用法：Stash 规则集 -> DIRECT（Egern 里只做 DNS 转发）
 payload:
   - DOMAIN-SUFFIX,baidu.com
@@ -374,6 +374,7 @@ payload:
   - DOMAIN-SUFFIX,maimai.wahlap.com
   - DOMAIN-SUFFIX,chunithm.wahlap.com
   - DOMAIN-SUFFIX,tgk-wcaime.wahlap.com
+  - DOMAIN-SUFFIX,wandafilm.com
   - DOMAIN-SUFFIX,alicdn.com
   - DOMAIN-SUFFIX,tencentcloud.com
   - DOMAIN-SUFFIX,360buyimg.com
