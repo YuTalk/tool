@@ -4,35 +4,49 @@ desc: |-
   空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。
 category: stash
 icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
-version: "1"
+version: "2"
 author: kokoryh
 homepage: https://hub.kelee.one
 arguments-version: 1
 arguments:
   displayUpList:
     type: select
-    options: [show, hide, auto]
+    title: "[动态]中[最常访问]的显示方式"
+    options:
+      - value: show
+      - value: hide
+      - value: auto
     default: show
-    description: "[动态]中[最常访问]的显示方式：auto：仅当列表中存在直播状态时显示；show：始终显示；hide：始终隐藏。"
+    description: "auto：仅当列表中存在直播状态时显示；show：始终显示；hide：始终隐藏。"
   purifyComment:
     type: switch
+    title: 移除评论区置顶广告
     default: true
     description: 移除评论区置顶广告
   optimizeRequest:
     type: switch
+    title: 优化评论区加载异常
     default: true
     description: 尝试解决评论区加载异常的问题
   sponsorBlock:
     type: switch
+    title: 空降助手
     default: false
     description: 用于跳过视频中的广告
   logLevel:
     type: select
-    options: ["off", "error", "warn", "info", "debug"]
+    title: 日志等级
+    options:
+      - value: "off"
+      - value: "error"
+      - value: "warn"
+      - value: "info"
+      - value: "debug"
     default: "off"
     description: 脚本的日志输出等级
   PROXY:
     type: input
+    title: PROXY
     default: "PROXY"
     description: 代理规则使用的策略（bsbsb.top 规则用的策略名，改成自己的代理组名）
 rules:
