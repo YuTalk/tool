@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "16"
+version: "17"
 author: "YuTalk"
 
 arguments-version: 1
@@ -406,11 +406,12 @@ script-providers:
         const feeData=await queryKind('fee'),planData=await queryKind('plan');
         return {feeData,planData,ds:parseMobile(feeData,planData,showUsed)};
       }
-      async function loadData(showUsed){
+      async function loadData(showUsed,force){
         if(!DB.paramsEnc)return {configured:false,reason:'capture'};
         if(!/^1\d{10}$/.test(getPhone()))return {configured:false,reason:'phone'};
         const cached0=DB.datasource;
-        if(cached0&&Date.now()-Number(DB.lastQueryTs||0)<refreshMinutes()*60*1000)return {configured:true,ds:cached0,fromCache:false,gated:true};
+        const minMs=force?60*1000:refreshMinutes()*60*1000;
+        if(cached0&&Date.now()-Number(DB.lastQueryTs||0)<minMs)return {configured:true,ds:cached0,fromCache:false,gated:true};
         try{
           let got=await fetchAll(showUsed);
           if(!got.ds.valid){
@@ -492,7 +493,7 @@ script-providers:
           if(type==='response'){if(ARG.capture!==false)captureResponse();$done({});return 'DONE_CALLED';}
           if(type==='cron'){await keepAlive();return;}
           const showUsed=getSetting('showUsedFlow', ARG.showUsedFlow, false)===true;
-          const r=await loadData(showUsed);
+          const r=await loadData(showUsed,type==='tile');
           const tile=renderTile(r,showUsed);
           $done(tile);return 'DONE_CALLED';
         }catch(e){log('运行异常：'+String(e&&e.stack||e));if(type==='tile'){$done({title:'中国移动',content:'脚本运行异常\n'+String(e&&e.message||e),icon:'exclamationmark.triangle.fill',backgroundColor:'#633A22'});return 'DONE_CALLED';}}
