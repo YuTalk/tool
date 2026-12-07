@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "18"
+version: "19"
 author: "YuTalk"
 
 arguments-version: 1
@@ -20,6 +20,10 @@ arguments:
     title: 显示已用流量
     description: 关闭时显示剩余通用流量；开启时显示已用通用流量。
     default: false
+
+rules:
+  - DOMAIN-SUFFIX,10086.cn,DIRECT
+  - DOMAIN-SUFFIX,online-cmcc.cn,DIRECT
 
 http:
   mitm:
