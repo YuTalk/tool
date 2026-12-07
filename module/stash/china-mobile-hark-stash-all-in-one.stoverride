@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "21"
+version: "22"
 author: "YuTalk"
 
 arguments-version: 1
@@ -28,8 +28,8 @@ arguments:
   renew_hours:
     type: input
     title: 会话续期时间（小时）
-    description: 上次登录/续期成功后，超过这个时间就自动续期一次，1-24 小时，默认 8。
-    default: "8"
+    description: 上次登录/续期成功后，超过这个时间就自动续期一次，1-24 小时，默认 4。
+    default: "4"
   keepalive_minutes:
     type: input
     title: 保活间隔（分钟）
@@ -168,8 +168,8 @@ script-providers:
         return Number.isFinite(m) ? Math.min(180, Math.max(5, Math.floor(m))) : 20;
       }
       function renewHours() {
-        const h = Number(getSetting('renewHours', ARG.renewHours, 8));
-        return Number.isFinite(h) ? Math.min(24, Math.max(1, Math.floor(h))) : 8;
+        const h = Number(getSetting('renewHours', ARG.renewHours, 4));
+        return Number.isFinite(h) ? Math.min(24, Math.max(1, Math.floor(h))) : 4;
       }
       function keepaliveMinutes() {
         const m = Number(getSetting('keepaliveMinutes', ARG.keepaliveMinutes, 5));
