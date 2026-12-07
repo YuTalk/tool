@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "17"
+version: "18"
 author: "YuTalk"
 
 arguments-version: 1
@@ -473,7 +473,9 @@ script-providers:
         const avgLine='每天平均可用 '+fmtMB(ins.dailyMB)+' · 还剩 '+ins.daysLeft+' 天';
         const upd=new Date(ds.updatedAt||Date.now());
         const titleWithTime=title+' '+fmtTime(upd);
-        return {title:titleWithTime,content:feeLine2+'\n'+flowVoice+'\n'+infoLine+(sparkLine?'\n'+sparkLine:'')+'\n'+avgLine,icon:'https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png',backgroundColor:ins.lowFee?'#B3261E':'#0085D0'};
+        const capLine='登录参数 '+(DB.paramsEnc?'已捕获('+String(DB.paramsEnc).length+')':'未捕获')+' · Cookie '+(DB.cookie?'已捕获('+String(DB.cookie).length+')':'未捕获')+' · 请求头 '+(DB.loginHeaders?Object.keys(DB.loginHeaders).length+'项':'未捕获');
+        const encLine='加密 AES-128-CBC · 签名 MD5 x-sign · 会话 x-token';
+        return {title:titleWithTime,content:feeLine2+'\n'+flowVoice+'\n'+infoLine+(sparkLine?'\n'+sparkLine:'')+'\n'+avgLine+'\n'+capLine+'\n'+encLine,icon:'https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png',backgroundColor:ins.lowFee?'#B3261E':'#0085D0'};
       }
 
       /* -------------------- Scheduled keepalive -------------------- */
