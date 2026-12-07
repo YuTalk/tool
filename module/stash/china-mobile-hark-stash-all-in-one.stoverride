@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "20"
+version: "21"
 author: "YuTalk"
 
 arguments-version: 1
@@ -20,6 +20,21 @@ arguments:
     title: 显示已用流量
     description: 关闭时显示剩余通用流量；开启时显示已用通用流量。
     default: false
+  refresh_minutes:
+    type: input
+    title: 数据更新间隔（分钟）
+    description: 拉取最新话费/流量/语音的间隔，5-180 分钟，默认 20。面板里设了刷新间隔就以面板为准。
+    default: "20"
+  renew_hours:
+    type: input
+    title: 会话续期时间（小时）
+    description: 上次登录/续期成功后，超过这个时间就自动续期一次，1-24 小时，默认 8。
+    default: "8"
+  keepalive_minutes:
+    type: input
+    title: 保活间隔（分钟）
+    description: 后台保活多久检查一次会话和数据，5-120 分钟，默认 5。
+    default: "5"
 
 rules:
   - DOMAIN-SUFFIX,10086.cn,DIRECT
@@ -51,14 +66,14 @@ tiles:
     content: 首次使用：打开中国移动 App 并完成短信登录
     icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
     backgroundColor: '#0085D0'
-    argument: '{"phone":${args.mobile_number|json},"showUsedFlow":${args.show_used_flow|json},"title":"中国移动"}'
+    argument: '{"phone":${args.mobile_number|json},"showUsedFlow":${args.show_used_flow|json},"refreshMinutes":${args.refresh_minutes|json},"renewHours":${args.renew_hours|json},"keepaliveMinutes":${args.keepalive_minutes|json},"title":"中国移动"}'
 
 cron:
   script:
     - name: china-mobile-hark-stash
       cron: '*/5 * * * *'
       timeout: 30
-      argument: '{"mode":"cron"}'
+      argument: '{"mode":"cron","refreshMinutes":${args.refresh_minutes|json},"renewHours":${args.renew_hours|json},"keepaliveMinutes":${args.keepalive_minutes|json}}'
 
 script-providers:
   china-mobile-hark-stash:
@@ -149,8 +164,16 @@ script-providers:
         return argVal !== undefined && argVal !== null ? argVal : def;
       }
       function refreshMinutes() {
-        const m = Number(getSetting('refreshMinutes', undefined, 20));
+        const m = Number(getSetting('refreshMinutes', ARG.refreshMinutes, 20));
         return Number.isFinite(m) ? Math.min(180, Math.max(5, Math.floor(m))) : 20;
+      }
+      function renewHours() {
+        const h = Number(getSetting('renewHours', ARG.renewHours, 8));
+        return Number.isFinite(h) ? Math.min(24, Math.max(1, Math.floor(h))) : 8;
+      }
+      function keepaliveMinutes() {
+        const m = Number(getSetting('keepaliveMinutes', ARG.keepaliveMinutes, 5));
+        return Number.isFinite(m) ? Math.min(120, Math.max(5, Math.floor(m))) : 5;
       }
       function getPhone() {
         const sp = String(((getDB('settings', null) || {}).phone || '')).trim();
@@ -375,7 +398,7 @@ script-providers:
       }
       async function maybeProactiveRenew(){
         const last=Math.max(Number(DB.renewOkTs||0),Number(DB.loginTs||0));
-        if(Date.now()-last>=8*3600*1000) await autoRefreshSession(true);
+        if(Date.now()-last>=renewHours()*3600*1000) await autoRefreshSession(true);
       }
       function toFlowUnit(remain,unit){
         if(unit==='03')return remain>=1024?{number:(remain/1024).toFixed(2),unit:'GB'}:{number:remain.toFixed(2),unit:'MB'};
@@ -483,6 +506,9 @@ script-providers:
       /* -------------------- Scheduled keepalive -------------------- */
       async function keepAlive(){
         if(!DB.paramsEnc||!/^1\d{10}$/.test(getPhone())){log('保活跳过：尚未配置手机号或登录参数');return;}
+        const kaMs=keepaliveMinutes()*60*1000;
+        if(Date.now()-Number(DB.lastKeepaliveTs||0)<kaMs){log('保活跳过：未到保活间隔（'+keepaliveMinutes()+' 分钟）');return;}
+        DB.lastKeepaliveTs=Date.now();
         const r=await loadData(false),expired=!!(r.configured&&!r.gated&&(!r.ds||r.fromCache));
         if(!expired)await maybeProactiveRenew();
         if(expired){const fails=Number(DB.expireFails||0)+1;DB.expireFails=fails;if(fails>=3&&Date.now()-Number(DB.expiredAt||0)>6*3600*1000){DB.expiredAt=Date.now();notify('中国移动','连续检测到会话失效，请打开中国移动 App 重新登录');}}
