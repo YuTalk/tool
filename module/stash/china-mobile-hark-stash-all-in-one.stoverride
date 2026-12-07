@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "15"
+version: "16"
 author: "YuTalk"
 
 arguments-version: 1
@@ -52,7 +52,7 @@ tiles:
 cron:
   script:
     - name: china-mobile-hark-stash
-      cron: '*/20 * * * *'
+      cron: '*/5 * * * *'
       timeout: 30
       argument: '{"mode":"cron"}'
 
@@ -86,6 +86,7 @@ script-providers:
       const UA_WAP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148/wkwebview leadeon/9.2.5/CMCCIT';
 
       let DB = readDB();
+      DB.moduleVersion = 16;
       function readDB() {
         try { return JSON.parse($persistentStore.read(STORE_KEY) || '{}') || {}; }
         catch (e) { return {}; }
@@ -135,7 +136,21 @@ script-providers:
         return {};
       }
       const ARG = parseArgument();
+      // 面板可写的设置（存在存储的 settings 里，面板改了模块就跟着改）：
+      // refreshMinutes：数据刷新间隔（分钟），5–180，默认 20；手机号：面板里填的优先；
+      // showUsedFlow：显示已用流量还是剩余流量。Stash 参数里的值是没填这里时的默认值。
+      function getSetting(key, argVal, def) {
+        const s = getDB('settings', null);
+        if (s && typeof s === 'object' && s[key] !== undefined && s[key] !== null) return s[key];
+        return argVal !== undefined && argVal !== null ? argVal : def;
+      }
+      function refreshMinutes() {
+        const m = Number(getSetting('refreshMinutes', undefined, 20));
+        return Number.isFinite(m) ? Math.min(180, Math.max(5, Math.floor(m))) : 20;
+      }
       function getPhone() {
+        const sp = String(((getDB('settings', null) || {}).phone || '')).trim();
+        if (/^1\d{10}$/.test(sp)) return sp;
         const p = String(ARG.phone || '').trim();
         if (/^1\d{10}$/.test(p)) { DB.phone = p; saveDB(); return p; }
         const saved = String(getDB('phone', '')).trim();
@@ -394,6 +409,8 @@ script-providers:
       async function loadData(showUsed){
         if(!DB.paramsEnc)return {configured:false,reason:'capture'};
         if(!/^1\d{10}$/.test(getPhone()))return {configured:false,reason:'phone'};
+        const cached0=DB.datasource;
+        if(cached0&&Date.now()-Number(DB.lastQueryTs||0)<refreshMinutes()*60*1000)return {configured:true,ds:cached0,fromCache:false,gated:true};
         try{
           let got=await fetchAll(showUsed);
           if(!got.ds.valid){
@@ -461,11 +478,11 @@ script-providers:
       /* -------------------- Scheduled keepalive -------------------- */
       async function keepAlive(){
         if(!DB.paramsEnc||!/^1\d{10}$/.test(getPhone())){log('保活跳过：尚未配置手机号或登录参数');return;}
-        const r=await loadData(false),expired=!!(r.configured&&(!r.ds||r.fromCache));
+        const r=await loadData(false),expired=!!(r.configured&&!r.gated&&(!r.ds||r.fromCache));
         if(!expired)await maybeProactiveRenew();
         if(expired){const fails=Number(DB.expireFails||0)+1;DB.expireFails=fails;if(fails>=3&&Date.now()-Number(DB.expiredAt||0)>6*3600*1000){DB.expiredAt=Date.now();notify('中国移动','连续检测到会话失效，请打开中国移动 App 重新登录');}}
         else{DB.expireFails=0;DB.expiredAt=0;DB.lastKeepaliveOk=Date.now();}
-        saveDB();log('20 分钟保活执行完毕：'+(expired?'缓存/失败':'查询成功'));
+        saveDB();log('保活执行完毕：'+(r.gated?'未到刷新间隔（'+refreshMinutes()+' 分钟），仅会话保活':(expired?'缓存/失败':'查询成功')));
       }
 
       async function main(){
@@ -474,7 +491,7 @@ script-providers:
           if(type==='request'){if(ARG.capture!==false)captureRequest();$done({});return 'DONE_CALLED';}
           if(type==='response'){if(ARG.capture!==false)captureResponse();$done({});return 'DONE_CALLED';}
           if(type==='cron'){await keepAlive();return;}
-          const showUsed=ARG.showUsedFlow===true;
+          const showUsed=getSetting('showUsedFlow', ARG.showUsedFlow, false)===true;
           const r=await loadData(showUsed);
           const tile=renderTile(r,showUsed);
           $done(tile);return 'DONE_CALLED';
