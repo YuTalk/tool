@@ -9,9 +9,9 @@
 #!system_version=15
 #!loon_version=3.5.1(992)
 #!date=2026-12-08
-#!version=8
+#!version=9
 
-# 注意：bsb.prts.cc 那条规则走兜底后备策略组（2026-12-08 改，旧域名已死，删了改成新域名）。
+# 注意：bsb.prts.cc 和 bsb.mugendaimewtype.com 两条规则走兜底后备策略组（2026-12-08 加备用服务器，两个服务器数据同一份；旧域名 bsbsb.top 已死，2026-12-04 停运）。
 # 来源：用户贴的小松鼠版 kokoryh 模块（Egern Hub 同款），参数 4、规则 10、重写 20、脚本 5、MITM 7。
 # EGH_DEVICE_TYPE（小松鼠专用）只在 Egern 版里保留，Loon 版的脚本只传 argument JSON。
 
@@ -23,6 +23,7 @@ logLevel=select,"error","warn","info","debug","off",tag=日志等级
 
 [Rule]
 DOMAIN,bsb.prts.cc,兜底后备策略
+DOMAIN,bsb.mugendaimewtype.com,兜底后备策略
 DOMAIN,dns.google,REJECT
 DOMAIN,api.biliapi.com,REJECT
 DOMAIN,app.biliapi.com,REJECT

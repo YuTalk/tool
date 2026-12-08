@@ -5,7 +5,7 @@ desc: |-
   去广告全靠 MITM：请确认已开启 MITM、MitM over HTTP/2，并在 iOS 设置里信任证书。
 category: stash
 icon: https://egern.pages.dev/assets/icons/fmz200/wool_scripts/Loon/plugin/split/partB/bilibili.webp
-version: "9"
+version: "10"
 author: kokoryh
 homepage: https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 arguments-version: 1
@@ -42,6 +42,7 @@ arguments:
     description: 脚本的日志输出等级
 rules:
   - 'DOMAIN,bsb.prts.cc,兜底后备策略'
+  - 'DOMAIN,bsb.mugendaimewtype.com,兜底后备策略'
   - 'DOMAIN,dns.google,REJECT'
   - 'DOMAIN,api.biliapi.com,REJECT'
   - 'DOMAIN,app.biliapi.com,REJECT'
