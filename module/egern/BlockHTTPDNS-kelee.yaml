@@ -1,7 +1,3 @@
-# HTTPDNS 拦截器 v2
-# 作者：kelee（可莉）
-# 拦截常见 HTTPDNS 服务，防止应用绕过代理 DNS。
-
 name: 'HTTPDNS拦截器'
 description: '拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。来源：kelee（Stash 版平移，fmz200 Surge 版对照过）。'
 author: '可莉🅥, VirgilClyne'

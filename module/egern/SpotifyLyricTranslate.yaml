@@ -1,7 +1,3 @@
-# Spotify 歌词翻译 v36
-# 作者：app2smile
-# Spotify 歌词翻译为中文，翻译源、补词来源可调。
-
 name: "Spotify歌词翻译"
 description: "Spotify歌词翻译为中文 v36;翻译API需自行到设置里添加（google不用）"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png"
