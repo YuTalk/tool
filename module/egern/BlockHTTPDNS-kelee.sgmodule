@@ -5,7 +5,7 @@
 #!author=可莉🅥, VirgilClyne
 #!homepage=https://hub.kelee.one
 #!date=2026-12-08
-#!version=1
+#!version=2
 
 [Rule]
 DOMAIN-KEYWORD,httpdns,REJECT
@@ -177,4 +177,4 @@ URL-REGEX,^http://\[[0-9a-fA-F:]+\]:\d+/httpdns/,REJECT
 (?i)^https://gw-cn\.jiaoliuqu\.com/taqu-im-broadcast-srv/v\d/Comet/get\? - reject-dict
 
 [MITM]
-hostname = %APPEND% appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com
+hostname = %APPEND% appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, cdn.wup.huya.com, gslbali.ximalaya.com, ucdc-upaas.uc.cn

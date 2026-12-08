@@ -11,7 +11,7 @@ icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120
 category: 'stash'
 
 date: '2026-12-08'
-version: '1'
+version: '2'
 
 http:
 
@@ -20,6 +20,9 @@ http:
     - msglb.91160.com
     - ucdc2-upaas.uc.cn
     - gw-cn.jiaoliuqu.com
+    - cdn.wup.huya.com
+    - gslbali.ximalaya.com
+    - ucdc-upaas.uc.cn
 
   url-rewrite:
     - '(?i)^https?://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ - reject-dict'
