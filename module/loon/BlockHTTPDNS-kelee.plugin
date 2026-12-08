@@ -5,7 +5,7 @@
 #!tag=DNS
 #!homepage=https://hub.kelee.one
 #!date=2026-12-08
-#!version=2
+#!version=3
 
 [Rule]
 DOMAIN-KEYWORD,httpdns,REJECT
@@ -169,12 +169,12 @@ URL-REGEX,^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0
 URL-REGEX,^http://\[[0-9a-fA-F:]+\]:\d+/httpdns/,REJECT
 
 [Rewrite]
-(?i)^https?://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ - reject-dict
-(?i)^https?://cdn\.wup\.huya\.com/monitor/monitor\.jsp - reject
-(?i)^https://msglb\.91160\.com/msg/outer/broker/get$ - reject-dict
-(?i)^https://gslbali\.ximalaya\.com/linkeye-cloud/httpdns/ - reject
-(?i)^https://ucdc\d?-upaas\.uc\.cn/api/v\d/dns_query\? - reject-dict
-(?i)^https://gw-cn\.jiaoliuqu\.com/taqu-im-broadcast-srv/v\d/Comet/get\? - reject-dict
+request if ${url} ~= /^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/http\/urlConfig\.do$/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cdn\.wup\.huya\.com\/monitor\/monitor\.jsp/i then reject(404)
+request if ${url} ~= /^https:\/\/msglb\.91160\.com\/msg\/outer\/broker\/get$/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/gslbali\.ximalaya\.com\/linkeye-cloud\/httpdns\//i then reject(404)
+request if ${url} ~= /^https:\/\/ucdc\d?-upaas\.uc\.cn\/api\/v\d\/dns_query\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/gw-cn\.jiaoliuqu\.com\/taqu-im-broadcast-srv\/v\d\/Comet\/get\?/i then reject_dict(200)
 
 [MITM]
 hostname = appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, cdn.wup.huya.com, gslbali.ximalaya.com, ucdc-upaas.uc.cn

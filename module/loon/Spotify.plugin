@@ -4,7 +4,7 @@
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!tag=Spotify
 #!date=2026-12-08
-#!version=2
+#!version=3
 
 # Spotify 会员 + 去广告（Reukix 原版转 Loon 格式，已去掉歌词翻译/补词）
 # 来源：https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule
@@ -30,7 +30,7 @@ DOMAIN,redirect.spotify.net,REJECT
 
 [Rewrite]
 ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ header-del if-none-match
-^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon reject
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon reject-dict
 ^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/ reject
 ^https:\/\/.*37i9dQZF1EYkqdzj48dyYq reject
 ^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service reject-200
@@ -38,7 +38,8 @@ DOMAIN,redirect.spotify.net,REJECT
 [Script]
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-home.js?v=0e4692c6dc47, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-home
 http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-search.js?v=511d67b05081, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-search
-http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-proto.js?v=c43b7098ce22, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
+http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-proto.js?v=c43b7098ce22, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
+http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-proto.js?v=c43b7098ce22, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
 
 [Mitm]
 hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com

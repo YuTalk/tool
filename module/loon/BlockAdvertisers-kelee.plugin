@@ -5,7 +5,7 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png
 #!tag=去广告
 #!date=2026-12-08
-#!version=1
+#!version=2
 
 # 来源：kelee（kelee.one），由 module/BlockAdvertisers-kelee.stoverride（330 条规则）平移而来
 # kelee.one 网站打不开（Cloudflare 拦截），loon 版由 Stash 版平移，未从 kelee 原生 Loon 插件直接取用
@@ -345,10 +345,10 @@ DOMAIN-SUFFIX,tobidad.com,REJECT
 DOMAIN,ep7.facebook.com,REJECT
 
 [Rewrite]
-(?i)^https://video-dsp\.pddpic\.com/market-dsp-video/ - reject
-(?i)^https://t-dsp\.pinduoduo\.com/dspcb/i/mrk_ - reject
-(?i)^https://images\.pinduoduo\.com/mrk/ - reject
-(?i)^https://images\.pinduoduo\.com/marketing_api/ - reject
+request if ${url} ~= /^https:\/\/video-dsp\.pddpic\.com\/market-dsp-video\//i then reject(404)
+request if ${url} ~= /^https:\/\/t-dsp\.pinduoduo\.com\/dspcb\/i\/mrk_/i then reject(404)
+request if ${url} ~= /^https:\/\/images\.pinduoduo\.com\/mrk\//i then reject(404)
+request if ${url} ~= /^https:\/\/images\.pinduoduo\.com\/marketing_api\//i then reject(404)
 
 [MITM]
 hostname = video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com

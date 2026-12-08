@@ -5,6 +5,7 @@ icon: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/Chin
 homepage: 'https://github.com/your98k/Rule-Hub'
 openUrl: 'https://apps.apple.com/app/id583700738'
 category: '去广告, 功能增强'
+version: '2'
 arguments-version: 1
 arguments:
   BottomClean:
@@ -132,11 +133,6 @@ arguments:
     title: '[我的] 隐藏-生活服务'
     default: false
     description: '开关：开启后隐藏「生活服务」。若该入口是你常用功能，请保持关闭。'
-  CMCC_Cookie:
-    type: switch
-    title: '[小组件]获取Cookie'
-    default: false
-    description: '开关：开启后抓取并保存 Cookie；关闭则不再更新，仍使用已保存的值。Cookie 失效时相关功能会失败。'
 
 http:
   mitm:
@@ -168,25 +164,25 @@ http:
       type: 'response'
       require-body: true
       timeout: 10
-      argument: '{${args.HomeBasicClean},${args.HideTopFamily},${args.HideTopAge},${args.HideTopPhone},${args.HideTopNearby},${args.HideTopAI},${args.HideTopEnterprise},${args.BottomClean}}'
+      argument: '{"HomeBasicClean":${args.HomeBasicClean|json},"HideTopFamily":${args.HideTopFamily|json},"HideTopAge":${args.HideTopAge|json},"HideTopPhone":${args.HideTopPhone|json},"HideTopNearby":${args.HideTopNearby|json},"HideTopAI":${args.HideTopAI|json},"HideTopEnterprise":${args.HideTopEnterprise|json},"BottomClean":${args.BottomClean|json}}'
     - name: 'ChinaMobile_ads'
       match: '^https://(?:client\.app\.coc\.10086\.cn/biz-orange/DN/searchWord/getSearchWordInfo|h\.app\.coc\.10086\.cn/ngpsie/psieapi/psiesearchsdkserver/search/homePage/(?:searchIndex|mobilePreferenceInfo))(?:\?.*)?$'
       type: 'response'
       require-body: true
       timeout: 10
-      argument: '{${args.SearchPageClean}}'
+      argument: '{"SearchPageClean":${args.SearchPageClean|json}}'
     - name: 'ChinaMobile_ads'
       match: '^https://client\.app\.coc\.10086\.cn/biz-orange/DN/call/cson/nativeCallAct/queryPrompt(?:\?.*)?$'
       type: 'response'
       require-body: true
       timeout: 10
-      argument: '{${args.CommunicationAdClean}}'
+      argument: '{"CommunicationAdClean":${args.CommunicationAdClean|json}}'
     - name: 'ChinaMobile_ads'
       match: '^https://(?:client\.app\.coc\.10086\.cn/biz-orange/DN/myPageNew/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)/biz-orange/DA/baseServiceFunction/getAdverList)(?:\?.*)?$'
       type: 'response'
       require-body: true
       timeout: 10
-      argument: '{${args.MineClean},${args.HideMyCheckIn},${args.HideMyMarketing},${args.HideMyServices},${args.HideMyFamilyCube},${args.HideMyDevicesCube},${args.HideMyMiniProgram},${args.HideMyDigitalHuman},${args.HideMySelections},${args.HideMyGroup},${args.HideMyRingtone},${args.HideMyCloudDrive},${args.HideMyToolbox},${args.HideMyLifeServices},${args.ServicePageClean}}'
+      argument: '{"MineClean":${args.MineClean|json},"HideMyCheckIn":${args.HideMyCheckIn|json},"HideMyMarketing":${args.HideMyMarketing|json},"HideMyServices":${args.HideMyServices|json},"HideMyFamilyCube":${args.HideMyFamilyCube|json},"HideMyDevicesCube":${args.HideMyDevicesCube|json},"HideMyMiniProgram":${args.HideMyMiniProgram|json},"HideMyDigitalHuman":${args.HideMyDigitalHuman|json},"HideMySelections":${args.HideMySelections|json},"HideMyGroup":${args.HideMyGroup|json},"HideMyRingtone":${args.HideMyRingtone|json},"HideMyCloudDrive":${args.HideMyCloudDrive|json},"HideMyToolbox":${args.HideMyToolbox|json},"HideMyLifeServices":${args.HideMyLifeServices|json},"ServicePageClean":${args.ServicePageClean|json}}'
     - name: 'ChinaMobile_ads'
       match: '^https://(?:(?:h\.app\.coc\.10086\.cn/biz-orange/DH/(?:message_query/message/query/list|myCardVoucher/getBannerList)|app\.10086\.cn/biz-orange/DA/commonBoard/getCommonBoard)(?:\?.*)?|(touch\.10086\.cn/i/v1/cust/(?:aiMainQry|iopBatchQry)/[^?]+(?:\?.*)?))$'
       type: 'response'

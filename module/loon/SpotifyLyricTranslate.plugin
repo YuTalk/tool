@@ -1,11 +1,11 @@
 #!name=Spotify歌词翻译
-#!desc=Spotify歌词翻译为中文 v36;翻译API需自行到设置里添加（google不用）
+#!desc=Spotify歌词翻译为中文 v37;翻译API需自行到设置里添加（google不用）
 #!author=app2smile
 #!homepage=https://github.com/app2smile
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!tag=Spotify,歌词翻译
 #!date=2026-12-08
-#!version=36
+#!version=37
 #!system_version=15
 
 # 来源：app2smile 原版，现行 v35；仓库 YuTalk/tool 的 Egern / Stash 完整版同款三条脚本
@@ -29,6 +29,6 @@ logLevel = select,"WARN","INFO","DEBUG",type=string,tag=日志等级,desc=WARN �
 hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
 
 [Script]
-http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=36, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify歌词翻译, argument="vendor={{{vendor}}}&msKey={{{msKey}}}&msRegion={{{msRegion}}}&appid={{{appid}}}&securityKey={{{securityKey}}}&types={{{types}}}&sourceLang={{{sourceLang}}}&targetLang={{{targetLang}}}&lrcVendor={{{lrcVendor}}}&logLevel={{{logLevel}}}"
-http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/) script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify元数据翻转, argument="logLevel={{{logLevel}}}"
-http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22} script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=30, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify歌词卡片, argument="logLevel={{{logLevel}}}"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\//i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=36", {${vendor}, ${types}, ${sourceLang}, ${targetLang}, ${lrcVendor}, ${logLevel}, ${msKey}, ${msRegion}, ${appid}, ${securityKey}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify歌词翻译"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/)/i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30", {${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify元数据翻转"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22}/i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=30", {${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify歌词卡片"

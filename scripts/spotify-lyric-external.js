@@ -105,8 +105,14 @@ function getHeader(headers, name) {
 function parseArguments() {
     if (typeof $argument !== 'undefined' && $argument) {
         try {
-            const params = Object.fromEntries($argument.split('&').map(item => item.split('=')));
-            Object.assign(options, params);
+            if (typeof $argument === 'object' && $argument !== null) {
+                // Loon 新语法对象参数：{${vendor}, ...} 直接传对象，字段值保留原类型
+                Object.assign(options, $argument);
+            } else {
+                // 字符串参数（QX / Stash / 旧版 Loon）：vendor=Google&msKey=... 按 & 和 = 切开
+                const params = Object.fromEntries(String($argument).split('&').map(item => item.split('=')));
+                Object.assign(options, params);
+            }
         } catch (error) {
             errMsg('$argument解析失败', $argument);
         }

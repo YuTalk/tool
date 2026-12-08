@@ -1,5 +1,5 @@
 name: "Spotify Premium"
-description: "会员配置、首页与播放页去广告 v2"
+description: "会员配置、首页与播放页去广告 v3"
 author: "Reukix"
 homepage: "https://github.com/Reukix/ukix"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png"
@@ -46,14 +46,21 @@ rules:
       match: "redirect.spotify.net"
       policy: REJECT
 
+header_rewrites:
+  # 原 [Header Rewrite] 唯一 1 条：http-request ... header-del if-none-match
+  - delete:
+      match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$'
+      name: "if-none-match"
+      type: request
+
 url_rewrites:
-  # 原 [URL Rewrite] 3 条 reject，照抄官方模块页例子的 match/location/status_code 写法，见文件头第 1 条
+  # 原 [URL Rewrite] 3 条 reject，按 URL 重写文档的拦截例子写法：location 用 http://reject-dict/、不写 status_code
   - match: '^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon'
-    location: "https://reject/"
+    location: "http://reject-dict/"
   - match: '^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/'
-    location: "https://reject/"
+    location: "http://reject-dict/"
   - match: '^https:\/\/.*37i9dQZF1EYkqdzj48dyYq'
-    location: "https://reject/"
+    location: "http://reject-dict/"
 
 map_locals:
   # 原 [Map Local] 唯一 1 条：gabo-receiver-service 回 200 空响应

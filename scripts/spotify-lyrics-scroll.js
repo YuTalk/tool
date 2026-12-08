@@ -30,7 +30,13 @@ Spotify 歌词卡片注入（配合“Spotify歌词翻译”模块使用）
     try {
       let params = {};
       if (typeof $argument !== "undefined" && $argument) {
-        params = Object.fromEntries(String($argument).split("&").map(s => s.split("=")));
+        if (typeof $argument === "object" && $argument !== null) {
+          // Loon 新语法对象参数：{${logLevel}} 直接传对象
+          params = $argument;
+        } else {
+          // 字符串参数（QX / Stash / 旧版 Loon）：logLevel=DEBUG 按 & 和 = 切开
+          params = Object.fromEntries(String($argument).split("&").map(s => s.split("=")));
+        }
       } else if (typeof $environment !== "undefined" && $environment.variables) {
         // Quantumult X：参数在脚本 URL 的 # 后面
         params = $environment.variables;

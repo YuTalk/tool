@@ -9,15 +9,15 @@
 #!system_version=15
 #!loon_version=3.5.1(983)
 #!date=2026-12-09
-#!version=1
+#!version=2
 
 # 中国移动去广告（your98k 原版转 Loon 插件格式）
 # 来源：/tmp/chinamobile-convert/ChinaMobile.stoverride（Stash 版，214 行）
 # 注意：
-# 1. 参数共 26 个（不是 28 个），默认值按源文件：默认 true 的是 BottomClean、SearchPageClean、HomeBasicClean、CommunicationAdClean、MineClean、ServicePageClean，其余默认 false。
+# 1. 参数共 25 个（不是 28 个，CMCC_Cookie 已删），默认值按源文件：默认 true 的是 BottomClean、SearchPageClean、HomeBasicClean、CommunicationAdClean、MineClean、ServicePageClean，其余默认 false。
 # 2. 本文件用 Loon 3.5.1(983) 起的新版 Script / Rewrite 语法（官方文档 https://nsloon.app/en/docs/Plugin/、https://nsloon.app/en/docs/Rewrite/rewrite_v2/）；新语法里 requires-body 写作 requires_body。
-# 3. 脚本直接引用 your98k 的两个原始地址，未重写脚本。ChinaMobile.ads.js 按对象读取 $argument（按名取开关），所以 argument 用 Loon 对象写法 {"开关名": ${开关名}} 传递；Stash 版的位置顺序写法在 Loon 里不适用。
-# 4. cmcc 的 3 条脚本在源文件里就没有 argument（CMCC_Cookie 开关不传给脚本），本文件同样不传；该开关能否真正控制抓取，需真机验证。
+# 3. 脚本直接引用 your98k 的两个原始地址，未重写脚本。ChinaMobile.ads.js 按对象读取 $argument（按名取开关），所以 argument 用 Loon 新语法裸 ${开关名} 列表传递，字段名不变；Stash 版的位置顺序写法在 Loon 里不适用。
+# 4. cmcc 的 3 条脚本在源文件里就没有 argument，本文件同样不传；CMCC_Cookie 开关在 cmcc.js 里根本没人读，2026-12-09 已删掉声明（Stash 版同样删）。
 # 5. 本模块的 cmcc 脚本抓登录 Cookie，与仓库已有的 10086 话费查询模块（module/stash/china-mobile-hark-stash-all-in-one.stoverride）有重叠：两者都监听 client.app.coc.10086.cn 的 autoLogin 请求并抓 Cookie/登录凭证，保存位置不同（cmcc.js 用 cmcc_login 等键，话费查询模块用自带存储），同时启用会重复抓取、可能互相覆盖会话；两个模块不要同时开，只留一个抓 Cookie。
 
 [Argument]
@@ -46,23 +46,20 @@ HideMyRingtone=switch,false,type=boolean,tag=[我的] 隐藏-我的彩铃,desc=�
 HideMyCloudDrive=switch,false,type=boolean,tag=[我的] 隐藏-我的云盘,desc=开关：开启后隐藏「我的云盘」。若该入口是你常用功能，请保持关闭。
 HideMyToolbox=switch,false,type=boolean,tag=[我的] 隐藏-百宝箱,desc=开关：开启后隐藏「百宝箱」。若该入口是你常用功能，请保持关闭。
 HideMyLifeServices=switch,false,type=boolean,tag=[我的] 隐藏-生活服务,desc=开关：开启后隐藏「生活服务」。若该入口是你常用功能，请保持关闭。
-CMCC_Cookie=switch,false,type=boolean,tag=[小组件]获取Cookie,desc=开关：开启后抓取并保存 Cookie；关闭则不再更新，仍使用已保存的值。Cookie 失效时相关功能会失败。
-
-[Rule]
 
 [Rewrite]
 # mock 1：广告接口直接返回 404 空 body（源文件 mock 第 1 条，status-code 404、空 body；新语法 response.body.mock 第 3 个参数就是状态码）
-response if ${url} ~= /^https?:\/\/(?:client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/(?:explorePage\/getAdverList|init\/startInit|emotionMarket)(?:\?|$)/ then response.body.mock("json", "", 404)
+response if ${url} ~= /^https?:\/\/(?:client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/(?:explorePage\/getAdverList|init\/startInit|emotionMarket)(?:\?|$)/ then response.body.mock("json", `{}`, 404)
 # mock 2：弹窗 toast 接口返回 200 空 JSON（源文件 mock 第 2 条，status-code 200、Content-Type application/json、body {}；mock 条目只允许再加 header 动作）
 response if ${url} ~= /^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/(?:dropsAdverService\/getDropsAdverNew|homepagePopup\/getSortInfo|toast\/getToastRule)|DH\/toast\/august\/getToast|DA\/liveSuspension\/getPageCode)(?:\?|$)/ then response.body.mock("json", `{}`, 200) | response.header.set("Content-Type", "application/json; charset=utf-8")
 # body-rewrite：Loon 新语法原生支持 response.json.jq，jq 程序按源文件原样保留（对象时把 .body 置空数组，否则原样返回）
 response if ${url} ~= /^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos(?:\?|$)/ then response.json.jq(`if type == "object" then .body = [] else . end`)
 
 [Script]
-response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:homePage\/getTopAreaList|multipleInterfaces\/aggregationData|init\/getNavigation|bottomNavigationService\/getNavigationInfo)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {"HomeBasicClean": ${HomeBasicClean}, "HideTopFamily": ${HideTopFamily}, "HideTopAge": ${HideTopAge}, "HideTopPhone": ${HideTopPhone}, "HideTopNearby": ${HideTopNearby}, "HideTopAI": ${HideTopAI}, "HideTopEnterprise": ${HideTopEnterprise}, "BottomClean": ${BottomClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
-response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/searchWord\/getSearchWordInfo|h\.app\.coc\.10086\.cn\/ngpsie\/psieapi\/psiesearchsdkserver\/search\/homePage\/(?:searchIndex|mobilePreferenceInfo))(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {"SearchPageClean": ${SearchPageClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
-response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/call\/cson\/nativeCallAct\/queryPrompt(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {"CommunicationAdClean": ${CommunicationAdClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
-response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)\/biz-orange\/DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {"MineClean": ${MineClean}, "HideMyCheckIn": ${HideMyCheckIn}, "HideMyMarketing": ${HideMyMarketing}, "HideMyServices": ${HideMyServices}, "HideMyFamilyCube": ${HideMyFamilyCube}, "HideMyDevicesCube": ${HideMyDevicesCube}, "HideMyMiniProgram": ${HideMyMiniProgram}, "HideMyDigitalHuman": ${HideMyDigitalHuman}, "HideMySelections": ${HideMySelections}, "HideMyGroup": ${HideMyGroup}, "HideMyRingtone": ${HideMyRingtone}, "HideMyCloudDrive": ${HideMyCloudDrive}, "HideMyToolbox": ${HideMyToolbox}, "HideMyLifeServices": ${HideMyLifeServices}, "ServicePageClean": ${ServicePageClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:homePage\/getTopAreaList|multipleInterfaces\/aggregationData|init\/getNavigation|bottomNavigationService\/getNavigationInfo)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${HomeBasicClean}, ${HideTopFamily}, ${HideTopAge}, ${HideTopPhone}, ${HideTopNearby}, ${HideTopAI}, ${HideTopEnterprise}, ${BottomClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/searchWord\/getSearchWordInfo|h\.app\.coc\.10086\.cn\/ngpsie\/psieapi\/psiesearchsdkserver\/search\/homePage\/(?:searchIndex|mobilePreferenceInfo))(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${SearchPageClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/call\/cson\/nativeCallAct\/queryPrompt(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${CommunicationAdClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)\/biz-orange\/DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${MineClean}, ${HideMyCheckIn}, ${HideMyMarketing}, ${HideMyServices}, ${HideMyFamilyCube}, ${HideMyDevicesCube}, ${HideMyMiniProgram}, ${HideMyDigitalHuman}, ${HideMySelections}, ${HideMyGroup}, ${HideMyRingtone}, ${HideMyCloudDrive}, ${HideMyToolbox}, ${HideMyLifeServices}, ${ServicePageClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
 response if ${url} ~= /^https:\/\/(?:(?:h\.app\.coc\.10086\.cn\/biz-orange\/DH\/(?:message_query\/message\/query\/list|myCardVoucher\/getBannerList)|app\.10086\.cn\/biz-orange\/DA\/commonBoard\/getCommonBoard)(?:\?.*)?|(touch\.10086\.cn\/i\/v1\/cust\/(?:aiMainQry|iopBatchQry)\/[^?]+(?:\?.*)?))$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js") with requires_body=true, timeout=10, tag="ChinaMobile_ads"
 request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(onekey|randcode)login\/autoLogin/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js") with requires_body=true, timeout=10, tag="cmcc"
 request if ${url} ~= /^https:\/\/clientaccess\.10086\.cn\/biz-orange\/BN\/scoreQueryService\/getScoreQuery/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js") with requires_body=true, timeout=10, tag="cmcc"
