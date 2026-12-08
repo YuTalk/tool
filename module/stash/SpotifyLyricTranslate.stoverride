@@ -1,17 +1,17 @@
 name: 'Spotify歌词翻译'
-desc: 'Spotify歌词翻译为中文 v35；翻译 API 需自行在参数里添加（Google 不用）'
+desc: 'Spotify歌词翻译为中文 v36；翻译 API 需自行在参数里添加（Google 不用）'
 author: 'app2smile'
 homepage: 'https://github.com/app2smile'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png'
 category: 'stash'
-date: '2026-12-06'
-version: '35'
+date: '2026-12-08'
+version: '36'
 arguments-version: 1
 arguments:
   vendor:
     type: select
     title: 翻译来源
-    description: 'Google 免费不用填密钥；Microsoft 要填密钥和地区；Baidu 要填 appid 和密钥'
+    description: 'Google 免费不用填密钥；Microsoft 必填密钥和地区；Baidu 必填 appid 和密钥；缺了弹通知提醒、歌词不翻译，保存不拦截'
     default: Google
     options:
       - value: Google
@@ -23,22 +23,22 @@ arguments:
   msKey:
     type: input
     title: 微软翻译密钥
-    description: '选 Microsoft 时填'
+    description: '选 Microsoft 时必填，缺了弹通知提醒、歌词不翻译'
     default: ''
   msRegion:
     type: input
     title: 微软翻译地区
-    description: '选 Microsoft 时填，如 eastasia'
+    description: '选 Microsoft 时必填，如 eastasia；缺了弹通知提醒、歌词不翻译'
     default: ''
   appid:
     type: input
     title: 百度翻译 appid
-    description: '选 Baidu 时填'
+    description: '选 Baidu 时必填，缺了弹通知提醒、歌词不翻译'
     default: ''
   securityKey:
     type: input
     title: 百度翻译密钥
-    description: '选 Baidu 时填'
+    description: '选 Baidu 时必填，缺了弹通知提醒、歌词不翻译'
     default: ''
   types:
     type: select
@@ -136,7 +136,7 @@ http:
       argument: 'logLevel=${args.logLevel}'
 script-providers:
   spotify-lyric-translate:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=35"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=36"
     interval: 86400
   spotify-lyrics-metadata:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30"
