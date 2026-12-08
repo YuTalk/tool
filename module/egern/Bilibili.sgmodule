@@ -4,17 +4,17 @@
 #!author=kokoryh, kokoryh[https://github.com/kokoryh] · Egern adaptation: Egern Hub
 #!homepage=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 #!category=egern
-#!version=7
-#!arguments=displayUpList:"show",purifyComment:"true",optimizeRequest:"true",sponsorBlock:"true",logLevel:"error"
-#!arguments-desc=displayUpList:"[动态]中[最常访问]的显示方式",purifyComment:"[评论区]过滤置顶评论广告",optimizeRequest:"优化评论区加载",sponsorBlock:"空降助手",logLevel:"日志等级"
+#!version=8
+#!arguments=displayUpList:"show",purifyComment:"true",sponsorBlock:"true",logLevel:"error"
+#!arguments-desc=displayUpList:"[动态]中[最常访问]的显示方式",purifyComment:"[评论区]过滤置顶评论广告",sponsorBlock:"空降助手",logLevel:"日志等级"
 
-# 注意：PROXY 是占位策略名。bsbsb.top 那条规则走 PROXY，请把规则里的 PROXY 改成你自己的代理组名。
+# 注意：bsbsb.top 那条规则走兜底后备策略组（2026-12-08 改）。
 # EGH_DEVICE_TYPE（设备类型，小松鼠专用临时参数，默认 iPhone）只保留在 Egern 版；其他客户端的脚本只传 argument JSON。
 # _hub_enabled 与 EGH_DEVICE_TYPE 写在 [Script] 行里（按源文件 env 原样保留，是否被 Egern 作为 ctx.env 传入脚本待真机验证）。
-# 来源：用户贴的小松鼠版 kokoryh 模块（Egern Hub 同款），参数 5、规则 10、重写 20、脚本 5、MITM 6。
+# 来源：用户贴的小松鼠版 kokoryh 模块（Egern Hub 同款），参数 4、规则 10、重写 20、脚本 5、MITM 7。
 
 [Rule]
-DOMAIN,bsbsb.top,PROXY
+DOMAIN,bsbsb.top,兜底后备策略
 DOMAIN,dns.google,REJECT
 DOMAIN,api.biliapi.com,REJECT
 DOMAIN,app.biliapi.com,REJECT
@@ -60,4 +60,4 @@ bilibili.webpage = type=http-response,pattern=^https:\/\/www\.bilibili\.com\/bla
 bilibili.protobuf.response = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.(show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(unite)?\.v1\.View\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$,script-path=https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.protobuf.response.js,argument="{\"displayUpList\":\"{{{displayUpList}}}\",\"purifyComment\":{{{purifyComment}}},\"sponsorBlock\":{{{sponsorBlock}}},\"logLevel\":\"{{{logLevel}}}\"}",requires-body=1,binary-body-mode=1,timeout=20,EGH_DEVICE_TYPE=iPhone
 
 [MITM]
-hostname = %APPEND% grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com
+hostname = %APPEND% grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com, apip.bilibili.com

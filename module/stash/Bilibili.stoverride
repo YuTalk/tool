@@ -5,7 +5,7 @@ desc: |-
   去广告全靠 MITM：请确认已开启 MITM、MitM over HTTP/2，并在 iOS 设置里信任证书。
 category: stash
 icon: https://egern.pages.dev/assets/icons/fmz200/wool_scripts/Loon/plugin/split/partB/bilibili.webp
-version: "8"
+version: "9"
 author: kokoryh
 homepage: https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 arguments-version: 1
@@ -24,11 +24,6 @@ arguments:
     title: "[评论区]过滤置顶评论广告"
     default: true
     description: 过滤评论区置顶广告
-  optimizeRequest:
-    type: switch
-    title: 优化评论区加载
-    default: true
-    description: 优化评论区加载
   sponsorBlock:
     type: switch
     title: 空降助手
@@ -46,7 +41,7 @@ arguments:
     default: "error"
     description: 脚本的日志输出等级
 rules:
-  - 'DOMAIN,bsbsb.top,PROXY'
+  - 'DOMAIN,bsbsb.top,兜底后备策略'
   - 'DOMAIN,dns.google,REJECT'
   - 'DOMAIN,api.biliapi.com,REJECT'
   - 'DOMAIN,app.biliapi.com,REJECT'
@@ -64,6 +59,7 @@ http:
     - api.live.bilibili.com
     - www.bilibili.com
     - line3-h5-mobile-api.biligame.com
+    - apip.bilibili.com
   body-rewrite:
     - '^http:\/\/[^?]+\/resolve\?host=(ap[ip]\.bilibili\.com|grpc\.biliapi\.net|api\.live\.bilibili\.com) response-jq .dns[]? |= (.ips = [] | .ttl = 86400)'
     - '^https:\/\/api\.live\.bilibili\.com\/xlive\/open-interface\/v2\/tracker\/conf\? response-jq .data.domains = ["wss://tracker.chat.bilibili.com"]'
@@ -152,20 +148,20 @@ http:
       require-body: true
       binary-mode: true
       timeout: 20
-      argument: '{"displayUpList":${args.displayUpList|json},"purifyComment":${args.purifyComment|json},"sponsorBlock":${args.sponsorBlock|json},"logLevel":${args.logLevel|json}}'
+      argument: '{"displayUpList":${args.displayUpList|json},"purifyComment":${args.purifyComment|json},"bsb":${args.sponsorBlock|json},"logLevel":${args.logLevel|json}}'
 script-providers:
   bilibili.protobuf.request:
-    url: https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.protobuf.request.js
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.protobuf.request.js
     interval: 86400
   bilibili.airborne:
-    url: https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.protobuf.request.js
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.protobuf.request.js
     interval: 86400
   bilibili.live:
-    url: https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.json.js
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js
     interval: 86400
   bilibili.webpage:
-    url: https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/webpage.bilibili.js
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/webpage.bilibili.js
     interval: 86400
   bilibili.protobuf.response:
-    url: https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.protobuf.response.js
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.protobuf.response.js
     interval: 86400
