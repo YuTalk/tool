@@ -4,7 +4,8 @@
 #!category=egern
 #!author=可莉🅥
 #!homepage=https://hub.kelee.one
-#!date=2026-12-06
+#!date=2026-12-08
+#!version=1
 
 # 来源：kelee（kelee.one），由 module/BlockAdvertisers-kelee.stoverride（330 条规则）平移而来
 # 规则顺序与 Stash 版完全一致；AND 复合规则按 Egern 原样保留
