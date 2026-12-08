@@ -1,0 +1,328 @@
+port: 7222
+socks-port: 7221
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+tun:
+  enable: true
+  stack: system
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+  - any:53
+  - tcp://any:53
+dns:
+  enable: true
+  listen: 0.0.0.0:53
+  ipv6: false
+  prefer-h3: false
+  use-hosts: true
+  use-system-hosts: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '*.apple.com'
+    - '*.icloud.com'
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.quad9.net/dns-query
+    - https://dns.google/dns-query
+  fallback-filter:
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32
+  nameserver-policy:
+    shop.pockyt.io:
+      - 223.5.5.5
+      - 119.29.29.29
+    refactor-shop.liudafang.com:
+      - 223.5.5.5
+      - 119.29.29.29
+    mini-demo.liudafang.com:
+      - 223.5.5.5
+      - 119.29.29.29
+    521.yutalk000.top:
+      - 119.29.29.29
+    yy-179.pages.dev:
+      - 119.29.29.29
+    1212.yutalk000.kdns.fr:
+      - 119.29.29.29
+    1314.yutalk001.kdns.fr:
+      - 119.29.29.29
+    freesocks.org:
+      - 119.29.29.29
+    'rule-set:SausageMan':
+      - 223.5.5.5
+      - 119.29.29.29
+    'rule-set:Apple':
+      - 223.5.5.5
+      - 119.29.29.29
+    'rule-set:China':
+      - 223.5.5.5
+      - 119.29.29.29
+  fallback:
+    - 223.5.5.5
+    - 119.29.29.29
+  follow-rule: true
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+proxy-providers:
+  Mia:
+    type: http
+    url: https://yy-179.pages.dev/sub?token=b8b3390e18858de0abe58f6cd48cbb3e
+    interval: 7200
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 300
+  Tian521:
+    type: http
+    url: https://521.yutalk000.top/sub?token=0a6884a49d0dce2d85867110d223e4e3
+    interval: 7200
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 300
+proxy-groups:
+  - name: 兜底后备策略
+    type: select
+    proxies:
+      - DIRECT
+      - Mia自动选择
+      - 美国节点
+      - 狮城节点
+      - 韩国节点
+      - 日本节点
+      - 台湾节点
+      - 香港节点
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+  - name: 人工智能
+    type: select
+    proxies:
+      - 美国节点
+      - 狮城节点
+      - 韩国节点
+      - 日本节点
+      - 台湾节点
+      - 香港节点
+    icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT3.png
+  - name: Telegram
+    type: select
+    proxies:
+      - Mia自动选择
+      - 美国节点
+      - 狮城节点
+      - 韩国节点
+      - 日本节点
+      - 台湾节点
+      - 香港节点
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram_X.png
+  - name: Spotify
+    type: select
+    proxies:
+      - Mia自动选择
+      - 美国节点
+      - 狮城节点
+      - 韩国节点
+      - 日本节点
+      - 台湾节点
+      - 香港节点
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+  - name: GitHub
+    type: select
+    proxies:
+      - Mia自动选择
+      - 香港节点
+      - 台湾节点
+      - 韩国节点
+      - 日本节点
+      - 狮城节点
+      - 美国节点
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub.png
+  - name: 谷歌服务
+    type: select
+    proxies:
+      - Mia自动选择
+      - 美国节点
+      - 狮城节点
+      - 韩国节点
+      - 日本节点
+      - 台湾节点
+      - 香港节点
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+  - name: TikTok
+    type: select
+    proxies:
+      - Mia自动选择
+      - 美国节点
+      - 韩国节点
+      - 狮城节点
+      - 日本节点
+      - 台湾节点
+      - 香港节点
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png
+  - name: Mia自动选择
+    type: smart
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    use:
+      - Mia
+    filter: Mia(?!.*BestCF)
+  - name: 香港节点
+    type: smart
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    use:
+      - Mia
+      - Tian521
+    filter: (?i)港|HK|Hong|H​K
+  - name: 台湾节点
+    type: smart
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    use:
+      - Mia
+      - Tian521
+    filter: (?i)台|TW|Taiwan|T​W
+  - name: 日本节点
+    type: smart
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    use:
+      - Mia
+      - Tian521
+    filter: (?i)日|JP|Japan|J​P
+  - name: 狮城节点
+    type: smart
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    use:
+      - Mia
+      - Tian521
+    filter: (?i)新|狮|獅|SG|Singapore|S​G
+  - name: 韩国节点
+    type: smart
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    use:
+      - Mia
+      - Tian521
+    filter: (?i)韩|KR|Korea|K​R​
+  - name: 美国节点
+    type: smart
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    use:
+      - Mia
+      - Tian521
+    filter: (?i)美|US|States|American|U​S​|Kansas
+rule-providers:
+  SausageMan:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/SausageMan/SausageMan.yaml"
+    interval: 86400
+  AI_Part:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/AI_Part/AI_Part.yaml"
+    interval: 86400
+  Telegram:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/Telegram/Telegram.yaml"
+    interval: 86400
+  Spotify:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/Spotify/Spotify.yaml"
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/Apple/Apple.yaml"
+    interval: 86400
+  GitHub:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/GitHub/GitHub.yaml"
+    interval: 86400
+  Google:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/Google/Google.yaml"
+    interval: 86400
+  TikTok:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/TikTok/TikTok.yaml"
+    interval: 86400
+  Microsoft:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/Microsoft/Microsoft.yaml"
+    interval: 86400
+  China:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/rule/stash/China/China.yaml"
+    interval: 86400
+
+rules:
+  - PROTOCOL,QUIC,REJECT
+  - PROTOCOL,STUN,REJECT
+  - IP-CIDR,8.8.4.4/32,兜底后备策略,no-resolve
+  - IP-CIDR,8.8.8.8/32,兜底后备策略,no-resolve
+  - DOMAIN-SUFFIX,dns.google,兜底后备策略
+  - DOMAIN-SUFFIX,Cloudflare-dns.com,兜底后备策略
+  - DOMAIN-SUFFIX,dns.quad9.net,兜底后备策略
+  - IP-CIDR,1.0.0.1/32,兜底后备策略,no-resolve
+  - IP-CIDR,1.1.1.1/32,兜底后备策略,no-resolve
+  - IP-CIDR,149.112.112.112/32,兜底后备策略,no-resolve
+  - IP-CIDR,9.9.9.9/32,兜底后备策略,no-resolve
+  # 注意：原配置第一条 protocol stun → REJECT，Stash 没有按协议匹配的规则，已略过
+  - DOMAIN,127.0.0.1.sslip.io,DIRECT
+  - DOMAIN,hub.kelee.one,DIRECT
+  - DOMAIN-SUFFIX,ingest.sentry.io,REJECT
+  - DOMAIN,ddgksf2013.top,DIRECT
+  - DOMAIN,mini-demo.liudafang.com,DIRECT
+  - DOMAIN,refactor-shop.liudafang.com,DIRECT
+  - DOMAIN,shop.pockyt.io,DIRECT
+  - DOMAIN,v1.hitokoto.cn,DIRECT
+  - DOMAIN-SUFFIX,yfamilys.com,DIRECT
+  - DOMAIN,adserver.adverty.com,REJECT
+  - DOMAIN,frl-functions.azurewebsites.net,DIRECT
+  - DOMAIN,cdp.cloud.unity3d.com,DIRECT
+  - DOMAIN,googleads.g.doubleclick-cn.net,REJECT
+  - DOMAIN,1314.yutalk001.kdns.fr,DIRECT
+  - DOMAIN,1212.yutalk000.kdns.fr,DIRECT
+  - DOMAIN,521.yutalk000.top,DIRECT
+  - DOMAIN,yy-179.pages.dev,DIRECT
+  - DOMAIN,freesocks.org,DIRECT
+  - DOMAIN,bestcf.pages.dev,DIRECT
+  - DOMAIN,www.namesilo.com,DIRECT
+  - DOMAIN,dashboard.katabump.com,DIRECT
+  # 规则集合集（引用仓库 rule/stash/，每天自动更新）
+  - RULE-SET,SausageMan,DIRECT
+  - RULE-SET,AI_Part,人工智能
+  - RULE-SET,Telegram,Telegram
+  - RULE-SET,Spotify,Spotify
+  - RULE-SET,Apple,DIRECT
+  - RULE-SET,GitHub,GitHub
+  - RULE-SET,Google,谷歌服务
+  - RULE-SET,TikTok,TikTok
+  - RULE-SET,Microsoft,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,兜底后备策略
+http:
+  ca: MIIFjwIBAzCCBUcGCSqGSIb3DQEHAaCCBTgEggU0MIIFMDCCA3oGCSqGSIb3DQEHBqCCA2swggNnAgEAMIIDYAYJKoZIhvcNAQcBMG8GCSqGSIb3DQEFDTBiMEEGCSqGSIb3DQEFDDA0BCDz+jENTbNRABqG1DuGWmrjNhuyY8mPDovaHeET95Q80wICJxAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEGLFulDCXq8qmCQIOllhUK+AggLgt/zy47kGVS6tkBJ0YqQszLNkDJVi7g53UyFrsXN3r/+wMbp3Jl43Lcu9QR5+Vm3BBv2XRXXl3PJfyiwMMNdU0ypUlSfatGs+vvVgJgTEu2M5bi4ObZnZGiXXnOy5bVcSvs3M+Ryua3xRl39aopFcoTOJs0XS9LhNVmgBZ4AJcoLypW04D9vZKDZV37B+/vBhntVX8mNh6kOR3h/9jVP+SaYptqmU8bST9nC3hqy9XvlJBO9EimfaI2LbK+GXT15h8fCBYO8ZnCxG8fdNsrMQtqvwm5NzZqldMtfpUPyKLeVR0dW9M6P8Dn6wYmpeDjY/fT07FUxgoODcXqlFdcOM7iCwTtd5T6GxPxS75dZHe1lnC0QL111a/jFVwBd8igN+RFk+DP6t0crT1ib3wj2mUtQOMOi/1/gJQku4wO4YRCBK+HFNLE98y03JoAQrxntW9fIXgquKJQA6DSF4vhCftKvd4qg8uGxwW0609Sew5yui/XnVlLBp8wjIisxaoWYtzfoNuDO9jHqMsIzWEjqJeeXf01P+RyzXO/eXo2w8HHDiijZD4hzg/6H49ODgCPBBTnd52Gk+DmamgTeWDv9LyUyUTgtcRwSklhVxYgoUcbIDiFoH5tObeyUP398GEk4KzytSILM7+ekEacFE6iZqT9PfGWsPxUQuCMbImJQx6J1o0yEHvTeiVIseRySYiXKssuO/8IEQtinzUWcEwOadCHc0U3dyJjNvcRiILJogkVAywVHkKj1U7iX5BPAof2a0/XpXUb1uRRrcEDEiiYnkt1VQsZxZJyi4U+5JlJFqAlFNV9UtkNepRpdGKoE3ulkpVyiYYuE2eHkgUOV0DhFQR6PbE7W5BerPFIOT/8Q7BHC3xY/bR0WE0ESsXaY3PIPyCTlAJm4zn43lRF1Op0+FgT3cxOgMc6NYK2J9/XBPV9oY/upPVuRi97yAByiLj7TxC9v3yHO1IfGRgn7rKJT0VDCCAa4GCSqGSIb3DQEHAaCCAZ8EggGbMIIBlzCCAZMGCyqGSIb3DQEMCgECoIIBCDCCAQQwbwYJKoZIhvcNAQUNMGIwQQYJKoZIhvcNAQUMMDQEIOcsfI6tDLWbBe6MNImvIOFzeIDbLLv7WiVSVF17wWryAgInEDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQ5o55wvSeLk7PON7rWiATDwSBkDSpb70xh1b/cT6SxjmLxSS0OTu0VHq/VArdc++pUxH/aWSuc2G2uW4zgNoXqNpB0C1QxUna8mV/ZVPjeMmZEadtNFSuIodXTFi0j7ba1f+F5ZWnJ95l1C4m3jUSsK7McKwJKmMVV3wuDZKo77i4JmnQj4imx16N9tQJcrL2IU2ywvdqeuB2Ua7FKCdNOfZa3zF4MC8GCSqGSIb3DQEJFTEiBCCq1b2wy1mFkial1JfObeo9fW8zjD2NuaHLX86715YyqTBFBgkqhkiG9w0BCRQxOB42AFMAdABhAHMAaAAgAEcAZQBuAGUAcgBhAHQAZQBkACAAQwBBACAANwBNADAAQgAxAFIANwBWMD8wLzALBglghkgBZQMEAgEEIEerKkli2vVSZ6J3+06ZP+UPFjwFQvxIT/7hUHHY41yjBAgtbLy+ZFV40AICJxA=
+  ca-passphrase: 7M0B1R7V
