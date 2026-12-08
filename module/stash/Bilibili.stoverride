@@ -41,7 +41,7 @@ arguments:
     default: "error"
     description: 脚本的日志输出等级
 rules:
-  - 'DOMAIN,bsbsb.top,兜底后备策略'
+  - 'DOMAIN,bsb.prts.cc,兜底后备策略'
   - 'DOMAIN,dns.google,REJECT'
   - 'DOMAIN,api.biliapi.com,REJECT'
   - 'DOMAIN,app.biliapi.com,REJECT'

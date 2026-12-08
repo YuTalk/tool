@@ -11,7 +11,7 @@
 #!date=2026-12-08
 #!version=8
 
-# 注意：bsbsb.top 那条规则走兜底后备策略组（2026-12-08 改）。
+# 注意：bsb.prts.cc 那条规则走兜底后备策略组（2026-12-08 改，旧域名已死，删了改成新域名）。
 # 来源：用户贴的小松鼠版 kokoryh 模块（Egern Hub 同款），参数 4、规则 10、重写 20、脚本 5、MITM 7。
 # EGH_DEVICE_TYPE（小松鼠专用）只在 Egern 版里保留，Loon 版的脚本只传 argument JSON。
 
@@ -22,7 +22,7 @@ sponsorBlock=switch,true,tag=空降助手,desc=用于跳过视频中的广告
 logLevel=select,"error","warn","info","debug","off",tag=日志等级
 
 [Rule]
-DOMAIN,bsbsb.top,兜底后备策略
+DOMAIN,bsb.prts.cc,兜底后备策略
 DOMAIN,dns.google,REJECT
 DOMAIN,api.biliapi.com,REJECT
 DOMAIN,app.biliapi.com,REJECT
