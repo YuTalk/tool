@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "24"
+version: "25"
 author: "YuTalk"
 
 arguments-version: 1
@@ -110,7 +110,7 @@ script-providers:
       const UA_WAP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148/wkwebview leadeon/9.2.5/CMCCIT';
 
       let DB = readDB();
-      DB.moduleVersion = 24;
+      DB.moduleVersion = 25;
       function readDB() {
         try { return JSON.parse($persistentStore.read(STORE_KEY) || '{}') || {}; }
         catch (e) { return {}; }
@@ -291,6 +291,29 @@ script-providers:
       function cmEncrypt(plain,key,iv){return base64Encode(aesCbcEncrypt(plain,key,iv||DEFAULT_IV));}
       function cmDecrypt(b64,key,iv){const raw=String(b64).replace(/[^A-Za-z0-9+/=]/g,''),bytes=[];for(let i=0;i<raw.length;i+=4){const c=[0,1,2,3].map(k=>(raw[i+k]==='='||!raw[i+k])?0:B64MAP.indexOf(raw[i+k]));const n=(c[0]<<18)|(c[1]<<12)|(c[2]<<6)|c[3];bytes.push((n>>16)&255,(n>>8)&255,n&255);}const pads=(raw.match(/=+$/)||[''])[0].length;return utf8String(aesCbcDecrypt(bytes.slice(0,bytes.length-pads),key,iv||DEFAULT_IV));}
 
+      // Set-Cookie 全串 -> 干净的 Cookie 头值：只留 name=value 对，去掉全部属性。
+      // 属性黑名单即 RFC 6265 §5.2 的全部 Set-Cookie 属性。
+      // 只按 ';' 切分，不按 ',' 切分——Expires 的日期里含逗号，按逗号切会切坏。
+      function normalizeCookieString(raw) {
+        const attrs = { 'path': 1, 'domain': 1, 'expires': 1, 'max-age': 1, 'secure': 1, 'httponly': 1, 'samesite': 1 };
+        const out = [];
+        for (const part of String(raw || '').split(';')) {
+          const seg = part.trim();
+          if (!seg || seg.indexOf('=') < 0) continue;
+          const name = seg.slice(0, seg.indexOf('=')).trim().toLowerCase();
+          if (attrs[name]) continue;
+          out.push(seg);
+        }
+        return out.join('; ');
+      }
+
+      // 从干净的 Cookie 串里取 JSESSIONID 的值；取不到时返回字符串 'null'，
+      // 与现有代码在无会话时的 fallback 保持一致，调用方依赖这个 'null' 哨兵值。
+      function extractJsessionId(cookie) {
+        const m = String(cookie || '').match(/JSESSIONID=([^;\s]+)/i);
+        return m ? m[1] : 'null';
+      }
+
       /* -------------------- Capture / Cookie refresh -------------------- */
       function isAutoLogin(url) {
         if (/10086\.online-cmcc\.cn/.test(url)) return /(autoLogin|refreshSession|\/login)/i.test(url.replace(/\?.*$/, ''));
@@ -311,7 +334,7 @@ script-providers:
         if (!plain) { log('登录捕获失败：参数解密校验未通过'); return; }
         const changed = DB.paramsEnc !== body;
         DB.paramsEnc = body; DB.xqen = used; DB.loginUrl = url;
-        const cookie = String(getHeader(headers,'cookie') || '').trim(); if(cookie) DB.cookie = cookie;
+        const cookie = normalizeCookieString(String(getHeader(headers,'cookie') || '').trim()); if(cookie) DB.cookie = cookie;
         const keep = {};
         for (const k of Object.keys(headers)) if (!/^(cookie|content-length|connection|accept-encoding)$/i.test(k)) keep[k] = Array.isArray(headers[k]) ? headers[k].join(', ') : String(headers[k]);
         DB.loginHeaders = keep;
@@ -329,7 +352,8 @@ script-providers:
         const url = req.url || resp.url || '';
         if (!isAutoLogin(url)) return;
         const sc = String(getHeader(resp.headers || {}, 'set-cookie') || '').trim();
-        if (sc && /JSESSIONID=/i.test(sc) && sc !== DB.cookie) { DB.cookie = sc; saveDB(); log('已更新登录响应 Cookie'); }
+        const clean = normalizeCookieString(sc);
+        if (clean && /JSESSIONID=/i.test(clean) && clean !== DB.cookie) { DB.cookie = clean; saveDB(); log('已更新登录响应 Cookie'); }
       }
 
       /* -------------------- China Mobile API -------------------- */
@@ -340,14 +364,17 @@ script-providers:
       }
       function buildQuery(params, kind) {
         const phone = getPhone(); if(!/^1\d{10}$/.test(phone)){const e=new Error('no-phone');e.stage='phone';throw e;}
-        const cookie=String(DB.cookie||''),ts=Date.now(),nonce=randomDigits(8);
+        const cookie = normalizeCookieString(DB.cookie || ''); // 脏存储惰性迁移
+        if (cookie && cookie !== DB.cookie) { DB.cookie = cookie; saveDB(); }
+        const ts = Date.now(), nonce = randomDigits(8);
         const pathname=kind==='fee'?'/biz-orange/BN/realFeeQuery/getRealFee':'/biz-orange/BH/newPlanRemainQry/getNewPlanRemainQry';
         const obj=Object.assign({},params,{reqBody:{cellNum:phone},t:cookie}); if(kind==='fee')obj.nt='5';
         const body=cmEncrypt(JSON.stringify(obj),REQ1_KEY,DEFAULT_IV);
         const token=cmEncrypt(String(params.xk||'')+'_'+pathname+'_'+ts+'_'+nonce,REQ1_KEY,DEFAULT_IV);
-        const m=cookie.match(/JSESSIONID=(.+?);/),jsid=m?m[1]:'null';
+        const jsid = extractJsessionId(cookie);
         const headers={Host:'app.10086.cn','x-qen':'1','Content-Type':'application/x-www-form-urlencoded',Accept:'application/json','x-sign':md5Hex(token+'_'+ts+'_'+nonce+'_'+jsid),'x-nonce':nonce,'x-token':token,'Sec-Fetch-Mode':'cors',Origin:'https://h.app.coc.10086.cn','User-Agent':UA_WAP,'x-time':String(ts),'Sec-Fetch-Des':'empty'};
-        return {url:'https://app.10086.cn'+pathname+'?'+encodeURI(cookie),headers,body};
+        if (cookie) headers.Cookie = cookie; // Cookie 只放请求头，不再进 URL
+        return {url:'https://app.10086.cn'+pathname,headers,body};
       }
       function httpPost(req) {
         return new Promise(resolve => {
@@ -364,7 +391,9 @@ script-providers:
       }
       function absorbCookie(headers) {
         const sc=String(getHeader(headers,'set-cookie')||'').trim();
-        if(sc && /JSESSIONID=/i.test(sc) && sc!==DB.cookie){DB.cookie=sc;saveDB();return true;}return false;
+        const clean = normalizeCookieString(sc);
+        if (clean && /JSESSIONID=/i.test(clean) && clean !== DB.cookie) { DB.cookie = clean; saveDB(); return true; }
+        return false;
       }
       async function queryKind(kind) {
         const params=decryptParams(), q=buildQuery(params,kind), r=await httpPost({url:q.url,headers:q.headers,body:q.body,timeout:15});
@@ -386,7 +415,9 @@ script-providers:
         const base=Object.assign({},DB.loginHeaders||{});if(!Object.keys(base).some(k=>/^x-qen$/i.test(k)))base['x-qen']=DB.xqen||'2';
         if(!Object.keys(base).some(k=>/^content-type$/i.test(k)))base['Content-Type']='application/json';
         if(!Object.keys(base).some(k=>/^user-agent$/i.test(k)))base['User-Agent']=UA_WAP;
-        const oldCookie=String(DB.cookie||'');if(oldCookie)base.Cookie=oldCookie;
+        const oldCookie = normalizeCookieString(String(DB.cookie || ''));
+        if (oldCookie && oldCookie !== DB.cookie) { DB.cookie = oldCookie; saveDB(); }
+        if (oldCookie) base.Cookie = oldCookie;
         const jm=oldCookie.match(/JSESSIONID=(.+?)(;|$)/),jsid=jm?jm[1]:'null';
         let params={};try{params=decryptParams();}catch(e){}
         const xk=params.xk||'',xqen=String(DB.xqen||'2').trim();
