@@ -1,46 +1,7 @@
-# 中国移动去广告 v1（Egern 官方 YAML 格式）
-# 来源：your98k/Rule-Hub 中国移动去广告 Stash 模块（ChinaMobile.stoverride）
-#   + MaYIHEI/paperclip cmcc.js 2026-10-28.r12（签到脚本，原模块引用的两个脚本之一）
-# 由 Stash 格式重写而来，内容对照原文件逐项保留，只换格式
-# 参数 26（任务说明写的 28 是错的，按原文件实际 26 个做；默认 true 的是
-#   BottomClean、SearchPageClean、HomeBasicClean、CommunicationAdClean、MineClean、
-#   ServicePageClean，其余默认 false，包括 CMCC_Cookie）
-# mock 2、body-rewrite 1、脚本 10（http_response 5 + http_request 3 + 新增 2，见下）、MITM 8
-# 脚本新地址：https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads-esm.js
-#             https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-esm.js
-#   两个脚本都已重写成 ESM 版（export default async function(ctx)，只用 ctx.* 接口）
-#   原 Surge 写法脚本在 Egern 下无法执行
-# 新增的 2 条脚本（原 Stash 模块里没有，功能来自 cmcc.js 头注释与内置补签入口）：
-#   1. http_request「cmcc 补签入口」：请求 http://1.1.1.1/checkin/cmcc 时现跑一次签到，
-#      跑完把签到状态当响应返回；原模块没给这条接线，不用可删。
-#   2. schedule「中国移动签到」：每天 08:20 跑一次签到（cron 20 8 * * * 取自 cmcc.js 头注释，
-#      超时 60 秒）；没有它，cmcc 脚本的签到主流程在 Egern 里永远不会触发。
-# CMCC_Cookie 开关未接通抓取逻辑：原 Stash 模块里它也没传入任何脚本，抓取默认一直开着；
-#   这里同样不接通（保持原行为、默认即抓），开关只保留参数完整性；若要接通，需改脚本
-#   在 capture 开头判断，默认 false 会让抓取默认关闭，用前请先定夺。
-# 注意：module/stash/ChinaMobile.stoverride（Stash 版）与本文件无关，不要同时启用两边。
-# 注意：本模块与仓库已有的 10086 话费查询模块
-#   module/stash/china-mobile-hark-stash-all-in-one.stoverride 抓同一批登录凭证、
-#   命中同一批 autoLogin / getScoreQuery / doPrize 请求，两边不要同时启用。
-#
-# 须真机验证的未确认项（官方文档没写，写完 YAML 也确认不了，只能上真机）：
-#   1. url_rewrites 的 http://reject/ 写法：官方 URL 重写页写明 http://reject/ 返回 404 空响应，
-#      下面 mock 第 1 条就是按这个写的；但仓库 Spotify.yaml 用的是 https://reject/ + 307
-#     （照抄官方模块页例子），两种写法以真机为准；若 http://reject/ 不生效，改成
-#      location "https://reject/" + status_code 307 再试，或改成 map_locals 404 空响应。
-#   2. map_locals / body_rewrites 的字段形状：body_rewrites 的 response_jq 有官方文档；
-#      map_locals 官方模块页只列了字段名，条目结构按哔哩哔哩模块实证写法
-#      （match + status_code + headers + body）；若不认，toast 弹窗接口不再回 200 空 JSON。
-#   3. env_schema 开关与 compat_arguments 的优先级：两者同名，模块设置页拨动开关后，
-#      模块级 env 是否覆盖脚本 env 里 {{{...}}} 替换进来的值，官方没写明；若覆盖，
-#      以用户拨动为准；若不覆盖，以 compat_arguments 默认值为准。需真机验证。
-#   4. schedule 定时签到是新增条目：Egern 定时脚本能否跑通、ctx.http 发出的请求走哪条线路、
-#      定时触发时 ctx.request 为空是否如文档所写，需真机验证。
-#   5. 补签入口 http_request（1.1.1.1/checkin/cmcc）是新增接线：该请求是否会走到脚本、
-#      返回的状态 JSON 是否被签到合集认到，需真机验证。
-#   6. 两条 ESM 脚本本身须真机验证（ads 的 x-pen 签名分支、cmcc 的续登 / 查积分 / 签到全流程）。
-#   7. Egern 2.21.0 新增的统一重写引擎（rewrites）与旧的 url_rewrites / map_locals /
-#      body_rewrites 并存，官方写明旧字段继续有效，本文件用旧字段，不追新引擎。
+# 中国移动去广告 v1
+# 作者：your98k
+# 中国移动首页、通信、搜索与我的页去广告，附签到。
+
 name: "ChinaMobile"
 description: "中国移动首页、通信、搜索与我的页去广告及签到 Cookie 获取 v1；需 MitM"
 author: "your98k · Egern adaptation: YuTalk/tool"

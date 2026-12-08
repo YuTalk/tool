@@ -190,6 +190,11 @@ export default async function(ctx) {
       } catch (t) {
         P.log(t);
       }
+      // 模块级 env（env_schema 设置页）单个键优先于 env.argument JSON；未改设置时这些键不在 env 里，不影响默认值
+      if (typeof ctx.env.sponsorBlock == "string") this.argument.sponsorBlock = ctx.env.sponsorBlock === "true";
+      if (typeof ctx.env.purifyComment == "string") this.argument.purifyComment = ctx.env.purifyComment === "true";
+      if (typeof ctx.env.displayUpList == "string") this.argument.displayUpList = ctx.env.displayUpList;
+      if (typeof ctx.env.logLevel == "string") this.argument.logLevel = ctx.env.logLevel;
     }
     done(value) {
       return value.response ? ctx.respond({

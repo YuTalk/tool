@@ -1,10 +1,6 @@
-# 哔哩哔哩去广告 v9（Egern 官方 YAML 格式）
-# 来源：kokoryh 官方 2026-12-06 构建，YuTalk/tool 仓库自有 ESM 改编版
-# 由 module/egern/Bilibili.sgmodule（Surge 格式 v9）重写而来，内容不变，只换格式；旧文件已删除
-# 参数 4、规则 11、重写 20（body_rewrites 12 + map_locals 8）、脚本 5、MITM 7
-# 空降助手主用 bsb.prts.cc、备用 bsb.mugendaimewtype.com，两条都走兜底后备策略组（2026-12-08 v9 改）；旧服务器已停运，相关规则已删
-# 注意：3 条 base64 map_locals 用了 binary: true（Egern 官方文档未写该字段，社区 Egern YAML 模块实证写法，需真机验证）
-# 注意：脚本参数经 compat_arguments + env.argument（JSON 字符串）传入，脚本内 JSON.parse(ctx.env.argument) 读取
+# 哔哩哔哩去广告 v9
+# 作者：kokoryh（Egern ESM 改编版）
+# 哔哩哔哩去广告、空降助手，动态、评论区净化可调。
 
 name: "哔哩哔哩去广告"
 description: "拜托，没有广告的哔哩哔哩真的超酷的（v9）"
@@ -15,8 +11,41 @@ compat_arguments:
   displayUpList: "show"
   purifyComment: "true"
   sponsorBlock: "true"
-  logLevel: "error"
+  logLevel: "ERROR"
 compat_arguments_desc: "displayUpList：[动态]中[最常访问]的显示方式；purifyComment：[评论区]过滤置顶评论广告；sponsorBlock：空降助手；logLevel：日志等级"
+env_schema:
+  displayUpList:
+    name: "[动态]中[最常访问]的显示方式"
+    description: "show：始终显示；hide：始终隐藏；auto：仅当列表中存在直播状态时显示。"
+    default_value: "show"
+    options:
+      - "show"
+      - "hide"
+      - "auto"
+  purifyComment:
+    name: "[评论区]过滤置顶评论广告"
+    description: "开关：开启后过滤评论区置顶评论广告。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  sponsorBlock:
+    name: "空降助手"
+    description: "开关：开启后跳过视频中的广告（空降助手）。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  logLevel:
+    name: "日志等级"
+    description: "选择器：日志等级，默认 ERROR（只输出报错）。"
+    default_value: "ERROR"
+    options:
+      - "ERROR"
+      - "WARN"
+      - "INFO"
+      - "DEBUG"
+      - "OFF"
 
 rules:
   - domain:

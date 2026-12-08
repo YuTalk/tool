@@ -1,35 +1,7 @@
-# Spotify Premium v2（Egern 官方 YAML 格式）
-# 原文件：module/egern/Spotify.sgmodule（version=2，最后修改 2026-12-08）
-# 2026-12-09 转官方 YAML + 3 条脚本改 ESM；原 .sgmodule 文件不动，由上级决定何时删除
-# 版本 v2 保留在这里和下面的 description 里；原 date=2026-12-02、category=egern 没有官方 YAML 对应字段，
-#   category 已去掉（官方元数据字段里没有 category），日期见本文件头注释
-# 脚本新地址：https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-home.js
-#             https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-search.js
-#             https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-proto.js
-# 内容对照原文件逐项保留：规则 11 条（含 9 条广告域名拒绝）、Header Rewrite 1 条、
-#   URL Rewrite 3 条 reject、Map Local 1 条（gabo 200 空响应）、脚本 3 条、
-#   MITM 原 3 个主机 + 新增裸域名 spclient.spotify.com 共 4 个（见下面 MITM 注释）
-# 注意：任务说明里写的「MITM 7 个」与原文件不符——原文件 MITM 只有 3 个主机，
-#   7 个是哔哩哔哩模块的 MITM 数；这里按原文件实际的 3 个转写，再加 1 个裸域名
-#
-# 须真机验证的未确认项（官方文档没写，写完 YAML 也确认不了，只能上真机）：
-#   1. url_rewrites 的 reject 写法：官方模块页只给了 match/location/status_code 一个例子
-#      （广告域名 -> location "https://reject/" + status_code 307），没有单独的 reject 动作字段；
-#      下面 3 条就是照抄官方例子的写法。若真机上它不拦截（只是跳转到一个不存在的主机），
-#      改成 rules 里加 url_regex + policy REJECT（规则页有官方写法）。
-#   2. header_rewrites / map_locals 的字段形状：官方文档只列了这两个字段名，没给条目结构；
-#      下面用的是按 Surge 行语义直译的字段（match + type/action/header；match + status_code/body/headers），
-#      Egern 是否认这些字段名须真机验证；若不认，Header Rewrite 失效只影响 if-none-match 去缓存
-#      （配置可能拉旧缓存），Map Local 失效则 gabo 上报不再回 200 空响应。
-#   3. rules 里 protocol 的值写的是原文的 "QUIC"：官方规则页例子写的是小写 udp，
-#      QUIC 大小写是否被接受官方没写，须真机验证；若不接受，改成小写 "quic" 再试。
-#      这条很关键：它负责把 Spotify 的 QUIC 流量拦掉，拦不掉则脚本/MITM 看不到 QUIC 请求。
-#   4. MITM 里 "*spclient.spotify.com" 是否覆盖裸域名 spclient.spotify.com，官方没写；
-#      下面已直接加了一行精确的 spclient.spotify.com，有则生效、无则无害。
-#   5. 3 条 ESM 脚本本身须真机验证（尤其是 proto：内嵌 protobufjs 用 Function 构造器做编解码，
-#      Egern 脚本运行时是否放行 new Function 官方文档没写；home/search 相对简单）。
-#   6. Egern 2.21.0 新增的统一重写引擎（rewrites）与旧的 url_rewrites/header_rewrites/map_locals
-#      并存，官方写明旧字段继续有效，本文件用旧字段，不追新引擎。
+# Spotify Premium v2
+# 作者：Reukix
+# Spotify 会员、首页与播放页去广告。
+
 name: "Spotify Premium"
 description: "会员配置、首页与播放页去广告 v2"
 author: "Reukix"

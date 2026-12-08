@@ -1,14 +1,7 @@
-# Spotify 歌词翻译（Egern 官方 YAML 模块，v36）
-# 最后修改：2026-12-09
-# 由 SpotifyLyricTranslate.sgmodule（Surge 格式）重写：内容全部保留，只换官方 YAML 格式
-# 3 条脚本已重写成 ESM 版（scripts/spotify-lyric-external-esm.js、spotify-lyrics-metadata-esm.js、
-# spotify-lyrics-scroll-esm.js），原 Surge 写法脚本在 Egern 下无法执行
-# 参数用 compat_arguments 声明默认值、{{{...}}} 引用，脚本经 env 逐项传入（ctx.env），不再走 argument 查询串
-# 修掉的问题：E1（3 条脚本改 ESM）、E3（{{{...}}} 在 .sgmodule 里没有官方依据，改走 YAML 官方替换）、
-# E7（argument 没加引号、types 默认值里的逗号可能截断参数；YAML 里 env 是字符串字段，没有逗号切分问题）、
-# E8（max-size=0 改成 max-size=2097152）、S3（MITM 补裸域名 spclient.spotify.com）、
-# S10 同类问题（查询串切分会截断 Base64 密钥里的 =；改走逐项 env 后不再经过查询串解析）
-# 注意：旧的 SpotifyLyricTranslate.sgmodule 还在仓库里，启用本 YAML 后应删掉旧文件，避免同名模块重复启用
+# Spotify 歌词翻译 v36
+# 作者：app2smile
+# Spotify 歌词翻译为中文，翻译源、补词来源可调。
+
 name: "Spotify歌词翻译"
 description: "Spotify歌词翻译为中文 v36;翻译API需自行到设置里添加（google不用）"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png"
@@ -24,6 +17,87 @@ compat_arguments:
   lrcVendor: "NeteaseMusic"
   logLevel: "WARN"
 compat_arguments_desc: "vendor：翻译来源，填 Google / Microsoft / Baidu（默认 Google，免费不用填密钥）。\n选 Microsoft 必填 msKey（微软翻译密钥）和 msRegion（地区，如 eastasia），缺一个就弹通知提醒、歌词不翻译。\n选 Baidu 必填 appid 和 securityKey（百度翻译，申请地址：http://api.fanyi.baidu.com/register ，开通通用翻译服务后在开发者信息页查看），缺一个就弹通知提醒、歌词不翻译。\n保存时不拦截，没填也能保存。\ntypes：歌词类型，填 Translate,External（翻译加补词，默认）/ Translate（只翻译不补词）/ External（只补词不翻译）。\nsourceLang：源语言，填 AUTO（自动识别，默认）/ ZH / ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。\ntargetLang：目标语言，填 ZH（中文，默认）/ ZH-HANS / ZH-HANT / EN / JA / KO / DE / FR / ES / TR / KM。\nlrcVendor：补词来源，填 NeteaseMusic（网易云，默认）/ QQMusic（QQ 音乐）；先用选的那个，找不到再试另一个。\nlogLevel：日志等级，只填这三个：WARN（默认，只弹报错）/ INFO（默认 + 每次翻译完告诉你来自哪个翻译）/ DEBUG（全部，报错、翻译来源、调试信息都弹）。"
+env_schema:
+  vendor:
+    name: "翻译来源"
+    description: "Google 免费不用填密钥；选 Microsoft 必填 msKey 和 msRegion；选 Baidu 必填 appid 和 securityKey。"
+    default_value: "Google"
+    options:
+      - "Google"
+      - "Microsoft"
+      - "Baidu"
+  msKey:
+    name: "微软翻译密钥"
+    description: "选 Microsoft 时必填，微软翻译密钥。"
+    default_value: ""
+  msRegion:
+    name: "微软翻译地区"
+    description: "选 Microsoft 时必填，地区，如 eastasia。"
+    default_value: ""
+  appid:
+    name: "百度翻译 appid"
+    description: "选 Baidu 时必填，百度翻译 appid。"
+    default_value: ""
+  securityKey:
+    name: "百度翻译密钥"
+    description: "选 Baidu 时必填，百度翻译密钥。"
+    default_value: ""
+  types:
+    name: "歌词类型"
+    description: "Translate,External：翻译加补词（默认）；Translate：只翻译不补词；External：只补词不翻译。"
+    default_value: "Translate,External"
+    options:
+      - "Translate,External"
+      - "Translate"
+      - "External"
+  sourceLang:
+    name: "源语言"
+    description: "AUTO：自动识别（默认）。"
+    default_value: "AUTO"
+    options:
+      - "AUTO"
+      - "ZH"
+      - "ZH-HANS"
+      - "ZH-HANT"
+      - "EN"
+      - "JA"
+      - "KO"
+      - "DE"
+      - "FR"
+      - "ES"
+      - "TR"
+      - "KM"
+  targetLang:
+    name: "目标语言"
+    description: "ZH：中文（默认）。"
+    default_value: "ZH"
+    options:
+      - "ZH"
+      - "ZH-HANS"
+      - "ZH-HANT"
+      - "EN"
+      - "JA"
+      - "KO"
+      - "DE"
+      - "FR"
+      - "ES"
+      - "TR"
+      - "KM"
+  lrcVendor:
+    name: "补词来源"
+    description: "NeteaseMusic：网易云（默认）；QQMusic：QQ 音乐；先用选的那个，找不到再试另一个。"
+    default_value: "NeteaseMusic"
+    options:
+      - "NeteaseMusic"
+      - "QQMusic"
+  logLevel:
+    name: "日志等级"
+    description: "WARN：只弹报错（默认）；INFO：再多弹翻译来源；DEBUG：全部都弹。"
+    default_value: "WARN"
+    options:
+      - "WARN"
+      - "INFO"
+      - "DEBUG"
 mitm:
   hostnames:
     - "spclient.wg.spotify.com"
