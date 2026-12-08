@@ -8,9 +8,10 @@ homepage: 'https://hub.kelee.one'
 
 icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png'
 
-category: 'DNS'
+category: 'stash'
 
-date: '2026-12-06'
+date: '2026-12-08'
+version: '1'
 
 http:
 

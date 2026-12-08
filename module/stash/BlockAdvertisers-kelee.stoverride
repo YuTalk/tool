@@ -11,9 +11,10 @@ homepage: 'https://hub.kelee.one'
 
 icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png'
 
-category: '去广告'
+category: 'stash'
 
-date: '2026-12-06'
+date: '2026-12-08'
+version: '1'
 
 http:
 

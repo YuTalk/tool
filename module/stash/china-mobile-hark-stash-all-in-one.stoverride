@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "22"
+version: "23"
 author: "YuTalk"
 
 arguments-version: 1
@@ -105,7 +105,7 @@ script-providers:
       const UA_WAP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148/wkwebview leadeon/9.2.5/CMCCIT';
 
       let DB = readDB();
-      DB.moduleVersion = 16;
+      DB.moduleVersion = 23;
       function readDB() {
         try { return JSON.parse($persistentStore.read(STORE_KEY) || '{}') || {}; }
         catch (e) { return {}; }
