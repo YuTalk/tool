@@ -1,20 +1,21 @@
 #!name=哔哩哔哩去广告
 #!desc=拜托，没有广告的哔哩哔哩真的超酷的
 #!icon=https://egern.pages.dev/assets/icons/fmz200/wool_scripts/Loon/plugin/split/partB/bilibili.webp
-#!author=kokoryh, kokoryh[https://github.com/kokoryh] · Egern adaptation: Egern Hub
+#!author=kokoryh, kokoryh[https://github.com/kokoryh] · Egern adaptation: YuTalk/tool
 #!homepage=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 #!category=egern
-#!version=8
+#!version=9
 #!arguments=displayUpList:"show",purifyComment:"true",sponsorBlock:"true",logLevel:"error"
 #!arguments-desc=displayUpList:"[动态]中[最常访问]的显示方式",purifyComment:"[评论区]过滤置顶评论广告",sponsorBlock:"空降助手",logLevel:"日志等级"
 
-# 注意：bsbsb.top 那条规则走兜底后备策略组（2026-12-08 改）。
+# 注意：空降助手主用 bsb.prts.cc、备用 bsb.mugendaimewtype.com，两条都走兜底后备策略组（2026-12-08 v9 改）；旧服务器已停运，相关规则已删。
 # EGH_DEVICE_TYPE（设备类型，小松鼠专用临时参数，默认 iPhone）只保留在 Egern 版；其他客户端的脚本只传 argument JSON。
 # _hub_enabled 与 EGH_DEVICE_TYPE 写在 [Script] 行里（按源文件 env 原样保留，是否被 Egern 作为 ctx.env 传入脚本待真机验证）。
-# 来源：用户贴的小松鼠版 kokoryh 模块（Egern Hub 同款），参数 4、规则 10、重写 20、脚本 5、MITM 7。
+# 来源：kokoryh 官方 2026-12-06 构建，YuTalk 仓库自有 ESM 改编版（v9：脚本改走仓库 raw，空降助手换 bsb.prts.cc + bsb.mugendaimewtype.com），参数 4、规则 11、重写 20、脚本 5、MITM 7。
 
 [Rule]
-DOMAIN,bsbsb.top,兜底后备策略
+DOMAIN,bsb.prts.cc,兜底后备策略
+DOMAIN,bsb.mugendaimewtype.com,兜底后备策略
 DOMAIN,dns.google,REJECT
 DOMAIN,api.biliapi.com,REJECT
 DOMAIN,app.biliapi.com,REJECT
@@ -53,11 +54,11 @@ http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\? '.data.
 http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Teenagers\/ModeStatus|Search\/DefaultWords)|view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(PlayPause|ViewEndPage))$ header-add grpc-status 0
 
 [Script]
-bilibili.protobuf.request = type=http-request,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$,script-path=https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.protobuf.request.js,argument="{\"purifyComment\":{{{purifyComment}}},\"logLevel\":\"{{{logLevel}}}\"}",requires-body=1,binary-body-mode=1,timeout=10,_hub_enabled=true
-bilibili.airborne = type=http-request,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(community\.service\.dm\.v1\.DM\/DmSegMobile|app\.view(unite)?\.v1\.View\/ViewProgress)$,script-path=https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.protobuf.request.js,argument="{\"logLevel\":\"{{{logLevel}}}\"}",requires-body=1,binary-body-mode=1,timeout=10,_hub_enabled=true
-bilibili.live = type=http-response,pattern=^https:\/\/api\.live\.bilibili\.com\/xlive\/(app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(Room|User))\?,script-path=https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.json.js,requires-body=1,timeout=20
-bilibili.webpage = type=http-response,pattern=^https:\/\/www\.bilibili\.com\/blackboard\/era\/[^?]+\.html\?,script-path=https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/webpage.bilibili.js,requires-body=1,timeout=20
-bilibili.protobuf.response = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.(show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(unite)?\.v1\.View\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$,script-path=https://egern.pages.dev/scripts/kokoryh/Sparkle/dist/bilibili.protobuf.response.js,argument="{\"displayUpList\":\"{{{displayUpList}}}\",\"purifyComment\":{{{purifyComment}}},\"sponsorBlock\":{{{sponsorBlock}}},\"logLevel\":\"{{{logLevel}}}\"}",requires-body=1,binary-body-mode=1,timeout=20,EGH_DEVICE_TYPE=iPhone
+bilibili.protobuf.request = type=http-request,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/module/egern/scripts/bilibili.protobuf.request.js,argument="{\"purifyComment\":{{{purifyComment}}},\"logLevel\":\"{{{logLevel}}}\"}",requires-body=1,binary-body-mode=1,timeout=10,_hub_enabled=true
+bilibili.airborne = type=http-request,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(community\.service\.dm\.v1\.DM\/DmSegMobile|app\.view(unite)?\.v1\.View\/ViewProgress)$,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/module/egern/scripts/bilibili.protobuf.request.js,argument="{\"logLevel\":\"{{{logLevel}}}\"}",requires-body=1,binary-body-mode=1,timeout=10,_hub_enabled=true
+bilibili.live = type=http-response,pattern=^https:\/\/api\.live\.bilibili\.com\/xlive\/(app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(Room|User))\?,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/module/egern/scripts/bilibili.json.js,requires-body=1,timeout=20
+bilibili.webpage = type=http-response,pattern=^https:\/\/www\.bilibili\.com\/blackboard\/era\/[^?]+\.html\?,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/module/egern/scripts/webpage.bilibili.js,requires-body=1,timeout=20
+bilibili.protobuf.response = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.(show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(unite)?\.v1\.View\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$,script-path=https://raw.githubusercontent.com/YuTalk/tool/main/module/egern/scripts/bilibili.protobuf.response.js,argument="{\"displayUpList\":\"{{{displayUpList}}}\",\"purifyComment\":{{{purifyComment}}},\"sponsorBlock\":{{{sponsorBlock}}},\"logLevel\":\"{{{logLevel}}}\"}",requires-body=1,binary-body-mode=1,timeout=20,EGH_DEVICE_TYPE=iPhone
 
 [MITM]
 hostname = %APPEND% grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com, apip.bilibili.com
