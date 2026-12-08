@@ -5,7 +5,7 @@ homepage: 'https://github.com/Reukix/ukix'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png'
 category: 'stash'
 date: '2026-12-08'
-version: '2'
+version: '3'
 http:
   mitm:
     - spclient.wg.spotify.com
@@ -43,6 +43,15 @@ http:
 rules:
   - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
   - DOMAIN,aet.spotify.com,REJECT
+  - DOMAIN,ads.spotify.com,REJECT
+  - DOMAIN,ads-fa.spotify.com,REJECT
+  - DOMAIN,adeventtracker.spotify.com,REJECT
+  - DOMAIN,adstats.spotify.com,REJECT
+  - DOMAIN,analytics.spotify.com,REJECT
+  - DOMAIN,tracking.spotify.com,REJECT
+  - DOMAIN,log.spotify.com,REJECT
+  - DOMAIN,sponsored-recommendations.spotify.com,REJECT
+  - DOMAIN,redirect.spotify.net,REJECT
 script-providers:
   spotify-home:
     url: "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-home.js?v=0e4692c6dc47"

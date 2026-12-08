@@ -3,13 +3,22 @@
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!category=egern
 #!date=2026-12-02
-#!version=1
+#!version=2
 
-# 最后修改：2026-12-03 20:57
+# 最后修改：2026-12-08
 
 [Rule]
 AND,((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)),REJECT
 DOMAIN,aet.spotify.com,REJECT
+DOMAIN,ads.spotify.com,REJECT
+DOMAIN,ads-fa.spotify.com,REJECT
+DOMAIN,adeventtracker.spotify.com,REJECT
+DOMAIN,adstats.spotify.com,REJECT
+DOMAIN,analytics.spotify.com,REJECT
+DOMAIN,tracking.spotify.com,REJECT
+DOMAIN,log.spotify.com,REJECT
+DOMAIN,sponsored-recommendations.spotify.com,REJECT
+DOMAIN,redirect.spotify.net,REJECT
 
 [Header Rewrite]
 http-request ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ header-del if-none-match

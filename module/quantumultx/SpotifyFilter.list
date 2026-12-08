@@ -1,8 +1,17 @@
 # Spotify 会员分流规则（Quantumult X）
-# 版本：v1（与 Spotify 会员版一致）
+# 版本：v2（与 Spotify 会员版一致）
 # 最后修改：2026-12-08
 # 用法：QX 主配置 [filter_remote] 里加一行引用，或在 App 内分流引用入口添加；与 Spotify.qx.conf（重写引用）分开添加
 # 引用行：https://raw.githubusercontent.com/YuTalk/tool/main/module/quantumultx/SpotifyFilter.list, tag=SpotifyFilter, enabled=true
 # 注意：不要加 force-policy，否则文件里的 reject 会被覆盖；不要加 opt-parser
 # QUIC 处理（无法写进分流文件）：主配置 [general] 加 udp_drop_list = QUIC，全局丢弃全设备所有 QUIC（2026-12-08 用户定），Spotify 回落 TCP。
 host, aet.spotify.com, reject
+host, ads.spotify.com, reject
+host, ads-fa.spotify.com, reject
+host, adeventtracker.spotify.com, reject
+host, adstats.spotify.com, reject
+host, analytics.spotify.com, reject
+host, tracking.spotify.com, reject
+host, log.spotify.com, reject
+host, sponsored-recommendations.spotify.com, reject
+host, redirect.spotify.net, reject
