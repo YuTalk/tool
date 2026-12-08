@@ -1,0 +1,28 @@
+#!name=Google CN 域名跳转
+#!desc=将 Google 中国区域名（主站、地图与翻译）重定向至国际版对应服务，需 MitM。
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!openUrl=https://www.google.com
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google.png
+#!tag=功能增强
+#!date=2026-12-09
+#!version=1
+
+# 来源：https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Google.stoverride
+# 注意：
+# 1. [Rewrite] 用新语法：原 Stash 的 4 条 307 重定向改成 redirect(307, "目标")，
+#    redirect 的状态码只支持 302 或 307（见格式报告 loon-format-round2.md 第 2.3 节），307 保留
+# 2. hostname 另加裸域名 google.cn、g.cn 各一个：重写正则 (?:www\.)? 明确覆盖裸域名，
+#    Loon 的 *.google.cn 是否覆盖裸域没有明文，照 QX 报告的做法直接加精确值，有则生效、无则无害
+# 3. 原 Stash 的 force-http-engine（*.google.cn:80、*.g.cn:80）Loon 插件里没有对应写法，已去掉
+# 4. 本文件没有 [Rule]、[Script]、[Argument] 段（原版没有），空段按格式报告建议直接省略
+# 5. 原版版本号 2.0.0 按仓库规矩改成单个数字 v1，四端统一
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/(?:www\.)?google\.cn(?=\/|\?|$)/ then redirect(307, "https://www.google.com")
+request if ${url} ~= /^https?:\/\/(?:www\.)?g\.cn(?=\/|\?|$)/ then redirect(307, "https://www.google.com")
+request if ${url} ~= /^https?:\/\/(?:ditu|maps)\.google\.cn(?=\/|\?|$)/ then redirect(307, "https://maps.google.com")
+request if ${url} ~= /^https?:\/\/translate\.google\.cn(?=\/|\?|$)/ then redirect(307, "https://translate.google.com")
+
+[MitM]
+hostname = google.cn, *.google.cn, g.cn, *.g.cn

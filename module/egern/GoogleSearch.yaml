@@ -1,0 +1,37 @@
+name: "Google Search"
+description: "谷歌搜索去广告 v1"
+author: "qsoyq"
+homepage: "https://github.com/qsoyq/stash"
+icon: "https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/google.png"
+
+# 来源：https://raw.githubusercontent.com/qsoyq/stash/main/override/ad/search.google.stoverride
+# 转换说明：
+# 1. 原 Stash 的 header-rewrite（response-del content-security-policy）按 Egern 官方头部重写文档改成 header_rewrites 的 delete: 形状（见格式报告 egern-format.md 第 4 节）
+# 2. 原 Stash 的 response 脚本改成 Egern ESM 版，见 scripts/google-search-rewrite-esm.js；
+#    原版用 DOMParser 解析 HTML，DOMParser 不在 Egern 官方 JS API 里（见模块官方核查报告 E5），
+#    改成字符串拼接注入，做法照仓库 scripts/webpage.bilibili.js
+# 3. 原 Stash 的 force-http-engine（www.google.com）Egern 里没有对应字段，已去掉；Egern 的 MITM 本来就支持 HTTP/2
+# 4. 脚本 timeout 5、body_required true、max_size 2097152：timeout 照原版，max_size 照仓库 Egern Bilibili.yaml 里 bilibili.webpage 那条
+
+header_rewrites:
+  # 原 http.header-rewrite 唯一 1 条：https://www.google.com/ response-del content-security-policy
+  # 删 CSP 是为了让注入的去广告脚本能在谷歌搜索页里跑（谷歌的 CSP 会拦内联脚本）
+  - delete:
+      match: '^https:\/\/www\.google\.com\/'
+      name: "content-security-policy"
+      type: response
+
+scriptings:
+  # 原 http.script 唯一 1 条：match ^https?://www.google.com/search\?q=.*$，type response，require-body true，max-size -1，timeout 5，debug true
+  - http_response:
+      name: "google-search-rewrite"
+      match: '^https?:\/\/www\.google\.com\/search\?q=.*$'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/google-search-rewrite-esm.js"
+      body_required: true
+      max_size: 2097152
+      timeout: 5
+
+mitm:
+  # 原 http.mitm 唯一 1 个：www.google.com
+  hostnames:
+    - "www.google.com"
