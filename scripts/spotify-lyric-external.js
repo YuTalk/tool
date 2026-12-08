@@ -1,4 +1,4 @@
-// 最后修改：2026-12-03 21:30
+// 最后修改：2026-12-08
 /*
 Spotify 歌词翻译 + 无歌词时从外部补词（基于 app2smile 原版修改）
 原版仓库：https://github.com/app2smile/rules
@@ -16,9 +16,9 @@ Spotify 歌词翻译 + 无歌词时从外部补词（基于 app2smile 原版修�
 5. 日志等级 LogLevel：OFF 什么都不弹、ERROR 只弹报错、WARN 报错+警告（默认）、INFO 再多弹提示、DEBUG 全都弹、ALL 和 DEBUG 一样。
 
 需要的模块参数：
-- vendor：翻译源 Google（默认，免费免密钥）/ Microsoft（需 msKey + msRegion）/ Baidu（需 appid + securityKey）
-- appid / securityKey：百度翻译 APP ID 与密钥（选 Baidu 时填）
-- msKey / msRegion：微软翻译密钥与地区（选 Microsoft 时填）
+- vendor：翻译源 Google（默认，免费免密钥）/ Microsoft（需 msKey + msRegion，两个都要填）/ Baidu（需 appid + securityKey，两个都要填）；选了微软/百度但没填对应密钥，会弹通知提醒，歌词不翻译（保存时不拦截）
+- appid / securityKey：百度翻译 APP ID 与密钥（选 Baidu 时必填）
+- msKey / msRegion：微软翻译密钥与地区（选 Microsoft 时必填）
 - types：歌词类型 Translate,External（默认两者都做）
 - sourceLang / targetLang：源语言 AUTO / 目标语言 ZH
 - lrcVendor：补词来源 NeteaseMusic 网易云（默认）/ QQMusic QQ 音乐
@@ -49,7 +49,7 @@ Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?s
 - 网易云搜索目前只取第一条结果，翻唱版可能补错，后面再加打分筛选。
 - Surge 和 Loon 需要 >= iOS 15。
 */
-// 注意: QX用户需要手动填入appid和securityKey密钥, Surge和Loon用户无需填入!!!!
+// 注意: QX 版只用 Google，不用填密钥；选 Microsoft / Baidu 时才要填对应密钥，没填会弹通知提醒，歌词不翻译。
 // 翻译源 vendor：Google（默认，免费免密钥）、Microsoft（需 msKey + msRegion）、Baidu（需 appid + securityKey）
 // 歌词类型 types：Translate 翻译、External 补词，默认两者都做；只写 Translate 就不补词，只写 External 就不翻译
 // 源语言 sourceLang：AUTO 自动（默认），目标语言 targetLang：ZH 中文（默认），可选 EN/JA/KO/DE/FR/ES/TR/KM 等
@@ -137,6 +137,16 @@ function logMsg(level, title, body) {
     if (logLevelNum() >= LOG_LEVELS[level]) commonApi.msg(notifyName, title, body);
 }
 function errMsg(title, body) { logMsg('ERROR', title, body); }
+// 缺失必填密钥提醒：不走 logLevel，缺了就一定弹；1 小时内只弹一次，免得每首歌都弹
+function missingKeyMsg(title, body) {
+    try {
+        const now = Date.now();
+        const last = Number(commonApi.getdata('spotify-lyric-missing-key-at') || 0);
+        if (last && now - last < 3600000) return;
+        commonApi.setdata(String(now), 'spotify-lyric-missing-key-at');
+    } catch (e) {}
+    try { commonApi.msg(notifyName, title, body); } catch (e) {}
+}
 function infoMsg(title, body) { logMsg('INFO', title, body); }
 function dbgMsg(title, body) { logMsg('DEBUG', title, body); }
 
@@ -288,12 +298,15 @@ function tryGoogleFallback(query, cb, srcCode, tgtCode) {
     });
 }
 
-// Microsoft 翻译（Azure Translator），需 msKey + msRegion（地区，如 eastasia；留空只传密钥）
+// Microsoft 翻译（Azure Translator），需 msKey + msRegion（地区，如 eastasia；两个都要填，缺一个就弹通知提醒、不翻译）
 // 接口返回整段译文，换行保留：按行与去重后的原文行一一对应
 // 源语言 AUTO 时不传 from 参数，由微软自动检测
 function translateMicrosoft(query, queryLines, cb, src, tgt) {
     const {msKey, msRegion} = options;
-    if (!msKey) { errMsg('微软翻译', '没填 msKey（微软翻译密钥）'); cb(null); return; }
+    const missing = [];
+    if (!String(msKey || '').trim()) missing.push('msKey（微软翻译密钥）');
+    if (!String(msRegion || '').trim()) missing.push('msRegion（微软翻译地区，如 eastasia）');
+    if (missing.length) { missingKeyMsg('微软翻译', '选了微软翻译，但没填' + missing.join('、') + '，请在模块参数里填好；没填歌词不翻译'); cb(null); return; }
     const region = String(msRegion || '').trim();
     const headers = { 'Ocp-Apim-Subscription-Key': msKey, 'Content-Type': 'application/json' };
     if (region) headers['Ocp-Apim-Subscription-Region'] = region;
@@ -326,7 +339,10 @@ function translateMicrosoft(query, queryLines, cb, src, tgt) {
 // 百度翻译（原版逻辑抽出）
 function translateBaidu(query, cb, src, tgt) {
     const {appid, securityKey} = options;
-    if (!appid || !securityKey) { errMsg('百度翻译', '没填 appid 或 securityKey'); cb(null); return; }
+    const missing = [];
+    if (!String(appid || '').trim()) missing.push('appid（百度翻译 APP ID）');
+    if (!String(securityKey || '').trim()) missing.push('securityKey（百度翻译密钥）');
+    if (missing.length) { missingKeyMsg('百度翻译', '选了百度翻译，但没填' + missing.join('、') + '，请在模块参数里填好；没填歌词不翻译'); cb(null); return; }
     const salt = Date.now();
     const queryObj = {
         q: query,
