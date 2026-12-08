@@ -1,0 +1,392 @@
+# 中国移动去广告 v1（Egern 官方 YAML 格式）
+# 来源：your98k/Rule-Hub 中国移动去广告 Stash 模块（ChinaMobile.stoverride）
+#   + MaYIHEI/paperclip cmcc.js 2026-10-28.r12（签到脚本，原模块引用的两个脚本之一）
+# 由 Stash 格式重写而来，内容对照原文件逐项保留，只换格式
+# 参数 26（任务说明写的 28 是错的，按原文件实际 26 个做；默认 true 的是
+#   BottomClean、SearchPageClean、HomeBasicClean、CommunicationAdClean、MineClean、
+#   ServicePageClean，其余默认 false，包括 CMCC_Cookie）
+# mock 2、body-rewrite 1、脚本 10（http_response 5 + http_request 3 + 新增 2，见下）、MITM 8
+# 脚本新地址：https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads-esm.js
+#             https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-esm.js
+#   两个脚本都已重写成 ESM 版（export default async function(ctx)，只用 ctx.* 接口）
+#   原 Surge 写法脚本在 Egern 下无法执行
+# 新增的 2 条脚本（原 Stash 模块里没有，功能来自 cmcc.js 头注释与内置补签入口）：
+#   1. http_request「cmcc 补签入口」：请求 http://1.1.1.1/checkin/cmcc 时现跑一次签到，
+#      跑完把签到状态当响应返回；原模块没给这条接线，不用可删。
+#   2. schedule「中国移动签到」：每天 08:20 跑一次签到（cron 20 8 * * * 取自 cmcc.js 头注释，
+#      超时 60 秒）；没有它，cmcc 脚本的签到主流程在 Egern 里永远不会触发。
+# CMCC_Cookie 开关未接通抓取逻辑：原 Stash 模块里它也没传入任何脚本，抓取默认一直开着；
+#   这里同样不接通（保持原行为、默认即抓），开关只保留参数完整性；若要接通，需改脚本
+#   在 capture 开头判断，默认 false 会让抓取默认关闭，用前请先定夺。
+# 注意：module/stash/ChinaMobile.stoverride（Stash 版）与本文件无关，不要同时启用两边。
+# 注意：本模块与仓库已有的 10086 话费查询模块
+#   module/stash/china-mobile-hark-stash-all-in-one.stoverride 抓同一批登录凭证、
+#   命中同一批 autoLogin / getScoreQuery / doPrize 请求，两边不要同时启用。
+#
+# 须真机验证的未确认项（官方文档没写，写完 YAML 也确认不了，只能上真机）：
+#   1. url_rewrites 的 http://reject/ 写法：官方 URL 重写页写明 http://reject/ 返回 404 空响应，
+#      下面 mock 第 1 条就是按这个写的；但仓库 Spotify.yaml 用的是 https://reject/ + 307
+#     （照抄官方模块页例子），两种写法以真机为准；若 http://reject/ 不生效，改成
+#      location "https://reject/" + status_code 307 再试，或改成 map_locals 404 空响应。
+#   2. map_locals / body_rewrites 的字段形状：body_rewrites 的 response_jq 有官方文档；
+#      map_locals 官方模块页只列了字段名，条目结构按哔哩哔哩模块实证写法
+#      （match + status_code + headers + body）；若不认，toast 弹窗接口不再回 200 空 JSON。
+#   3. env_schema 开关与 compat_arguments 的优先级：两者同名，模块设置页拨动开关后，
+#      模块级 env 是否覆盖脚本 env 里 {{{...}}} 替换进来的值，官方没写明；若覆盖，
+#      以用户拨动为准；若不覆盖，以 compat_arguments 默认值为准。需真机验证。
+#   4. schedule 定时签到是新增条目：Egern 定时脚本能否跑通、ctx.http 发出的请求走哪条线路、
+#      定时触发时 ctx.request 为空是否如文档所写，需真机验证。
+#   5. 补签入口 http_request（1.1.1.1/checkin/cmcc）是新增接线：该请求是否会走到脚本、
+#      返回的状态 JSON 是否被签到合集认到，需真机验证。
+#   6. 两条 ESM 脚本本身须真机验证（ads 的 x-pen 签名分支、cmcc 的续登 / 查积分 / 签到全流程）。
+#   7. Egern 2.21.0 新增的统一重写引擎（rewrites）与旧的 url_rewrites / map_locals /
+#      body_rewrites 并存，官方写明旧字段继续有效，本文件用旧字段，不追新引擎。
+name: "ChinaMobile"
+description: "中国移动首页、通信、搜索与我的页去广告及签到 Cookie 获取 v1；需 MitM"
+author: "your98k · Egern adaptation: YuTalk/tool"
+homepage: "https://github.com/your98k/Rule-Hub"
+icon: "https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ChinaMobile.png"
+open_url: "https://apps.apple.com/app/id583700738"
+compat_arguments:
+  BottomClean: "true"
+  SearchPageClean: "true"
+  HomeBasicClean: "true"
+  HideTopFamily: "false"
+  HideTopAge: "false"
+  HideTopPhone: "false"
+  HideTopNearby: "false"
+  HideTopAI: "false"
+  HideTopEnterprise: "false"
+  CommunicationAdClean: "true"
+  MineClean: "true"
+  ServicePageClean: "true"
+  HideMyCheckIn: "false"
+  HideMyMarketing: "false"
+  HideMyServices: "false"
+  HideMyFamilyCube: "false"
+  HideMyDevicesCube: "false"
+  HideMyMiniProgram: "false"
+  HideMyDigitalHuman: "false"
+  HideMySelections: "false"
+  HideMyGroup: "false"
+  HideMyRingtone: "false"
+  HideMyCloudDrive: "false"
+  HideMyToolbox: "false"
+  HideMyLifeServices: "false"
+  CMCC_Cookie: "false"
+compat_arguments_desc: "26 个开关，默认开启的 6 个：BottomClean（底栏隐藏 AI 灵犀）、SearchPageClean（搜索页面净化）、HomeBasicClean（首页基础净化）、CommunicationAdClean（通信页面净化）、MineClean（我的基础净化）、ServicePageClean（我的服务广告净化）；其余 20 个默认关闭：首页隐藏爱家 / 网龄 / 手机 / 附近厅 / AI 尝鲜 / 政企，我的页隐藏签到浮窗 / 营销区域 / 我的服务 / 我的家庭 / 我的设备 / 我的账户 / AI 智能助理 / 我的优选 / 我的集团 / 我的彩铃 / 我的云盘 / 百宝箱 / 生活服务，以及 CMCC_Cookie（小组件获取 Cookie，默认关闭；原模块未接通抓取逻辑，见文件头注释）。"
+env_schema:
+  BottomClean:
+    name: "[底栏] 隐藏-AI灵犀"
+    description: "开关：开启后隐藏「AI灵犀」。若该入口是你常用功能，请保持关闭。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  SearchPageClean:
+    name: "[搜索] 页面净化"
+    description: "开关：控制「搜索 页面净化」。关闭后该项不再处理，出现异常可改回默认。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  HomeBasicClean:
+    name: "[首页] 基础净化"
+    description: "开关：控制「首页 基础净化」。关闭后该项不再处理，出现异常可改回默认。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  HideTopFamily:
+    name: "[首页] 隐藏-爱家"
+    description: "开关：开启后隐藏「爱家」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideTopAge:
+    name: "[首页] 隐藏-网龄"
+    description: "开关：开启后隐藏「网龄」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideTopPhone:
+    name: "[首页] 隐藏-手机"
+    description: "开关：开启后隐藏「手机」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideTopNearby:
+    name: "[首页] 隐藏-附近厅"
+    description: "开关：开启后隐藏「附近厅」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideTopAI:
+    name: "[首页] 隐藏-AI尝鲜"
+    description: "开关：开启后隐藏「AI尝鲜」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideTopEnterprise:
+    name: "[首页] 隐藏-政企"
+    description: "开关：开启后隐藏「政企」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  CommunicationAdClean:
+    name: "[通信] 页面净化"
+    description: "开关：控制「通信 页面净化」。关闭后该项不再处理，出现异常可改回默认。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  MineClean:
+    name: "[我的] 基础净化"
+    description: "开关：控制「我的 基础净化」。关闭后该项不再处理，出现异常可改回默认。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  ServicePageClean:
+    name: "[我的] 我的服务-广告净化"
+    description: "开关：控制「我的 我的服务-广告净化」。关闭后该项不再处理，出现异常可改回默认。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  HideMyCheckIn:
+    name: "[我的] 隐藏-签到浮窗"
+    description: "开关：开启后隐藏「签到浮窗」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyMarketing:
+    name: "[我的] 隐藏-营销区域"
+    description: "开关：开启后隐藏「营销区域」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyServices:
+    name: "[我的] 隐藏-我的服务"
+    description: "开关：开启后隐藏「我的服务」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyFamilyCube:
+    name: "[我的] 隐藏-我的家庭"
+    description: "开关：开启后隐藏「我的家庭」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyDevicesCube:
+    name: "[我的] 隐藏-我的设备"
+    description: "开关：开启后隐藏「我的设备」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyMiniProgram:
+    name: "[我的] 隐藏-我的账户"
+    description: "开关：开启后隐藏「我的账户」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyDigitalHuman:
+    name: "[我的] 隐藏-AI智能助理"
+    description: "开关：开启后隐藏「AI智能助理」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMySelections:
+    name: "[我的] 隐藏-我的优选"
+    description: "开关：开启后隐藏「我的优选」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyGroup:
+    name: "[我的] 隐藏-我的集团"
+    description: "开关：开启后隐藏「我的集团」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyRingtone:
+    name: "[我的] 隐藏-我的彩铃"
+    description: "开关：开启后隐藏「我的彩铃」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyCloudDrive:
+    name: "[我的] 隐藏-我的云盘"
+    description: "开关：开启后隐藏「我的云盘」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyToolbox:
+    name: "[我的] 隐藏-百宝箱"
+    description: "开关：开启后隐藏「百宝箱」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  HideMyLifeServices:
+    name: "[我的] 隐藏-生活服务"
+    description: "开关：开启后隐藏「生活服务」。若该入口是你常用功能，请保持关闭。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  CMCC_Cookie:
+    name: "[小组件]获取Cookie"
+    description: "开关：开启后抓取并保存 Cookie；关闭则不再更新，仍使用已保存的值。Cookie 失效时相关功能会失败。注意：本开关在原模块里未接通抓取逻辑，见文件头注释。"
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+
+url_rewrites:
+  # 原 mock 第 1 条：广告接口返回 404 空响应
+  # 官方 URL 重写页写明 location 用 http://reject/ 即返回 404 空响应；见文件头第 1 条
+  - match: '^https?://(?:client\.app\.coc|app)\.10086\.cn/biz-orange/DN/(?:explorePage/getAdverList|init/startInit|emotionMarket)(?:\?|$)'
+    location: "http://reject/"
+
+map_locals:
+  # 原 mock 第 2 条：弹窗 toast 接口返回 200 空 JSON
+  - match: '^https?://client\.app\.coc\.10086\.cn/biz-orange/(?:DN/(?:dropsAdverService/getDropsAdverNew|homepagePopup/getSortInfo|toast/getToastRule)|DH/toast/august/getToast|DA/liveSuspension/getPageCode)(?:\?|$)'
+    status_code: 200
+    headers:
+      Content-Type: "application/json; charset=utf-8"
+    body: '{}'
+
+body_rewrites:
+  # 原 body-rewrite 唯一 1 条：ad.mcloud.139.com 广告接口响应体置空（jq）
+  - response_jq:
+      match: '^https://ad\.mcloud\.139\.com/advertapi/adv-filter/adv-filter/AdInfoFilter/getAdInfos(?:\?|$)'
+      filter: 'if type == "object" then .body = [] else . end'
+
+scriptings:
+  # 原 script 第 1 条：首页 / 导航 / 底栏，参数按原 argument 顺序逐项传入
+  - http_response:
+      name: "ChinaMobile_ads 首页"
+      match: '^https://client\.app\.coc\.10086\.cn/biz-orange/DN/(?:homePage/getTopAreaList|multipleInterfaces/aggregationData|init/getNavigation|bottomNavigationService/getNavigationInfo)(?:\?.*)?$'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads-esm.js"
+      env:
+        HomeBasicClean: "{{{HomeBasicClean}}}"
+        HideTopFamily: "{{{HideTopFamily}}}"
+        HideTopAge: "{{{HideTopAge}}}"
+        HideTopPhone: "{{{HideTopPhone}}}"
+        HideTopNearby: "{{{HideTopNearby}}}"
+        HideTopAI: "{{{HideTopAI}}}"
+        HideTopEnterprise: "{{{HideTopEnterprise}}}"
+        BottomClean: "{{{BottomClean}}}"
+      max_size: 2097152
+      timeout: 10
+      body_required: true
+  # 原 script 第 2 条：搜索
+  - http_response:
+      name: "ChinaMobile_ads 搜索"
+      match: '^https://(?:client\.app\.coc\.10086\.cn/biz-orange/DN/searchWord/getSearchWordInfo|h\.app\.coc\.10086\.cn/ngpsie/psieapi/psiesearchsdkserver/search/homePage/(?:searchIndex|mobilePreferenceInfo))(?:\?.*)?$'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads-esm.js"
+      env:
+        SearchPageClean: "{{{SearchPageClean}}}"
+      max_size: 2097152
+      timeout: 10
+      body_required: true
+  # 原 script 第 3 条：通信
+  - http_response:
+      name: "ChinaMobile_ads 通信"
+      match: '^https://client\.app\.coc\.10086\.cn/biz-orange/DN/call/cson/nativeCallAct/queryPrompt(?:\?.*)?$'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads-esm.js"
+      env:
+        CommunicationAdClean: "{{{CommunicationAdClean}}}"
+      max_size: 2097152
+      timeout: 10
+      body_required: true
+  # 原 script 第 4 条：我的页 / 服务页，参数按原 argument 顺序逐项传入
+  - http_response:
+      name: "ChinaMobile_ads 我的"
+      match: '^https://(?:client\.app\.coc\.10086\.cn/biz-orange/DN/myPageNew/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)/biz-orange/DA/baseServiceFunction/getAdverList)(?:\?.*)?$'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads-esm.js"
+      env:
+        MineClean: "{{{MineClean}}}"
+        HideMyCheckIn: "{{{HideMyCheckIn}}}"
+        HideMyMarketing: "{{{HideMyMarketing}}}"
+        HideMyServices: "{{{HideMyServices}}}"
+        HideMyFamilyCube: "{{{HideMyFamilyCube}}}"
+        HideMyDevicesCube: "{{{HideMyDevicesCube}}}"
+        HideMyMiniProgram: "{{{HideMyMiniProgram}}}"
+        HideMyDigitalHuman: "{{{HideMyDigitalHuman}}}"
+        HideMySelections: "{{{HideMySelections}}}"
+        HideMyGroup: "{{{HideMyGroup}}}"
+        HideMyRingtone: "{{{HideMyRingtone}}}"
+        HideMyCloudDrive: "{{{HideMyCloudDrive}}}"
+        HideMyToolbox: "{{{HideMyToolbox}}}"
+        HideMyLifeServices: "{{{HideMyLifeServices}}}"
+        ServicePageClean: "{{{ServicePageClean}}}"
+      max_size: 2097152
+      timeout: 10
+      body_required: true
+  # 原 script 第 5 条：消息 / 卡券 / 充值公共板（原模块无参数）
+  - http_response:
+      name: "ChinaMobile_ads 消息充值"
+      match: '^https://(?:(?:h\.app\.coc\.10086\.cn/biz-orange/DH/(?:message_query/message/query/list|myCardVoucher/getBannerList)|app\.10086\.cn/biz-orange/DA/commonBoard/getCommonBoard)(?:\?.*)?|(touch\.10086\.cn/i/v1/cust/(?:aiMainQry|iopBatchQry)/[^?]+(?:\?.*)?))$'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads-esm.js"
+      max_size: 2097152
+      timeout: 10
+      body_required: true
+  # 原 script 第 6 条：cmcc 抓登录（autoLogin）
+  - http_request:
+      name: "cmcc Cookie 登录"
+      match: '^https://client\.app\.coc\.10086\.cn/biz-orange/[LD]N/uam(onekey|randcode)login/autoLogin'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-esm.js"
+      body_required: true
+  # 原 script 第 7 条：cmcc 抓登录（查积分接口）
+  - http_request:
+      name: "cmcc Cookie 积分"
+      match: '^https://clientaccess\.10086\.cn/biz-orange/BN/scoreQueryService/getScoreQuery'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-esm.js"
+      body_required: true
+  # 原 script 第 8 条：cmcc 抓签到标识（doPrize）
+  - http_request:
+      name: "cmcc Cookie 签到标识"
+      match: '^https://h5\.bj\.10086\.cn/ActSignIn2023/doPrize'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-esm.js"
+      body_required: true
+  # 新增：cmcc 补签入口（见文件头注释；原模块没有）
+  - http_request:
+      name: "cmcc 补签入口"
+      match: '^http://1\.1\.1\.1/checkin/cmcc$'
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-esm.js"
+      timeout: 60
+  # 新增：每天 08:20 定时签到（见文件头注释；原模块没有）
+  - schedule:
+      name: "中国移动签到"
+      cron: "20 8 * * *"
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-esm.js"
+      timeout: 60
+
+mitm:
+  hostnames:
+    - "client.app.coc.10086.cn"
+    - "h.app.coc.10086.cn"
+    - "app.10086.cn"
+    - "touch.10086.cn"
+    - "ad.mcloud.139.com"
+    - "10086.cn"
+    - "clientaccess.10086.cn"
+    - "h5.bj.10086.cn"
