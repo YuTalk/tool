@@ -1,7 +1,7 @@
 # Spotify Premium v2（Egern 官方 YAML 格式）
-# 原文件：module/egern/Spotify.sgmodule（#!version=2，最后修改 2026-12-08）
+# 原文件：module/egern/Spotify.sgmodule（version=2，最后修改 2026-12-08）
 # 2026-12-09 转官方 YAML + 3 条脚本改 ESM；原 .sgmodule 文件不动，由上级决定何时删除
-# 版本 v2 保留在这里和下面的 description 里；原 #!date=2026-12-02、#!category=egern 没有官方 YAML 对应字段，
+# 版本 v2 保留在这里和下面的 description 里；原 date=2026-12-02、category=egern 没有官方 YAML 对应字段，
 #   category 已去掉（官方元数据字段里没有 category），日期见本文件头注释
 # 脚本新地址：https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-home.js
 #             https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-search.js
