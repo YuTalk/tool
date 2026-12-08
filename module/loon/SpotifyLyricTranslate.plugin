@@ -4,7 +4,8 @@
 #!homepage=https://github.com/app2smile
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!tag=Spotify,歌词翻译
-#!date=2026-12-06
+#!date=2026-12-08
+#!version=35
 #!system_version=15
 
 # 来源：app2smile 原版，现行 v35；仓库 YuTalk/tool 的 Egern / Stash 完整版同款三条脚本

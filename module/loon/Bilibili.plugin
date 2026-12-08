@@ -8,7 +8,8 @@
 #!system=iOS,iPadOS
 #!system_version=15
 #!loon_version=3.5.1(992)
-#!date=2026-12-07
+#!date=2026-12-08
+#!version=7
 
 # 注意：PROXY 是占位策略名。bsbsb.top 那条规则走 PROXY，请把 PROXY 改成你自己的代理组名。
 # 来源：用户贴的小松鼠版 kokoryh 模块（Egern Hub 同款），参数 5、规则 10、重写 20、脚本 5、MITM 6。

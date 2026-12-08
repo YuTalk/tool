@@ -4,7 +4,8 @@
 #!author=可莉🅥, VirgilClyne
 #!tag=DNS
 #!homepage=https://hub.kelee.one
-#!date=2026-12-06
+#!date=2026-12-08
+#!version=1
 
 [Rule]
 DOMAIN-KEYWORD,httpdns,REJECT

@@ -4,7 +4,8 @@
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png
 #!tag=去广告
-#!date=2026-12-06
+#!date=2026-12-08
+#!version=1
 
 # 来源：kelee（kelee.one），由 module/BlockAdvertisers-kelee.stoverride（330 条规则）平移而来
 # kelee.one 网站打不开（Cloudflare 拦截），loon 版由 Stash 版平移，未从 kelee 原生 Loon 插件直接取用
