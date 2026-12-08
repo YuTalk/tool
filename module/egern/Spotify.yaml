@@ -11,7 +11,7 @@ rules:
         - domain_suffix:
             match: "spotify.com"
         - protocol:
-            match: "QUIC"
+            match: "quic"
       policy: REJECT
   # 原 [Rule] 第 2 条：aet.spotify.com（原文件就有，保留）
   - domain:
@@ -46,25 +46,14 @@ rules:
       match: "redirect.spotify.net"
       policy: REJECT
 
-header_rewrites:
-  # 原 [Header Rewrite] 唯一 1 条：http-request ... header-del if-none-match
-  # 字段形状未经官方文档确认，见文件头第 2 条
-  - match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$'
-    type: request
-    action: delete
-    header: "if-none-match"
-
 url_rewrites:
   # 原 [URL Rewrite] 3 条 reject，照抄官方模块页例子的 match/location/status_code 写法，见文件头第 1 条
   - match: '^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon'
     location: "https://reject/"
-    status_code: 307
   - match: '^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/'
     location: "https://reject/"
-    status_code: 307
   - match: '^https:\/\/.*37i9dQZF1EYkqdzj48dyYq'
     location: "https://reject/"
-    status_code: 307
 
 map_locals:
   # 原 [Map Local] 唯一 1 条：gabo-receiver-service 回 200 空响应
@@ -102,7 +91,6 @@ scriptings:
       body_required: true
       binary_body: true
       max_size: 2097152
-      update_interval: 86400
       timeout: 5
 
 mitm:
