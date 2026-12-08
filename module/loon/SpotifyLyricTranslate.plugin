@@ -1,24 +1,24 @@
 #!name=Spotify歌词翻译
-#!desc=Spotify歌词翻译为中文 v35;翻译API需自行到设置里添加（google不用）
+#!desc=Spotify歌词翻译为中文 v36;翻译API需自行到设置里添加（google不用）
 #!author=app2smile
 #!homepage=https://github.com/app2smile
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!tag=Spotify,歌词翻译
 #!date=2026-12-08
-#!version=35
+#!version=36
 #!system_version=15
 
 # 来源：app2smile 原版，现行 v35；仓库 YuTalk/tool 的 Egern / Stash 完整版同款三条脚本
-# 最后修改：2026-12-06
+# 最后修改：2026-12-08
 # 用法：Loon「配置」→「插件」→ 右上角 + → 粘贴本文件链接导入；翻译来源等参数在插件设置里改（Google 免费不用填密钥）
 # 注意：QX 版保持简化版不动（v35 的 QX 选单按钮问题未解决），不要拿本文件去改 QX 版
 
 [Argument]
-vendor = select,"Google","Microsoft","Baidu",type=string,tag=翻译来源,desc=Google 免费不用填密钥；Microsoft 要填密钥和地区；Baidu 要填 appid 和密钥
-msKey = input,"",type=string,tag=微软翻译密钥,desc=选 Microsoft 时填
-msRegion = input,"",type=string,tag=微软翻译地区,desc=选 Microsoft 时填如 eastasia
-appid = input,"",type=string,tag=百度翻译 appid,desc=选 Baidu 时填
-securityKey = input,"",type=string,tag=百度翻译密钥,desc=选 Baidu 时填
+vendor = select,"Google","Microsoft","Baidu",type=string,tag=翻译来源,desc=Google 免费不用填密钥；Microsoft 必填密钥和地区；Baidu 必填 appid 和密钥；缺了弹通知提醒、歌词不翻译，保存不拦截
+msKey = input,"",type=string,tag=微软翻译密钥,desc=选 Microsoft 时必填，缺了弹通知提醒、歌词不翻译
+msRegion = input,"",type=string,tag=微软翻译地区,desc=选 Microsoft 时必填，如 eastasia；缺了弹通知提醒、歌词不翻译
+appid = input,"",type=string,tag=百度翻译 appid,desc=选 Baidu 时必填，缺了弹通知提醒、歌词不翻译
+securityKey = input,"",type=string,tag=百度翻译密钥,desc=选 Baidu 时必填，缺了弹通知提醒、歌词不翻译
 types = select,"Translate,External","Translate","External",type=string,tag=歌词类型,desc=翻译加补词为默认；只翻译不补词选 Translate；只补词不翻译选 External
 sourceLang = select,"AUTO","ZH","ZH-HANS","ZH-HANT","EN","JA","KO","DE","FR","ES","TR","KM",type=string,tag=源语言,desc=AUTO 为自动识别
 targetLang = select,"ZH","ZH-HANS","ZH-HANT","EN","JA","KO","DE","FR","ES","TR","KM",type=string,tag=目标语言,desc=ZH 为中文
@@ -29,6 +29,6 @@ logLevel = select,"WARN","INFO","DEBUG",type=string,tag=日志等级,desc=WARN �
 hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
 
 [Script]
-http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=35, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify歌词翻译, argument="vendor={{{vendor}}}&msKey={{{msKey}}}&msRegion={{{msRegion}}}&appid={{{appid}}}&securityKey={{{securityKey}}}&types={{{types}}}&sourceLang={{{sourceLang}}}&targetLang={{{targetLang}}}&lrcVendor={{{lrcVendor}}}&logLevel={{{logLevel}}}"
+http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=36, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify歌词翻译, argument="vendor={{{vendor}}}&msKey={{{msKey}}}&msRegion={{{msRegion}}}&appid={{{appid}}}&securityKey={{{securityKey}}}&types={{{types}}}&sourceLang={{{sourceLang}}}&targetLang={{{targetLang}}}&lrcVendor={{{lrcVendor}}}&logLevel={{{logLevel}}}"
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/) script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify元数据翻转, argument="logLevel={{{logLevel}}}"
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22} script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-scroll.js?v=30, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify歌词卡片, argument="logLevel={{{logLevel}}}"
