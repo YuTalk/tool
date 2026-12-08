@@ -4,7 +4,7 @@ desc: |-
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
-version: "23"
+version: "24"
 author: "YuTalk"
 
 arguments-version: 1
@@ -35,6 +35,11 @@ arguments:
     title: 保活间隔（分钟）
     description: 后台保活多久检查一次会话和数据，5-120 分钟，默认 5。
     default: "5"
+  debug_mode:
+    type: switch
+    title: 调试模式
+    description: 开启后，每次捕获到登录参数都会发通知；关闭时只在首次捕获和登录恢复后发通知。
+    default: false
 
 rules:
   - DOMAIN-SUFFIX,10086.cn,DIRECT
@@ -50,14 +55,14 @@ http:
       type: request
       require-body: true
       timeout: 15
-      argument: '{"capture":true,"notifyEachCapture":false}'
+      argument: '{"capture":true,"notifyEachCapture":false,"debugMode":${args.debug_mode|json}}'
       max-size: 1048576
     - match: '^https?:\/\/(?:client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(?::\d+)?\/.*(?:autoLogin|refreshSession|\/login)'
       name: china-mobile-hark-stash
       type: response
       require-body: false
       timeout: 15
-      argument: '{"capture":true,"notifyEachCapture":false}'
+      argument: '{"capture":true,"notifyEachCapture":false,"debugMode":${args.debug_mode|json}}'
 
 tiles:
   - name: china-mobile-hark-stash
@@ -105,7 +110,7 @@ script-providers:
       const UA_WAP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148/wkwebview leadeon/9.2.5/CMCCIT';
 
       let DB = readDB();
-      DB.moduleVersion = 23;
+      DB.moduleVersion = 24;
       function readDB() {
         try { return JSON.parse($persistentStore.read(STORE_KEY) || '{}') || {}; }
         catch (e) { return {}; }
@@ -174,6 +179,9 @@ script-providers:
       function keepaliveMinutes() {
         const m = Number(getSetting('keepaliveMinutes', ARG.keepaliveMinutes, 5));
         return Number.isFinite(m) ? Math.min(120, Math.max(5, Math.floor(m))) : 5;
+      }
+      function debugMode() {
+        return getSetting('debugMode', ARG.debugMode, false) === true;
       }
       function getPhone() {
         const sp = String(((getDB('settings', null) || {}).phone || '')).trim();
@@ -310,7 +318,7 @@ script-providers:
         if (changed) { DB.loginTs = Date.now(); DB.expireFails = 0; }
         saveDB();
         log('登录参数捕获成功；x-qen=' + used + '；仅记录字段名，不输出请求正文');
-        if (changed && (DB.captureNotified !== true || ARG.notifyEachCapture === true || DB.expiredAt)) {
+        if (debugMode() || (changed && (DB.captureNotified !== true || ARG.notifyEachCapture === true || DB.expiredAt))) {
           notify('登录参数捕获成功', DB.expiredAt ? '登录已恢复，数据面板将自动更新' : '已保存登录参数和请求头');
           DB.captureNotified = true; DB.expiredAt = 0; saveDB();
         }
