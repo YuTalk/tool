@@ -524,9 +524,3 @@ rules:
       policy: REJECT
   - domain:
       policy: REJECT
-  - domain_keyword:
-      match: 'dnsapi'
-      policy: REJECT
-  - domain_keyword:
-      match: 'apidns'
-      policy: REJECT

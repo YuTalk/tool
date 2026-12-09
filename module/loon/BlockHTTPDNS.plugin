@@ -4,7 +4,7 @@
 #!author=YuTalk
 #!tag=DNS
 #!date=2026-12-10
-#!version=9
+#!version=10
 
 [Rule]
 AND,((URL-REGEX,^http:\/\/119\.29\.29\.90\/d\?),(USER-AGENT,%E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*)),DIRECT
@@ -176,5 +176,3 @@ IP-CIDR6,240c:409f::3:0:163/128,REJECT,no-resolve
 IP-CIDR6,2402:4e00::/32,REJECT,no-resolve
 IP-CIDR6,2402:4e00:1::/128,REJECT,no-resolve
 DOMAIN,amdc-sibling.alipay.com.cn,REJECT
-DOMAIN-KEYWORD,dnsapi,REJECT
-DOMAIN-KEYWORD,apidns,REJECT

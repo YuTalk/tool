@@ -9,7 +9,7 @@ icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120
 category: 'stash'
 
 date: '2026-12-10'
-version: '9'
+version: '10'
 
 rules:
   - AND,((URL-REGEX,^http:\/\/119\.29\.29\.90\/d\?),(USER-AGENT,%E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*)),DIRECT
@@ -181,5 +181,3 @@ rules:
   - IP-CIDR6,2402:4e00::/32,no-resolve,REJECT
   - IP-CIDR6,2402:4e00:1::/128,no-resolve,REJECT
   - DOMAIN,amdc-sibling.alipay.com.cn,REJECT
-  - DOMAIN-KEYWORD,dnsapi,REJECT
-  - DOMAIN-KEYWORD,apidns,REJECT
