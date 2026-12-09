@@ -1,6 +1,7 @@
 name: '广告平台拦截器'
 description: '拦截腾讯、字节跳动、快手、百度等广告平台请求'
 author: 'YuTalk'
+icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png'
 rules:
   - domain_keyword:
       match: 'adstrategy'

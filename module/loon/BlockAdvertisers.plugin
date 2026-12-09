@@ -1,6 +1,7 @@
 #!name=广告平台拦截器
 #!desc=拦截腾讯、字节跳动、快手、百度等广告平台请求
 #!author=YuTalk
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png
 #!tag=去广告
 #!date=2026-12-08
 #!version=6
