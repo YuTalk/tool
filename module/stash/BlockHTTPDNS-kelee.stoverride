@@ -2,7 +2,7 @@ name: 'HTTPDNS拦截器'
 
 desc: '拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。'
 
-author: '可莉🅥, VirgilClyne'
+author: 'YuTalk'
 
 homepage: 'https://hub.kelee.one'
 
@@ -11,7 +11,7 @@ icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120
 category: 'stash'
 
 date: '2026-12-08'
-version: '3'
+version: '4'
 
 http:
 

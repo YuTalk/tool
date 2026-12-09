@@ -1,6 +1,6 @@
 name: 'HTTPDNS拦截器'
 description: '拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。来源：kelee（Stash 版平移，fmz200 Surge 版对照过）。'
-author: '可莉🅥, VirgilClyne'
+author: 'YuTalk'
 homepage: 'https://hub.kelee.one'
 icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png'
 rules:

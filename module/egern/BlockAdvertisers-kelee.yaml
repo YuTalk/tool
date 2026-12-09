@@ -1,6 +1,6 @@
 name: '广告平台拦截器'
 description: '拦截腾讯、字节跳动、快手、百度等广告平台请求（kelee 原版，由 Stash 版平移）'
-author: '可莉🅥'
+author: 'YuTalk'
 homepage: 'https://hub.kelee.one'
 icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png'
 rules:
