@@ -3,7 +3,7 @@
 #!author=YuTalk
 #!tag=去广告
 #!date=2026-12-08
-#!version=4
+#!version=5
 
 # 由 module/BlockAdvertisers-kelee.stoverride（330 条规则）平移而来
 # 规则顺序与 Stash 版完全一致；AND 复合规则按 Loon 原样保留
@@ -340,12 +340,3 @@ DOMAIN-SUFFIX,doubleverify.com,REJECT
 DOMAIN-SUFFIX,tobidad.cn,REJECT
 DOMAIN-SUFFIX,tobidad.com,REJECT
 DOMAIN,ep7.facebook.com,REJECT
-
-[Rewrite]
-request if ${url} ~= /^https:\/\/video-dsp\.pddpic\.com\/market-dsp-video\//i then reject(404)
-request if ${url} ~= /^https:\/\/t-dsp\.pinduoduo\.com\/dspcb\/i\/mrk_/i then reject(404)
-request if ${url} ~= /^https:\/\/images\.pinduoduo\.com\/mrk\//i then reject(404)
-request if ${url} ~= /^https:\/\/images\.pinduoduo\.com\/marketing_api\//i then reject(404)
-
-[MITM]
-hostname = video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com

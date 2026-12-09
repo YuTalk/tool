@@ -1022,17 +1022,3 @@ rules:
   - domain:
       match: 'ep7.facebook.com'
       policy: REJECT
-url_rewrites:
-  - match: '(?i)^https://video-dsp\.pddpic\.com/market-dsp-video/'
-    location: 'http://reject/'
-  - match: '(?i)^https://t-dsp\.pinduoduo\.com/dspcb/i/mrk_'
-    location: 'http://reject/'
-  - match: '(?i)^https://images\.pinduoduo\.com/mrk/'
-    location: 'http://reject/'
-  - match: '(?i)^https://images\.pinduoduo\.com/marketing_api/'
-    location: 'http://reject/'
-mitm:
-  hostnames:
-    - 'video-dsp.pddpic.com'
-    - 't-dsp.pinduoduo.com'
-    - 'images.pinduoduo.com'

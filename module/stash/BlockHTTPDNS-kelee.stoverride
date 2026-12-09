@@ -7,35 +7,7 @@ author: 'YuTalk'
 category: 'stash'
 
 date: '2026-12-08'
-version: '5'
-
-http:
-
-  mitm:
-    - appconf.mail.163.com
-    - msglb.91160.com
-    - ucdc2-upaas.uc.cn
-    - gw-cn.jiaoliuqu.com
-    - cdn.wup.huya.com
-    - gslbali.ximalaya.com
-    - ucdc-upaas.uc.cn
-    - ucdc0-upaas.uc.cn
-    - ucdc1-upaas.uc.cn
-    - ucdc3-upaas.uc.cn
-    - ucdc4-upaas.uc.cn
-    - ucdc5-upaas.uc.cn
-    - ucdc6-upaas.uc.cn
-    - ucdc7-upaas.uc.cn
-    - ucdc8-upaas.uc.cn
-    - ucdc9-upaas.uc.cn
-
-  url-rewrite:
-    - '(?i)^https?://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ - reject-dict'
-    - '(?i)^https?://cdn\.wup\.huya\.com/monitor/monitor\.jsp - reject'
-    - '(?i)^https://msglb\.91160\.com/msg/outer/broker/get$ - reject-dict'
-    - '(?i)^https://gslbali\.ximalaya\.com/linkeye-cloud/httpdns/ - reject'
-    - '(?i)^https://ucdc\d?-upaas\.uc\.cn/api/v\d/dns_query\? - reject-dict'
-    - '(?i)^https://gw-cn\.jiaoliuqu\.com/taqu-im-broadcast-srv/v\d/Comet/get\? - reject-dict'
+version: '6'
 
 rules:
   - DOMAIN-KEYWORD,httpdns,REJECT
