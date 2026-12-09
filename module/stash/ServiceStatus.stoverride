@@ -12,63 +12,63 @@ tiles:
     title: ChatGPT 网页版
     content: '检测中…'
     icon: 'globe'
-    collapsed: true
+    collapsed: false
     url: https://chatgpt.com
   - name: ChatGPT-App-Check
     interval: 900
     title: ChatGPT App
     content: '检测中…'
     icon: 'message.fill'
-    collapsed: true
+    collapsed: false
     url: https://chatgpt.com
   - name: YouTube-Check
     interval: 900
     title: YouTube
     content: '检测中…'
     icon: 'play.rectangle.fill'
-    collapsed: true
+    collapsed: false
     url: https://www.youtube.com
   - name: Netflix-Check
     interval: 900
     title: Netflix
     content: '检测中…'
     icon: 'tv.fill'
-    collapsed: true
+    collapsed: false
     url: https://www.netflix.com
   - name: Claude-Check
     interval: 900
     title: Claude
     content: '检测中…'
     icon: 'sparkles'
-    collapsed: true
+    collapsed: false
     url: https://claude.ai
   - name: Gemini-Check
     interval: 900
     title: Gemini
     content: '检测中…'
     icon: 'star.fill'
-    collapsed: true
+    collapsed: false
     url: https://gemini.google.com
   - name: Grok-Check
     interval: 900
     title: Grok
     content: '检测中…'
     icon: 'bolt.fill'
-    collapsed: true
+    collapsed: false
     url: https://grok.com
   - name: DisneyPlus-Check
     interval: 900
     title: Disney+
     content: '检测中…'
     icon: 'film.fill'
-    collapsed: true
+    collapsed: false
     url: https://www.disneyplus.com
   - name: HBOMax-Check
     interval: 900
     title: HBO Max
     content: '检测中…'
     icon: 'play.tv.fill'
-    collapsed: true
+    collapsed: false
     url: https://www.max.com
 
 script-providers:
