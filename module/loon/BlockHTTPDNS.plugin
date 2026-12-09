@@ -3,8 +3,8 @@
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png
 #!author=YuTalk
 #!tag=DNS
-#!date=2026-12-08
-#!version=7
+#!date=2026-12-10
+#!version=8
 
 [Rule]
 DOMAIN-KEYWORD,httpdns,REJECT

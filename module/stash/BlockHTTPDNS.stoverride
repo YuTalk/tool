@@ -8,8 +8,8 @@ icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120
 
 category: 'stash'
 
-date: '2026-12-08'
-version: '7'
+date: '2026-12-10'
+version: '8'
 
 rules:
   - DOMAIN-KEYWORD,httpdns,REJECT
