@@ -10,7 +10,7 @@ author: 'YuTalk'
 category: 'stash'
 
 date: '2026-12-08'
-version: '4'
+version: '5'
 
 rules:
   - DOMAIN-KEYWORD,adstrategy,REJECT
@@ -186,9 +186,6 @@ rules:
   - DOMAIN,ossgw.alicdn.com,REJECT
   - DOMAIN,ems.youku.com,REJECT
   - DOMAIN,hudong.alicdn.com,REJECT
-  - DOMAIN,et.tanx.com,REJECT
-  - DOMAIN,df.tanx.com,REJECT
-  - DOMAIN,opehs.tanx.com,REJECT
   - DOMAIN,beacon-api.aliyuncs.com,REJECT
   - DOMAIN,adash.man.aliyuncs.com,REJECT
   - DOMAIN,adashx.m.taobao.com,REJECT
@@ -343,3 +340,78 @@ rules:
   - DOMAIN-SUFFIX,tobidad.cn,REJECT
   - DOMAIN-SUFFIX,tobidad.com,REJECT
   - DOMAIN,ep7.facebook.com,REJECT
+  - DOMAIN-SUFFIX,mintegral.com,REJECT
+  - DOMAIN-SUFFIX,chartboost.com,REJECT
+  - DOMAIN-SUFFIX,pangleglobal.com,REJECT
+  - DOMAIN-SUFFIX,ironsrc.com,REJECT
+  - DOMAIN-SUFFIX,fyber.com,REJECT
+  - DOMAIN-SUFFIX,smaato.com,REJECT
+  - DOMAIN-SUFFIX,pubmatic.com,REJECT
+  - DOMAIN-SUFFIX,rubiconproject.com,REJECT
+  - DOMAIN-SUFFIX,openx.com,REJECT
+  - DOMAIN-SUFFIX,openx.net,REJECT
+  - DOMAIN-SUFFIX,appnexus.com,REJECT
+  - DOMAIN-SUFFIX,adnxs.com,REJECT
+  - DOMAIN-SUFFIX,xandr.com,REJECT
+  - DOMAIN-SUFFIX,indexexchange.com,REJECT
+  - DOMAIN-SUFFIX,casalemedia.com,REJECT
+  - DOMAIN-SUFFIX,smartadserver.com,REJECT
+  - DOMAIN-SUFFIX,triplelift.com,REJECT
+  - DOMAIN-SUFFIX,loopme.com,REJECT
+  - DOMAIN-SUFFIX,bidmachine.io,REJECT
+  - DOMAIN-SUFFIX,adcolony.com,REJECT
+  - DOMAIN-SUFFIX,startapp.com,REJECT
+  - DOMAIN-SUFFIX,criteo.com,REJECT
+  - DOMAIN-SUFFIX,criteo.net,REJECT
+  - DOMAIN-SUFFIX,taboola.com,REJECT
+  - DOMAIN-SUFFIX,outbrain.com,REJECT
+  - DOMAIN-SUFFIX,verve.com,REJECT
+  - DOMAIN-SUFFIX,pubnative.net,REJECT
+  - DOMAIN-SUFFIX,freewheel.tv,REJECT
+  - DOMAIN-SUFFIX,sonobi.com,REJECT
+  - DOMAIN-SUFFIX,onetag.com,REJECT
+  - DOMAIN-SUFFIX,algorix.co,REJECT
+  - DOMAIN-SUFFIX,adform.com,REJECT
+  - DOMAIN-SUFFIX,bigo.sg,REJECT
+  - DOMAIN-SUFFIX,liftoff.io,REJECT
+  - DOMAIN-SUFFIX,chinaliftoff.io,REJECT
+  - DOMAIN-SUFFIX,pangle.cn,REJECT
+  - DOMAIN-SUFFIX,oceanengine.com,REJECT
+  - DOMAIN-SUFFIX,oceanengine.cn,REJECT
+  - DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+  - DOMAIN-SUFFIX,adshare.toutiao.com,REJECT
+  - DOMAIN-SUFFIX,ad.qq.com,REJECT
+  - DOMAIN-SUFFIX,ad.player.baidu.com,REJECT
+  - DOMAIN-SUFFIX,ad.xiaohongshu.com,REJECT
+  - DOMAIN-SUFFIX,ad.zhihu.com,REJECT
+  - DOMAIN-SUFFIX,xg.zhihu.com,REJECT
+  - DOMAIN-SUFFIX,ad.meituan.com,REJECT
+  - DOMAIN-SUFFIX,impdsp.meituan.com,REJECT
+  - DOMAIN-SUFFIX,jzt.jd.com,REJECT
+  - DOMAIN-SUFFIX,addata.jd.com,REJECT
+  - DOMAIN-SUFFIX,adx-dra.op.hicloud.com,REJECT
+  - DOMAIN-SUFFIX,adx-drcn.op.dbankcloud.cn,REJECT
+  - DOMAIN-SUFFIX,adv.sec.miui.com,REJECT
+  - DOMAIN-SUFFIX,api.ad.xiaomi.com,REJECT
+  - DOMAIN-SUFFIX,ad.api.3g.youku.com,REJECT
+  - DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
+  - DOMAIN-SUFFIX,ad.maoyan.com,REJECT
+  - DOMAIN-SUFFIX,ad.qingting.fm,REJECT
+  - DOMAIN-SUFFIX,ad.iot.360.cn,REJECT
+  - DOMAIN-SUFFIX,ad.tencentmusic.com,REJECT
+  - DOMAIN-SUFFIX,ad.partner.gifshow.com,REJECT
+  - DOMAIN-SUFFIX,ad.12306.cn,REJECT
+  - DOMAIN-SUFFIX,api-e.kuaishou.com,REJECT
+  - DOMAIN-SUFFIX,e.kuaishou.com,REJECT
+  - DOMAIN-SUFFIX,ad.weibo.com,REJECT
+  - DOMAIN-SUFFIX,tanx.com,REJECT
+  - DOMAIN-SUFFIX,an.facebook.com,REJECT
+  - DOMAIN-SUFFIX,google-analytics.com,REJECT
+  - DOMAIN-SUFFIX,app-measurement.com,REJECT
+  - DOMAIN-SUFFIX,firebase-settings.crashlytics.com,REJECT
+  - DOMAIN-SUFFIX,crashlyticsreports-pa.googleapis.com,REJECT
+  - DOMAIN-SUFFIX,firebaselogging-pa.googleapis.com,REJECT
+  - DOMAIN-SUFFIX,appsflyer.com,REJECT
+  - DOMAIN-SUFFIX,wzrkt.com,REJECT
+  - DOMAIN-SUFFIX,clevertap-prod.com,REJECT
+  - DOMAIN-SUFFIX,adjust.cn,REJECT

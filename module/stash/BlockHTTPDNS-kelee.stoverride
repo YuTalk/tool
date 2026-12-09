@@ -7,7 +7,7 @@ author: 'YuTalk'
 category: 'stash'
 
 date: '2026-12-08'
-version: '6'
+version: '7'
 
 rules:
   - DOMAIN-KEYWORD,httpdns,REJECT
@@ -169,3 +169,29 @@ rules:
   - DOMAIN,httpdns.immomo.com,REJECT
   - URL-REGEX,^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):\d+/httpdns/,REJECT
   - URL-REGEX,^http://\[[0-9a-fA-F:]+\]:\d+/httpdns/,REJECT
+  - IP-CIDR,116.63.10.135/32,no-resolve,REJECT
+  - IP-CIDR,117.185.228.108/32,no-resolve,REJECT
+  - IP-CIDR,180.76.76.112/32,no-resolve,REJECT
+  - IP-CIDR,180.76.76.220/32,no-resolve,REJECT
+  - IP-CIDR,182.254.116.117/32,no-resolve,REJECT
+  - IP-CIDR,182.254.118.119/32,no-resolve,REJECT
+  - IP-CIDR,202.90.108.13/32,no-resolve,REJECT
+  - IP-CIDR,202.90.110.46/32,no-resolve,REJECT
+  - IP-CIDR,101.35.204.35/32,no-resolve,REJECT
+  - IP-CIDR,114.110.96.26/32,no-resolve,REJECT
+  - IP-CIDR,110.76.8.150/32,no-resolve,REJECT
+  - IP-CIDR,203.209.230.39/32,no-resolve,REJECT
+  - IP-CIDR,43.132.55.55/32,no-resolve,REJECT
+  - IP-CIDR,43.132.55.56/32,no-resolve,REJECT
+  - IP-CIDR6,2400:b180:6001::18f/128,no-resolve,REJECT
+  - IP-CIDR6,2400:b200:1005:3000::155/128,no-resolve,REJECT
+  - IP-CIDR6,2402:4e00:1411:201:0:9964:ba21:5a41/128,no-resolve,REJECT
+  - IP-CIDR6,240c:409f::3:0:163/128,no-resolve,REJECT
+  - IP-CIDR6,2402:4e00::/32,no-resolve,REJECT
+  - IP-CIDR6,2402:4e00:1::/128,no-resolve,REJECT
+  - DOMAIN,amdc-sibling.alipay.com.cn,REJECT
+  - DOMAIN,doh.pub,REJECT
+  - DOMAIN,dot.pub,REJECT
+  - DOMAIN,dns.alidns.com,REJECT
+  - DOMAIN-KEYWORD,dnsapi,REJECT
+  - DOMAIN-KEYWORD,apidns,REJECT
