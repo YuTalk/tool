@@ -1,92 +1,18 @@
 name: Service Status
-desc: '用文字显示 9 个常用服务的可用状态：ChatGPT 网页版、ChatGPT App、YouTube、Netflix、Claude、Gemini、Grok、Disney+、HBO Max。磁贴只用文字和系统图标，不加载远程图片，显示更快。'
+desc: '一个磁贴用文字显示 9 个常用服务的可用状态：ChatGPT 网页版、ChatGPT App、YouTube、Netflix、Claude、Gemini、Grok、Disney+、HBO Max。像中国移动 10086 磁贴那样，一个磁贴直接显示在 Stash 主屏幕上，内容是多行文字，一行一个服务，15 分钟刷新一次。'
 author: 'YuTalk'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/CollapsedTiles-icon.png'
 category: 'stash'
 date: '2026-12-09'
-version: '1'
+version: '2'
 
 tiles:
-  - name: ChatGPT-Web-Check
+  - name: service-status
     interval: 900
-    title: ChatGPT 网页版
+    title: 服务状态
     content: '检测中…'
-    icon: 'globe'
-    collapsed: false
-    url: https://chatgpt.com
-  - name: ChatGPT-App-Check
-    interval: 900
-    title: ChatGPT App
-    content: '检测中…'
-    icon: 'message.fill'
-    collapsed: false
-    url: https://chatgpt.com
-  - name: YouTube-Check
-    interval: 900
-    title: YouTube
-    content: '检测中…'
-    icon: 'play.rectangle.fill'
-    collapsed: false
-    url: https://www.youtube.com
-  - name: Netflix-Check
-    interval: 900
-    title: Netflix
-    content: '检测中…'
-    icon: 'tv.fill'
-    collapsed: false
-    url: https://www.netflix.com
-  - name: Claude-Check
-    interval: 900
-    title: Claude
-    content: '检测中…'
-    icon: 'sparkles'
-    collapsed: false
-    url: https://claude.ai
-  - name: Gemini-Check
-    interval: 900
-    title: Gemini
-    content: '检测中…'
-    icon: 'star.fill'
-    collapsed: false
-    url: https://gemini.google.com
-  - name: Grok-Check
-    interval: 900
-    title: Grok
-    content: '检测中…'
-    icon: 'bolt.fill'
-    collapsed: false
-    url: https://grok.com
-  - name: DisneyPlus-Check
-    interval: 900
-    title: Disney+
-    content: '检测中…'
-    icon: 'film.fill'
-    collapsed: false
-    url: https://www.disneyplus.com
-  - name: HBOMax-Check
-    interval: 900
-    title: HBO Max
-    content: '检测中…'
-    icon: 'play.tv.fill'
-    collapsed: false
-    url: https://www.max.com
+    icon: 'square.grid.2x2'
 
 script-providers:
-  ChatGPT-Web-Check:
-    url: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/script/chatgpt-web.js
-  ChatGPT-App-Check:
-    url: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/script/chatgpt-app.js
-  YouTube-Check:
-    url: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/script/youtube.js
-  Netflix-Check:
-    url: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/script/netflix.js
-  Claude-Check:
-    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/claude.js
-  Gemini-Check:
-    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/gemini.js
-  Grok-Check:
-    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/grok.js
-  DisneyPlus-Check:
-    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/disneyplus.js
-  HBOMax-Check:
-    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/hbomax.js
+  service-status:
+    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/service-status.js
