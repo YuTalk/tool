@@ -7,14 +7,10 @@ desc: |-
 
 author: 'YuTalk'
 
-homepage: 'https://hub.kelee.one'
-
-icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png'
-
 category: 'stash'
 
 date: '2026-12-08'
-version: '2'
+version: '3'
 
 http:
 

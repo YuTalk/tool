@@ -4,14 +4,10 @@ desc: '拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DN
 
 author: 'YuTalk'
 
-homepage: 'https://hub.kelee.one'
-
-icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png'
-
 category: 'stash'
 
 date: '2026-12-08'
-version: '4'
+version: '5'
 
 http:
 
