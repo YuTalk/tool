@@ -186,29 +186,76 @@ async function checkHBOMax() {
   return unknown();
 }
 
+// 显示宽度估算：中文和表情按 2 算，拉丁字母和数字按 1 算，
+// 变体选择符（U+FE0F）和零宽连接符（U+200D）不算。
+// 用来把每行的状态推到同一列，左边是软件，右边是能不能用。
+function displayWidth(s) {
+  let w = 0;
+  for (const ch of String(s)) {
+    const cp = ch.codePointAt(0);
+    if (cp === 0xfe0f || cp === 0x200d) continue;
+    if (
+      (cp >= 0x1100 && cp <= 0x115f) ||
+      (cp >= 0x2e80 && cp <= 0x9fff) ||
+      (cp >= 0xf900 && cp <= 0xfaff) ||
+      (cp >= 0x1f000 && cp <= 0x1faff) ||
+      (cp >= 0x2600 && cp <= 0x27bf)
+    ) {
+      w += 2;
+    } else {
+      w += 1;
+    }
+  }
+  return w;
+}
+
+function padTo(s, width) {
+  let out = String(s);
+  let w = displayWidth(out);
+  while (w < width) {
+    out += ' ';
+    w += 1;
+  }
+  return out;
+}
+
+// 状态圆点：可用绿、不可用红、未知灰。
+function stateDot(state) {
+  if (state === OK) return '🟢';
+  if (state === BAD) return '🔴';
+  return '⚪';
+}
+
 async function main() {
   const checks = [
-    { name: 'ChatGPT 网页版', fn: checkChatGPTWeb },
-    { name: 'ChatGPT App', fn: checkChatGPTApp },
-    { name: 'YouTube', fn: checkYouTube },
-    { name: 'Netflix', fn: checkNetflix },
-    { name: 'Claude', fn: checkClaude },
-    { name: 'Gemini', fn: checkGemini },
-    { name: 'Grok', fn: checkGrok },
-    { name: 'Disney+', fn: checkDisneyPlus },
-    { name: 'HBO Max', fn: checkHBOMax },
+    { name: 'ChatGPT 网页版', icon: '🌐', fn: checkChatGPTWeb },
+    { name: 'ChatGPT App', icon: '📱', fn: checkChatGPTApp },
+    { name: 'YouTube', icon: '▶️', fn: checkYouTube },
+    { name: 'Netflix', icon: '🎬', fn: checkNetflix },
+    { name: 'Claude', icon: '✨', fn: checkClaude },
+    { name: 'Gemini', icon: '⭐', fn: checkGemini },
+    { name: 'Grok', icon: '⚡', fn: checkGrok },
+    { name: 'Disney+', icon: '🎞️', fn: checkDisneyPlus },
+    { name: 'HBO Max', icon: '📺', fn: checkHBOMax },
   ];
   const results = await Promise.all(
     checks.map(async (c) => {
       try {
         const r = await c.fn();
-        return { name: c.name, status: r.status, state: r.state };
+        return { name: c.name, icon: c.icon, status: r.status, state: r.state };
       } catch (e) {
-        return { name: c.name, status: '未知', state: UNKNOWN };
+        return { name: c.name, icon: c.icon, status: '未知', state: UNKNOWN };
       }
     })
   );
-  const content = results.map((r) => r.name + ' ' + r.status).join('\n');
+  // 每行格式：左边是图案加软件名，右边是圆点加能不能用，
+  // 中间用空格补齐，让 9 行的状态落在同一列。
+  const content = results
+    .map((r) => {
+      const left = r.icon + ' ' + r.name;
+      return padTo(left, 20) + stateDot(r.state) + ' ' + r.status;
+    })
+    .join('\n');
   let backgroundColor = '';
   if (results.every((r) => r.state === OK)) {
     backgroundColor = '#30D158';
@@ -239,6 +286,9 @@ if (typeof module !== 'undefined' && module.exports) {
     checkGrok,
     checkDisneyPlus,
     checkHBOMax,
+    displayWidth,
+    padTo,
+    stateDot,
     main,
   };
 }
