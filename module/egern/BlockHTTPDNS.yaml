@@ -3,24 +3,6 @@ description: '拦截 App 自带的 HTTPDNS 服务，逼它们走代理 DNS，这
 author: 'YuTalk'
 icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png'
 rules:
-  - domain_keyword:
-      match: 'httpdns'
-      policy: REJECT
-  - domain_keyword:
-      match: 'httpsdns'
-      policy: REJECT
-  - user_agent:
-      match: 'httpdns*'
-      policy: REJECT
-  - user_agent:
-      match: 'httpsdns*'
-      policy: REJECT
-  - user_agent:
-      match: 'Httpdns*'
-      policy: REJECT
-  - user_agent:
-      match: 'Httpsdns*'
-      policy: REJECT
   - and:
       match:
         - url_regex:
@@ -35,12 +17,6 @@ rules:
         - user_agent:
             match: '%E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*'
       policy: DIRECT
-  - url_regex:
-      match: '^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:/v?[0-9]+)?/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?'
-      policy: REJECT
-  - url_regex:
-      match: '^http://\[[0-9a-fA-F:]+\](?:/v?[0-9]+)?/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?'
-      policy: REJECT
   - domain:
       match: 'yyapp-httpdns.gslb.yy.com'
       policy: REJECT
@@ -434,9 +410,6 @@ rules:
   - url_regex:
       match: '^http://api\.weibo\.cn/httpdns/config'
       policy: REJECT
-  - url_regex:
-      match: '^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/v\d\/resolv\?'
-      policy: REJECT
   - ip_cidr:
       match: '103.41.167.237/32'
       policy: REJECT
@@ -481,12 +454,6 @@ rules:
       policy: REJECT
   - domain:
       match: 'httpdns.immomo.com'
-      policy: REJECT
-  - url_regex:
-      match: '^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):\d+/httpdns/'
-      policy: REJECT
-  - url_regex:
-      match: '^http://\[[0-9a-fA-F:]+\]:\d+/httpdns/'
       policy: REJECT
   - ip_cidr:
       match: '116.63.10.135/32'
