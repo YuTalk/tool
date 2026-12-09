@@ -187,8 +187,5 @@ IP-CIDR6,240c:409f::3:0:163/128,REJECT,no-resolve
 IP-CIDR6,2402:4e00::/32,REJECT,no-resolve
 IP-CIDR6,2402:4e00:1::/128,REJECT,no-resolve
 DOMAIN,amdc-sibling.alipay.com.cn,REJECT
-DOMAIN,doh.pub,REJECT
-DOMAIN,dot.pub,REJECT
-DOMAIN,dns.alidns.com,REJECT
 DOMAIN-KEYWORD,dnsapi,REJECT
 DOMAIN-KEYWORD,apidns,REJECT

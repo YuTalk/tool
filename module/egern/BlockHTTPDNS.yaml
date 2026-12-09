@@ -552,13 +552,10 @@ rules:
       match: 'amdc-sibling.alipay.com.cn'
       policy: REJECT
   - domain:
-      match: 'doh.pub'
       policy: REJECT
   - domain:
-      match: 'dot.pub'
       policy: REJECT
   - domain:
-      match: 'dns.alidns.com'
       policy: REJECT
   - domain_keyword:
       match: 'dnsapi'
