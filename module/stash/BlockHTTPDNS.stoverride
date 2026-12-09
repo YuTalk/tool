@@ -1,6 +1,6 @@
 name: 'HTTPDNS拦截器'
 
-desc: '拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。'
+desc: '拦截 App 自带的 HTTPDNS 服务，逼它们走代理 DNS，这样分流和去广告才能正常生效。'
 
 author: 'YuTalk'
 

@@ -1,5 +1,5 @@
 name: '广告平台拦截器'
-description: '拦截腾讯、字节跳动、快手、百度等广告平台请求'
+description: '拦截腾讯、字节跳动、快手、百度等广告平台和广告 SDK 的请求。这是其他去广告插件的基础，只拦广告平台本身，要搭配其他去广告插件一起用，并保持排在最上面。'
 author: 'YuTalk'
 icon: 'https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png'
 rules:
