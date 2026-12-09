@@ -1,4 +1,5 @@
 name: Collapsed Tiles
+icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/CollapsedTiles-icon.png
 
 tiles:
   - name: ChatGPT-Web-Check
