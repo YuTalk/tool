@@ -1,5 +1,5 @@
 name: "哔哩哔哩去广告"
-description: "拜托，没有广告的哔哩哔哩真的超酷的（v9）"
+description: "拜托，没有广告的哔哩哔哩真的超酷的（v10）"
 author: "kokoryh, kokoryh[https://github.com/kokoryh] · Egern adaptation: YuTalk/tool"
 homepage: "https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md"
 icon: "https://egern.pages.dev/assets/icons/fmz200/wool_scripts/Loon/plugin/split/partB/bilibili.webp"
@@ -8,7 +8,8 @@ compat_arguments:
   purifyComment: "true"
   sponsorBlock: "true"
   logLevel: "ERROR"
-compat_arguments_desc: "displayUpList：[动态]中[最常访问]的显示方式；purifyComment：[评论区]过滤置顶评论广告；sponsorBlock：空降助手；logLevel：日志等级"
+  bsbPolicy: "兜底后备策略"
+compat_arguments_desc: "displayUpList：[动态]中[最常访问]的显示方式；purifyComment：[评论区]过滤置顶评论广告；sponsorBlock：空降助手；logLevel：日志等级；bsbPolicy：空降助手走什么线路"
 env_schema:
   displayUpList:
     name: "[动态]中[最常访问]的显示方式"
@@ -42,14 +43,18 @@ env_schema:
       - "INFO"
       - "DEBUG"
       - "OFF"
+  bsbPolicy:
+    name: "空降助手走什么线路"
+    description: "空降助手请求走哪个策略组，默认兜底后备策略，可改成其他策略组名。"
+    default_value: "兜底后备策略"
 
 rules:
   - domain:
       match: 'bsb.prts.cc'
-      policy: "兜底后备策略"
+      policy: "{{{bsbPolicy}}}"
   - domain:
       match: 'bsb.mugendaimewtype.com'
-      policy: "兜底后备策略"
+      policy: "{{{bsbPolicy}}}"
   - domain:
       match: 'dns.google'
       policy: "REJECT"

@@ -9,7 +9,7 @@
 #!system_version=15
 #!loon_version=3.5.1(992)
 #!date=2026-12-08
-#!version=10
+#!version=11
 
 # 注意：空降助手走什么线路由 bsbPolicy 参数控制，不写在 [Rule] 里（2026-12-09 按 kokoryh 真实版改）；bsb.prts.cc 和 bsb.mugendaimewtype.com 两个服务器数据同一份，旧域名 bsbsb.top 已死，2026-12-04 停运。
 # 来源：用户贴的小松鼠版 kokoryh 模块（Egern Hub 同款），参数 9、规则 9、重写 20、脚本 6、MITM 7。
@@ -21,7 +21,7 @@ purifyComment=switch,true,tag=[评论区]过滤置顶评论广告
 optimizeRequest=switch,true,tag=优化评论区加载
 bsb=switch,true,tag=空降助手,desc=跳过视频中的赞助商片段
 bsbHost=select,"bsb.prts.cc","bsb.mugendaimewtype.com",tag=空降助手服务器,desc=主服务器 bsb.prts.cc，备用 bsb.mugendaimewtype.com
-bsbPolicy=select,"DIRECT","PROXY",tag=空降助手策略,desc=空降助手请求走什么线路
+bsbPolicy=select,"兜底后备策略","DIRECT","PROXY",tag=空降助手策略,desc=空降助手请求走什么线路
 optimizeCdn=switch,false,tag=CDN 优化,desc=优化视频加载速度
 cdnHost=input,"",tag=自定义 CDN 主机名,desc=留空使用默认
 logLevel=select,"error","warn","info","debug","off",tag=日志等级
