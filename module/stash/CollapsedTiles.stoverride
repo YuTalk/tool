@@ -1,0 +1,68 @@
+name: Collapsed Tiles
+
+tiles:
+  - name: ChatGPT-Web-Check
+    title: ChatGPT Web
+    icon: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/img/chatgpt.png
+    collapsed: true
+    url: https://chatgpt.com
+  - name: ChatGPT-App-Check
+    title: ChatGPT App
+    icon: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/img/chatgpt.png
+    collapsed: true
+    url: https://chatgpt.com
+  - name: YouTube-Check
+    title: YouTube
+    icon: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/img/youtube.png
+    collapsed: true
+    url: https://www.youtube.com
+  - name: Netflix-Check
+    title: Netflix
+    icon: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/img/netflix.png
+    collapsed: true
+    url: https://www.netflix.com
+  - name: Claude-Check
+    title: Claude
+    icon: 'https://www.google.com/s2/favicons?domain=claude.ai&sz=128'
+    collapsed: true
+    url: https://claude.ai
+  - name: Gemini-Check
+    title: Gemini
+    icon: 'https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128'
+    collapsed: true
+    url: https://gemini.google.com
+  - name: Grok-Check
+    title: Grok
+    icon: 'https://www.google.com/s2/favicons?domain=grok.com&sz=128'
+    collapsed: true
+    url: https://grok.com
+  - name: DisneyPlus-Check
+    title: Disney+
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Disney+.png
+    collapsed: true
+    url: https://www.disneyplus.com
+  - name: HBOMax-Check
+    title: HBO Max
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/HBO_Max.png
+    collapsed: true
+    url: https://www.max.com
+
+script-providers:
+  ChatGPT-Web-Check:
+    url: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/script/chatgpt-web.js
+  ChatGPT-App-Check:
+    url: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/script/chatgpt-app.js
+  YouTube-Check:
+    url: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/script/youtube.js
+  Netflix-Check:
+    url: https://fastly.jsdelivr.net/gh/StashNetworks/misc@main/collapsed-tiles/script/netflix.js
+  Claude-Check:
+    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/claude.js
+  Gemini-Check:
+    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/gemini.js
+  Grok-Check:
+    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/grok.js
+  DisneyPlus-Check:
+    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/disneyplus.js
+  HBOMax-Check:
+    url: https://raw.githubusercontent.com/YuTalk/tool/main/scripts/tiles/hbomax.js
