@@ -11,6 +11,7 @@ DOMAIN-SUFFIX,t.me,PROXY
 DOMAIN-SUFFIX,tdesktop.com,PROXY
 DOMAIN-SUFFIX,telega.one,PROXY
 DOMAIN-SUFFIX,telegra.ph,PROXY
+DOMAIN-SUFFIX,telegram-cdn.org,PROXY
 DOMAIN-SUFFIX,telegram.dog,PROXY
 DOMAIN-SUFFIX,telegram.me,PROXY
 DOMAIN-SUFFIX,telegram.org,PROXY
@@ -20,9 +21,6 @@ DOMAIN-SUFFIX,telesco.pe,PROXY
 DOMAIN-SUFFIX,tg.dev,PROXY
 DOMAIN-SUFFIX,tx.me,PROXY
 DOMAIN-SUFFIX,usercontent.dev,PROXY
-DOMAIN,api.imem.app,PROXY
-DOMAIN,api.swiftgram.app,PROXY
-DOMAIN-KEYWORD,nicegram,PROXY
 IP-CIDR,109.239.140.0/24,PROXY,no-resolve
 IP-CIDR,139.59.210.98/32,PROXY,no-resolve
 IP-CIDR,149.154.160.0/20,PROXY,no-resolve
@@ -38,8 +36,5 @@ IP-ASN,44907,PROXY,no-resolve
 IP-ASN,59930,PROXY,no-resolve
 IP-ASN,62014,PROXY,no-resolve
 IP-ASN,62041,PROXY,no-resolve
-PROCESS-NAME,nekox.messenger,PROXY
 PROCESS-NAME,org.telegram.messenger,PROXY
 PROCESS-NAME,telegram-desktop,PROXY
-PROCESS-NAME,tw.nekomimi.nekogram,PROXY
-PROCESS-NAME,xyz.nextalone.nagram,PROXY

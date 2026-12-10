@@ -11,6 +11,7 @@ host-suffix, t.me, Telegram
 host-suffix, tdesktop.com, Telegram
 host-suffix, telega.one, Telegram
 host-suffix, telegra.ph, Telegram
+host-suffix, telegram-cdn.org, Telegram
 host-suffix, telegram.dog, Telegram
 host-suffix, telegram.me, Telegram
 host-suffix, telegram.org, Telegram
@@ -20,9 +21,6 @@ host-suffix, telesco.pe, Telegram
 host-suffix, tg.dev, Telegram
 host-suffix, tx.me, Telegram
 host-suffix, usercontent.dev, Telegram
-host, api.imem.app, Telegram
-host, api.swiftgram.app, Telegram
-host-keyword, nicegram, Telegram
 ip-cidr, 109.239.140.0/24, Telegram, no-resolve
 ip-cidr, 139.59.210.98/32, Telegram, no-resolve
 ip-cidr, 149.154.160.0/20, Telegram, no-resolve

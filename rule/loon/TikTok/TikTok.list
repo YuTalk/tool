@@ -7,7 +7,6 @@ DOMAIN-SUFFIX,ibytedtos.com,PROXY
 DOMAIN-SUFFIX,ibyteimg.com,PROXY
 DOMAIN-SUFFIX,ipstatp.com,PROXY
 DOMAIN-SUFFIX,isnssdk.com,PROXY
-DOMAIN-SUFFIX,marscode.com,PROXY
 DOMAIN-SUFFIX,muscdn.com,PROXY
 DOMAIN-SUFFIX,sgpstatp.com,PROXY
 DOMAIN-SUFFIX,snssdk.com,PROXY
@@ -20,13 +19,11 @@ DOMAIN-SUFFIX,tiktokd.org,PROXY
 DOMAIN-SUFFIX,tiktokmusic.app,PROXY
 DOMAIN-SUFFIX,tiktokv.com,PROXY
 DOMAIN-SUFFIX,tiktokv.us,PROXY
-DOMAIN-SUFFIX,trae.ai,PROXY
 DOMAIN-SUFFIX,ttwebview.com,PROXY
 DOMAIN-SUFFIX,ttwstatic.com,PROXY
 DOMAIN,lf16-effectcdn.byteeffecttos-g.com,PROXY
 DOMAIN,lf16-pkgcdn.pitaya-clientai.com,PROXY
 DOMAIN,p16-tiktokcdn-com.akamaized.net,PROXY
-DOMAIN,trae-api-sg.mchost.guru,PROXY
 DOMAIN-SUFFIX,musical.ly,PROXY
 DOMAIN-KEYWORD,tiktok,PROXY
 DOMAIN-KEYWORD,tiktokcdn,PROXY
