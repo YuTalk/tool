@@ -91,11 +91,17 @@ domain_suffix_set:
   - 127.net
   - 13th.tech
   - 163yun.com
+  - 17u.net
   - 360buy.com
   - 71.am
   - 8686c.com
   - 95516.com
+  - a-map.co
+  - a-map.link
+  - a-map.vip
   - abchina.com
+  - aifang.com
+  - aifcdn.com
   - algocasts.io
   - aliapp.org
   - alibabachengdun.com
@@ -103,16 +109,29 @@ domain_suffix_set:
   - alikunlun.com
   - alipayobjects.com
   - alisoft.com
+  - alitrip.com
   - aliyuncs.com
   - allawnfs.com
   - allawno.com
   - allawntech.com
   - amemv.com
+  - amemv.net
+  - anav.com
+  - anjuke.com
+  - anjukestatic.com
   - asklink.com
   - autonavi.com
   - b23.tv
+  - baiduapp.com
+  - baidupcs.com
   - baomitu.com
+  - bdxiguaimg.com
+  - bdxiguastatic.com
+  - bdxiguavod.com
+  - beike.com
+  - biji.com
   - biligame.com
+  - bilivideo.net
   - bootcss.com
   - bytedance.com
   - bytedance.net
@@ -121,86 +140,178 @@ domain_suffix_set:
   - bytescm.com
   - bytetos.com
   - bytexservice.com
+  - c-ctrip.com
+  - c3x.me
+  - cainiaoyizhan.com
+  - calorietech.com
+  - ceair.com
   - chaipip.com
+  - changdunovel.com
   - che168.com
+  - cheyaoshi.com
   - chinaplay.store
+  - chinaunicom.com
+  - citicbank.com
   - cmbchina.com
+  - cmbimg.com
   - cmpassport.com
   - cn
   - cn163.net
   - cnmstl.net
+  - colinker.com
+  - csair.com
+  - ctrip.com
+  - ctrip.net
+  - ctripbiz.com
+  - dcarapi.com
+  - dcarimg.com
+  - dcarlive.com
+  - dcarstatic.com
+  - dcarvod.com
+  - dcdapp.com
+  - ddurl.to
+  - dedao.com
+  - dewu.com
+  - dewu.net
+  - dewucdn.com
   - dhrest.com
   - dianping.com
   - didialift.com
   - dilidili.wang
   - dingtalk.com
+  - dingtalk.net
+  - dingtalkapps.com
   - dl.steam.clngaa.com
   - dns.alidns.com
   - doh.pub
+  - dongchedi.com
+  - dongchediapp.com
+  - dou.top
   - doubanio.com
+  - douyinact.com
+  - douyinec.com
+  - douyinliving.com
   - douyu.com
   - douyu.tv
   - douyutv.com
+  - dpfile.com
+  - du8.ltd
   - duokan.com
   - duowan.com
+  - dw2.co
+  - dw4.co
   - dytt8.net
   - easou.com
   - eastday.com
   - ecitic.com
+  - ele.to
   - element-plus.org
+  - elong.com
+  - elongstatic.com
   - fang.com
+  - fanqienovel.com
   - fantasy.tv
   - feiliao.com
+  - feishu.com
+  - feishu.net
+  - feishucdn.com
+  - feishudoc.com
+  - feishuimg.com
+  - feishumeetings.com
+  - feishupkg.com
   - feng.com
   - fir.im
+  - fliggy.com
+  - flyme.com
   - foxmail.com
+  - fqnovel.com
+  - fqnovelpic.com
+  - fqnovelstatic.com
+  - fqnovelvod.com
   - frdic.com
   - fresh-ideas.cc
+  - freshhema.com
   - ganji.com
   - geetest.com
   - ghpym.com
   - gifshow.com
   - go2map.com
   - godic.net
+  - gotokeep.com
   - guazi.com
+  - guoguo-app.com
   - gwdang.com
   - gzlzfm.com
   - haibian.com
+  - hao123.net
+  - hello-inc.com
+  - hellobike.com
+  - hellolocallife.com
+  - hemamax.com
+  - hemaos.com
+  - heytea-co.com
   - hichina.com
   - hihonor.com
   - hitv.com
   - hongxiu.com
+  - hoopchina.com
   - hrtsea.com
   - huajiao.com
   - hunantv.com
   - huoshan.com
+  - huoshanimg.com
+  - huoshanlive.com
+  - huoshanstatic.com
+  - huoshanvideo.net
+  - huoshanvod.com
   - huoshanzhibo.com
+  - huoshanzhibo.net
   - hupu.com
   - huya.com
   - ibytedapm.com
   - iciba.com
   - id6.me
+  - idouyinpic.com
+  - idouyinstatic.com
+  - idouyinvod.com
+  - iesdouyin.net
   - iflyink.com
   - iflyrec.com
   - iflytek.com
   - igamecj.com
+  - igetget.com
+  - ihuoshanimg.com
+  - ihuoshanvod.com
   - im9.com
   - infzm.com
+  - iot-tencent.com
   - ipip.net
   - it168.com
   - ithome.com
   - ixdzs.com
+  - ixgvideo.com
+  - ixigua.com
+  - ixiguavideo.com
   - jd.hk
+  - jdcdn.com
+  - jddj.com
+  - jdl.com
   - jdpay.com
+  - jdwl.com
   - jianguoyun.com
   - jianshu.com
   - jianshu.io
   - jiathis.com
+  - jingdong.com
+  - jinritoutiao.com
   - jomodns.com
   - jumei.com
   - kaikeba.com
   - kankan.com
   - kaola.com
+  - ke.com
+  - keep.com
+  - kgimg.com
   - knewone.com
   - koowo.com
   - ksosoft.com
@@ -208,6 +319,8 @@ domain_suffix_set:
   - ksyun.com
   - ksyungslb.com
   - kuaishou.com
+  - kugou.net
+  - kuwo.com
   - landiannews.com
   - lanzou.com
   - lanzoui.com
@@ -220,11 +333,14 @@ domain_suffix_set:
   - lizhi.io
   - lizhifm.com
   - lofter.com
+  - luckincdn.com
+  - luckincoffeecdn.com
+  - luojilab.com
   - luoo.net
   - lxdns.com
+  - ly.com
   - maoyan.com
   - meilishuo.com
-  - meipai.com
   - meitu.com
   - meitudata.com
   - meitustat.com
@@ -233,6 +349,7 @@ domain_suffix_set:
   - miui.com
   - mob.com
   - mobike.com
+  - mogoo.com
   - mogu.com
   - mogujie.com
   - moke.com
@@ -240,6 +357,7 @@ domain_suffix_set:
   - mubu.com
   - mxhichina.com
   - myapp.com
+  - mybank.com
   - nruan.com
   - nuomi.com
   - onedns.net
@@ -249,6 +367,8 @@ domain_suffix_set:
   - pdfwifi.com
   - polyv.net
   - pplive.com
+  - pps.tv
+  - ppstream.com
   - pptv.com
   - psbc.com
   - qbox.me
@@ -256,17 +376,22 @@ domain_suffix_set:
   - qdmm.com
   - qianqian.com
   - qidian.com
+  - qimao.com
   - qin.io
+  - qingting.fm
   - qiushibaike.com
   - qiyi.com
   - qqurl.com
   - quanmin.tv
+  - quark.com
   - qunar.com
   - qunarzz.com
   - qwen.ai
   - qy.net
+  - reading.snssdk.com
   - realme.com
   - repaik.com
+  - retouchpics.com
   - rrys.tv
   - rrys2020.com
   - ruguoapp.com
@@ -274,7 +399,11 @@ domain_suffix_set:
   - sandai.net
   - sankuai.com
   - segmentfault.com
+  - servicewechat.com
+  - shimo.im
+  - shimonote.com
   - shumilou.net
+  - shyhhema.com
   - simplecd.me
   - sinaapp.com
   - smzdm.com
@@ -290,20 +419,32 @@ domain_suffix_set:
   - steamchina.com
   - suning.com
   - taihe.com
+  - taopiaopiao.com
   - tencentmind.com
   - tenpay.com
   - th-sjy.com
   - tianqi.com
   - tianyancha.com
   - tianyaui.com
+  - tieba.com
+  - tiebaimg.com
   - tietuku.com
   - tiexue.net
   - tmiaoo.com
+  - toscdn.com
   - toutiao.com
+  - toutiao11.com
+  - toutiao12.com
   - toutiao13.com
+  - toutiao14.com
+  - toutiao15.com
+  - toutiaocloud.net
   - toutiaohao.com
   - toutiaohao.net
+  - toutiaoimg.net
   - toutiaopage.com
+  - toutiaostatic.com
+  - toutiaovod.com
   - ttmeiju.com
   - tudou.com
   - tuniu.com
@@ -312,13 +453,20 @@ domain_suffix_set:
   - upaiyun.com
   - upyun.com
   - uxengine.net
+  - vipshop.com
   - wandoujia.com
+  - wechatlegal.net
+  - wechatos.net
   - weico.cc
   - weidian.com
   - weiphone.com
   - weiphone.net
+  - weixinbridge.com
+  - weixinsxy.com
   - wmsjsteam.com
   - womai.com
+  - wpscdn.com
+  - wtzw.com
   - wukong.com
   - xdrig.com
   - xiachufang.com
@@ -326,6 +474,7 @@ domain_suffix_set:
   - xiami.net
   - xiaohongshu.com
   - xiaojukeji.com
+  - xiecheng.com
   - ximalaya.com
   - xitek.com
   - xiumi.us
@@ -355,11 +504,16 @@ domain_suffix_set:
   - zhenguanyu.com
   - zhongsou.com
   - zhuihd.com
+  - zijiecdn.com
+  - zijieimg.net
   - zimuzu.io
   - zimuzu.tv
   - zjbyte.com
+  - zjbyte.net
   - zmz001.com
   - zmz2019.com
+  - zuoyebang.com
+  - zybang.com
   - hongguoduanju.com
   - doubao.com
   - deepseek.com
@@ -410,15 +564,18 @@ domain_suffix_set:
   - 88cdn.com
   - acgvideo.com
   - appsimg.com
+  - b23.net
   - bdimg.com
   - bdstatic.com
   - bytefcdnrd.com
+  - cainiao.com
   - cctvpic.com
   - cdnmama.com
+  - chinamobile.com
   - chuimg.com
   - cloudxns.net
+  - didichuxing.com
   - douyuscdn.com
-  - dxycdn.com
   - edgesrv.com
   - fengkongcloud.com
   - ganjistatic1.com
@@ -431,12 +588,22 @@ domain_suffix_set:
   - jianshuapi.com
   - jmstatic.com
   - kanimg.com
+  - keepcdn.com
+  - ksapisrv.com
+  - kuaishougif.com
+  - kwaicdn.com
+  - kwimgs.com
   - migucloud.com
   - miguvideo.com
   - mogucdn.com
   - msstatic.com
   - myqcloud.com
   - p2cdn.com
+  - pddcdn.com
+  - pddim.com
+  - pddpic.com
+  - pddugc.com
+  - pinduoduo.net
   - ppsimg.com
   - qcloud.com
   - qcloudcdn.com
@@ -459,9 +626,11 @@ domain_suffix_set:
   - toutiaoimg.com
   - tuniucdn.com
   - umengcloud.com
+  - unionpay.com
   - weibocdn.com
   - wscdns.com
   - xhscdn.com
+  - xhslink.com
   - xmcdn.com
   - ydstatic.com
   - yihaodianimg.com
