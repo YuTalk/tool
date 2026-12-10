@@ -1,7 +1,0 @@
-# 最后修改：2026-12-10 17:07
-domain_suffix_set:
-  - playfabapi.com
-domain_set:
-  - pfentfilesmain.blob.core.windows.net
-  - frl-functions.azurewebsites.net
-  - config.uca.cloud.unity3d.com
