@@ -1,4 +1,4 @@
-# 最后修改：2026-12-10 17:07
+# 最后修改：2026-12-10 17:29
 domain_suffix_set:
   - googleads.g.doubleclick-cn.net
   - fundingchoicesmessages.google.com
@@ -8,3 +8,50 @@ domain_suffix_set:
   - playable-stats.mindworks-creative.com
   - assets.mintegral.com
   - cdp.cloud.unity3d.com
+  - ads.us.criteo.com
+  - cat.da1.us.criteo.com
+  - client-side-metrics.da1.us.criteo.net
+  - dis.da1.us.criteo.com
+  - gum.criteo.com
+  - imageproxy.us.criteo.net
+  - mug.criteo.com
+  - rtb.us5.us.criteo.com
+  - static.criteo.net
+  - ac.onedsp.inmobi.com
+  - b.de.inmobi.com
+  - dspbeacons.ihasdsp.inmobi.com
+  - dspbeacons.old.ihasdsp.inmobi.com
+  - i.l-cs.inmobicdn.net
+  - us-e-13.admanmedia.com
+  - us-e-185.admanmedia.com
+  - us-e-188.admanmedia.com
+  - us-e-21.admanmedia.com
+  - us-e-210.admanmedia.com
+  - ghent-gce-nl.bidswitch.net
+  - ghent-gce-sc.bidswitch.net
+  - stg-ghent-gce-nl.bidswitch.net
+  - e39116.apester.live
+  - e54197.apester.live
+  - t1610.apester.live
+  - cdn-store-icons-akamai-prd.unityads.unity3d.com
+  - gateway.unityads.unity3d.com
+  - beacon-ams3.rubiconproject.com
+  - beacon-iad6.rubiconproject.com
+  - api16-access-wf-sg.pangle.io
+  - sf16-static.i18n-pglstatp.com
+  - us-east4-evt.yellowblue.io
+  - us-east4-production-rtb-wins.yellowblue.io
+  - gw.geoedge.be
+  - rumcdn.geoedge.be
+  - adverty-cloudflare.com
+  - acuity-e.imbid.co
+  - cadmus2.script.ac
+  - cdnjs.cloudflare.com
+  - odf.app-ads-services.com
+  - s.serv5.pinklion.io
+  - s.yieldmrm.com
+  - scripts.inmarkethub.com
+  - st.pubmatic.com
+  - thinknear-hosted.thinknearhub.com
+  - tracker-b.rtb-pinklion.io
+  - view.adjust.com
