@@ -1,6 +1,6 @@
-# 最后修改：2026-12-10 08:24
+# 最后修改：2026-12-10 14:55
 # 中国常用域名 - 经常用到的
-# 总共 467 条
+# 总共 471 条
 # 用法：QX 分流 -> direct
 # 第一段：应用/网站域名
 host-suffix, baidu.com, direct
@@ -372,6 +372,10 @@ host-suffix, maimai.wahlap.com, direct
 host-suffix, chunithm.wahlap.com, direct
 host-suffix, tgk-wcaime.wahlap.com, direct
 host-suffix, wandafilm.com, direct
+host-suffix, 58.com, direct
+host-suffix, vip.com, direct
+host-suffix, asus.com, direct
+host-suffix, bestpay.com, direct
 # 第二段：CDN/后台/接口域名
 host-suffix, alicdn.com, direct
 host-suffix, tencentcloud.com, direct

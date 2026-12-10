@@ -1,6 +1,6 @@
-# 最后修改：2026-12-10 08:24
+# 最后修改：2026-12-10 14:55
 # 中国常用域名 - 经常用到的
-# 总共 467 条
+# 总共 471 条
 # 用法：Egern DNS 转发 -> 国内，或分流 -> DIRECT
 domain_suffix_set:
 # 第一段：应用/网站域名
@@ -373,6 +373,10 @@ domain_suffix_set:
   - chunithm.wahlap.com
   - tgk-wcaime.wahlap.com
   - wandafilm.com
+  - 58.com
+  - vip.com
+  - asus.com
+  - bestpay.com
 # 第二段：CDN/后台/接口域名
   - alicdn.com
   - tencentcloud.com
