@@ -1,0 +1,8 @@
+# 最后修改：2026-12-10 17:07
+# FR Legends 游戏
+# 总共 4 条
+# 用法：QX 分流 -> direct
+host-suffix, playfabapi.com, direct
+host, pfentfilesmain.blob.core.windows.net, direct
+host, frl-functions.azurewebsites.net, direct
+host, config.uca.cloud.unity3d.com, direct
