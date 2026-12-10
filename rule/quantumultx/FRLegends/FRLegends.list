@@ -1,5 +1,0 @@
-# 最后修改：2026-12-10 17:07
-host-suffix, playfabapi.com, direct
-host, pfentfilesmain.blob.core.windows.net, direct
-host, frl-functions.azurewebsites.net, direct
-host, config.uca.cloud.unity3d.com, direct
