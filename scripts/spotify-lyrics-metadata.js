@@ -24,12 +24,6 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
   经典接口则校验 gid 的 hex 是否等于 URL 里的 32 位 gid。
 - Any 的 type_url 如果写了、且不是 spotify.metadata.Track，也跳过。
 
-与 Reukix 的区别：
-- Reukix（js/Spotify-lyrics.js）只在外部歌词已缓存时才翻转（先有鸡还是先有蛋）；
-  这个脚本无条件翻转所有曲目——翻完后 App 会请求 color-lyrics，补词脚本会处理；
-  确实没有歌词的歌只是多一次 404 请求，可以接受。
-- 字段遍历器 fields() / mapMessage() / scalar() / blob() / base62() 借鉴自 Reukix 同文件，
-  未改动的字段用原始字节拼回，避免重编码丢未知字段。
 
 匹配不上、校验失败、解析出错时一律原样放行，不影响正常播放。
 本脚本不需要任何模块参数。
@@ -78,7 +72,6 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
     console.log(`${title}：${body}`);
   }
 
-    // ---- protobuf 字段遍历器（借鉴 Reukix js/Spotify-lyrics.js）----
 
   // 把响应体统一转成 Uint8Array（Egern/Surge/Loon 是 Uint8Array，QX 用 bodyBytes）
   function bytes(value) {
@@ -236,8 +229,6 @@ Spotify 元数据 has_lyrics 翻转（配合“Spotify歌词翻译”模块使�
   // v9 改成递归翻转：不再假设固定路径（顶层 field 3 → field 7），而是在整棵 protobuf 树里
   // 找 has_lyrics 标记（field 1="has_lyrics" 的子消息）和曲目消息（field 1 是 spotify:track:...）。
   // 找到标记就把 field 2 改成 "true"；找到曲目但它没有标记，就给它补一个 field 3（has_lyrics="true"）。
-  // 原因：v8 的固定路径在用户真机上一次都没命中（修改数一直是 0），实际响应结构与 Reukix 假定的
-  // field 3 → field 7 对不上；递归找不依赖字段号，结构变了也能翻。
   function playerState(input) {
     let flipped = 0;
     function processMessage(b) {

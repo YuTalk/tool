@@ -1,11 +1,8 @@
 /*
 哔哩哔哩去广告（Egern ESM 版）
-原作者：kokoryh（https://github.com/kokoryh/Sparkle）
 业务逻辑底本：官方 2026 年 11 月 8 日构建
-  https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/webpage.bilibili.js
 运行环境改编：YuTalk/tool 仓库自有版本（基于 Egern Hub 转换版）
   - 入口为 export default async function(ctx)，$done/$httpClient/$persistentStore/$notification/$utils.ungzip 已翻成 ctx.* 接口
-  - 原版 webpage 脚本构建于 2026 年 11 月 8 日，早于 Hub 版 11 月 28 日，沿用 Hub 版逻辑
 License: GNU GPL v3
   - 2026-12-09 Egern YAML 重写时修：Headers 不再展开复制，改用原 Headers 对象（E9）
   - 2026-12-09 修 E5：去掉 DOMParser，改用字符串在 </head> 前注入脚本/样式；nodeFilters 节点删除在 Egern 下无法做，已改为记日志跳过

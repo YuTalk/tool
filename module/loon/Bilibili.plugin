@@ -1,8 +1,6 @@
 #!name=哔哩哔哩去广告
 #!desc=拜托，没有广告的哔哩哔哩真的超酷的
 #!openUrl=https://apps.apple.com/app/id736536022
-#!homepage=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
-#!author=kokoryh[https://github.com/kokoryh]
 #!icon=https://egern.pages.dev/assets/icons/fmz200/wool_scripts/Loon/plugin/split/partB/bilibili.webp
 #!tag=Enhancement
 #!system=iOS,iPadOS
@@ -11,8 +9,6 @@
 #!date=2026-12-08
 #!version=11
 
-# 注意：空降助手走什么线路由 bsbPolicy 参数控制，不写在 [Rule] 里（2026-12-09 按 kokoryh 真实版改）；bsb.prts.cc 和 bsb.mugendaimewtype.com 两个服务器数据同一份，旧域名 bsbsb.top 已死，2026-12-04 停运。
-# 来源：用户贴的小松鼠版 kokoryh 模块（Egern Hub 同款），参数 9、规则 9、重写 20、脚本 6、MITM 7。
 # EGH_DEVICE_TYPE（小松鼠专用）只在 Egern 版里保留，Loon 版的脚本只传 argument JSON。
 
 [Argument]

@@ -1,8 +1,6 @@
 /*
 哔哩哔哩去广告（Egern ESM 版）
-原作者：kokoryh（https://github.com/kokoryh/Sparkle）
 业务逻辑底本：官方 2026 年 12 月 6 日构建
-  https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js
 运行环境改编：YuTalk/tool 仓库自有版本（基于 Egern Hub 转换版）
   - 入口为 export default async function(ctx)，$done/$httpClient/$persistentStore/$notification/$utils.ungzip 已翻成 ctx.* 接口
   - 与 2026 年 11 月 28 日 Hub 版比对：路由集合一致，未发现业务逻辑差异，沿用 Hub 版逻辑

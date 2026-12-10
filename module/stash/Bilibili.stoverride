@@ -6,8 +6,6 @@ desc: |-
 category: stash
 icon: https://egern.pages.dev/assets/icons/fmz200/wool_scripts/Loon/plugin/split/partB/bilibili.webp
 version: "12"
-author: kokoryh
-homepage: https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 arguments-version: 1
 arguments:
   displayUpList:

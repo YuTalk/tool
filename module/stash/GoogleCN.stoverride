@@ -1,7 +1,5 @@
 name: 'Google CN 域名跳转'
 desc: '将 Google 中国区域名（主站、地图与翻译）重定向至国际版对应服务，需 MitM。'
-author: 'your98k'
-homepage: 'https://github.com/your98k/Rule-Hub'
 openUrl: 'https://www.google.com'
 icon: 'https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google.png'
 category: '功能增强'

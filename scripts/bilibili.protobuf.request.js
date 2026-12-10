@@ -1,8 +1,6 @@
 /*
 哔哩哔哩去广告（Egern ESM 版）
-原作者：kokoryh（https://github.com/kokoryh/Sparkle）
 业务逻辑底本：官方 2026 年 12 月 6 日构建
-  https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.protobuf.request.js
 运行环境改编：YuTalk/tool 仓库自有版本（基于 Egern Hub 转换版）
   - 入口为 export default async function(ctx)，$done/$httpClient/$persistentStore/$notification/$utils.ungzip 已翻成 ctx.* 接口
   - 空降助手（SponsorBlock）主用 bsb.prts.cc，备用 bsb.mugendaimewtype.com；bsbHost/bsbPolicy 可配，默认 bsb.prts.cc / DIRECT

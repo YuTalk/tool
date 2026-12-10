@@ -1,12 +1,4 @@
 // 谷歌搜索去广告（QX / Loon / Stash 通用版）
-// 原版：qsoyq/stash script/ad/google-search-rewrite.js（Stash 写法）
-// 改写说明：只翻运行环境，注入的去广告代码（runtimeCode）照原版一字未改
-//   - 原版用 new DOMParser().parseFromString 解析 HTML 再往 body 里插脚本；
-//     DOMParser 不是 QX / Loon / Stash 脚本引擎的公开 API，改成字符串拼接注入，
-//     效果一样（原版解析后也只做插脚本，不在服务端删节点，删节点靠注入后在浏览器里每 100ms 跑的 runtimeCode）
-//   - 原版用 $script.type 判断是不是 response 脚本；QX 没有 $script，改成有 $script 才判断、没有就直接按 response 处理
-//   - 原版文件里还有大量没被 main() 调用的工具函数（$httpClient 封装、Cookie 读写、$notification、第三方推送服务等），本文件只保留 main() 用到的部分
-//   - 原版 response.body 是对象时用 TextDecoder 解码，保留这个处理
 // 匹配与 MITM 以配套模块为准（QX：module/quantumultx/GoogleSearch.qx.conf；Loon：module/loon/GoogleSearch.plugin；Stash：module/stash/GoogleSearch.stoverride）
 
 function runtimeCode() {

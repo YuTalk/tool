@@ -1,16 +1,4 @@
 // 中国移动去广告（Egern ESM 版）
-// 原版：your98k/Rule-Hub Script/ChinaMobile.ads.js（Surge 写法：request / response / done 全局）
-// 改写：只翻运行环境，业务逻辑（过滤、解密、签名）照原版
-//   - 入口改成 export default async function(ctx)
-//   - 原版 argument 对象 -> ctx.env，按开关名逐个取（模块 env 逐项传入）；
-//     同时兼容 ctx.env.argument（JSON 字符串），与仓库内哔哩哔哩 ESM 版做法一致
-//   - 原版 request.url / request.headers -> ctx.request.url / ctx.request.headers.get()
-//   - 原版 response.body（加密文本）-> await ctx.response.text()
-//   - 原版 response.headers -> ctx.response.headers（Headers 对象，用 forEach 展开复制）
-//   - 原版 done({}) -> return undefined（原样放行）；done({ body, headers }) -> return { body, headers }
-//   - 未改动时原样放行；异常时记日志并原样放行（原版 catch 里 done({})，效果一样）
-// 匹配与 MITM 以配套 Egern 模块 module/egern/ChinaMobile.yaml 为准。
-// 注意：去 IIFE 包装后整体降了一级缩进（每行减 2 空格），相对缩进与原版一致，只为对照原版方便。
 
 var AES_KEY = "RYV0hCV1lV25KYVJ";
 var AES_IV = "VjFSQ1ZtVkQxRTlQ";

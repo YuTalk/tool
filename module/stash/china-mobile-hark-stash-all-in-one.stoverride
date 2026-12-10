@@ -85,7 +85,6 @@ script-providers:
     payload: |
       /*
        * 中国移动 Hark 融合版 · Stash Tile 迁移版
-       * Based on Aswoth/Egern--Widget Hark v23 data layer.
        *
        * Stash script modes: tile / request / response / cron
        * Shared persistent key: cm_stash_hark_v1

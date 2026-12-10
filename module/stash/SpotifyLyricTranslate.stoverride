@@ -1,7 +1,5 @@
 name: 'Spotify歌词翻译'
 desc: 'Spotify歌词翻译为中文 v36；翻译 API 需自行在参数里添加（Google 不用）'
-author: 'app2smile'
-homepage: 'https://github.com/app2smile'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png'
 category: 'stash'
 date: '2026-12-08'

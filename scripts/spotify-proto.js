@@ -1,17 +1,12 @@
 // Spotify 会员配置（Egern ESM 版）
-// 原版：Reukix/ukix js/Spotify-proto.js?v=c43b7098ce22（Surge 写法：$response / $request / $done / $task）
-// 改写：只翻运行环境，业务逻辑照原版
 //   - 入口改成 export default async function(ctx)，原来顶层立即执行的入口块整个搬进该函数
 //   - $response.status -> ctx.response.status；$request.url / $request.method -> ctx.request.url / ctx.request.method
 //   - 正文 -> new Uint8Array(await ctx.response.arrayBuffer())（binary_body 模式，二进制 protobuf 正文）
 //   - $done({ body }) -> return { body }；$done({}) -> return（原样放行）
 //   - QX 分支（isQuanX / $response.bodyBytes / bodyBytes）整段删掉：本文件只给 Egern 用，Egern 没有 $task，
-//     原版在非 QX 下本来就走 $response.body 那条路
 //   - 内嵌 protobufjs 运行时（约 16k 行）、protobuf schema（spotifyJson）、
 //     OVERRIDE_ASSIGNED_VALUES、blacklist、patchSpotifyConfiguration 及各 modify/override 函数一字未动
-// 已知原版遗留问题（原样保留，未擅自改逻辑）：
 //   - modifyAssignedValues 里引用了全文件都没有定义的 `rules`，调用它会抛 ReferenceError；
-//     但调用处已被原版注释掉（processMapObj 里 //modifyAssignedValues(...)），是死代码，
 //     所以原样保留不动。哪天要启用它，必须先补 rules 定义。
 //   - 内嵌 protobufjs 用 Function 构造器做编解码 codegen，Egern 脚本运行时是否放行 new Function
 //     官方文档没写，须真机验证；若不放行，proto 脚本会整体失效（会员配置不生效），

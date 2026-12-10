@@ -1,8 +1,6 @@
 /*
 哔哩哔哩去广告（Egern ESM 版）
-原作者：kokoryh（https://github.com/kokoryh/Sparkle）
 业务逻辑底本：官方 2026 年 12 月 6 日构建
-  https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.protobuf.response.js
 运行环境改编：YuTalk/tool 仓库自有版本（基于 Egern Hub 转换版）
   - 入口为 export default async function(ctx)，$done/$httpClient/$persistentStore/$notification/$utils.ungzip 已翻成 ctx.* 接口
   - chronos 映射已同步到 2026 年 12 月 6 日官方版本
@@ -5787,8 +5785,6 @@ export default async function(ctx) {
         `https://raw.githubusercontent.com/kokoryh/chronos/refs/heads/master/${n}.zip`),
       sloppySet(a, "sign", void 0);
   }
-  // ===== 2026-12-06 官方版本新增：以下消息类型、过滤函数与处理函数由官方原版移植，
-  // 仅把运行环境标识换成 Hub 版同款（基类 m->y、合并 y->m、wire 枚举 f->u、DynamicItem D->an、CDN 优化 M->G）
 
   var CursorV2ReplyType = class extends y{constructor(){super("bilibili.app.interface.v1.CursorV2Reply",[{no:1,name:"items",kind:"message",repeat:2,T:()=>cursorItem}])}create(e){let t=globalThis.Object.create(this.messagePrototype);return t.items=[],e!==void 0&&m(this,t,e),t}internalBinaryRead(e,t,i,r){let n=r??this.create(),d=e.pos+t;for(;e.pos<d;){let[o,l]=e.tag();switch(o){case 1:n.items.push(ui.internalBinaryRead(e,e.uint32(),i));break;default:let s=i.readUnknownField;if(s==="throw")throw new globalThis.Error(`Unknown field ${o} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);s!==!1&&(s===!0?p.onRead:s)(this.typeName,n,o,l,u)}}return n}internalBinaryWrite(e,t,i){for(let n=0;n<e.items.length;n++)ui.internalBinaryWrite(e.items[n],t.tag(1,u.LengthDelimited).fork(),i).join();let r=i.writeUnknownFields;return r!==!1&&(r==!0?p.onWrite:r)(this.typeName,e,t),t}};
   var DynAllPersonalReplyType = class extends y{constructor(){super("bilibili.app.dynamic.v2.DynAllPersonalReply",[{no:1,name:"list",kind:"message",repeat:2,T:()=>an}])}create(e){let t=globalThis.Object.create(this.messagePrototype);return t.list=[],e!==void 0&&m(this,t,e),t}internalBinaryRead(e,t,i,r){let n=r??this.create(),d=e.pos+t;for(;e.pos<d;){let[o,l]=e.tag();switch(o){case 1:n.list.push(an.internalBinaryRead(e,e.uint32(),i));break;default:let s=i.readUnknownField;if(s==="throw")throw new globalThis.Error(`Unknown field ${o} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);s!==!1&&(s===!0?p.onRead:s)(this.typeName,n,o,l,u)}}return n}internalBinaryWrite(e,t,i){for(let n=0;n<e.list.length;n++)an.internalBinaryWrite(e.list[n],t.tag(1,u.LengthDelimited).fork(),i).join();let r=i.writeUnknownFields;return r!==!1&&(r==!0?p.onWrite:r)(this.typeName,e,t),t}};

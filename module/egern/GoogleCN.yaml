@@ -1,17 +1,13 @@
 name: "Google CN 域名跳转"
 description: "Google CN 域名跳转 v1"
-author: "your98k"
-homepage: "https://github.com/your98k/Rule-Hub"
 icon: "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google.png"
 
-# 来源：https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Google.stoverride
 # 转换说明：
 # 1. 原 Stash 的 4 条 url-rewrite（307 重定向）原样转成 Egern url_rewrites：match 照抄、location 照抄、status_code 307 保留；
 #    官方 URL 重写文档的例子就是 google.cn 跳 google.com 加 307（见格式报告 egern-format.md 第 3 节）
 # 2. 原 Stash 的 mitm（*.google.cn、*.g.cn）照抄，另加裸域名 google.cn、g.cn 各一行：
 #    重写正则 (?:www\.)? 明确覆盖裸域名，但官方没写 *.google.cn 是否匹配空串，照仓库 Egern Spotify.yaml 补裸域的做法直接加精确值，有则生效、无则无害
 # 3. 原 Stash 的 force-http-engine（*.google.cn:80、*.g.cn:80）Egern 里没有对应字段，已去掉
-# 4. 原版版本号 2.0.0 按仓库规矩改成单个数字 v1，四端统一
 
 url_rewrites:
   # 原 url-rewrite 第 1 条：google.cn（带或不带 www）跳 www.google.com

@@ -1,10 +1,7 @@
 // Spotify 首页去广告（Egern ESM 版）
-// 原版：Reukix/ukix js/Spotify-home.js?v=0e4692c6dc47（Surge 写法：$response / $done）
-// 改写：只翻运行环境，业务逻辑照原版
 //   - 入口改成 export default async function(ctx)
 //   - $response.status -> ctx.response.status
 //   - $response.body（二进制 protobuf 正文）-> new Uint8Array(await ctx.response.arrayBuffer())
-//     （原版要兼容 ArrayBuffer / Uint8Array / Array 三种 body，这里 Egern 只给 ArrayBuffer，
 //      所以原来那段 if/else 分支整段删掉，不再需要）
 //   - $done({ body }) -> return { body }；$done({}) -> return undefined（原样放行）
 //   - 其余 helper（readVarint / fields / concat / encodeLength / isBrandAd）一字未动

@@ -1,21 +1,16 @@
 #!name=谷歌搜索去广告
 #!desc=谷歌搜索结果页去广告：赞助商广告、图片、相关问题、视频、短视频、用户还搜索了、图书、参演电视剧
-#!author=qsoyq
-#!homepage=https://github.com/qsoyq/stash
 #!icon=https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/google.png
 #!tag=去广告
 #!date=2026-12-09
 #!version=1
 
-# 来源：https://raw.githubusercontent.com/qsoyq/stash/main/override/ad/search.google.stoverride
 # 注意：
 # 1. [Rewrite] 用新语法：原 Stash 的 header-rewrite（response-del content-security-policy）改成 response.header.del，
 #    新语法动作见格式报告 loon-format-round2.md 第 2.3 节；删 CSP 是为了让注入的去广告脚本能在谷歌搜索页里跑（谷歌的 CSP 会拦内联脚本）
 # 2. [Script] 用新语法：原 Stash 的 response 脚本改成仓库通用版 scripts/google-search-rewrite.js（QX / Loon / Stash 通用）；
-#    原版用 DOMParser 解析 HTML，Loon 脚本引擎没有 DOMParser，直接引用原版脚本会抛错后原样放行，
 #    通用版改成字符串拼接注入，做法照仓库 scripts/webpage.bilibili.js
 # 3. 原 Stash 的 force-http-engine（www.google.com）Loon 插件里没有对应写法，已去掉
-# 4. 本文件没有 [Rule] 段（原版没有分流规则），空段按格式报告建议直接省略
 
 [Rewrite]
 response if ${url} ~= /^https:\/\/www\.google\.com\// then response.header.del("content-security-policy")

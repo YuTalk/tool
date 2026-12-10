@@ -1,7 +1,5 @@
 name: "Spotify Premium"
 description: "会员配置、首页与播放页去广告 v3"
-author: "Reukix"
-homepage: "https://github.com/Reukix/ukix"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png"
 
 rules:

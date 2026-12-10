@@ -1,14 +1,11 @@
 #!name=Spotify歌词翻译
 #!desc=Spotify歌词翻译为中文 v37;翻译API需自行到设置里添加（google不用）
-#!author=app2smile
-#!homepage=https://github.com/app2smile
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!tag=Spotify,歌词翻译
 #!date=2026-12-08
 #!version=37
 #!system_version=15
 
-# 来源：app2smile 原版，现行 v35；仓库 YuTalk/tool 的 Egern / Stash 完整版同款三条脚本
 # 最后修改：2026-12-08
 # 用法：Loon「配置」→「插件」→ 右上角 + → 粘贴本文件链接导入；翻译来源等参数在插件设置里改（Google 免费不用填密钥）
 # 注意：QX 版保持简化版不动（v35 的 QX 选单按钮问题未解决），不要拿本文件去改 QX 版

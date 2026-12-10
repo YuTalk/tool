@@ -8,16 +8,11 @@ Spotify 歌词卡片注入（配合“Spotify歌词翻译”模块使用）
 - 这个脚本拦住歌曲滚动页（scrollsita）的响应，在最前面塞一个歌词卡片 section，
   页面上就出现歌词入口，点它（或 App 预取）就会请求 color-lyrics，补词脚本接上（404 从网易云补词）。
 
-卡片结构（照抄 Reukix js/Spotify-lyrics.js 的 scroll）：
 - 顶层有且仅有一个 field 1（wrapper），里面是多个 field 1（section）。
 - 已有歌词卡片的判断：某个 section 里有 field 5（wire 2），就是歌词卡片，不再重复加。
-- 有 field 30 的 section 按 Reukix 的做法去掉。
 - 新卡片：blob(1, [blob(5, "spotify:track:<id>"), blob(23, "spotify:section:0JQ5DB6s3cssW5Bo6cGq21")])，
   插到最前面。field 5 是曲目 URI，field 23 是 Spotify 固定的歌词 section ID。
 
-与 Reukix 的区别：
-- Reukix 只在外部歌词已缓存时才加卡片（先有鸡还是先有蛋）；这个脚本无条件加——
-  点开后补词脚本会去网易云取，网易云也没有就原样放行，App 显示无歌词，和原来一样，不亏。
 
 匹配不上、解析出错时一律原样放行，不影响正常播放。
 本脚本不需要任何模块参数。

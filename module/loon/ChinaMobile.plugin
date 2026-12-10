@@ -1,8 +1,6 @@
 #!name=ChinaMobile
 #!desc=中国移动首页、通信、搜索与我的页模块定制化净化及签到小组件 Cookie 获取，支持多开关，需 MitM。
 #!openUrl=https://apps.apple.com/app/id583700738
-#!homepage=https://github.com/your98k/Rule-Hub
-#!author=your98k[https://github.com/your98k]
 #!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ChinaMobile.png
 #!tag=去广告,功能增强
 #!system=iOS,iPadOS
@@ -11,12 +9,10 @@
 #!date=2026-12-09
 #!version=2
 
-# 中国移动去广告（your98k 原版转 Loon 插件格式）
 # 来源：/tmp/chinamobile-convert/ChinaMobile.stoverride（Stash 版，214 行）
 # 注意：
 # 1. 参数共 25 个（不是 28 个，CMCC_Cookie 已删），默认值按源文件：默认 true 的是 BottomClean、SearchPageClean、HomeBasicClean、CommunicationAdClean、MineClean、ServicePageClean，其余默认 false。
 # 2. 本文件用 Loon 3.5.1(983) 起的新版 Script / Rewrite 语法（官方文档 https://nsloon.app/en/docs/Plugin/、https://nsloon.app/en/docs/Rewrite/rewrite_v2/）；新语法里 requires-body 写作 requires_body。
-# 3. 脚本直接引用 your98k 的两个原始地址，未重写脚本。ChinaMobile.ads.js 按对象读取 $argument（按名取开关），所以 argument 用 Loon 新语法裸 ${开关名} 列表传递，字段名不变；Stash 版的位置顺序写法在 Loon 里不适用。
 # 4. cmcc 的 3 条脚本在源文件里就没有 argument，本文件同样不传；CMCC_Cookie 开关在 cmcc.js 里根本没人读，2026-12-09 已删掉声明（Stash 版同样删）。
 # 5. 本模块的 cmcc 脚本抓登录 Cookie，与仓库已有的 10086 话费查询模块（module/stash/china-mobile-hark-stash-all-in-one.stoverride）有重叠：两者都监听 client.app.coc.10086.cn 的 autoLogin 请求并抓 Cookie/登录凭证，保存位置不同（cmcc.js 用 cmcc_login 等键，话费查询模块用自带存储），同时启用会重复抓取、可能互相覆盖会话；两个模块不要同时开，只留一个抓 Cookie。
 

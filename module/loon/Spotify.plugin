@@ -1,17 +1,12 @@
 #!name=Spotify Premium
 #!desc=会员配置、首页与播放页去广告
-#!author=Reukix
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png
 #!tag=Spotify
 #!date=2026-12-08
 #!version=3
 
-# Spotify 会员 + 去广告（Reukix 原版转 Loon 格式，已去掉歌词翻译/补词）
-# 来源：https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Spotify.sgmodule
 # 对照：仓库 module/Spotify.sgmodule（Egern 版）、module/Spotify.qx.conf（QX 版）、module/Spotify.stoverride（Stash 版）
 # 注意：
-# 1. QX 版去掉的 header-del（删 if-none-match 防 304），Loon [Rewrite] 支持 header-del，已按原版恢复
-# 2. QX 版去掉的 [Rule] 里 QUIC 和 aet.spotify.com 两条，Loon [Rule] 支持，已按原版保留（Loon 3.1.7+ 支持逻辑规则与协议规则）
 # 3. 脚本链接沿用 Egern/Stash 版带 ?v= 参数的版本，未改脚本本身
 # 4. Loon 3.5.1 起有新版 Script/Rewrite 语法，本文件用旧版语法（legacy），兼容性更好
 
