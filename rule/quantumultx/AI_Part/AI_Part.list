@@ -22,7 +22,6 @@ host-suffix, openai-api.arkoselabs.com, 人工智能
 host-suffix, anthropic.com, 人工智能
 host-suffix, anthropic.auth0.com, 人工智能
 host-suffix, anthropic.com.cdn.cloudflare.net, 人工智能
-host-suffix, anthropic.team, 人工智能
 host-suffix, claude.ai, 人工智能
 host-suffix, claude.app, 人工智能
 host-suffix, claude.com, 人工智能
@@ -30,22 +29,17 @@ host-suffix, claude.dev, 人工智能
 host-suffix, claude.new, 人工智能
 host-suffix, claude.site, 人工智能
 host-suffix, claudeacademy.com, 人工智能
-host-suffix, claudemcpclient.com, 人工智能
 host-suffix, claudemcpcontent.com, 人工智能
 host-suffix, claudepages.dev, 人工智能
 host-suffix, claudestudio.com, 人工智能
 host-suffix, claudeusercontent.com, 人工智能
-host-suffix, chatbotclaude.com, 人工智能
 host-suffix, servd-anthropic-website.b-cdn.net, 人工智能
-host-suffix, ant.dev, 人工智能
 host-suffix, antspace.dev, 人工智能
 host-suffix, clau.de, 人工智能
 host-suffix, meta.ai, 人工智能
 host-suffix, muse.ai, 人工智能
 host-suffix, llama.com, 人工智能
 host-suffix, ai.meta.com, 人工智能
-host-suffix, atmeta.com, 人工智能
-host-suffix, metaaiusercontent.com, 人工智能
 host-suffix, metaaivm.com, 人工智能
 
 # Claude
@@ -54,7 +48,6 @@ host-suffix, modelcontextprotocol.io, 人工智能
 host-suffix, grok.com, 人工智能
 host-suffix, grokipedia.com, 人工智能
 host-suffix, grok.x.com, 人工智能
-host-suffix, grokusercontent.com, 人工智能
 host-suffix, grokbot.com, 人工智能
 host-suffix, x.ai, 人工智能
 # Gemini
@@ -64,7 +57,6 @@ host-suffix, aida.googleapis.com, 人工智能
 host-suffix, aistudio.google.com, 人工智能
 host-suffix, alkalicore-pa.clients6.google.com, 人工智能
 host-suffix, alkalimakersuite-pa.clients6.google.com, 人工智能
-host-suffix, bard.google.com, 人工智能
 host-suffix, cloudaicompanion.googleapis.com, 人工智能
 host-suffix, deepmind.com, 人工智能
 host-suffix, deepmind.google, 人工智能
@@ -75,7 +67,6 @@ host-suffix, gemini.google.com, 人工智能
 host-suffix, geminiweb-pa.clients6.google.com, 人工智能
 host-suffix, generativeai.google, 人工智能
 host-suffix, generativelanguage.googleapis.com, 人工智能
-host-suffix, makersuite.google.com, 人工智能
 host-suffix, proactivebackend-pa.googleapis.com, 人工智能
 host-suffix, robinfrontend-pa.googleapis.com, 人工智能
 host-suffix, subscriptionsfirstparty-pa.googleapis.com, 人工智能

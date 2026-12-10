@@ -1,9 +1,5 @@
 # 最后修改：2026-11-24 14:48
-host-suffix, atom.io, GitHub
-host-suffix, dependabot.com, GitHub
 host-suffix, ghcr.io, GitHub
-host-suffix, git.io, GitHub
-host-suffix, github-atom-io-herokuapp-com.freetls.fastly.net, GitHub
 host-suffix, github-avatars.oss-cn-hongkong.aliyuncs.com, GitHub
 host-suffix, github-cloud.s3.amazonaws.com, GitHub
 host-suffix, github.blog, GitHub
@@ -21,12 +17,7 @@ host-suffix, githubstatus.com, GitHub
 host-suffix, githubuniverse.com, GitHub
 host-suffix, githubusercontent.com, GitHub
 host-suffix, myoctocat.com, GitHub
-host-suffix, npm.community, GitHub
-host-suffix, npmjs.com, GitHub
-host-suffix, npmjs.org, GitHub
 host-suffix, opensource.guide, GitHub
-host-suffix, rawgit.com, GitHub
-host-suffix, rawgithub.com, GitHub
 host-suffix, repo.new, GitHub
 host-suffix, thegithubshop.com, GitHub
 host-keyword, github, GitHub

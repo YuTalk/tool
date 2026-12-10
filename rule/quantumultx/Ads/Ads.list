@@ -3,7 +3,6 @@ host-suffix, googleads.g.doubleclick-cn.net, reject
 host-suffix, fundingchoicesmessages.google.com, reject
 host-suffix, adserver.adverty.com, reject
 host-suffix, report.appmetrica.yandex.net, reject
-host-suffix, yandex.com.tr, reject
 host-suffix, playable-stats.mindworks-creative.com, reject
 host-suffix, assets.mintegral.com, reject
 host-suffix, cdp.cloud.unity3d.com, reject
@@ -45,7 +44,6 @@ host-suffix, rumcdn.geoedge.be, reject
 host-suffix, adverty-cloudflare.com, reject
 host-suffix, acuity-e.imbid.co, reject
 host-suffix, cadmus2.script.ac, reject
-host-suffix, cdnjs.cloudflare.com, reject
 host-suffix, odf.app-ads-services.com, reject
 host-suffix, s.serv5.pinklion.io, reject
 host-suffix, s.yieldmrm.com, reject

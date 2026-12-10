@@ -1,9 +1,5 @@
 # 最后修改：2026-11-24 14:48
-DOMAIN-SUFFIX,atom.io,PROXY
-DOMAIN-SUFFIX,dependabot.com,PROXY
 DOMAIN-SUFFIX,ghcr.io,PROXY
-DOMAIN-SUFFIX,git.io,PROXY
-DOMAIN-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net,PROXY
 DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com,PROXY
 DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com,PROXY
 DOMAIN-SUFFIX,github.blog,PROXY
@@ -21,12 +17,7 @@ DOMAIN-SUFFIX,githubstatus.com,PROXY
 DOMAIN-SUFFIX,githubuniverse.com,PROXY
 DOMAIN-SUFFIX,githubusercontent.com,PROXY
 DOMAIN-SUFFIX,myoctocat.com,PROXY
-DOMAIN-SUFFIX,npm.community,PROXY
-DOMAIN-SUFFIX,npmjs.com,PROXY
-DOMAIN-SUFFIX,npmjs.org,PROXY
 DOMAIN-SUFFIX,opensource.guide,PROXY
-DOMAIN-SUFFIX,rawgit.com,PROXY
-DOMAIN-SUFFIX,rawgithub.com,PROXY
 DOMAIN-SUFFIX,repo.new,PROXY
 DOMAIN-SUFFIX,thegithubshop.com,PROXY
 DOMAIN-KEYWORD,github,PROXY

@@ -23,7 +23,6 @@ domain_suffix_set:
   - anthropic.com
   - anthropic.auth0.com
   - anthropic.com.cdn.cloudflare.net
-  - anthropic.team
   - claude.ai
   - claude.app
   - claude.com
@@ -31,22 +30,17 @@ domain_suffix_set:
   - claude.new
   - claude.site
   - claudeacademy.com
-  - claudemcpclient.com
   - claudemcpcontent.com
   - claudepages.dev
   - claudestudio.com
   - claudeusercontent.com
-  - chatbotclaude.com
   - servd-anthropic-website.b-cdn.net
-  - ant.dev
   - antspace.dev
   - clau.de
   - meta.ai
   - muse.ai
   - llama.com
   - ai.meta.com
-  - atmeta.com
-  - metaaiusercontent.com
   - metaaivm.com
 
 # Claude
@@ -55,7 +49,6 @@ domain_suffix_set:
   - grok.com
   - grokipedia.com
   - grok.x.com
-  - grokusercontent.com
   - grokbot.com
   - x.ai
 # Gemini
@@ -65,7 +58,6 @@ domain_suffix_set:
   - aistudio.google.com
   - alkalicore-pa.clients6.google.com
   - alkalimakersuite-pa.clients6.google.com
-  - bard.google.com
   - cloudaicompanion.googleapis.com
   - deepmind.com
   - deepmind.google
@@ -76,7 +68,6 @@ domain_suffix_set:
   - geminiweb-pa.clients6.google.com
   - generativeai.google
   - generativelanguage.googleapis.com
-  - makersuite.google.com
   - proactivebackend-pa.googleapis.com
   - robinfrontend-pa.googleapis.com
   - subscriptionsfirstparty-pa.googleapis.com

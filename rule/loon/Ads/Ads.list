@@ -3,7 +3,6 @@ DOMAIN-SUFFIX,googleads.g.doubleclick-cn.net,REJECT
 DOMAIN-SUFFIX,fundingchoicesmessages.google.com,REJECT
 DOMAIN-SUFFIX,adserver.adverty.com,REJECT
 DOMAIN-SUFFIX,report.appmetrica.yandex.net,REJECT
-DOMAIN-SUFFIX,yandex.com.tr,REJECT
 DOMAIN-SUFFIX,playable-stats.mindworks-creative.com,REJECT
 DOMAIN-SUFFIX,assets.mintegral.com,REJECT
 DOMAIN-SUFFIX,cdp.cloud.unity3d.com,REJECT
@@ -45,7 +44,6 @@ DOMAIN-SUFFIX,rumcdn.geoedge.be,REJECT
 DOMAIN-SUFFIX,adverty-cloudflare.com,REJECT
 DOMAIN-SUFFIX,acuity-e.imbid.co,REJECT
 DOMAIN-SUFFIX,cadmus2.script.ac,REJECT
-DOMAIN-SUFFIX,cdnjs.cloudflare.com,REJECT
 DOMAIN-SUFFIX,odf.app-ads-services.com,REJECT
 DOMAIN-SUFFIX,s.serv5.pinklion.io,REJECT
 DOMAIN-SUFFIX,s.yieldmrm.com,REJECT

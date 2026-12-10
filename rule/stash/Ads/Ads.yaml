@@ -4,7 +4,6 @@ payload:
   - DOMAIN-SUFFIX,fundingchoicesmessages.google.com
   - DOMAIN-SUFFIX,adserver.adverty.com
   - DOMAIN-SUFFIX,report.appmetrica.yandex.net
-  - DOMAIN-SUFFIX,yandex.com.tr
   - DOMAIN-SUFFIX,playable-stats.mindworks-creative.com
   - DOMAIN-SUFFIX,assets.mintegral.com
   - DOMAIN-SUFFIX,cdp.cloud.unity3d.com
@@ -46,7 +45,6 @@ payload:
   - DOMAIN-SUFFIX,adverty-cloudflare.com
   - DOMAIN-SUFFIX,acuity-e.imbid.co
   - DOMAIN-SUFFIX,cadmus2.script.ac
-  - DOMAIN-SUFFIX,cdnjs.cloudflare.com
   - DOMAIN-SUFFIX,odf.app-ads-services.com
   - DOMAIN-SUFFIX,s.serv5.pinklion.io
   - DOMAIN-SUFFIX,s.yieldmrm.com

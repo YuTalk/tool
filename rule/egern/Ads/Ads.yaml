@@ -4,7 +4,6 @@ domain_suffix_set:
   - fundingchoicesmessages.google.com
   - adserver.adverty.com
   - report.appmetrica.yandex.net
-  - yandex.com.tr
   - playable-stats.mindworks-creative.com
   - assets.mintegral.com
   - cdp.cloud.unity3d.com
@@ -46,7 +45,6 @@ domain_suffix_set:
   - adverty-cloudflare.com
   - acuity-e.imbid.co
   - cadmus2.script.ac
-  - cdnjs.cloudflare.com
   - odf.app-ads-services.com
   - s.serv5.pinklion.io
   - s.yieldmrm.com

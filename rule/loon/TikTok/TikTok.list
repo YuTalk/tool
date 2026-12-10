@@ -16,7 +16,6 @@ DOMAIN-SUFFIX,tiktokcdn-us.com,PROXY
 DOMAIN-SUFFIX,tiktokcdn.com,PROXY
 DOMAIN-SUFFIX,tiktokd.net,PROXY
 DOMAIN-SUFFIX,tiktokd.org,PROXY
-DOMAIN-SUFFIX,tiktokmusic.app,PROXY
 DOMAIN-SUFFIX,tiktokv.com,PROXY
 DOMAIN-SUFFIX,tiktokv.us,PROXY
 DOMAIN-SUFFIX,ttwebview.com,PROXY
@@ -24,7 +23,6 @@ DOMAIN-SUFFIX,ttwstatic.com,PROXY
 DOMAIN,lf16-effectcdn.byteeffecttos-g.com,PROXY
 DOMAIN,lf16-pkgcdn.pitaya-clientai.com,PROXY
 DOMAIN,p16-tiktokcdn-com.akamaized.net,PROXY
-DOMAIN-SUFFIX,musical.ly,PROXY
 DOMAIN-KEYWORD,tiktok,PROXY
 DOMAIN-KEYWORD,tiktokcdn,PROXY
 USER-AGENT,TikTok*,PROXY
