@@ -1,6 +1,0 @@
-# 最后修改：2026-12-10 17:07
-payload:
-  - DOMAIN-SUFFIX,playfabapi.com
-  - DOMAIN,pfentfilesmain.blob.core.windows.net
-  - DOMAIN,frl-functions.azurewebsites.net
-  - DOMAIN,config.uca.cloud.unity3d.com
