@@ -1,6 +1,6 @@
-# 最后修改：2026-12-06 11:35
+# 最后修改：2026-12-10 08:24
 # 中国常用域名 - 经常用到的
-# 总共 468 条
+# 总共 467 条
 # 用法：Loon 分流 -> DIRECT
 # 第一段：应用/网站域名
 DOMAIN-SUFFIX,baidu.com,DIRECT
@@ -15,7 +15,7 @@ DOMAIN-SUFFIX,alipay.com,DIRECT
 DOMAIN-SUFFIX,alibaba.com,DIRECT
 DOMAIN-SUFFIX,aliyun.com,DIRECT
 DOMAIN-SUFFIX,1688.com,DIRECT
-DOMAIN-SUFFIX,xianyu.com,DIRECT
+DOMAIN-SUFFIX,goofish.com,DIRECT
 DOMAIN-SUFFIX,pinduoduo.com,DIRECT
 DOMAIN-SUFFIX,meituan.com,DIRECT
 DOMAIN-SUFFIX,ele.me,DIRECT
@@ -285,7 +285,6 @@ DOMAIN-SUFFIX,sogo.com,DIRECT
 DOMAIN-SUFFIX,sogou.com,DIRECT
 DOMAIN-SUFFIX,sohu-inc.com,DIRECT
 DOMAIN-SUFFIX,sohucs.com,DIRECT
-DOMAIN-SUFFIX,sohuno.com,DIRECT
 DOMAIN-SUFFIX,sohurdc.com,DIRECT
 DOMAIN-SUFFIX,soku.com,DIRECT
 DOMAIN-SUFFIX,soso.com,DIRECT

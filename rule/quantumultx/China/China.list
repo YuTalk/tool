@@ -1,6 +1,6 @@
-# 最后修改：2026-12-06 11:35
+# 最后修改：2026-12-10 08:24
 # 中国常用域名 - 经常用到的
-# 总共 468 条
+# 总共 467 条
 # 用法：QX 分流 -> direct
 # 第一段：应用/网站域名
 host-suffix, baidu.com, direct
@@ -15,7 +15,7 @@ host-suffix, alipay.com, direct
 host-suffix, alibaba.com, direct
 host-suffix, aliyun.com, direct
 host-suffix, 1688.com, direct
-host-suffix, xianyu.com, direct
+host-suffix, goofish.com, direct
 host-suffix, pinduoduo.com, direct
 host-suffix, meituan.com, direct
 host-suffix, ele.me, direct
@@ -285,7 +285,6 @@ host-suffix, sogo.com, direct
 host-suffix, sogou.com, direct
 host-suffix, sohu-inc.com, direct
 host-suffix, sohucs.com, direct
-host-suffix, sohuno.com, direct
 host-suffix, sohurdc.com, direct
 host-suffix, soku.com, direct
 host-suffix, soso.com, direct

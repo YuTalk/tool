@@ -1,8 +1,8 @@
-# 最后修改：2026-12-06 11:35
+# 最后修改：2026-12-10 08:24
 # 中国常用域名 - 经常用到的
 # 第一段：应用/网站域名
 # 第二段：CDN/后台/接口域名
-# 总共 468 条
+# 总共 467 条
 # 用法：Stash 规则集 -> DIRECT（Egern 里只做 DNS 转发）
 payload:
   - DOMAIN-SUFFIX,baidu.com
@@ -17,7 +17,7 @@ payload:
   - DOMAIN-SUFFIX,alibaba.com
   - DOMAIN-SUFFIX,aliyun.com
   - DOMAIN-SUFFIX,1688.com
-  - DOMAIN-SUFFIX,xianyu.com
+  - DOMAIN-SUFFIX,goofish.com
   - DOMAIN-SUFFIX,pinduoduo.com
   - DOMAIN-SUFFIX,meituan.com
   - DOMAIN-SUFFIX,ele.me
@@ -287,7 +287,6 @@ payload:
   - DOMAIN-SUFFIX,sogou.com
   - DOMAIN-SUFFIX,sohu-inc.com
   - DOMAIN-SUFFIX,sohucs.com
-  - DOMAIN-SUFFIX,sohuno.com
   - DOMAIN-SUFFIX,sohurdc.com
   - DOMAIN-SUFFIX,soku.com
   - DOMAIN-SUFFIX,soso.com

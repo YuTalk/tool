@@ -1,6 +1,6 @@
-# 最后修改：2026-12-06 11:35
+# 最后修改：2026-12-10 08:24
 # 中国常用域名 - 经常用到的
-# 总共 468 条
+# 总共 467 条
 # 用法：Egern DNS 转发 -> 国内，或分流 -> DIRECT
 domain_suffix_set:
 # 第一段：应用/网站域名
@@ -16,7 +16,7 @@ domain_suffix_set:
   - alibaba.com
   - aliyun.com
   - 1688.com
-  - xianyu.com
+  - goofish.com
   - pinduoduo.com
   - meituan.com
   - ele.me
@@ -286,7 +286,6 @@ domain_suffix_set:
   - sogou.com
   - sohu-inc.com
   - sohucs.com
-  - sohuno.com
   - sohurdc.com
   - soku.com
   - soso.com

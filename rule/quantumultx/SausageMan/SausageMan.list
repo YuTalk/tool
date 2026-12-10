@@ -1,13 +1,12 @@
-# 最后修改：2026-11-29 01:46
+# 最后修改：2026-12-10 08:24
 # 香肠派对
-# 总共 17 条
+# 总共 16 条
 host-suffix, xd.com, direct
 host-suffix, taptap.com, direct
 host-suffix, taptap-api.com, direct
 host-suffix, tapdb.net, direct
 host-suffix, tlivesdk.com, direct
 host-suffix, my-imcloud.com, direct
-host-suffix, imcloud.com, direct
 host-suffix, tencent-cloud.com, direct
 host-suffix, taptapdada.com, direct
 host-suffix, tapimg.com, direct
