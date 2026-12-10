@@ -1,8 +1,4 @@
 # 最后修改：2026-11-24 14:48
-# GitHub
-# 总共 31 条
-# 来源：blackmatrix7/ios_rule_script rule/Surge/GitHub/GitHub.list
-# 用法：Loon 分流 -> PROXY
 DOMAIN-SUFFIX,atom.io,PROXY
 DOMAIN-SUFFIX,dependabot.com,PROXY
 DOMAIN-SUFFIX,ghcr.io,PROXY

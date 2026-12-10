@@ -1,9 +1,4 @@
 # 最后修改：2026-12-10 14:55
-# 中国常用域名 - 经常用到的
-# 第一段：应用/网站域名
-# 第二段：CDN/后台/接口域名
-# 总共 471 条
-# 用法：Stash 规则集 -> DIRECT（Egern 里只做 DNS 转发）
 payload:
   - DOMAIN-SUFFIX,baidu.com
   - DOMAIN-SUFFIX,qq.com

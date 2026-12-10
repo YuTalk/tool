@@ -1,8 +1,4 @@
 # 最后修改：2026-12-06 05:07
-# Spotify 音乐
-# 来源：blackmatrix7/ios_rule_script rule/Surge/Spotify/Spotify.list
-# 总共 28 条
-# 用法：Stash 规则集 -> Spotify
 payload:
   - DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net
   - DOMAIN-SUFFIX,byspotify.com

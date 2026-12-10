@@ -1,7 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# 谷歌 / YouTube
-# 总共 18 条
-# 用法：Egern 分流 -> 谷歌服务
 domain_suffix_set:
   - google.com
   - googleapis.com

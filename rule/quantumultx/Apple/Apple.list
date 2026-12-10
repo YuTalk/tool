@@ -1,6 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# 苹果 / App Store
-# 总共 17 条
 host-suffix, apple.com, direct
 host-suffix, icloud.com, direct
 host-suffix, mzstatic.com, direct

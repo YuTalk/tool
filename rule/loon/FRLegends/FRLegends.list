@@ -1,7 +1,4 @@
 # 最后修改：2026-12-10 17:07
-# FR Legends 游戏
-# 总共 4 条
-# 用法：Loon 分流 -> DIRECT
 DOMAIN-SUFFIX,playfabapi.com,DIRECT
 DOMAIN,pfentfilesmain.blob.core.windows.net,DIRECT
 DOMAIN,frl-functions.azurewebsites.net,DIRECT

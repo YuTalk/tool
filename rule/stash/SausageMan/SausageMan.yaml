@@ -1,7 +1,4 @@
 # 最后修改：2026-12-10 08:24
-# 香肠派对
-# 总共 16 条
-# 用法：Stash 规则集 -> DIRECT（Egern 里只做 DNS 转发）
 payload:
   - DOMAIN-SUFFIX,xd.com
   - DOMAIN-SUFFIX,taptap.com

@@ -1,7 +1,4 @@
 # 最后修改：2026-12-06 05:07
-# 谷歌 / YouTube
-# 总共 18 条
-# 用法：Stash 规则集 -> 谷歌服务
 payload:
   - DOMAIN-SUFFIX,google.com
   - DOMAIN-SUFFIX,googleapis.com

@@ -1,7 +1,4 @@
 # 最后修改：2026-12-06 05:07
-# 苹果 / App Store
-# 总共 17 条
-# 用法：Stash 规则集 -> DIRECT
 payload:
   - DOMAIN-SUFFIX,apple.com
   - DOMAIN-SUFFIX,icloud.com

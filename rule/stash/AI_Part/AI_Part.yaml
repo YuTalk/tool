@@ -1,11 +1,4 @@
 # 最后修改：2026-12-06 05:07
-# AI_Part
-# Muse + GPT + Claude + Grok + Gemini
-# Claude
-# Grok
-# Gemini
-# 总共 78 条
-# 用法：Stash 规则集 -> 人工智能
 payload:
   - DOMAIN-SUFFIX,openai.com
   - DOMAIN-SUFFIX,openai.org

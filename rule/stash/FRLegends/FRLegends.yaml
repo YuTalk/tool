@@ -1,7 +1,4 @@
 # 最后修改：2026-12-10 17:07
-# FR Legends 游戏
-# 总共 4 条
-# 用法：Stash 规则集 -> DIRECT
 payload:
   - DOMAIN-SUFFIX,playfabapi.com
   - DOMAIN,pfentfilesmain.blob.core.windows.net

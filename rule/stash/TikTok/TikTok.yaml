@@ -1,9 +1,4 @@
 # 最后修改：2026-12-06 05:07
-# 抖音国际版 TikTok
-# 来源：blackmatrix7/ios_rule_script rule/Surge/TikTok/TikTok.list
-# 来源：fmz200/wool_scripts Loon/rule/TikTok.list
-# 总共 32 条
-# 用法：Stash 规则集 -> TikTok
 payload:
   - DOMAIN-SUFFIX,bytedapm.com
   - DOMAIN-SUFFIX,bytegecko-i18n.com

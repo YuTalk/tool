@@ -1,7 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# 谷歌 / YouTube
-# 总共 18 条
-# 用法：Loon 分流 -> PROXY
 DOMAIN-SUFFIX,google.com,PROXY
 DOMAIN-SUFFIX,googleapis.com,PROXY
 DOMAIN-SUFFIX,gstatic.com,PROXY

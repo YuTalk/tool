@@ -1,6 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# 谷歌 / YouTube
-# 总共 18 条
 host-suffix, google.com, 谷歌服务
 host-suffix, googleapis.com, 谷歌服务
 host-suffix, gstatic.com, 谷歌服务

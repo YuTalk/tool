@@ -1,8 +1,4 @@
 # 最后修改：2026-12-10 14:55
-# 中国常用域名 - 经常用到的
-# 总共 471 条
-# 用法：QX 分流 -> direct
-# 第一段：应用/网站域名
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct

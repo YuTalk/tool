@@ -1,8 +1,4 @@
 # 最后修改：2026-12-06 05:07
-# Telegram
-# 来源：blackmatrix7/ios_rule_script rule/Surge/Telegram/Telegram.list
-# 总共 34 条
-# 用法：Stash 规则集 -> Telegram
 payload:
   - DOMAIN-SUFFIX,cdn-telegram.org
   - DOMAIN-SUFFIX,comments.app

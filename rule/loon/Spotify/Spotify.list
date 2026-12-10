@@ -1,8 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# Spotify 音乐
-# 总共 29 条
-# 来源：blackmatrix7/ios_rule_script rule/Surge/Spotify/Spotify.list
-# 用法：Loon 分流 -> PROXY
 DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net,PROXY
 DOMAIN-SUFFIX,byspotify.com,PROXY
 DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net,PROXY

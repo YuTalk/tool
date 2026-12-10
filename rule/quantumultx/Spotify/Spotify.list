@@ -1,8 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# Spotify 音乐
-# 总共 28 条
-# 来源：blackmatrix7/ios_rule_script rule/Surge/Spotify/Spotify.list
-# 用法：QX 分流 -> Spotify
 host-suffix, audio-ak-spotify-com.akamaized.net, Spotify
 host-suffix, byspotify.com, Spotify
 host-suffix, heads4-ak-spotify-com.akamaized.net, Spotify

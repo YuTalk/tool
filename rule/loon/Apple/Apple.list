@@ -1,7 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# 苹果 / App Store
-# 总共 17 条
-# 用法：Loon 分流 -> DIRECT
 DOMAIN-SUFFIX,apple.com,DIRECT
 DOMAIN-SUFFIX,icloud.com,DIRECT
 DOMAIN-SUFFIX,mzstatic.com,DIRECT

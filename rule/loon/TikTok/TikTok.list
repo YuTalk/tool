@@ -1,9 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# 抖音国际版 TikTok
-# 总共 33 条
-# 来源：blackmatrix7/ios_rule_script rule/Surge/TikTok/TikTok.list
-# 来源：fmz200/wool_scripts Loon/rule/TikTok.list
-# 用法：Loon 分流 -> PROXY
 DOMAIN-SUFFIX,bytedapm.com,PROXY
 DOMAIN-SUFFIX,bytegecko-i18n.com,PROXY
 DOMAIN-SUFFIX,byteintlapi.com,PROXY

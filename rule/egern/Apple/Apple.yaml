@@ -1,7 +1,4 @@
 # 最后修改：2026-11-27 18:47
-# 苹果 / App Store
-# 总共 17 条
-# 用法：Egern 分流 -> direct
 domain_suffix_set:
   - apple.com
   - icloud.com
