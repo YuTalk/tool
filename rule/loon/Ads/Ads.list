@@ -1,0 +1,12 @@
+# 最后修改：2026-12-10 17:07
+# 游戏广告 / 统计
+# 总共 8 条
+# 用法：Loon 分流 -> REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,fundingchoicesmessages.google.com,REJECT
+DOMAIN-SUFFIX,adserver.adverty.com,REJECT
+DOMAIN-SUFFIX,report.appmetrica.yandex.net,REJECT
+DOMAIN-SUFFIX,yandex.com.tr,REJECT
+DOMAIN-SUFFIX,playable-stats.mindworks-creative.com,REJECT
+DOMAIN-SUFFIX,assets.mintegral.com,REJECT
+DOMAIN-SUFFIX,cdp.cloud.unity3d.com,REJECT

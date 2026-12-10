@@ -1,0 +1,12 @@
+# 最后修改：2026-12-10 17:07
+# 游戏广告 / 统计
+# 总共 8 条
+# 用法：QX 分流 -> reject
+host-suffix, googleads.g.doubleclick-cn.net, reject
+host-suffix, fundingchoicesmessages.google.com, reject
+host-suffix, adserver.adverty.com, reject
+host-suffix, report.appmetrica.yandex.net, reject
+host-suffix, yandex.com.tr, reject
+host-suffix, playable-stats.mindworks-creative.com, reject
+host-suffix, assets.mintegral.com, reject
+host-suffix, cdp.cloud.unity3d.com, reject
