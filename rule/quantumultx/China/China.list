@@ -1,4 +1,4 @@
-# 最后修改：2026-12-10 14:55
+# 最后修改：2026-12-11 09:23
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -312,6 +312,7 @@ host-suffix, keep.com, direct
 host-suffix, kgimg.com, direct
 host-suffix, knewone.com, direct
 host-suffix, koowo.com, direct
+host-suffix, koubei.com, direct
 host-suffix, ksosoft.com, direct
 host-suffix, kspkg.com, direct
 host-suffix, ksyun.com, direct
@@ -344,6 +345,7 @@ host-suffix, meitudata.com, direct
 host-suffix, meitustat.com, direct
 host-suffix, meizu.com, direct
 host-suffix, miaopai.com, direct
+host-suffix, mihoyo.com, direct
 host-suffix, miui.com, direct
 host-suffix, mob.com, direct
 host-suffix, mobike.com, direct
@@ -380,7 +382,6 @@ host-suffix, qingting.fm, direct
 host-suffix, qiushibaike.com, direct
 host-suffix, qiyi.com, direct
 host-suffix, qqurl.com, direct
-host-suffix, quanmin.tv, direct
 host-suffix, quark.com, direct
 host-suffix, qunar.com, direct
 host-suffix, qunarzz.com, direct
@@ -491,6 +492,7 @@ host-suffix, yinyuetai.com, direct
 host-suffix, yixia.com, direct
 host-suffix, youdao.com, direct
 host-suffix, ys168.com, direct
+host-suffix, yuanshen.com, direct
 host-suffix, yuewen.com, direct
 host-suffix, yy.com, direct
 host-suffix, yyets.com, direct

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-10 14:55
+# 最后修改：2026-12-11 09:23
 payload:
   - DOMAIN-SUFFIX,baidu.com
   - DOMAIN-SUFFIX,qq.com
@@ -313,6 +313,7 @@ payload:
   - DOMAIN-SUFFIX,kgimg.com
   - DOMAIN-SUFFIX,knewone.com
   - DOMAIN-SUFFIX,koowo.com
+  - DOMAIN-SUFFIX,koubei.com
   - DOMAIN-SUFFIX,ksosoft.com
   - DOMAIN-SUFFIX,kspkg.com
   - DOMAIN-SUFFIX,ksyun.com
@@ -345,6 +346,7 @@ payload:
   - DOMAIN-SUFFIX,meitustat.com
   - DOMAIN-SUFFIX,meizu.com
   - DOMAIN-SUFFIX,miaopai.com
+  - DOMAIN-SUFFIX,mihoyo.com
   - DOMAIN-SUFFIX,miui.com
   - DOMAIN-SUFFIX,mob.com
   - DOMAIN-SUFFIX,mobike.com
@@ -381,7 +383,6 @@ payload:
   - DOMAIN-SUFFIX,qiushibaike.com
   - DOMAIN-SUFFIX,qiyi.com
   - DOMAIN-SUFFIX,qqurl.com
-  - DOMAIN-SUFFIX,quanmin.tv
   - DOMAIN-SUFFIX,quark.com
   - DOMAIN-SUFFIX,qunar.com
   - DOMAIN-SUFFIX,qunarzz.com
@@ -492,6 +493,7 @@ payload:
   - DOMAIN-SUFFIX,yixia.com
   - DOMAIN-SUFFIX,youdao.com
   - DOMAIN-SUFFIX,ys168.com
+  - DOMAIN-SUFFIX,yuanshen.com
   - DOMAIN-SUFFIX,yuewen.com
   - DOMAIN-SUFFIX,yy.com
   - DOMAIN-SUFFIX,yyets.com
