@@ -1,9 +1,9 @@
-name: "中国移动 Hark 融合版 · Stash 单文件模块"
+name: "中国移动面板"
 desc: |-
   中国移动话费 / 流量 / 语音查询，自动捕获登录参数与 Cookie，
   本地历史统计、流量预测及定时会话保活。JavaScript 已内嵌，无需另放脚本文件。
 category: "stash"
-icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png"
+icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile-white.png"
 version: "25"
 author: "YuTalk"
 
@@ -67,11 +67,11 @@ http:
 tiles:
   - name: china-mobile-hark-stash
     interval: 1800
-    title: 中国移动
+    title: 中国移动面板
     content: 首次使用：打开中国移动 App 并完成短信登录
-    icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png
+    icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile-white.png
     backgroundColor: '#0085D0'
-    argument: '{"phone":${args.mobile_number|json},"showUsedFlow":${args.show_used_flow|json},"refreshMinutes":${args.refresh_minutes|json},"renewHours":${args.renew_hours|json},"keepaliveMinutes":${args.keepalive_minutes|json},"title":"中国移动"}'
+    argument: '{"phone":${args.mobile_number|json},"showUsedFlow":${args.show_used_flow|json},"refreshMinutes":${args.refresh_minutes|json},"renewHours":${args.renew_hours|json},"keepaliveMinutes":${args.keepalive_minutes|json},"title":"中国移动面板"}'
 
 cron:
   script:
@@ -84,7 +84,7 @@ script-providers:
   china-mobile-hark-stash:
     payload: |
       /*
-       * 中国移动 Hark 融合版 · Stash Tile 迁移版
+       * 中国移动面板 · Stash Tile 迁移版
        *
        * Stash script modes: tile / request / response / cron
        * Shared persistent key: cm_stash_hark_v1
@@ -122,7 +122,7 @@ script-providers:
       function getDB(k, fallback) { return DB[k] == null ? fallback : DB[k]; }
       function log(s) { try { console.log('[CM-Stash] ' + String(s)); } catch (e) {} }
       function notify(title, body) {
-        try { $notification.post(title, '中国移动 Hark · Stash', body); } catch (e) { log('通知不可用：' + body); }
+        try { $notification.post(title, '中国移动面板', body); } catch (e) { log('通知不可用：' + body); }
       }
       function pad2(n) { return n < 10 ? '0' + n : String(n); }
       function fmtTime(ts) {
@@ -428,7 +428,7 @@ script-providers:
             const got=absorbCookie(r.resp.headers);let rc='',rd='';
             try{const d=decodeResp(String(r.data||''),String(getHeader(r.resp.headers,'x-pen')||'').trim());rc=String(d.retCode||(d.body&&d.body.retCode)||'');rd=String(d.retDesc||(d.body&&d.body.retDesc)||'').slice(0,40);}catch(e){rc='undecodable';}
             log('会话续期['+v.n+'] HTTP='+(r.resp.status||0)+' cookie='+(got?'yes':'no')+' ret='+rc);
-            if(Number(r.resp.status||r.resp.statusCode)===200&&renewOk(rc,got)){DB.renewOkTs=Date.now();DB.renewVariant=v.n;DB.expireFails=0;DB.expiredAt=0;saveDB();notify('中国移动','会话已自动续期');return true;}
+            if(Number(r.resp.status||r.resp.statusCode)===200&&renewOk(rc,got)){DB.renewOkTs=Date.now();DB.renewVariant=v.n;DB.expireFails=0;DB.expiredAt=0;saveDB();notify('中国移动面板','会话已自动续期');return true;}
             if(rc&&rc!=='950102'&&rc!=='950202'&&rc!=='-9999'&&rc!=='undecodable'&&!/sign|token|解密/i.test(rd))break;
           }catch(e){log('会话续期异常：'+String(e).slice(0,80));}
         }
@@ -522,8 +522,8 @@ script-providers:
         const max=Math.max(1,...have);return vals.map(v=>v==null?'▁':glyph[Math.min(3,Math.floor((v/max)*3))]).join('');
       }
       function renderTile(result,showUsed){
-        const title=String(ARG.title||'中国移动').trim()||'中国移动';
-        if(!result.configured){return {title,content:result.reason==='phone'?'请在 Tile argument 中填写 11 位手机号\n示例：{"phone":"13800138000"}':'尚未捕获登录参数\n打开中国移动 App，使用短信验证码登录一次',icon:'https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png',backgroundColor:'#0085D0'};}
+        const title=String(ARG.title||'中国移动面板').trim()||'中国移动面板';
+        if(!result.configured){return {title,content:result.reason==='phone'?'请在 Tile argument 中填写 11 位手机号\n示例：{"phone":"13800138000"}':'尚未捕获登录参数\n打开中国移动 App，使用短信验证码登录一次',icon:'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile-white.png',backgroundColor:'#0085D0'};}
         if(!result.ds){
           const hint=result.stage==='decrypt'?'接口响应解密失败，请重新登录捕获参数':result.stage==='network'?'网络请求失败，请检查 Stash 网络和代理':result.stage==='session'?'登录可能过期，请重新打开中国移动 App 登录':'暂无可用数据';
           return {title,content:hint+'\n'+(result.error||''),icon:'exclamationmark.triangle.fill',backgroundColor:'#633A22'};
@@ -538,7 +538,7 @@ script-providers:
         const avgLine='每天平均可用 '+fmtMB(ins.dailyMB)+' · 还剩 '+ins.daysLeft+' 天';
         const upd=new Date(ds.updatedAt||Date.now());
         const titleWithTime=title+' '+fmtTime(upd);
-        return {title:titleWithTime,content:feeLine2+'\n'+flowVoice+'\n'+infoLine+(sparkLine?'\n'+sparkLine:'')+'\n'+avgLine,icon:'https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile-white.png',backgroundColor:ins.lowFee?'#B3261E':'#0085D0'};
+        return {title:titleWithTime,content:feeLine2+'\n'+flowVoice+'\n'+infoLine+(sparkLine?'\n'+sparkLine:'')+'\n'+avgLine,icon:'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile-white.png',backgroundColor:ins.lowFee?'#B3261E':'#0085D0'};
       }
 
       /* -------------------- Scheduled keepalive -------------------- */
@@ -549,7 +549,7 @@ script-providers:
         DB.lastKeepaliveTs=Date.now();
         const r=await loadData(false),expired=!!(r.configured&&!r.gated&&(!r.ds||r.fromCache));
         if(!expired)await maybeProactiveRenew();
-        if(expired){const fails=Number(DB.expireFails||0)+1;DB.expireFails=fails;if(fails>=3&&Date.now()-Number(DB.expiredAt||0)>6*3600*1000){DB.expiredAt=Date.now();notify('中国移动','连续检测到会话失效，请打开中国移动 App 重新登录');}}
+        if(expired){const fails=Number(DB.expireFails||0)+1;DB.expireFails=fails;if(fails>=3&&Date.now()-Number(DB.expiredAt||0)>6*3600*1000){DB.expiredAt=Date.now();notify('中国移动面板','连续检测到会话失效，请打开中国移动 App 重新登录');}}
         else{DB.expireFails=0;DB.expiredAt=0;DB.lastKeepaliveOk=Date.now();}
         saveDB();log('保活执行完毕：'+(r.gated?'未到刷新间隔（'+refreshMinutes()+' 分钟），仅会话保活':(expired?'缓存/失败':'查询成功')));
       }
@@ -564,6 +564,6 @@ script-providers:
           const r=await loadData(showUsed,type==='tile');
           const tile=renderTile(r,showUsed);
           $done(tile);return 'DONE_CALLED';
-        }catch(e){log('运行异常：'+String(e&&e.stack||e));if(type==='tile'){$done({title:'中国移动',content:'脚本运行异常\n'+String(e&&e.message||e),icon:'exclamationmark.triangle.fill',backgroundColor:'#633A22'});return 'DONE_CALLED';}}
+        }catch(e){log('运行异常：'+String(e&&e.stack||e));if(type==='tile'){$done({title:'中国移动面板',content:'脚本运行异常\n'+String(e&&e.message||e),icon:'exclamationmark.triangle.fill',backgroundColor:'#633A22'});return 'DONE_CALLED';}}
       }
       main().then(v=>{if(v!=='DONE_CALLED')$done({});}).catch(e=>{log('未处理异常：'+String(e));try{$done({});}catch(_){}});

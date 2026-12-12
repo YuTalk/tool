@@ -1,7 +1,7 @@
 #!name=ChinaMobile
 #!desc=中国移动首页、通信、搜索与我的页模块定制化净化及签到小组件 Cookie 获取，支持多开关，需 MitM。
 #!openUrl=https://apps.apple.com/app/id583700738
-#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile.png
+#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile.png
 #!tag=去广告,功能增强
 #!system=iOS,iPadOS
 #!system_version=15

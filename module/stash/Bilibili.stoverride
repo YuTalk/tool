@@ -4,7 +4,7 @@ desc: |-
   过滤哔哩哔哩广告、移除青少年模式弹窗和互动式弹幕、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议 iOS 15 以上设备使用，且必须启用 MitM-over-HTTP/2 功能。
   去广告全靠 MITM：请确认已开启 MITM、MitM over HTTP/2，并在 iOS 设置里信任证书。
 category: stash
-icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_4.png
+icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_old.png
 version: "12"
 arguments-version: 1
 arguments:

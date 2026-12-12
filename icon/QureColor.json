@@ -1389,6 +1389,18 @@
     {
       "name": "X.png",
       "url": "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/X.png"
+    },
+    {
+      "name": "chinamobile.png",
+      "url": "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile.png"
+    },
+    {
+      "name": "chinamobile-white.png",
+      "url": "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile-white.png"
+    },
+    {
+      "name": "bilibili_old.png",
+      "url": "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_old.png"
     }
   ]
 }
