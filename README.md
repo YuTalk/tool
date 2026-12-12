@@ -11,7 +11,7 @@ https://raw.githubusercontent.com/YuTalk/tool/main/GeoIpCN.mmdb
 ## 图标
 
 ```
-https://raw.githubusercontent.com/Koolson/Qure/master/Other/QureColor.json
+https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor.json
 ```
 
-最后修改：2026-12-02 11:51
+最后修改：2026-12-12 12:26
