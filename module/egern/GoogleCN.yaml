@@ -1,6 +1,6 @@
 name: "Google CN 域名跳转"
 description: "Google CN 域名跳转 v1"
-icon: "https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google.png"
+icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Google_Search.png"
 
 # 转换说明：
 # 1. 原 Stash 的 4 条 url-rewrite（307 重定向）原样转成 Egern url_rewrites：match 照抄、location 照抄、status_code 307 保留；

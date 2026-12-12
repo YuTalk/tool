@@ -1,6 +1,6 @@
 name: 'Spotify Premium'
 desc: '会员配置、首页与播放页去广告'
-icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png'
+icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
 date: '2026-12-08'
 version: '3'

@@ -1,6 +1,6 @@
 name: "Google Search"
 description: "谷歌搜索去广告 v1"
-icon: "https://raw.githubusercontent.com/qsoyq/icons/main/assets/icon/google.png"
+icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Google_Search.png"
 
 # 转换说明：
 # 1. 原 Stash 的 header-rewrite（response-del content-security-policy）按 Egern 官方头部重写文档改成 header_rewrites 的 delete: 形状（见格式报告 egern-format.md 第 4 节）

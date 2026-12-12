@@ -1,7 +1,7 @@
 #!name=Google CN 域名跳转
 #!desc=将 Google 中国区域名（主站、地图与翻译）重定向至国际版对应服务，需 MitM。
 #!openUrl=https://www.google.com
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google.png
+#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Google_Search.png
 #!tag=功能增强
 #!date=2026-12-09
 #!version=1

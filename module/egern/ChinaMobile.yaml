@@ -1,7 +1,7 @@
 name: "ChinaMobile"
 description: "中国移动首页、通信、搜索与我的页去广告及签到 Cookie 获取 v1；需 MitM"
 author: "YuTalk/tool"
-icon: "https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/ChinaMobile.png"
+icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/chinamobile.png"
 open_url: "https://apps.apple.com/app/id583700738"
 compat_arguments:
   BottomClean: "true"

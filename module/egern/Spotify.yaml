@@ -1,6 +1,6 @@
 name: "Spotify Premium"
 description: "会员配置、首页与播放页去广告 v3"
-icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/spotify.png"
+icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png"
 
 rules:
   # 原 [Rule] 第 1 条：AND,((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)),REJECT

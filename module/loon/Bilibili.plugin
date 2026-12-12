@@ -1,7 +1,7 @@
 #!name=哔哩哔哩去广告
 #!desc=拜托，没有广告的哔哩哔哩真的超酷的
 #!openUrl=https://apps.apple.com/app/id736536022
-#!icon=https://egern.pages.dev/assets/icons/fmz200/wool_scripts/Loon/plugin/split/partB/bilibili.webp
+#!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_4.png
 #!tag=Enhancement
 #!system=iOS,iPadOS
 #!system_version=15
