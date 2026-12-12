@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 21:22
+# 最后修改：2026-12-12 21:24
 domain_suffix_set:
   - adjust.com
   - admanmedia.com
@@ -78,6 +78,52 @@ domain_suffix_set:
   - cnzz.com
   - getui.com
   - jpush.cn
+  - pangolin-sdk-toutiao.com
+  - pangolin-sdk-toutiao1.com
+  - pangolin-sdk-toutiao-b.com
+  - pglstatp-toutiao.com
+  - mobads.baidu.com
+  - afd.baidu.com
+  - eclick.baidu.com
+  - als.baidu.com
+  - ad.qq.com
+  - beacon.qq.com
+  - aegis.qq.com
+  - adsfile.qq.com
+  - mta.qq.com
+  - atanx.alicdn.com
+  - alimama.alicdn.com
+  - adashbc.ut.taobao.com
+  - adashxgc.ut.taobao.com
+  - ad.360.cn
+  - e.360.cn
+  - ad.sina.com.cn
+  - ad.api.3g.youku.com
+  - ad.m.iqiyi.com
+  - cm.bilibili.com
+  - optimus-ads.amap.com
+  - ad.12306.cn
+  - ad.10010.com
+  - ad.mi.com
+  - ad.xiaomi.com
+  - ssp.soulapp.cn
+  - ad.caiyunapp.com
+  - ad.api.moji.com
+  - ad.huajiao.com
+  - ad.qingting.fm
+  - ad.maoyan.com
+  - ad.jiemian.com
+  - ad.thepaper.cn
+  - ad.bn.netease.com
+  - a.youdao.com
+  - duiba.com.cn
+  - 51.la
+  - growingio.com
+  - umengcloud.com
+  - adash.m.taobao.com
+  - addata.jd.com
+  - ad.partner.gifshow.com
+  - ad.51wnl.com
 domain_set:
   - www.gstatic.cn
 domain_keyword_set:

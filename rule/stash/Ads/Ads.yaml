@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 21:22
+# 最后修改：2026-12-12 21:24
 payload:
   - DOMAIN-SUFFIX,adjust.com
   - DOMAIN-SUFFIX,admanmedia.com
@@ -79,6 +79,52 @@ payload:
   - DOMAIN-SUFFIX,cnzz.com
   - DOMAIN-SUFFIX,getui.com
   - DOMAIN-SUFFIX,jpush.cn
+  - DOMAIN-SUFFIX,pangolin-sdk-toutiao.com
+  - DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com
+  - DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com
+  - DOMAIN-SUFFIX,pglstatp-toutiao.com
+  - DOMAIN-SUFFIX,mobads.baidu.com
+  - DOMAIN-SUFFIX,afd.baidu.com
+  - DOMAIN-SUFFIX,eclick.baidu.com
+  - DOMAIN-SUFFIX,als.baidu.com
+  - DOMAIN-SUFFIX,ad.qq.com
+  - DOMAIN-SUFFIX,beacon.qq.com
+  - DOMAIN-SUFFIX,aegis.qq.com
+  - DOMAIN-SUFFIX,adsfile.qq.com
+  - DOMAIN-SUFFIX,mta.qq.com
+  - DOMAIN-SUFFIX,atanx.alicdn.com
+  - DOMAIN-SUFFIX,alimama.alicdn.com
+  - DOMAIN-SUFFIX,adashbc.ut.taobao.com
+  - DOMAIN-SUFFIX,adashxgc.ut.taobao.com
+  - DOMAIN-SUFFIX,ad.360.cn
+  - DOMAIN-SUFFIX,e.360.cn
+  - DOMAIN-SUFFIX,ad.sina.com.cn
+  - DOMAIN-SUFFIX,ad.api.3g.youku.com
+  - DOMAIN-SUFFIX,ad.m.iqiyi.com
+  - DOMAIN-SUFFIX,cm.bilibili.com
+  - DOMAIN-SUFFIX,optimus-ads.amap.com
+  - DOMAIN-SUFFIX,ad.12306.cn
+  - DOMAIN-SUFFIX,ad.10010.com
+  - DOMAIN-SUFFIX,ad.mi.com
+  - DOMAIN-SUFFIX,ad.xiaomi.com
+  - DOMAIN-SUFFIX,ssp.soulapp.cn
+  - DOMAIN-SUFFIX,ad.caiyunapp.com
+  - DOMAIN-SUFFIX,ad.api.moji.com
+  - DOMAIN-SUFFIX,ad.huajiao.com
+  - DOMAIN-SUFFIX,ad.qingting.fm
+  - DOMAIN-SUFFIX,ad.maoyan.com
+  - DOMAIN-SUFFIX,ad.jiemian.com
+  - DOMAIN-SUFFIX,ad.thepaper.cn
+  - DOMAIN-SUFFIX,ad.bn.netease.com
+  - DOMAIN-SUFFIX,a.youdao.com
+  - DOMAIN-SUFFIX,duiba.com.cn
+  - DOMAIN-SUFFIX,51.la
+  - DOMAIN-SUFFIX,growingio.com
+  - DOMAIN-SUFFIX,umengcloud.com
+  - DOMAIN-SUFFIX,adash.m.taobao.com
+  - DOMAIN-SUFFIX,addata.jd.com
+  - DOMAIN-SUFFIX,ad.partner.gifshow.com
+  - DOMAIN-SUFFIX,ad.51wnl.com
   - DOMAIN-KEYWORD,adserver
   - DOMAIN-KEYWORD,advertising
   - DOMAIN-KEYWORD,tracker
