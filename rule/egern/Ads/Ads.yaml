@@ -80,3 +80,7 @@ domain_suffix_set:
   - jpush.cn
 domain_set:
   - www.gstatic.cn
+domain_keyword_set:
+  - adserver
+  - advertising
+  - tracker

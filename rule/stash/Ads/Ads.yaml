@@ -79,3 +79,6 @@ payload:
   - DOMAIN-SUFFIX,cnzz.com
   - DOMAIN-SUFFIX,getui.com
   - DOMAIN-SUFFIX,jpush.cn
+  - DOMAIN-KEYWORD,adserver
+  - DOMAIN-KEYWORD,advertising
+  - DOMAIN-KEYWORD,tracker

@@ -78,3 +78,6 @@ host-suffix, sensorsdata.cn, reject
 host-suffix, cnzz.com, reject
 host-suffix, getui.com, reject
 host-suffix, jpush.cn, reject
+host-keyword, adserver, reject
+host-keyword, advertising, reject
+host-keyword, tracker, reject
