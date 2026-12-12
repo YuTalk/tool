@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 21:06
+# 最后修改：2026-12-12 21:22
 domain_suffix_set:
   - adjust.com
   - admanmedia.com
@@ -32,5 +32,51 @@ domain_suffix_set:
   - unityads.unity3d.com
   - yellowblue.io
   - fundingchoicesmessages.google.com
+  - googleadservices.com
+  - googletagmanager.com
+  - amazon-adsystem.com
+  - taboola.com
+  - outbrain.com
+  - mgid.com
+  - revcontent.com
+  - adform.net
+  - teads.tv
+  - smartadserver.com
+  - indexexchange.com
+  - openx.net
+  - magnite.com
+  - media.net
+  - popads.net
+  - propellerads.com
+  - adroll.com
+  - quantcast.com
+  - bluekai.com
+  - lotame.com
+  - liveramp.com
+  - segment.io
+  - amplitude.com
+  - mixpanel.com
+  - hotjar.com
+  - clarity.ms
+  - bat.bing.com
+  - cpro.baidu.com
+  - pos.baidu.com
+  - hm.baidu.com
+  - pangle.cn
+  - csjplatform.com
+  - oceanengine.com
+  - e.qq.com
+  - gdt.qq.com
+  - alimama.com
+  - tanx.com
+  - mmstat.com
+  - ad.e.kuaishou.com
+  - union.jd.com
+  - umeng.com
+  - talkingdata.com
+  - sensorsdata.cn
+  - cnzz.com
+  - getui.com
+  - jpush.cn
 domain_set:
   - www.gstatic.cn

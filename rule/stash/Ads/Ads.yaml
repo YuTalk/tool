@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 21:06
+# 最后修改：2026-12-12 21:22
 payload:
   - DOMAIN-SUFFIX,adjust.com
   - DOMAIN-SUFFIX,admanmedia.com
@@ -33,3 +33,49 @@ payload:
   - DOMAIN-SUFFIX,yellowblue.io
   - DOMAIN-SUFFIX,fundingchoicesmessages.google.com
   - DOMAIN,www.gstatic.cn
+  - DOMAIN-SUFFIX,googleadservices.com
+  - DOMAIN-SUFFIX,googletagmanager.com
+  - DOMAIN-SUFFIX,amazon-adsystem.com
+  - DOMAIN-SUFFIX,taboola.com
+  - DOMAIN-SUFFIX,outbrain.com
+  - DOMAIN-SUFFIX,mgid.com
+  - DOMAIN-SUFFIX,revcontent.com
+  - DOMAIN-SUFFIX,adform.net
+  - DOMAIN-SUFFIX,teads.tv
+  - DOMAIN-SUFFIX,smartadserver.com
+  - DOMAIN-SUFFIX,indexexchange.com
+  - DOMAIN-SUFFIX,openx.net
+  - DOMAIN-SUFFIX,magnite.com
+  - DOMAIN-SUFFIX,media.net
+  - DOMAIN-SUFFIX,popads.net
+  - DOMAIN-SUFFIX,propellerads.com
+  - DOMAIN-SUFFIX,adroll.com
+  - DOMAIN-SUFFIX,quantcast.com
+  - DOMAIN-SUFFIX,bluekai.com
+  - DOMAIN-SUFFIX,lotame.com
+  - DOMAIN-SUFFIX,liveramp.com
+  - DOMAIN-SUFFIX,segment.io
+  - DOMAIN-SUFFIX,amplitude.com
+  - DOMAIN-SUFFIX,mixpanel.com
+  - DOMAIN-SUFFIX,hotjar.com
+  - DOMAIN-SUFFIX,clarity.ms
+  - DOMAIN-SUFFIX,bat.bing.com
+  - DOMAIN-SUFFIX,cpro.baidu.com
+  - DOMAIN-SUFFIX,pos.baidu.com
+  - DOMAIN-SUFFIX,hm.baidu.com
+  - DOMAIN-SUFFIX,pangle.cn
+  - DOMAIN-SUFFIX,csjplatform.com
+  - DOMAIN-SUFFIX,oceanengine.com
+  - DOMAIN-SUFFIX,e.qq.com
+  - DOMAIN-SUFFIX,gdt.qq.com
+  - DOMAIN-SUFFIX,alimama.com
+  - DOMAIN-SUFFIX,tanx.com
+  - DOMAIN-SUFFIX,mmstat.com
+  - DOMAIN-SUFFIX,ad.e.kuaishou.com
+  - DOMAIN-SUFFIX,union.jd.com
+  - DOMAIN-SUFFIX,umeng.com
+  - DOMAIN-SUFFIX,talkingdata.com
+  - DOMAIN-SUFFIX,sensorsdata.cn
+  - DOMAIN-SUFFIX,cnzz.com
+  - DOMAIN-SUFFIX,getui.com
+  - DOMAIN-SUFFIX,jpush.cn
