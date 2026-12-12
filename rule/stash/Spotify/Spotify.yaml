@@ -1,4 +1,4 @@
-# 最后修改：2026-12-11 02:35
+# 最后修改：2026-12-12 08:48
 payload:
   - DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net
   - DOMAIN-SUFFIX,byspotify.com
@@ -6,7 +6,6 @@ payload:
   - DOMAIN-SUFFIX,pscdn.co
   - DOMAIN-SUFFIX,scdn.co
   - DOMAIN-SUFFIX,spoti.fi
-  - DOMAIN-SUFFIX,spotify-com.akamaized.net
   - DOMAIN-SUFFIX,spotify-everywhere.com
   - DOMAIN-SUFFIX,spotify.app.link
   - DOMAIN-SUFFIX,spotify.com
@@ -25,7 +24,6 @@ payload:
   - DOMAIN,heads-ak-spotify-com.akamaized.net
   - DOMAIN,spotify.com.edgesuite.net
   - DOMAIN,spotify.map.fastly.net
-  - DOMAIN,spotify.map.fastlylb.net
   - DOMAIN-KEYWORD,spotify
   - IP-CIDR,104.154.127.126/32,no-resolve
   - IP-CIDR,35.186.224.47/32,no-resolve

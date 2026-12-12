@@ -1,11 +1,10 @@
-# 最后修改：2026-12-11 11:10
+# 最后修改：2026-12-12 08:48
 host-suffix, audio-ak-spotify-com.akamaized.net, Spotify
 host-suffix, byspotify.com, Spotify
 host-suffix, heads4-ak-spotify-com.akamaized.net, Spotify
 host-suffix, pscdn.co, Spotify
 host-suffix, scdn.co, Spotify
 host-suffix, spoti.fi, Spotify
-host-suffix, spotify-com.akamaized.net, Spotify
 host-suffix, spotify-everywhere.com, Spotify
 host-suffix, spotify.app.link, Spotify
 host-suffix, spotify.com, Spotify
@@ -24,6 +23,5 @@ host, cdn-spotify-experiments.conductrics.com, Spotify
 host, heads-ak-spotify-com.akamaized.net, Spotify
 host, spotify.com.edgesuite.net, Spotify
 host, spotify.map.fastly.net, Spotify
-host, spotify.map.fastlylb.net, Spotify
 host-keyword, spotify, Spotify
 user-agent, Spotify*, Spotify
