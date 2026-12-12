@@ -195,6 +195,7 @@ host-suffix, ero-advertising.com, reject
 host-suffix, bitmedia.io, reject
 host-suffix, inmobi.cn, reject
 host-suffix, chartboost.io, reject
+host-suffix, adroll.net, reject
 host-keyword, adserver, reject
 host-keyword, advertising, reject
 host-keyword, tracker, reject

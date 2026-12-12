@@ -196,6 +196,7 @@ payload:
   - DOMAIN-SUFFIX,bitmedia.io
   - DOMAIN-SUFFIX,inmobi.cn
   - DOMAIN-SUFFIX,chartboost.io
+  - DOMAIN-SUFFIX,adroll.net
   - DOMAIN-KEYWORD,adserver
   - DOMAIN-KEYWORD,advertising
   - DOMAIN-KEYWORD,tracker
