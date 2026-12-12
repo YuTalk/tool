@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 20:56
+# 最后修改：2026-12-12 21:06
 domain_suffix_set:
   - adjust.com
   - admanmedia.com
@@ -10,7 +10,6 @@ domain_suffix_set:
   - bidswitch.net
   - cdp.cloud.unity3d.com
   - celtra.com
-  - config.uca.cloud.unity3d.com
   - criteo.com
   - criteo.net
   - doubleclick-cn.net
@@ -32,3 +31,6 @@ domain_suffix_set:
   - tiktokpangle.us
   - unityads.unity3d.com
   - yellowblue.io
+  - fundingchoicesmessages.google.com
+domain_set:
+  - www.gstatic.cn

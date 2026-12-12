@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 20:56
+# 最后修改：2026-12-12 21:06
 DOMAIN-SUFFIX,adjust.com,REJECT
 DOMAIN-SUFFIX,admanmedia.com,REJECT
 DOMAIN-SUFFIX,adnxs.com,REJECT
@@ -9,7 +9,6 @@ DOMAIN-SUFFIX,bidr.io,REJECT
 DOMAIN-SUFFIX,bidswitch.net,REJECT
 DOMAIN-SUFFIX,cdp.cloud.unity3d.com,REJECT
 DOMAIN-SUFFIX,celtra.com,REJECT
-DOMAIN-SUFFIX,config.uca.cloud.unity3d.com,REJECT
 DOMAIN-SUFFIX,criteo.com,REJECT
 DOMAIN-SUFFIX,criteo.net,REJECT
 DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
@@ -31,3 +30,5 @@ DOMAIN-SUFFIX,tiktokpangle-cdn-us.com,REJECT
 DOMAIN-SUFFIX,tiktokpangle.us,REJECT
 DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
 DOMAIN-SUFFIX,yellowblue.io,REJECT
+DOMAIN-SUFFIX,fundingchoicesmessages.google.com,REJECT
+DOMAIN,www.gstatic.cn,REJECT

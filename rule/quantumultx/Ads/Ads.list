@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 20:56
+# 最后修改：2026-12-12 21:06
 host-suffix, adjust.com, reject
 host-suffix, admanmedia.com, reject
 host-suffix, adnxs.com, reject
@@ -9,7 +9,6 @@ host-suffix, bidr.io, reject
 host-suffix, bidswitch.net, reject
 host-suffix, cdp.cloud.unity3d.com, reject
 host-suffix, celtra.com, reject
-host-suffix, config.uca.cloud.unity3d.com, reject
 host-suffix, criteo.com, reject
 host-suffix, criteo.net, reject
 host-suffix, doubleclick-cn.net, reject
@@ -31,3 +30,5 @@ host-suffix, tiktokpangle-cdn-us.com, reject
 host-suffix, tiktokpangle.us, reject
 host-suffix, unityads.unity3d.com, reject
 host-suffix, yellowblue.io, reject
+host-suffix, fundingchoicesmessages.google.com, reject
+host, www.gstatic.cn, reject

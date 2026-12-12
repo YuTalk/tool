@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 20:56
+# 最后修改：2026-12-12 21:06
 payload:
   - DOMAIN-SUFFIX,adjust.com
   - DOMAIN-SUFFIX,admanmedia.com
@@ -10,7 +10,6 @@ payload:
   - DOMAIN-SUFFIX,bidswitch.net
   - DOMAIN-SUFFIX,cdp.cloud.unity3d.com
   - DOMAIN-SUFFIX,celtra.com
-  - DOMAIN-SUFFIX,config.uca.cloud.unity3d.com
   - DOMAIN-SUFFIX,criteo.com
   - DOMAIN-SUFFIX,criteo.net
   - DOMAIN-SUFFIX,doubleclick-cn.net
@@ -32,3 +31,5 @@ payload:
   - DOMAIN-SUFFIX,tiktokpangle.us
   - DOMAIN-SUFFIX,unityads.unity3d.com
   - DOMAIN-SUFFIX,yellowblue.io
+  - DOMAIN-SUFFIX,fundingchoicesmessages.google.com
+  - DOMAIN,www.gstatic.cn
