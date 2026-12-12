@@ -1,4 +1,4 @@
-# 最后修改：2026-12-12 21:24
+# 最后修改：2026-12-12 21:25
 domain_suffix_set:
   - adjust.com
   - admanmedia.com
@@ -124,6 +124,77 @@ domain_suffix_set:
   - addata.jd.com
   - ad.partner.gifshow.com
   - ad.51wnl.com
+  - applovin.com
+  - axon.ai
+  - chartboost.com
+  - supersonicads.com
+  - vungle.com
+  - mintegral.com
+  - mintegral.net
+  - rayjump.com
+  - admob.com
+  - appsflyer.com
+  - singular.net
+  - tenjin.com
+  - gameanalytics.com
+  - flurry.com
+  - adcolony.com
+  - fyber.com
+  - tapjoy.com
+  - aarki.com
+  - moloco.com
+  - bidmachine.io
+  - my-target.ru
+  - smaato.net
+  - verve.com
+  - admitad.com
+  - tradedoubler.com
+  - awin1.com
+  - impact.com
+  - partnerize.com
+  - skimresources.com
+  - viglink.com
+  - teads.net
+  - districtm.io
+  - yieldmo.com
+  - sharethrough.com
+  - triplelift.com
+  - 33across.com
+  - gumgum.com
+  - kargo.com
+  - nativo.com
+  - zergnet.com
+  - adskeeper.com
+  - hilltopads.com
+  - popcash.net
+  - adcash.com
+  - exoclick.com
+  - juicyads.com
+  - trafficjunky.net
+  - a-ads.com
+  - coinzilla.com
+  - adsterra.com
+  - monetag.com
+  - pushhouse.com
+  - richpush.com
+  - evadav.com
+  - adfox.ru
+  - yandexadexchange.net
+  - rakutenadvertising.com
+  - outbrainimg.com
+  - taboolasyndication.com
+  - smartadserver.net
+  - indexexchange.net
+  - openxcdn.net
+  - rubiconproject.net
+  - pubmatic.net
+  - adform.com
+  - contentad.net
+  - propellerads.net
+  - ero-advertising.com
+  - bitmedia.io
+  - inmobi.cn
+  - chartboost.io
 domain_set:
   - www.gstatic.cn
 domain_keyword_set:
