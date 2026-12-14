@@ -1,4 +1,4 @@
-# 最后修改：2026-12-11 09:23
+# 最后修改：2026-12-14 17:15
 payload:
   - DOMAIN-SUFFIX,baidu.com
   - DOMAIN-SUFFIX,qq.com
@@ -520,6 +520,33 @@ payload:
   - DOMAIN-SUFFIX,deepseek.com
   - DOMAIN-SUFFIX,kimi.com
   - DOMAIN-SUFFIX,jianying.com
+  - DOMAIN-SUFFIX,huawei.com
+  - DOMAIN-SUFFIX,vmall.com
+  - DOMAIN-SUFFIX,oppo.com
+  - DOMAIN-SUFFIX,360.com
+  - DOMAIN-SUFFIX,ccb.com
+  - DOMAIN-SUFFIX,bankcomm.com
+  - DOMAIN-SUFFIX,pingan.com
+  - DOMAIN-SUFFIX,eastmoney.com
+  - DOMAIN-SUFFIX,dangdang.com
+  - DOMAIN-SUFFIX,aliyundrive.com
+  - DOMAIN-SUFFIX,115.com
+  - DOMAIN-SUFFIX,coolapk.com
+  - DOMAIN-SUFFIX,chaoxing.com
+  - DOMAIN-SUFFIX,cnki.net
+  - DOMAIN-SUFFIX,csdn.net
+  - DOMAIN-SUFFIX,4399.com
+  - DOMAIN-SUFFIX,huaweicloud.com
+  - DOMAIN-SUFFIX,heytap.com
+  - DOMAIN-SUFFIX,oppomobile.com
+  - DOMAIN-SUFFIX,360safe.com
+  - DOMAIN-SUFFIX,360so.com
+  - DOMAIN-SUFFIX,aliyundrive.net
+  - DOMAIN-SUFFIX,115cloud.com
+  - DOMAIN-SUFFIX,coolapkmarket.com
+  - DOMAIN-SUFFIX,xuexitong.com
+  - DOMAIN-SUFFIX,csdn.com
+  - DOMAIN-SUFFIX,5054399.com
   - DOMAIN-SUFFIX,wahlap.net
   - DOMAIN-SUFFIX,maimai.wahlap.com
   - DOMAIN-SUFFIX,chunithm.wahlap.com
@@ -642,3 +669,8 @@ payload:
   - DOMAIN-SUFFIX,zijieimg.com
   - DOMAIN-SUFFIX,zjcdn.com
   - DOMAIN-SUFFIX,zmzapi.com
+  - DOMAIN-SUFFIX,vmallres.com
+  - DOMAIN-SUFFIX,dfcfw.com
+  - DOMAIN-SUFFIX,115cdn.com
+  - DOMAIN-SUFFIX,115img.com
+  - DOMAIN-SUFFIX,img4399.com

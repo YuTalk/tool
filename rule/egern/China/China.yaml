@@ -1,4 +1,4 @@
-# 最后修改：2026-12-11 09:23
+# 最后修改：2026-12-14 17:15
 domain_suffix_set:
 # 第一段：应用/网站域名
   - baidu.com
@@ -521,6 +521,33 @@ domain_suffix_set:
   - deepseek.com
   - kimi.com
   - jianying.com
+  - huawei.com
+  - vmall.com
+  - oppo.com
+  - 360.com
+  - ccb.com
+  - bankcomm.com
+  - pingan.com
+  - eastmoney.com
+  - dangdang.com
+  - aliyundrive.com
+  - 115.com
+  - coolapk.com
+  - chaoxing.com
+  - cnki.net
+  - csdn.net
+  - 4399.com
+  - huaweicloud.com
+  - heytap.com
+  - oppomobile.com
+  - 360safe.com
+  - 360so.com
+  - aliyundrive.net
+  - 115cloud.com
+  - coolapkmarket.com
+  - xuexitong.com
+  - csdn.com
+  - 5054399.com
   - wahlap.net
   - maimai.wahlap.com
   - chunithm.wahlap.com
@@ -645,3 +672,8 @@ domain_suffix_set:
   - zjcdn.com
   - zmzapi.com
   
+  - vmallres.com
+  - dfcfw.com
+  - 115cdn.com
+  - 115img.com
+  - img4399.com
