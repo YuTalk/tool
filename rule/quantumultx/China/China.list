@@ -1,4 +1,4 @@
-# 最后修改：2026-12-14 17:15
+# 最后修改：2026-12-14 22:39
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -555,6 +555,28 @@ host-suffix, 58.com, direct
 host-suffix, vip.com, direct
 host-suffix, asus.com, direct
 host-suffix, bestpay.com, direct
+host-suffix, cebbank.com, direct
+host-suffix, lakala.com, direct
+host-suffix, hnair.com, direct
+host-suffix, juneyaoair.com, direct
+host-suffix, shenzhenair.com, direct
+host-suffix, ch.com, direct
+host-suffix, variflight.com, direct
+host-suffix, lianjia.com, direct
+host-suffix, ziroom.com, direct
+host-suffix, deppon.com, direct
+host-suffix, mxbc.com, direct
+host-suffix, zhuanzhuan.com, direct
+host-suffix, xiaomiyoupin.com, direct
+host-suffix, aihuishou.com, direct
+host-suffix, zhipin.com, direct
+host-suffix, 51job.com, direct
+host-suffix, qcc.com, direct
+host-suffix, codoon.com, direct
+host-suffix, lagou.com, direct
+host-suffix, pupumall.com, direct
+host-suffix, xueersi.com, direct
+host-suffix, yuanfudao.com, direct
 # 第二段：CDN/后台/接口域名
 host-suffix, alicdn.com, direct
 host-suffix, tencentcloud.com, direct

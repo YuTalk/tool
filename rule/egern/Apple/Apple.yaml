@@ -1,4 +1,4 @@
-# 最后修改：2026-11-27 18:47
+# 最后修改：2026-12-14 22:39
 domain_suffix_set:
   - apple.com
   - icloud.com
@@ -17,3 +17,7 @@ domain_suffix_set:
   - apple.com.au
   - icloud.com.cn
   - apple.co
+  - apzones.com
+  - apple-mapkit.com
+  - me.com
+  - appsto.re

@@ -1,4 +1,4 @@
-# 最后修改：2026-11-27 18:47
+# 最后修改：2026-12-14 22:39
 host-suffix, apple.com, direct
 host-suffix, icloud.com, direct
 host-suffix, mzstatic.com, direct
@@ -16,3 +16,7 @@ host-suffix, apple.com.sg, direct
 host-suffix, apple.com.au, direct
 host-suffix, icloud.com.cn, direct
 host-suffix, apple.co, direct
+host-suffix, apzones.com, direct
+host-suffix, apple-mapkit.com, direct
+host-suffix, me.com, direct
+host-suffix, appsto.re, direct

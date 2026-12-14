@@ -1,4 +1,4 @@
-# 最后修改：2026-12-14 19:56
+# 最后修改：2026-12-14 22:39
 DOMAIN-SUFFIX,baidu.com
 DOMAIN-SUFFIX,qq.com
 DOMAIN-SUFFIX,weixin.com
@@ -555,6 +555,28 @@ DOMAIN-SUFFIX,58.com
 DOMAIN-SUFFIX,vip.com
 DOMAIN-SUFFIX,asus.com
 DOMAIN-SUFFIX,bestpay.com
+DOMAIN-SUFFIX,cebbank.com
+DOMAIN-SUFFIX,lakala.com
+DOMAIN-SUFFIX,hnair.com
+DOMAIN-SUFFIX,juneyaoair.com
+DOMAIN-SUFFIX,shenzhenair.com
+DOMAIN-SUFFIX,ch.com
+DOMAIN-SUFFIX,variflight.com
+DOMAIN-SUFFIX,lianjia.com
+DOMAIN-SUFFIX,ziroom.com
+DOMAIN-SUFFIX,deppon.com
+DOMAIN-SUFFIX,mxbc.com
+DOMAIN-SUFFIX,zhuanzhuan.com
+DOMAIN-SUFFIX,xiaomiyoupin.com
+DOMAIN-SUFFIX,aihuishou.com
+DOMAIN-SUFFIX,zhipin.com
+DOMAIN-SUFFIX,51job.com
+DOMAIN-SUFFIX,qcc.com
+DOMAIN-SUFFIX,codoon.com
+DOMAIN-SUFFIX,lagou.com
+DOMAIN-SUFFIX,pupumall.com
+DOMAIN-SUFFIX,xueersi.com
+DOMAIN-SUFFIX,yuanfudao.com
 DOMAIN-SUFFIX,alicdn.com
 DOMAIN-SUFFIX,tencentcloud.com
 DOMAIN-SUFFIX,360buyimg.com

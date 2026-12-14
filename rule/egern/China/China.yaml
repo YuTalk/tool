@@ -1,4 +1,4 @@
-# 最后修改：2026-12-14 17:15
+# 最后修改：2026-12-14 22:39
 domain_suffix_set:
 # 第一段：应用/网站域名
   - baidu.com
@@ -557,6 +557,28 @@ domain_suffix_set:
   - vip.com
   - asus.com
   - bestpay.com
+  - cebbank.com
+  - lakala.com
+  - hnair.com
+  - juneyaoair.com
+  - shenzhenair.com
+  - ch.com
+  - variflight.com
+  - lianjia.com
+  - ziroom.com
+  - deppon.com
+  - mxbc.com
+  - zhuanzhuan.com
+  - xiaomiyoupin.com
+  - aihuishou.com
+  - zhipin.com
+  - 51job.com
+  - qcc.com
+  - codoon.com
+  - lagou.com
+  - pupumall.com
+  - xueersi.com
+  - yuanfudao.com
 # 第二段：CDN/后台/接口域名
   - alicdn.com
   - tencentcloud.com

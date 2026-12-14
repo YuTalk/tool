@@ -1,4 +1,4 @@
-# 最后修改：2026-12-14 19:56
+# 最后修改：2026-12-14 22:39
 DOMAIN-SUFFIX,apple.com
 DOMAIN-SUFFIX,icloud.com
 DOMAIN-SUFFIX,mzstatic.com
@@ -16,3 +16,7 @@ DOMAIN-SUFFIX,apple.com.sg
 DOMAIN-SUFFIX,apple.com.au
 DOMAIN-SUFFIX,icloud.com.cn
 DOMAIN-SUFFIX,apple.co
+DOMAIN-SUFFIX,apzones.com
+DOMAIN-SUFFIX,apple-mapkit.com
+DOMAIN-SUFFIX,me.com
+DOMAIN-SUFFIX,appsto.re
