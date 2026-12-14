@@ -193,6 +193,9 @@ export default async function(ctx) {
       if (typeof ctx.env.purifyComment == "string") this.argument.purifyComment = ctx.env.purifyComment === "true";
       if (typeof ctx.env.displayUpList == "string") this.argument.displayUpList = ctx.env.displayUpList;
       if (typeof ctx.env.logLevel == "string") this.argument.logLevel = ctx.env.logLevel;
+      if (typeof ctx.env.bsb == "string") this.argument.sponsorBlock = ctx.env.bsb === "true";
+      if (typeof ctx.env.bsbHost == "string") this.argument.bsbHost = ctx.env.bsbHost;
+      if (typeof ctx.env.bsbPolicy == "string") this.argument.bsbPolicy = ctx.env.bsbPolicy;
     }
     done(value) {
       return value.response ? ctx.respond({
@@ -204,6 +207,32 @@ export default async function(ctx) {
     }
     abort() {
       return ctx.abort();
+    }
+    async fetch(input) {
+      const { method, body, timeout = 5, url, policy, node, ...rest } = input;
+      const verb = method.toLowerCase();
+      if (!['get', 'post', 'put', 'delete', 'head', 'options', 'patch'].includes(verb))
+      throw new Error('Unsupported HTTP method');
+      if (Object.keys(rest).some(k => k !== 'headers')) throw new Error('Unsupported HTTP options');
+      const reply = await ctx.http[verb](url, {
+        ...rest,
+        body,
+        timeout: timeout * 1000,
+        redirect: 'follow',
+        credentials: 'include',
+        ...((policy || node) ? { policy: policy || node } : {})
+      });
+      const data = body instanceof Uint8Array ? new Uint8Array(await reply.arrayBuffer()) : await reply.text();
+      return Object.create({
+        status: reply.status,
+        headers: reply.headers,
+        body: data
+      }, {
+        bodyBytes: {
+          get() { return this.body; },
+          set(value) { this.body = value; }
+        }
+      });
     }
     getVal(e) {
       return ctx.storage.get((e ?? ('egern-hub:loon:' + ctx.script.name)));

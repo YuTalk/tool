@@ -1,5 +1,5 @@
 name: "哔哩哔哩去广告"
-description: "拜托，没有广告的哔哩哔哩真的超酷的（v10）"
+description: "拜托，没有广告的哔哩哔哩真的超酷的（v11）"
 author: "YuTalk/tool"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_old.png"
 compat_arguments:
@@ -199,7 +199,7 @@ scriptings:
       match: '^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(community\.service\.dm\.v1\.DM\/DmSegMobile|app\.view(unite)?\.v1\.View\/ViewProgress)$'
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/bilibili.protobuf.request.js"
       env:
-        argument: '{"logLevel":"{{{logLevel}}}"}'
+        argument: '{"bsbPolicy":"{{{bsbPolicy}}}","logLevel":"{{{logLevel}}}"}'
         _hub_enabled: "true"
       max_size: 2097152
       timeout: 10

@@ -195,6 +195,9 @@ export default async function(ctx) {
       if (typeof ctx.env.purifyComment == "string") this.argument.purifyComment = ctx.env.purifyComment === "true";
       if (typeof ctx.env.displayUpList == "string") this.argument.displayUpList = ctx.env.displayUpList;
       if (typeof ctx.env.logLevel == "string") this.argument.logLevel = ctx.env.logLevel;
+      if (typeof ctx.env.bsb == "string") this.argument.sponsorBlock = ctx.env.bsb === "true";
+      if (typeof ctx.env.bsbHost == "string") this.argument.bsbHost = ctx.env.bsbHost;
+      if (typeof ctx.env.bsbPolicy == "string") this.argument.bsbPolicy = ctx.env.bsbPolicy;
     }
     done(value) {
       return value.response ? ctx.respond({
@@ -214,6 +217,7 @@ export default async function(ctx) {
         timeout = 5,
         url,
         policy,
+        node,
         ...rest
       } = input;
       const verb = method.toLowerCase();
@@ -228,8 +232,8 @@ export default async function(ctx) {
         timeout: timeout * 1000,
         redirect: 'follow',
         credentials: 'include',
-        ...(policy ? {
-          policy
+        ...((policy || node) ? {
+          policy: policy || node
         } : {})
       });
       const data = body instanceof Uint8Array ? new Uint8Array(await reply.arrayBuffer()) :
