@@ -9,10 +9,11 @@ desc: |-
         - 用户还搜索了
         - 图书
         - 参演电视剧
+    更新时间：2026-12-12 12:48:38
 icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Google_Search.png
 category: ad
-date: '2026-12-09'
-version: '1'
+date: '2026-12-12 12:48:38'
+version: '2026-12-12 12:48:38'
 http:
     mitm:
         - www.google.com

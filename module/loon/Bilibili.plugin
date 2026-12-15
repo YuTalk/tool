@@ -1,13 +1,12 @@
 #!name=哔哩哔哩去广告
-#!desc=拜托，没有广告的哔哩哔哩真的超酷的
+#!desc=拜托，没有广告的哔哩哔哩真的超酷的；更新时间：2026-12-12 12:58:07
 #!openUrl=https://apps.apple.com/app/id736536022
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_old.png
 #!tag=Enhancement
 #!system=iOS,iPadOS
 #!system_version=15
 #!loon_version=3.5.1(992)
-#!date=2026-12-08
-#!version=11
+#!date=2026-12-12
 
 # EGH_DEVICE_TYPE（小松鼠专用）只在 Egern 版里保留，Loon 版的脚本只传 argument JSON。
 

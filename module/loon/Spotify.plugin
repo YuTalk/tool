@@ -1,9 +1,8 @@
 #!name=Spotify Premium
-#!desc=会员配置、首页与播放页去广告
+#!desc=会员配置、首页与播放页去广告；更新时间：2026-12-15 11:24:44
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png
 #!tag=Spotify
-#!date=2026-12-08
-#!version=4
+#!date=2026-12-15
 
 # 对照：仓库 module/Spotify.sgmodule（Egern 版）、module/Spotify.qx.conf（QX 版）、module/Spotify.stoverride（Stash 版）
 # 注意：

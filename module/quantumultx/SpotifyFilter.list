@@ -1,5 +1,5 @@
 # Spotify 会员分流规则（Quantumult X）
-# 版本：v2（与 Spotify 会员版一致）
+# 更新时间：2026-12-08 16:51:34
 # 最后修改：2026-12-08
 # 用法：QX 主配置 [filter_remote] 里加一行引用，或在 App 内分流引用入口添加；与 Spotify.qx.conf（重写引用）分开添加
 # 引用行：https://raw.githubusercontent.com/YuTalk/tool/main/module/quantumultx/SpotifyFilter.list, tag=SpotifyFilter, enabled=true

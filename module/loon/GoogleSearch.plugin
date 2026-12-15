@@ -1,9 +1,8 @@
 #!name=谷歌搜索去广告
-#!desc=谷歌搜索结果页去广告：赞助商广告、图片、相关问题、视频、短视频、用户还搜索了、图书、参演电视剧
+#!desc=谷歌搜索结果页去广告：赞助商广告、图片、相关问题、视频、短视频、用户还搜索了、图书、参演电视剧；更新时间：2026-12-12 12:48:38
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Google_Search.png
 #!tag=去广告
-#!date=2026-12-09
-#!version=1
+#!date=2026-12-12
 
 # 注意：
 # 1. [Rewrite] 用新语法：原 Stash 的 header-rewrite（response-del content-security-policy）改成 response.header.del，
