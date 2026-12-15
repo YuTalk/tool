@@ -3,7 +3,7 @@ desc: 'Spotify歌词翻译为中文 v38；翻译 API 需自行在参数里添加
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
 date: '2026-12-08'
-version: '36'
+version: '38'
 arguments-version: 1
 arguments:
   vendor:
