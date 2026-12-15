@@ -78,6 +78,7 @@ const options = {
     debug: 'false',
     types: 'Translate,External',
     sourceLang: 'AUTO',
+    srcZH: true, srcEN: true, srcJA: true, srcKO: true, srcDE: true, srcFR: true, srcES: true, srcTR: true, srcKM: true,
     targetLang: 'ZH',
     lrcVendor: 'NeteaseMusic',
     logLevel: 'WARN'
@@ -141,7 +142,7 @@ function getHeader(headers, name) {
 function parseArguments() {
     try {
         const env = ctx.env || {};
-        const keys = ['appid', 'securityKey', 'vendor', 'msKey', 'msRegion', 'debug', 'types', 'sourceLang', 'targetLang', 'lrcVendor', 'logLevel'];
+        const keys = ['appid', 'securityKey', 'vendor', 'msKey', 'msRegion', 'debug', 'types', 'sourceLang', 'targetLang', 'lrcVendor', 'logLevel', 'srcZH', 'srcEN', 'srcJA', 'srcKO', 'srcDE', 'srcFR', 'srcES', 'srcTR', 'srcKM'];
         let fromEnv = false;
         for (const k of keys) {
             if (env[k] !== undefined && env[k] !== null && env[k] !== '') { options[k] = String(env[k]); fromEnv = true; }
@@ -164,14 +165,19 @@ function parseArguments() {
 
 // 翻译源（归一化：去空格、转小写；不是 microsoft/baidu 就当 Google）
 function vendorName() {
-    return String(options.vendor || 'Google').trim().toLowerCase();
+    const v = String(options.vendor || 'Google').trim().toLowerCase();
+    if (v.indexOf('微软') >= 0 || v === 'microsoft') return 'microsoft';
+    if (v.indexOf('百度') >= 0 || v === 'baidu') return 'baidu';
+    return 'google';
 }
 
 // 日志等级：OFF(0) 什么都不弹、ERROR(1) 只弹报错、WARN(2) 报错+警告（默认）、INFO(3) 再多弹提示、DEBUG(4) 全都弹、ALL(5) 和 DEBUG 一样
 // 没填 logLevel 时按旧 debug 开关兼容：debug=true 相当于 DEBUG，debug=false 相当于 WARN
 const LOG_LEVELS = { 'OFF': 0, 'ERROR': 1, 'WARN': 2, 'INFO': 3, 'DEBUG': 4, 'ALL': 5 };
 function logLevelNum() {
-    const lv = String(options.logLevel || '').trim().toUpperCase();
+    const rawLv = String(options.logLevel || '').trim();
+    const lvMap = { '只弹报错': 'WARN', '报错加来源': 'INFO', '全部': 'DEBUG' };
+    const lv = lvMap[rawLv] || rawLv.toUpperCase();
     if (lv in LOG_LEVELS) return LOG_LEVELS[lv];
     if (String(options.debug || '').trim().toLowerCase() === 'true') return 4;
     return 2;
@@ -195,10 +201,12 @@ function dbgMsg(title, body) { logMsg('DEBUG', title, body); }
 
 // 歌词类型：Types 参数含 Translate 就翻译，含 External 就补词；默认两者都做
 function doTranslate() {
-    return String(options.types || 'Translate,External').toLowerCase().indexOf('translate') >= 0;
+    const t = String(options.types || 'Translate,External');
+    return t.toLowerCase().indexOf('translate') >= 0 || t.indexOf('翻译') >= 0;
 }
 function doExternal() {
-    return String(options.types || 'Translate,External').toLowerCase().indexOf('external') >= 0;
+    const t = String(options.types || 'Translate,External');
+    return t.toLowerCase().indexOf('external') >= 0 || t.indexOf('补词') >= 0;
 }
 
 // 源语言 / 目标语言（归一化成大写；写错了默认 AUTO / ZH）
@@ -207,8 +215,34 @@ function sourceLang() {
     return (l in LANG_GOOGLE) ? l : 'AUTO';
 }
 function targetLang() {
-    const l = String(options.targetLang || 'ZH').trim().toUpperCase();
-    return (l in LANG_GOOGLE) ? l : 'ZH';
+    const raw = String(options.targetLang || 'ZH').trim();
+    const cnMap = { '中文': 'ZH', '简体中文': 'ZH-HANS', '繁体中文': 'ZH-HANT', '英语': 'EN', '日语': 'JA', '韩语': 'KO', '德语': 'DE', '法语': 'FR', '西班牙语': 'ES', '土耳其语': 'TR', '高棉语': 'KM' };
+    const l = cnMap[raw] || raw.toUpperCase();
+    return (l in LANG_GOOGLE && l !== 'AUTO') ? l : 'ZH';
+}
+// 源语言多选：每种语言一个开关（srcZH/srcEN/...），默认全开=全部翻；
+// 关掉的语言不翻译、原样返回。没传开关参数时（QX）默认全开。
+const SRC_SWITCHES = { ZH: 'srcZH', EN: 'srcEN', JA: 'srcJA', KO: 'srcKO', DE: 'srcDE', FR: 'srcFR', ES: 'srcES', TR: 'srcTR', KM: 'srcKM' };
+function srcEnabled(code) {
+    const key = SRC_SWITCHES[code];
+    if (!key) return true;
+    const v = options[key];
+    if (v === undefined || v === null || v === '') return true;
+    return v === true || String(v).trim().toLowerCase() === 'true';
+}
+// 识别歌词语言：先看 Spotify 给的 language，再按文字特征兜底（假名日语/谚文韩语/汉字中文/高棉文）
+function detectSrcLang(obj) {
+    const lang = String((obj && obj.lyrics && obj.lyrics.language) || '').trim().toLowerCase();
+    const map = { z1: 'ZH', zh: 'ZH', 'zh-hans': 'ZH', 'zh-hant': 'ZH', 'zh-cn': 'ZH', 'zh-tw': 'ZH', en: 'EN', ja: 'JA', ko: 'KO', de: 'DE', fr: 'FR', es: 'ES', tr: 'TR', km: 'KM' };
+    if (map[lang]) return map[lang];
+    const text = ((obj && obj.lyrics && obj.lyrics.lines) || []).map(l => l.words || '').join('');
+    const total = text.replace(/\s/g, '').length;
+    if (!total) return 'EN';
+    if ((text.match(/[\u3040-\u30ff]/g) || []).length / total > 0.05) return 'JA';
+    if ((text.match(/[\uac00-\ud7a3]/g) || []).length / total > 0.05) return 'KO';
+    if ((text.match(/[\u1780-\u17ff]/g) || []).length / total > 0.05) return 'KM';
+    if ((text.match(/[\u4e00-\u9fa5]/g) || []).length / total > 0.3) return 'ZH';
+    return 'EN';
 }
 // 目标语言是不是中文（ZH / ZH-HANS / ZH-HANT）
 function targetIsChinese() {
@@ -241,8 +275,16 @@ function simplifyPronoun(s) {
 // 翻译源由模块参数 vendor 决定，默认 Google；各翻译源回调回一个 Map（原文行 -> 译文行），失败回 null
 function translateLyrics(colorLyricsResponseObj, targetStatus) {
     parseArguments();
+    const detected = detectSrcLang(colorLyricsResponseObj);
+    if (!srcEnabled(detected)) {
+        console.log('源语言 ' + detected + ' 未选中，不翻译原样返回');
+        if (targetStatus) finishWithBody(ColorLyricsResponse.toBinary(colorLyricsResponseObj), targetStatus);
+        else if (typeof done === 'function' && typeof $done === 'undefined') done();
+        else $done({});
+        return;
+    }
     const vendor = vendorName();
-    const src = sourceLang();
+    const src = detected;
     const tgt = targetLang();
     const queryLines = colorLyricsResponseObj.lyrics.lines
         .map(x => x.words)
@@ -583,7 +625,7 @@ function fillLyricsFromNetEase(onFail) {
                 console.log(`补词成功：${lines.length} 行，语言 ${lang}`);
                 infoMsg("补词成功", `共 ${lines.length} 行，语言 ${lang}`);
                 // g. 有网易云翻译直接用；没有翻译且原文不是中文，走百度翻译
-                if (!isEmptyLyric(tlyricText)) {
+                if (!isEmptyLyric(tlyricText) && srcEnabled(detectSrcLang(colorLyricsResponseObj))) {
                     const tLines = parseLrc(tlyricText);
                     const tMap = new Map(tLines.map(l => [l.startTimeMs, l.words]));
                     // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
