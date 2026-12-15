@@ -1,8 +1,9 @@
-# 最后修改：2026-12-16 02:17
+# 最后修改：2026-12-16 02:20
 host-suffix, apple.com, direct
 host-suffix, icloud.com, direct
 host-suffix, mzstatic.com, direct
 host-suffix, cdn-apple.com, direct
+host-suffix, ks-cdn.com, direct
 host-suffix, apple-cloudkit.com, direct
 host-suffix, icloud-content.com, direct
 host-suffix, aaplimg.com, direct
