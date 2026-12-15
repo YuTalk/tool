@@ -1,5 +1,5 @@
 name: "Spotify歌词翻译"
-description: "Spotify歌词翻译为中文 v40;翻译API需自行到设置里添加（google不用）"
+description: "Spotify歌词翻译为中文 v41;翻译API需自行到设置里添加（google不用）"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png"
 compat_arguments:
   vendor: "谷歌翻译"
@@ -92,36 +92,6 @@ env_schema:
   srcKO:
     name: "翻译韩语歌词"
     description: "关掉则韩语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-    name: "翻译德语歌词"
-    description: "关掉则德语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-    name: "翻译法语歌词"
-    description: "关掉则法语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-    name: "翻译西班牙语歌词"
-    description: "关掉则西班牙语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-    name: "翻译土耳其语歌词"
-    description: "关掉则土耳其语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-    name: "翻译高棉语歌词"
-    description: "关掉则高棉语歌不翻。"
     default_value: "true"
     options:
       - "true"
