@@ -1,5 +1,5 @@
 name: "Spotify歌词翻译"
-description: "Spotify歌词翻译为中文 v41;翻译API需自行到设置里添加（google不用）"
+description: "Spotify歌词翻译为中文 v42;翻译API需自行到设置里添加（google不用）"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png"
 compat_arguments:
   vendor: "谷歌翻译"
@@ -137,7 +137,7 @@ scriptings:
   - http_response:
       name: "Spotify歌词翻译"
       match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/'
-      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external-esm.js?v=40"
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external-esm.js?v=42"
       env:
         vendor: "{{{vendor}}}"
         msKey: "{{{msKey}}}"
