@@ -1,12 +1,12 @@
 #!name=Spotify Premium
-#!desc=会员配置、首页与播放页去广告；更新时间：2026-12-15 11:24:44
+#!desc=会员配置、首页与播放页去广告；更新时间：2026-12-16 02:40:09
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png
 #!tag=Spotify
 #!date=2026-12-15
 
-# 对照：仓库 module/Spotify.sgmodule（Egern 版）、module/Spotify.qx.conf（QX 版）、module/Spotify.stoverride（Stash 版）
+# 对照：仓库 QX 版、Stash 版
 # 注意：
-# 3. 脚本链接沿用 Egern/Stash 版带 ?v= 参数的版本，未改脚本本身
+# 3. 脚本链接沿用 Stash 版带 ?v= 参数的版本，未改脚本本身
 # 4. Loon 3.5.1 起有新版 Script/Rewrite 语法，本文件用旧版语法（legacy），兼容性更好
 
 [Rule]
