@@ -1,5 +1,5 @@
 name: "Spotify歌词翻译"
-description: "Spotify歌词翻译为中文 v42;翻译API需自行到设置里添加（google不用）"
+description: "Spotify歌词翻译为中文 v43;翻译API需自行到设置里添加（google不用）"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png"
 compat_arguments:
   vendor: "谷歌翻译"
@@ -10,15 +10,13 @@ compat_arguments:
   types: "翻译加补词"
   srcAll: "true"
   srcZH: "true"
-  srcZHHans: "true"
-  srcZHHant: "true"
   srcEN: "true"
   srcJA: "true"
   srcKO: "true"
   targetLang: "中文"
   lrcVendor: "网易云音乐"
   logLevel: "只弹报错"
-compat_arguments_desc: "翻译来源：谷歌翻译（默认免费）/微软翻译（必填密钥和地区）/百度翻译（必填 appid 和密钥）。目标语言：中文/简体中文/繁体中文/英语/日语/韩语。歌词类型：翻译加补词/只翻译不补词/只补词不翻译。源语言：全部翻译开着什么都翻，关掉只翻选中的（中文/简体中文/繁体中文/英语/日语/韩语）。补词来源：网易云音乐/QQ音乐。日志等级：只弹报错/报错加来源/全部。"
+compat_arguments_desc: "翻译来源：谷歌翻译（默认免费）/微软翻译（必填密钥和地区）/百度翻译（必填 appid 和密钥）。目标语言：中文/英语/日语/韩语。歌词类型：翻译加补词/只翻译不补词/只补词不翻译。源语言：全部翻译开着什么都翻，关掉只翻选中的（中文/英语/日语/韩语，中文简繁都翻）。补词来源：网易云音乐/QQ音乐。日志等级：只弹报错/报错加来源/全部。"
 env_schema:
   vendor:
     name: "翻译来源"
@@ -34,8 +32,6 @@ env_schema:
     default_value: "中文"
     options:
       - "中文"
-      - "简体中文"
-      - "繁体中文"
       - "英语"
       - "日语"
       - "韩语"
@@ -56,21 +52,7 @@ env_schema:
       - "false"
   srcZH:
     name: "翻译中文歌词"
-    description: "简体繁体都翻（全部翻译关掉时生效）。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcZHHans:
-    name: "翻译简体中文歌词"
-    description: "关掉则简体中文歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcZHHant:
-    name: "翻译繁体中文歌词"
-    description: "关掉则繁体中文歌不翻。"
+    description: "只要是中文歌词就翻，不管简体繁体（全部翻译关掉时生效）。"
     default_value: "true"
     options:
       - "true"
@@ -137,7 +119,7 @@ scriptings:
   - http_response:
       name: "Spotify歌词翻译"
       match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/'
-      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external-esm.js?v=42"
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external-esm.js?v=43"
       env:
         vendor: "{{{vendor}}}"
         msKey: "{{{msKey}}}"
@@ -147,8 +129,6 @@ scriptings:
         types: "{{{types}}}"
         srcAll: "{{{srcAll}}}"
         srcZH: "{{{srcZH}}}"
-        srcZHHans: "{{{srcZHHans}}}"
-        srcZHHant: "{{{srcZHHant}}}"
         srcEN: "{{{srcEN}}}"
         srcJA: "{{{srcJA}}}"
         srcKO: "{{{srcKO}}}"

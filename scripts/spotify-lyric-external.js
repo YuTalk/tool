@@ -61,7 +61,7 @@ const options = {
     debug: 'false',
     types: 'Translate,External',
     sourceLang: 'AUTO',
-    srcAll: true, srcZH: true, srcZHHans: true, srcZHHant: true, srcEN: true, srcJA: true, srcKO: true,
+    srcAll: true, srcZH: true, srcEN: true, srcJA: true, srcKO: true,
     targetLang: 'ZH',
     lrcVendor: 'NeteaseMusic',
     logLevel: 'WARN'
@@ -189,13 +189,14 @@ function sourceLang() {
 }
 function targetLang() {
     const raw = String(options.targetLang || 'ZH').trim();
-    const cnMap = { '中文': 'ZH', '简体中文': 'ZH-HANS', '繁体中文': 'ZH-HANT', '英语': 'EN', '日语': 'JA', '韩语': 'KO', '德语': 'DE', '法语': 'FR', '西班牙语': 'ES', '土耳其语': 'TR', '高棉语': 'KM' };
-    const l = cnMap[raw] || raw.toUpperCase();
+    const cnMap = { '中文': 'ZH', '简体中文': 'ZH', '繁体中文': 'ZH', '英语': 'EN', '日语': 'JA', '韩语': 'KO', '德语': 'DE', '法语': 'FR', '西班牙语': 'ES', '土耳其语': 'TR', '高棉语': 'KM' };
+    let l = cnMap[raw] || raw.toUpperCase();
+    if (l === 'ZH-HANS' || l === 'ZH-HANT') l = 'ZH'; // 目标语言统一中文，旧简繁选项归一
     return (l in LANG_GOOGLE && l !== 'AUTO') ? l : 'ZH';
 }
 // 源语言多选：每种语言一个开关（srcZH/srcEN/...），默认全开=全部翻；
 // 关掉的语言不翻译、原样返回。没传开关参数时（QX）默认全开。
-const SRC_SWITCHES = { 'ZH-HANS': 'srcZHHans', 'ZH-HANT': 'srcZHHant', EN: 'srcEN', JA: 'srcJA', KO: 'srcKO' };
+const SRC_SWITCHES = { 'ZH-HANS': 'srcZH', 'ZH-HANT': 'srcZH', EN: 'srcEN', JA: 'srcJA', KO: 'srcKO' }; // 中文只留一个开关，简繁都由 srcZH 管
 function switchOn(key) {
     const v = options[key];
     if (v === undefined || v === null || v === '') return true;
