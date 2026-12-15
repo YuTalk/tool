@@ -47,7 +47,7 @@ rules:
 header_rewrites:
   # 原 [Header Rewrite] 唯一 1 条：http-request ... header-del if-none-match
   - delete:
-      match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v4\/configuration)\/?(?:\?[^#]*)?$'
+      match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$'
       name: "if-none-match"
       type: request
 
@@ -91,7 +91,7 @@ scriptings:
       timeout: 5
   - http_response:
       name: "spotify-proto"
-      match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v4\/configuration)\/?(?:\?[^#]*)?$'
+      match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$'
       script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-proto.js"
       body_required: true
       binary_body: true
