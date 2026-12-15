@@ -3,19 +3,19 @@ desc: '会员配置、首页与播放页去广告'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
 date: '2026-12-08'
-version: '3'
+version: '4'
 http:
   mitm:
     - spclient.wg.spotify.com
     - '*spclient.spotify.com'
     - '*-spclient.wg.spotify.com'
   url-rewrite:
-    - '^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/pendragon - reject'
-    - '^https://.*-spclient\.spotify\.com(:443)?/pam-view-service/ - reject'
+    - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/pendragon - reject'
+    - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/pam-view-service/ - reject'
     - '^https://.*37i9dQZF1EYkqdzj48dyYq - reject'
-    - '^https://(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)/gabo-receiver-service - reject-200'
+    - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/gabo-receiver-service - reject-200'
   header-rewrite:
-    - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$ request-del if-none-match'
+    - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v4/configuration)/?(?:\?[^#]*)?$ request-del if-none-match'
   script:
     - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/casita/v1/home/default/?(?:\?[^#]*)?$'
       name: spotify-home
@@ -31,7 +31,7 @@ http:
       binary-mode: true
       max-size: 2097152
       timeout: 5
-    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:bootstrap/v1/bootstrap|user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$'
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:bootstrap/v1/bootstrap|user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v4/configuration)/?(?:\?[^#]*)?$'
       name: spotify-proto
       type: response
       require-body: true
