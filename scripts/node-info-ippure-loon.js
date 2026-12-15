@@ -6,7 +6,7 @@ const node = params.node || params.policyGroup || "";
 const opts = { url: "https://my.ippure.com/v1/info", timeout: 5000, headers: { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15" } };
 if (node) opts.node = node;
 $httpClient.get(opts, (error, response, data) => {
-  if (error || !data) { $notification.post("🔎 IPPure 节点详情", node, "查询超时或失败"); $done(); return; }
+  if (error || !data) { $done({ title: "🔎 IPPure 节点详情", content: (node ? node + "\n" : "") + "查询超时或失败" }); return; }
   try {
     const d = JSON.parse(data);
     const flag = d.countryCode ? String.fromCodePoint(...[...d.countryCode.toUpperCase()].map(c => 127397 + c.charCodeAt(0))) : "";
@@ -19,7 +19,6 @@ $httpClient.get(opts, (error, response, data) => {
       "类型：" + (d.isResidential ? "住宅网络 🏠" : "数据中心 🏢"),
       "欺诈分数：" + (d.fraudScore != null ? d.fraudScore : "N/A")
     ];
-    $notification.post("🔎 IPPure 节点详情", node, lines.join("\n"));
-  } catch (e) { $notification.post("🔎 IPPure 节点详情", node, "解析失败"); }
-  $done();
+    $done({ title: "🔎 IPPure 节点详情", content: (node ? node + "\n" : "") + lines.join("\n") });
+  } catch (e) { $done({ title: "🔎 IPPure 节点详情", content: (node ? node + "\n" : "") + "解析失败" }); }
 });

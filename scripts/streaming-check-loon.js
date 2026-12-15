@@ -45,6 +45,5 @@ async function chatgpt() {
 }
 (async () => {
   const out = await Promise.all([netflix(), disney(), youtube(), chatgpt()]);
-  $notification.post("📺 流媒体解锁查询", node, out.join("\n"));
-  $done();
+  $done({ title: "📺 流媒体解锁查询", content: (node ? node + "\n" : "") + out.join("\n") });
 })();

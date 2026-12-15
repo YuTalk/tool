@@ -12,8 +12,8 @@ function get(url, useNode) {
 }
 (async () => {
   const a = await get("http://ip-api.com/json?lang=zh-CN", true);
-  if (!a) { $notification.post("📍 节点详情查询", node, "查询超时"); $done(); return; }
-  let d; try { d = JSON.parse(a); } catch (e) { $notification.post("📍 节点详情查询", node, "解析失败"); $done(); return; }
+  if (!a) { $done({ title: "📍 节点详情查询", content: (node ? node + "\n" : "") + "查询超时" }); return; }
+  let d; try { d = JSON.parse(a); } catch (e) { $done({ title: "📍 节点详情查询", content: (node ? node + "\n" : "") + "解析失败" }); return; }
   let extra = "";
   const b = await get("https://www.cz88.net/api/cz88/ip/base?ip=" + d.query, false);
   if (b) { try { const c = JSON.parse(b).data; if (c) extra = "\n网络类型：" + (c.netWorkType || "N/A") + "\n真人概率：" + (c.score != null ? c.score : "N/A"); } catch (e) {} }
@@ -24,6 +24,5 @@ function get(url, useNode) {
     "位置：" + [d.country, d.regionName, d.city].filter(Boolean).join(" - "),
     "时区：" + (d.timezone || "N/A")
   ];
-  $notification.post("📍 节点详情查询", node, lines.join("\n") + extra);
-  $done();
+  $done({ title: "📍 节点详情查询", content: (node ? node + "\n" : "") + lines.join("\n") + extra });
 })();
