@@ -8,10 +8,12 @@
 https://raw.githubusercontent.com/YuTalk/tool/main/GeoIpCN.mmdb
 ```
 
+GeoIP_CN_no-resolve 规则集（QX/Loon/Stash 三端）：rule/quantumultx/GeoIP_CN_no-resolve/、rule/loon/GeoIP_CN_no-resolve/、rule/stash/GeoIP_CN_no-resolve/
+
 ## 图标
 
 ```
 https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor.json
 ```
 
-最后修改：2026-12-12 12:26
+最后修改：2026-12-15 12:05:16
