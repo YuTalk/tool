@@ -1,13 +1,13 @@
-#!name=流媒体解锁查询
-#!desc=长按节点查询 Netflix、Disney+、YouTube Premium、ChatGPT 解锁与地区 v2
+#!name=节点解锁查询
+#!desc=长按节点查询流媒体/AI/音乐等17项解锁与地区 v3
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Netflix.png
 #!tag=流媒体,解锁查询
 #!date=2026-12-15
-#!version=2
+#!version=3
 #!system_version=15
 
-# 用法：导入后在 Loon 节点列表长按节点，选「流媒体解锁查询」运行
+# 用法：导入后在 Loon 节点列表长按节点，选「节点解锁查询」运行
 # 参考 KOP-XIAO streaming-ui-check.js，上游副本 scripts/upstream/streaming-ui-check.js
 
 [Script]
-generic then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/streaming-check-loon.js?v=2") with tag="流媒体解锁查询", img_url="https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Netflix.png", timeout=60
+generic then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/streaming-check-loon.js?v=3") with tag="节点解锁查询", img_url="https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Netflix.png", timeout=90
