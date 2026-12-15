@@ -1,5 +1,0 @@
-#!name=IP纯净度
-#!desc=查入口出口落地纯净度
-#!date=2026-12-15 16:20:00
-[Script]
-generic then script("ip-pure.js") with tag="IP纯净度"
