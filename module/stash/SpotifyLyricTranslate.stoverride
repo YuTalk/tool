@@ -1,9 +1,9 @@
 name: 'Spotify歌词翻译'
-desc: 'Spotify歌词翻译为中文 v39；翻译 API 需自行在参数里添加（Google 不用）'
+desc: 'Spotify歌词翻译为中文 v40；翻译 API 需自行在参数里添加（Google 不用）'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
 date: '2026-12-08'
-version: '39'
+version: '40'
 arguments-version: 1
 arguments:
   vendor:
@@ -18,82 +18,6 @@ arguments:
         label: 微软翻译
       - value: Baidu
         label: 百度翻译
-  msKey:
-    type: input
-    title: 微软翻译密钥
-    description: '选微软翻译时必填，缺了弹通知提醒、歌词不翻译'
-    default: ''
-  msRegion:
-    type: input
-    title: 微软翻译地区
-    description: '选微软翻译时必填，如 eastasia；缺了弹通知提醒、歌词不翻译'
-    default: ''
-  appid:
-    type: input
-    title: 百度翻译 appid
-    description: '选百度翻译时必填，缺了弹通知提醒、歌词不翻译'
-    default: ''
-  securityKey:
-    type: input
-    title: 百度翻译密钥
-    description: '选百度翻译时必填，缺了弹通知提醒、歌词不翻译'
-    default: ''
-  types:
-    type: select
-    title: 歌词类型
-    default: 'Translate,External'
-    options:
-      - value: 'Translate,External'
-        label: 翻译加补词（默认）
-      - value: Translate
-        label: 只翻译不补词
-      - value: External
-        label: 只补词不翻译
-  srcZH:
-    type: switch
-    title: 翻译中文歌词
-    description: '开着才翻译中文歌词，关掉中文歌不翻'
-    default: true
-  srcEN:
-    type: switch
-    title: 翻译英语歌词
-    description: '开着才翻译英语歌词，关掉英语歌不翻'
-    default: true
-  srcJA:
-    type: switch
-    title: 翻译日语歌词
-    description: '开着才翻译日语歌词，关掉日语歌不翻'
-    default: true
-  srcKO:
-    type: switch
-    title: 翻译韩语歌词
-    description: '开着才翻译韩语歌词，关掉韩语歌不翻'
-    default: true
-  srcDE:
-    type: switch
-    title: 翻译德语歌词
-    description: '开着才翻译德语歌词，关掉德语歌不翻'
-    default: true
-  srcFR:
-    type: switch
-    title: 翻译法语歌词
-    description: '开着才翻译法语歌词，关掉法语歌不翻'
-    default: true
-  srcES:
-    type: switch
-    title: 翻译西班牙语歌词
-    description: '开着才翻译西班牙语歌词，关掉西班牙语歌不翻'
-    default: true
-  srcTR:
-    type: switch
-    title: 翻译土耳其语歌词
-    description: '开着才翻译土耳其语歌词，关掉土耳其语歌不翻'
-    default: true
-  srcKM:
-    type: switch
-    title: 翻译高棉语歌词
-    description: '开着才翻译高棉语歌词，关掉高棉语歌不翻'
-    default: true
   targetLang:
     type: select
     title: 目标语言
@@ -111,16 +35,52 @@ arguments:
         label: 日语
       - value: KO
         label: 韩语
-      - value: DE
-        label: 德语
-      - value: FR
-        label: 法语
-      - value: ES
-        label: 西班牙语
-      - value: TR
-        label: 土耳其语
-      - value: KM
-        label: 高棉语
+  types:
+    type: select
+    title: 歌词类型
+    default: 'Translate,External'
+    options:
+      - value: 'Translate,External'
+        label: 翻译加补词（默认）
+      - value: Translate
+        label: 只翻译不补词
+      - value: External
+        label: 只补词不翻译
+  srcAll:
+    type: switch
+    title: 全部翻译
+    description: '开着什么都翻；关掉则只翻下面选中的语言'
+    default: true
+  srcZH:
+    type: switch
+    title: 翻译中文歌词
+    description: '简体繁体都翻（全部翻译关掉时生效）'
+    default: true
+  srcZHHans:
+    type: switch
+    title: 翻译简体中文歌词
+    description: '关掉则简体中文歌不翻'
+    default: true
+  srcZHHant:
+    type: switch
+    title: 翻译繁体中文歌词
+    description: '关掉则繁体中文歌不翻'
+    default: true
+  srcEN:
+    type: switch
+    title: 翻译英语歌词
+    description: '关掉则英语歌不翻'
+    default: true
+  srcJA:
+    type: switch
+    title: 翻译日语歌词
+    description: '关掉则日语歌不翻'
+    default: true
+  srcKO:
+    type: switch
+    title: 翻译韩语歌词
+    description: '关掉则韩语歌不翻'
+    default: true
   lrcVendor:
     type: select
     title: 补词来源
@@ -141,6 +101,26 @@ arguments:
         label: 报错加来源
       - value: DEBUG
         label: 全部
+  msKey:
+    type: input
+    title: 微软翻译密钥
+    description: '选微软翻译时必填，缺了弹通知提醒、歌词不翻译'
+    default: ''
+  msRegion:
+    type: input
+    title: 微软翻译地区
+    description: '选微软翻译时必填，如 eastasia；缺了弹通知提醒、歌词不翻译'
+    default: ''
+  appid:
+    type: input
+    title: 百度翻译 appid
+    description: '选百度翻译时必填，缺了弹通知提醒、歌词不翻译'
+    default: ''
+  securityKey:
+    type: input
+    title: 百度翻译密钥
+    description: '选百度翻译时必填，缺了弹通知提醒、歌词不翻译'
+    default: ''
 http:
   mitm:
     - spclient.wg.spotify.com
@@ -154,7 +134,7 @@ http:
       binary-mode: true
       max-size: 2097152
       timeout: 30
-      argument: 'vendor=${args.vendor}&msKey=${args.msKey}&msRegion=${args.msRegion}&appid=${args.appid}&securityKey=${args.securityKey}&types=${args.types}&srcZH=${args.srcZH}&srcEN=${args.srcEN}&srcJA=${args.srcJA}&srcKO=${args.srcKO}&srcDE=${args.srcDE}&srcFR=${args.srcFR}&srcES=${args.srcES}&srcTR=${args.srcTR}&srcKM=${args.srcKM}&targetLang=${args.targetLang}&lrcVendor=${args.lrcVendor}&logLevel=${args.logLevel}'
+      argument: 'vendor=${args.vendor}&msKey=${args.msKey}&msRegion=${args.msRegion}&appid=${args.appid}&securityKey=${args.securityKey}&types=${args.types}&srcAll=${args.srcAll}&srcZH=${args.srcZH}&srcZHHans=${args.srcZHHans}&srcZHHant=${args.srcZHHant}&srcEN=${args.srcEN}&srcJA=${args.srcJA}&srcKO=${args.srcKO}&targetLang=${args.targetLang}&lrcVendor=${args.lrcVendor}&logLevel=${args.logLevel}'
     - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:extended-metadata/v0/extended-metadata|metadata/4/track/[a-f0-9]{32}|connect-state/v1/devices/)'
       name: spotify-lyrics-metadata
       type: response
@@ -173,7 +153,7 @@ http:
       argument: 'logLevel=${args.logLevel}'
 script-providers:
   spotify-lyric-translate:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=39"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=40"
     interval: 86400
   spotify-lyrics-metadata:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30"

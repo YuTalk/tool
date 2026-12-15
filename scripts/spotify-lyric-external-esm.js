@@ -78,7 +78,7 @@ const options = {
     debug: 'false',
     types: 'Translate,External',
     sourceLang: 'AUTO',
-    srcZH: true, srcEN: true, srcJA: true, srcKO: true, srcDE: true, srcFR: true, srcES: true, srcTR: true, srcKM: true,
+    srcAll: true, srcZH: true, srcZHHans: true, srcZHHant: true, srcEN: true, srcJA: true, srcKO: true,
     targetLang: 'ZH',
     lrcVendor: 'NeteaseMusic',
     logLevel: 'WARN'
@@ -142,7 +142,7 @@ function getHeader(headers, name) {
 function parseArguments() {
     try {
         const env = ctx.env || {};
-        const keys = ['appid', 'securityKey', 'vendor', 'msKey', 'msRegion', 'debug', 'types', 'sourceLang', 'targetLang', 'lrcVendor', 'logLevel', 'srcZH', 'srcEN', 'srcJA', 'srcKO', 'srcDE', 'srcFR', 'srcES', 'srcTR', 'srcKM'];
+        const keys = ['appid', 'securityKey', 'vendor', 'msKey', 'msRegion', 'debug', 'types', 'sourceLang', 'targetLang', 'lrcVendor', 'logLevel', 'srcAll', 'srcZH', 'srcZHHans', 'srcZHHant', 'srcEN', 'srcJA', 'srcKO'];
         let fromEnv = false;
         for (const k of keys) {
             if (env[k] !== undefined && env[k] !== null && env[k] !== '') { options[k] = String(env[k]); fromEnv = true; }
@@ -222,18 +222,29 @@ function targetLang() {
 }
 // 源语言多选：每种语言一个开关（srcZH/srcEN/...），默认全开=全部翻；
 // 关掉的语言不翻译、原样返回。没传开关参数时（QX）默认全开。
-const SRC_SWITCHES = { ZH: 'srcZH', EN: 'srcEN', JA: 'srcJA', KO: 'srcKO', DE: 'srcDE', FR: 'srcFR', ES: 'srcES', TR: 'srcTR', KM: 'srcKM' };
-function srcEnabled(code) {
-    const key = SRC_SWITCHES[code];
-    if (!key) return true;
+const SRC_SWITCHES = { 'ZH-HANS': 'srcZHHans', 'ZH-HANT': 'srcZHHant', EN: 'srcEN', JA: 'srcJA', KO: 'srcKO' };
+function switchOn(key) {
     const v = options[key];
     if (v === undefined || v === null || v === '') return true;
     return v === true || String(v).trim().toLowerCase() === 'true';
 }
+function srcEnabled(code) {
+    if (switchOn('srcAll')) return true;
+    if ((code === 'ZH-HANS' || code === 'ZH-HANT') && switchOn('srcZH')) return true;
+    const key = SRC_SWITCHES[code];
+    if (!key) return false;
+    return switchOn(key);
+}
+// 繁简区分：数字符特征，繁体字多判繁体，简体字多判简体，分不出默认简体
+function classifyChinese(text) {
+    const hant = (text.match(/[妳們這裡麼為愛國來時會說對開關門問題點過還進遠運邊達選適連緒執義姊薹風雲龍馬鳥魚書長門見貝頁頭發後裡麼麼]/g) || []).length;
+    const hans = (text.match(/[们这里么为爱国来时会说对开关门问题点过还进远运边达选适连绪执义风云龙马鸟鱼书长见贝页头发后]/g) || []).length;
+    return hant > hans ? 'ZH-HANT' : 'ZH-HANS';
+}
 // 识别歌词语言：先看 Spotify 给的 language，再按文字特征兜底（假名日语/谚文韩语/汉字中文/高棉文）
 function detectSrcLang(obj) {
     const lang = String((obj && obj.lyrics && obj.lyrics.language) || '').trim().toLowerCase();
-    const map = { z1: 'ZH', zh: 'ZH', 'zh-hans': 'ZH', 'zh-hant': 'ZH', 'zh-cn': 'ZH', 'zh-tw': 'ZH', en: 'EN', ja: 'JA', ko: 'KO', de: 'DE', fr: 'FR', es: 'ES', tr: 'TR', km: 'KM' };
+    const map = { 'zh-hans': 'ZH-HANS', 'zh-cn': 'ZH-HANS', 'zh-hant': 'ZH-HANT', 'zh-tw': 'ZH-HANT', 'zh-hk': 'ZH-HANT', en: 'EN', ja: 'JA', ko: 'KO', de: 'DE', fr: 'FR', es: 'ES', tr: 'TR', km: 'KM' };
     if (map[lang]) return map[lang];
     const text = ((obj && obj.lyrics && obj.lyrics.lines) || []).map(l => l.words || '').join('');
     const total = text.replace(/\s/g, '').length;
@@ -241,7 +252,7 @@ function detectSrcLang(obj) {
     if ((text.match(/[\u3040-\u30ff]/g) || []).length / total > 0.05) return 'JA';
     if ((text.match(/[\uac00-\ud7a3]/g) || []).length / total > 0.05) return 'KO';
     if ((text.match(/[\u1780-\u17ff]/g) || []).length / total > 0.05) return 'KM';
-    if ((text.match(/[\u4e00-\u9fa5]/g) || []).length / total > 0.3) return 'ZH';
+    if ((text.match(/[\u4e00-\u9fa5]/g) || []).length / total > 0.3) return classifyChinese(text);
     return 'EN';
 }
 // 目标语言是不是中文（ZH / ZH-HANS / ZH-HANT）

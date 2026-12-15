@@ -1,5 +1,5 @@
 name: "Spotify歌词翻译"
-description: "Spotify歌词翻译为中文 v39;翻译API需自行到设置里添加（google不用）"
+description: "Spotify歌词翻译为中文 v40;翻译API需自行到设置里添加（google不用）"
 icon: "https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png"
 compat_arguments:
   vendor: "谷歌翻译"
@@ -8,19 +8,17 @@ compat_arguments:
   appid: ""
   securityKey: ""
   types: "翻译加补词"
+  srcAll: "true"
   srcZH: "true"
+  srcZHHans: "true"
+  srcZHHant: "true"
   srcEN: "true"
   srcJA: "true"
   srcKO: "true"
-  srcDE: "true"
-  srcFR: "true"
-  srcES: "true"
-  srcTR: "true"
-  srcKM: "true"
   targetLang: "中文"
   lrcVendor: "网易云音乐"
   logLevel: "只弹报错"
-compat_arguments_desc: "翻译来源：谷歌翻译（默认免费）/微软翻译（必填密钥和地区）/百度翻译（必填 appid 和密钥）。歌词类型：翻译加补词/只翻译不补词/只补词不翻译。源语言多选：翻译中文/英语/日语/韩语/德语/法语/西班牙语/土耳其语/高棉语歌词九个开关，默认全开，关掉的语言不翻。目标语言：中文/简体中文/繁体中文/英语等。补词来源：网易云音乐/QQ音乐。日志等级：只弹报错/报错加来源/全部。"
+compat_arguments_desc: "翻译来源：谷歌翻译（默认免费）/微软翻译（必填密钥和地区）/百度翻译（必填 appid 和密钥）。目标语言：中文/简体中文/繁体中文/英语/日语/韩语。歌词类型：翻译加补词/只翻译不补词/只补词不翻译。源语言：全部翻译开着什么都翻，关掉只翻选中的（中文/简体中文/繁体中文/英语/日语/韩语）。补词来源：网易云音乐/QQ音乐。日志等级：只弹报错/报错加来源/全部。"
 env_schema:
   vendor:
     name: "翻译来源"
@@ -30,6 +28,119 @@ env_schema:
       - "谷歌翻译"
       - "微软翻译"
       - "百度翻译"
+  targetLang:
+    name: "目标语言"
+    description: "译文翻成哪种语言，默认中文。"
+    default_value: "中文"
+    options:
+      - "中文"
+      - "简体中文"
+      - "繁体中文"
+      - "英语"
+      - "日语"
+      - "韩语"
+  types:
+    name: "歌词类型"
+    description: "默认翻译加补词。"
+    default_value: "翻译加补词"
+    options:
+      - "翻译加补词"
+      - "只翻译不补词"
+      - "只补词不翻译"
+  srcAll:
+    name: "全部翻译"
+    description: "开着什么都翻；关掉则只翻下面选中的语言。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  srcZH:
+    name: "翻译中文歌词"
+    description: "简体繁体都翻（全部翻译关掉时生效）。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  srcZHHans:
+    name: "翻译简体中文歌词"
+    description: "关掉则简体中文歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  srcZHHant:
+    name: "翻译繁体中文歌词"
+    description: "关掉则繁体中文歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  srcEN:
+    name: "翻译英语歌词"
+    description: "关掉则英语歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  srcJA:
+    name: "翻译日语歌词"
+    description: "关掉则日语歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  srcKO:
+    name: "翻译韩语歌词"
+    description: "关掉则韩语歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+    name: "翻译德语歌词"
+    description: "关掉则德语歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+    name: "翻译法语歌词"
+    description: "关掉则法语歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+    name: "翻译西班牙语歌词"
+    description: "关掉则西班牙语歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+    name: "翻译土耳其语歌词"
+    description: "关掉则土耳其语歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+    name: "翻译高棉语歌词"
+    description: "关掉则高棉语歌不翻。"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  lrcVendor:
+    name: "补词来源"
+    description: "先用选的那个，找不到再试另一个。"
+    default_value: "网易云音乐"
+    options:
+      - "网易云音乐"
+      - "QQ音乐"
+  logLevel:
+    name: "日志等级"
+    description: "默认只弹报错。"
+    default_value: "只弹报错"
+    options:
+      - "只弹报错"
+      - "报错加来源"
+      - "全部"
   msKey:
     name: "微软翻译密钥"
     description: "选微软翻译时必填。"
@@ -46,108 +157,6 @@ env_schema:
     name: "百度翻译密钥"
     description: "选百度翻译时必填。"
     default_value: ""
-  types:
-    name: "歌词类型"
-    description: "默认翻译加补词。"
-    default_value: "翻译加补词"
-    options:
-      - "翻译加补词"
-      - "只翻译不补词"
-      - "只补词不翻译"
-  srcZH:
-    name: "翻译中文歌词"
-    description: "开着才翻译中文歌词，关掉中文歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcEN:
-    name: "翻译英语歌词"
-    description: "开着才翻译英语歌词，关掉英语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcJA:
-    name: "翻译日语歌词"
-    description: "开着才翻译日语歌词，关掉日语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcKO:
-    name: "翻译韩语歌词"
-    description: "开着才翻译韩语歌词，关掉韩语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcDE:
-    name: "翻译德语歌词"
-    description: "开着才翻译德语歌词，关掉德语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcFR:
-    name: "翻译法语歌词"
-    description: "开着才翻译法语歌词，关掉法语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcES:
-    name: "翻译西班牙语歌词"
-    description: "开着才翻译西班牙语歌词，关掉西班牙语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcTR:
-    name: "翻译土耳其语歌词"
-    description: "开着才翻译土耳其语歌词，关掉土耳其语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  srcKM:
-    name: "翻译高棉语歌词"
-    description: "开着才翻译高棉语歌词，关掉高棉语歌不翻。"
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  targetLang:
-    name: "目标语言"
-    description: "译文翻成哪种语言，默认中文。"
-    default_value: "中文"
-    options:
-      - "中文"
-      - "简体中文"
-      - "繁体中文"
-      - "英语"
-      - "日语"
-      - "韩语"
-      - "德语"
-      - "法语"
-      - "西班牙语"
-      - "土耳其语"
-      - "高棉语"
-  lrcVendor:
-    name: "补词来源"
-    description: "先用选的那个，找不到再试另一个。"
-    default_value: "网易云音乐"
-    options:
-      - "网易云音乐"
-      - "QQ音乐"
-  logLevel:
-    name: "日志等级"
-    description: "默认只弹报错。"
-    default_value: "只弹报错"
-    options:
-      - "只弹报错"
-      - "报错加来源"
-      - "全部"
 mitm:
   hostnames:
     - "spclient.wg.spotify.com"
@@ -158,7 +167,7 @@ scriptings:
   - http_response:
       name: "Spotify歌词翻译"
       match: '^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/'
-      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external-esm.js?v=39"
+      script_url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external-esm.js?v=40"
       env:
         vendor: "{{{vendor}}}"
         msKey: "{{{msKey}}}"
@@ -166,15 +175,13 @@ scriptings:
         appid: "{{{appid}}}"
         securityKey: "{{{securityKey}}}"
         types: "{{{types}}}"
+        srcAll: "{{{srcAll}}}"
         srcZH: "{{{srcZH}}}"
+        srcZHHans: "{{{srcZHHans}}}"
+        srcZHHant: "{{{srcZHHant}}}"
         srcEN: "{{{srcEN}}}"
         srcJA: "{{{srcJA}}}"
         srcKO: "{{{srcKO}}}"
-        srcDE: "{{{srcDE}}}"
-        srcFR: "{{{srcFR}}}"
-        srcES: "{{{srcES}}}"
-        srcTR: "{{{srcTR}}}"
-        srcKM: "{{{srcKM}}}"
         targetLang: "{{{targetLang}}}"
         lrcVendor: "{{{lrcVendor}}}"
         logLevel: "{{{logLevel}}}"
