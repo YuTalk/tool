@@ -83,6 +83,20 @@ const isQX = commonApi.isQuanX();
 // 每一步外部请求的最长等待时间（秒），超时或失败立刻原样放行
 const NET_TIMEOUT = 5;
 
+// timeout 单位按平台区分：Loon 官方 Script API 为毫秒（默认 5000），
+// Surge / Stash / QX 为秒。只在 Loon 上把秒换算成毫秒，避免 5 被当成 5 毫秒立刻超时。
+if (commonApi.isLoon()) {
+    for (const method of ['get', 'post']) {
+        const original = commonApi[method].bind(commonApi);
+        commonApi[method] = (opts, callback) => {
+            if (opts && typeof opts === 'object' && typeof opts.timeout === 'number') {
+                opts = { ...opts, timeout: opts.timeout * 1000 };
+            }
+            return original(opts, callback);
+        };
+    }
+}
+
 // ============ 通用小工具 ============
 
 // 读请求头（不区分大小写）
