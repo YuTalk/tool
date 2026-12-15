@@ -15,7 +15,7 @@ http:
     - '^https://.*37i9dQZF1EYkqdzj48dyYq - reject'
     - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/gabo-receiver-service - reject-200'
   header-rewrite:
-    - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v4/configuration)/?(?:\?[^#]*)?$ request-del if-none-match'
+    - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$ request-del if-none-match'
   script:
     - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/casita/v1/home/default/?(?:\?[^#]*)?$'
       name: spotify-home
@@ -31,7 +31,7 @@ http:
       binary-mode: true
       max-size: 2097152
       timeout: 5
-    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:bootstrap/v1/bootstrap|user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v4/configuration)/?(?:\?[^#]*)?$'
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:bootstrap/v1/bootstrap|user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$'
       name: spotify-proto
       type: response
       require-body: true
