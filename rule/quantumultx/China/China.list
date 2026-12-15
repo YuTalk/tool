@@ -1,698 +1,1031 @@
-# 最后修改：2026-12-14 22:39
-host-suffix, baidu.com, direct
-host-suffix, qq.com, direct
-host-suffix, weixin.com, direct
-host-suffix, wechat.com, direct
-host-suffix, weibo.com, direct
-host-suffix, taobao.com, direct
-host-suffix, tmall.com, direct
-host-suffix, jd.com, direct
-host-suffix, alipay.com, direct
-host-suffix, alibaba.com, direct
-host-suffix, aliyun.com, direct
-host-suffix, 1688.com, direct
-host-suffix, goofish.com, direct
-host-suffix, pinduoduo.com, direct
-host-suffix, meituan.com, direct
-host-suffix, ele.me, direct
-host-suffix, zhihu.com, direct
-host-suffix, bilibili.com, direct
-host-suffix, youku.com, direct
-host-suffix, iqiyi.com, direct
-host-suffix, mgtv.com, direct
-host-suffix, douyin.com, direct
-host-suffix, cctv.com, direct
-host-suffix, sohu.com, direct
-host-suffix, ifeng.com, direct
-host-suffix, 163.com, direct
-host-suffix, 126.com, direct
-host-suffix, yeah.net, direct
-host-suffix, hao123.com, direct
-host-suffix, amap.com, direct
-host-suffix, gaode.com, direct
-host-suffix, didi.com, direct
-host-suffix, xinhuanet.com, direct
-host-suffix, 10010.com, direct
-host-suffix, netease.com, direct
-host-suffix, kugou.com, direct
-host-suffix, douban.com, direct
-host-suffix, cnblogs.com, direct
-host-suffix, gitee.com, direct
-host-suffix, oschina.net, direct
-host-suffix, qqmail.com, direct
-host-suffix, mi.com, direct
-host-suffix, xiaomi.com, direct
-host-suffix, honor.com, direct
-host-suffix, vivo.com, direct
-host-suffix, oneplus.com, direct
-host-suffix, lenovo.com, direct
-host-suffix, luckincoffee.com, direct
-host-suffix, heytea.com, direct
-host-suffix, haidilao.com, direct
-host-suffix, tencent.com, direct
-host-suffix, weiyun.com, direct
-host-suffix, wps.com, direct
-host-suffix, kingsoft.com, direct
-host-suffix, jinshan.com, direct
-host-suffix, xunlei.com, direct
-host-suffix, thunder.com, direct
-host-suffix, moji.com, direct
-host-suffix, qweather.com, direct
-host-suffix, heweather.com, direct
-host-suffix, kuaidi100.com, direct
-host-suffix, sf-express.com, direct
-host-suffix, zto.com, direct
-host-suffix, yundaex.com, direct
-host-suffix, unicom.com, direct
-host-suffix, cmcc.com, direct
-host-suffix, china.com, direct
-host-suffix, huanqiu.com, direct
-host-suffix, jiemian.com, direct
-host-suffix, baidubce.com, direct
-host-suffix, meituan.net, direct
-host-suffix, huochepiao.com, direct
-host-suffix, didiglobal.com, direct
-host-suffix, wechatpay.com, direct
-host-suffix, 10086.com, direct
-host-suffix, 12306.com, direct
-host-suffix, 126.net, direct
-host-suffix, acg.tv, direct
-host-suffix, bdurl.net, direct
-host-suffix, bilibili.co, direct
-host-suffix, biligame.net, direct
-host-suffix, iesdouyin.com, direct
-host-suffix, sina.com, direct
-host-suffix, tianya.net, direct
-host-suffix, tmall.hk, direct
-host-suffix, xiaomi.net, direct
-host-suffix, xiaomicp.com, direct
-host-suffix, 127.net, direct
-host-suffix, 13th.tech, direct
-host-suffix, 163yun.com, direct
-host-suffix, 17u.net, direct
-host-suffix, 360buy.com, direct
-host-suffix, 71.am, direct
-host-suffix, 8686c.com, direct
-host-suffix, 95516.com, direct
-host-suffix, a-map.co, direct
-host-suffix, a-map.link, direct
-host-suffix, a-map.vip, direct
-host-suffix, abchina.com, direct
-host-suffix, aifang.com, direct
-host-suffix, aifcdn.com, direct
-host-suffix, algocasts.io, direct
-host-suffix, aliapp.org, direct
-host-suffix, alibabachengdun.com, direct
-host-suffix, alibabausercontent.com, direct
-host-suffix, alikunlun.com, direct
-host-suffix, alipayobjects.com, direct
-host-suffix, alisoft.com, direct
-host-suffix, alitrip.com, direct
-host-suffix, aliyuncs.com, direct
-host-suffix, allawnfs.com, direct
-host-suffix, allawno.com, direct
-host-suffix, allawntech.com, direct
-host-suffix, amemv.com, direct
-host-suffix, amemv.net, direct
-host-suffix, anav.com, direct
-host-suffix, anjuke.com, direct
-host-suffix, anjukestatic.com, direct
-host-suffix, asklink.com, direct
-host-suffix, autonavi.com, direct
-host-suffix, b23.tv, direct
-host-suffix, baiduapp.com, direct
-host-suffix, baidupcs.com, direct
-host-suffix, baomitu.com, direct
-host-suffix, bdxiguaimg.com, direct
-host-suffix, bdxiguastatic.com, direct
-host-suffix, bdxiguavod.com, direct
-host-suffix, beike.com, direct
-host-suffix, biji.com, direct
-host-suffix, biligame.com, direct
-host-suffix, bilivideo.net, direct
-host-suffix, bootcss.com, direct
-host-suffix, bytedance.com, direct
-host-suffix, bytedance.net, direct
-host-suffix, bytednsdoc.com, direct
-host-suffix, bytegoofy.com, direct
-host-suffix, bytescm.com, direct
-host-suffix, bytetos.com, direct
-host-suffix, bytexservice.com, direct
-host-suffix, c-ctrip.com, direct
-host-suffix, c3x.me, direct
-host-suffix, cainiaoyizhan.com, direct
-host-suffix, calorietech.com, direct
-host-suffix, ceair.com, direct
-host-suffix, chaipip.com, direct
-host-suffix, changdunovel.com, direct
-host-suffix, che168.com, direct
-host-suffix, cheyaoshi.com, direct
-host-suffix, chinaplay.store, direct
-host-suffix, chinaunicom.com, direct
-host-suffix, citicbank.com, direct
-host-suffix, cmbchina.com, direct
-host-suffix, cmbimg.com, direct
-host-suffix, cmpassport.com, direct
-host-suffix, cn, direct
-host-suffix, cn163.net, direct
-host-suffix, cnmstl.net, direct
-host-suffix, colinker.com, direct
-host-suffix, csair.com, direct
-host-suffix, ctrip.com, direct
-host-suffix, ctrip.net, direct
-host-suffix, ctripbiz.com, direct
-host-suffix, dcarapi.com, direct
-host-suffix, dcarimg.com, direct
-host-suffix, dcarlive.com, direct
-host-suffix, dcarstatic.com, direct
-host-suffix, dcarvod.com, direct
-host-suffix, dcdapp.com, direct
-host-suffix, ddurl.to, direct
-host-suffix, dedao.com, direct
-host-suffix, dewu.com, direct
-host-suffix, dewu.net, direct
-host-suffix, dewucdn.com, direct
-host-suffix, dhrest.com, direct
-host-suffix, dianping.com, direct
-host-suffix, didialift.com, direct
-host-suffix, dilidili.wang, direct
-host-suffix, dingtalk.com, direct
-host-suffix, dingtalk.net, direct
-host-suffix, dingtalkapps.com, direct
-host-suffix, dl.steam.clngaa.com, direct
-host-suffix, dns.alidns.com, direct
-host-suffix, doh.pub, direct
-host-suffix, dongchedi.com, direct
-host-suffix, dongchediapp.com, direct
-host-suffix, dou.top, direct
-host-suffix, doubanio.com, direct
-host-suffix, douyinact.com, direct
-host-suffix, douyinec.com, direct
-host-suffix, douyinliving.com, direct
-host-suffix, douyu.com, direct
-host-suffix, douyu.tv, direct
-host-suffix, douyutv.com, direct
-host-suffix, dpfile.com, direct
-host-suffix, du8.ltd, direct
-host-suffix, duokan.com, direct
-host-suffix, duowan.com, direct
-host-suffix, dw2.co, direct
-host-suffix, dw4.co, direct
-host-suffix, dytt8.net, direct
-host-suffix, easou.com, direct
-host-suffix, eastday.com, direct
-host-suffix, ecitic.com, direct
-host-suffix, ele.to, direct
-host-suffix, element-plus.org, direct
-host-suffix, elong.com, direct
-host-suffix, elongstatic.com, direct
-host-suffix, fang.com, direct
-host-suffix, fanqienovel.com, direct
-host-suffix, fantasy.tv, direct
-host-suffix, feiliao.com, direct
-host-suffix, feishu.com, direct
-host-suffix, feishu.net, direct
-host-suffix, feishucdn.com, direct
-host-suffix, feishudoc.com, direct
-host-suffix, feishuimg.com, direct
-host-suffix, feishumeetings.com, direct
-host-suffix, feishupkg.com, direct
-host-suffix, feng.com, direct
-host-suffix, fir.im, direct
-host-suffix, fliggy.com, direct
-host-suffix, flyme.com, direct
-host-suffix, foxmail.com, direct
-host-suffix, fqnovel.com, direct
-host-suffix, fqnovelpic.com, direct
-host-suffix, fqnovelstatic.com, direct
-host-suffix, fqnovelvod.com, direct
-host-suffix, frdic.com, direct
-host-suffix, fresh-ideas.cc, direct
-host-suffix, freshhema.com, direct
-host-suffix, ganji.com, direct
-host-suffix, geetest.com, direct
-host-suffix, ghpym.com, direct
-host-suffix, gifshow.com, direct
-host-suffix, go2map.com, direct
-host-suffix, godic.net, direct
-host-suffix, gotokeep.com, direct
-host-suffix, guazi.com, direct
-host-suffix, guoguo-app.com, direct
-host-suffix, gwdang.com, direct
-host-suffix, gzlzfm.com, direct
-host-suffix, haibian.com, direct
-host-suffix, hao123.net, direct
-host-suffix, hello-inc.com, direct
-host-suffix, hellobike.com, direct
-host-suffix, hellolocallife.com, direct
-host-suffix, hemamax.com, direct
-host-suffix, hemaos.com, direct
-host-suffix, heytea-co.com, direct
-host-suffix, hichina.com, direct
-host-suffix, hihonor.com, direct
-host-suffix, hitv.com, direct
-host-suffix, hongxiu.com, direct
-host-suffix, hoopchina.com, direct
-host-suffix, hrtsea.com, direct
-host-suffix, huajiao.com, direct
-host-suffix, hunantv.com, direct
-host-suffix, huoshan.com, direct
-host-suffix, huoshanimg.com, direct
-host-suffix, huoshanlive.com, direct
-host-suffix, huoshanstatic.com, direct
-host-suffix, huoshanvideo.net, direct
-host-suffix, huoshanvod.com, direct
-host-suffix, huoshanzhibo.com, direct
-host-suffix, huoshanzhibo.net, direct
-host-suffix, hupu.com, direct
-host-suffix, huya.com, direct
-host-suffix, ibytedapm.com, direct
-host-suffix, iciba.com, direct
-host-suffix, id6.me, direct
-host-suffix, idouyinpic.com, direct
-host-suffix, idouyinstatic.com, direct
-host-suffix, idouyinvod.com, direct
-host-suffix, iesdouyin.net, direct
-host-suffix, iflyink.com, direct
-host-suffix, iflyrec.com, direct
-host-suffix, iflytek.com, direct
-host-suffix, igamecj.com, direct
-host-suffix, igetget.com, direct
-host-suffix, ihuoshanimg.com, direct
-host-suffix, ihuoshanvod.com, direct
-host-suffix, im9.com, direct
-host-suffix, infzm.com, direct
-host-suffix, iot-tencent.com, direct
-host-suffix, ipip.net, direct
-host-suffix, it168.com, direct
-host-suffix, ithome.com, direct
-host-suffix, ixdzs.com, direct
-host-suffix, ixgvideo.com, direct
-host-suffix, ixigua.com, direct
-host-suffix, ixiguavideo.com, direct
-host-suffix, jd.hk, direct
-host-suffix, jdcdn.com, direct
-host-suffix, jddj.com, direct
-host-suffix, jdl.com, direct
-host-suffix, jdpay.com, direct
-host-suffix, jdwl.com, direct
-host-suffix, jianguoyun.com, direct
-host-suffix, jianshu.com, direct
-host-suffix, jianshu.io, direct
-host-suffix, jiathis.com, direct
-host-suffix, jingdong.com, direct
-host-suffix, jinritoutiao.com, direct
-host-suffix, jomodns.com, direct
-host-suffix, jumei.com, direct
-host-suffix, kaikeba.com, direct
-host-suffix, kankan.com, direct
-host-suffix, kaola.com, direct
-host-suffix, ke.com, direct
-host-suffix, keep.com, direct
-host-suffix, kgimg.com, direct
-host-suffix, knewone.com, direct
-host-suffix, koowo.com, direct
-host-suffix, koubei.com, direct
-host-suffix, ksosoft.com, direct
-host-suffix, kspkg.com, direct
-host-suffix, ksyun.com, direct
-host-suffix, ksyungslb.com, direct
-host-suffix, kuaishou.com, direct
-host-suffix, kugou.net, direct
-host-suffix, kuwo.com, direct
-host-suffix, landiannews.com, direct
-host-suffix, lanzou.com, direct
-host-suffix, lanzoui.com, direct
-host-suffix, lanzoux.com, direct
-host-suffix, laomo.me, direct
-host-suffix, leju.com, direct
-host-suffix, lemicp.com, direct
-host-suffix, letitfly.me, direct
-host-suffix, lizhi.fm, direct
-host-suffix, lizhi.io, direct
-host-suffix, lizhifm.com, direct
-host-suffix, lofter.com, direct
-host-suffix, luckincdn.com, direct
-host-suffix, luckincoffeecdn.com, direct
-host-suffix, luojilab.com, direct
-host-suffix, luoo.net, direct
-host-suffix, lxdns.com, direct
-host-suffix, ly.com, direct
-host-suffix, maoyan.com, direct
-host-suffix, meilishuo.com, direct
-host-suffix, meitu.com, direct
-host-suffix, meitudata.com, direct
-host-suffix, meitustat.com, direct
-host-suffix, meizu.com, direct
-host-suffix, miaopai.com, direct
-host-suffix, mihoyo.com, direct
-host-suffix, miui.com, direct
-host-suffix, mob.com, direct
-host-suffix, mobike.com, direct
-host-suffix, mogoo.com, direct
-host-suffix, mogu.com, direct
-host-suffix, mogujie.com, direct
-host-suffix, moke.com, direct
-host-suffix, mpyit.com, direct
-host-suffix, mubu.com, direct
-host-suffix, mxhichina.com, direct
-host-suffix, myapp.com, direct
-host-suffix, mybank.com, direct
-host-suffix, nruan.com, direct
-host-suffix, nuomi.com, direct
-host-suffix, onedns.net, direct
-host-suffix, onlinedown.net, direct
-host-suffix, ourdvs.com, direct
-host-suffix, paipai.com, direct
-host-suffix, pdfwifi.com, direct
-host-suffix, polyv.net, direct
-host-suffix, pplive.com, direct
-host-suffix, pps.tv, direct
-host-suffix, ppstream.com, direct
-host-suffix, pptv.com, direct
-host-suffix, psbc.com, direct
-host-suffix, qbox.me, direct
-host-suffix, qdaily.com, direct
-host-suffix, qdmm.com, direct
-host-suffix, qianqian.com, direct
-host-suffix, qidian.com, direct
-host-suffix, qimao.com, direct
-host-suffix, qin.io, direct
-host-suffix, qingting.fm, direct
-host-suffix, qiushibaike.com, direct
-host-suffix, qiyi.com, direct
-host-suffix, qqurl.com, direct
-host-suffix, quark.com, direct
-host-suffix, qunar.com, direct
-host-suffix, qunarzz.com, direct
-host-suffix, qwen.ai, direct
-host-suffix, qy.net, direct
-host-suffix, reading.snssdk.com, direct
-host-suffix, realme.com, direct
-host-suffix, repaik.com, direct
-host-suffix, retouchpics.com, direct
-host-suffix, rrys.tv, direct
-host-suffix, rrys2020.com, direct
-host-suffix, ruguoapp.com, direct
-host-suffix, runoob.com, direct
-host-suffix, sandai.net, direct
-host-suffix, sankuai.com, direct
-host-suffix, segmentfault.com, direct
-host-suffix, servicewechat.com, direct
-host-suffix, shimo.im, direct
-host-suffix, shimonote.com, direct
-host-suffix, shumilou.net, direct
-host-suffix, shyhhema.com, direct
-host-suffix, simplecd.me, direct
-host-suffix, sinaapp.com, direct
-host-suffix, smzdm.com, direct
-host-suffix, snwx.com, direct
-host-suffix, sogo.com, direct
-host-suffix, sogou.com, direct
-host-suffix, sohu-inc.com, direct
-host-suffix, sohucs.com, direct
-host-suffix, sohurdc.com, direct
-host-suffix, soku.com, direct
-host-suffix, soso.com, direct
-host-suffix, sspai.com, direct
-host-suffix, steamchina.com, direct
-host-suffix, suning.com, direct
-host-suffix, taihe.com, direct
-host-suffix, taopiaopiao.com, direct
-host-suffix, tencentmind.com, direct
-host-suffix, tenpay.com, direct
-host-suffix, th-sjy.com, direct
-host-suffix, tianqi.com, direct
-host-suffix, tianyancha.com, direct
-host-suffix, tianyaui.com, direct
-host-suffix, tieba.com, direct
-host-suffix, tiebaimg.com, direct
-host-suffix, tietuku.com, direct
-host-suffix, tiexue.net, direct
-host-suffix, tmiaoo.com, direct
-host-suffix, toscdn.com, direct
-host-suffix, toutiao.com, direct
-host-suffix, toutiao11.com, direct
-host-suffix, toutiao12.com, direct
-host-suffix, toutiao13.com, direct
-host-suffix, toutiao14.com, direct
-host-suffix, toutiao15.com, direct
-host-suffix, toutiaocloud.net, direct
-host-suffix, toutiaohao.com, direct
-host-suffix, toutiaohao.net, direct
-host-suffix, toutiaoimg.net, direct
-host-suffix, toutiaopage.com, direct
-host-suffix, toutiaostatic.com, direct
-host-suffix, toutiaovod.com, direct
-host-suffix, ttmeiju.com, direct
-host-suffix, tudou.com, direct
-host-suffix, tuniu.com, direct
-host-suffix, ucweb.com, direct
-host-suffix, udache.com, direct
-host-suffix, upaiyun.com, direct
-host-suffix, upyun.com, direct
-host-suffix, uxengine.net, direct
-host-suffix, vipshop.com, direct
-host-suffix, wandoujia.com, direct
-host-suffix, wechatlegal.net, direct
-host-suffix, wechatos.net, direct
-host-suffix, weico.cc, direct
-host-suffix, weidian.com, direct
-host-suffix, weiphone.com, direct
-host-suffix, weiphone.net, direct
-host-suffix, weixinbridge.com, direct
-host-suffix, weixinsxy.com, direct
-host-suffix, wmsjsteam.com, direct
-host-suffix, womai.com, direct
-host-suffix, wpscdn.com, direct
-host-suffix, wtzw.com, direct
-host-suffix, wukong.com, direct
-host-suffix, xdrig.com, direct
-host-suffix, xiachufang.com, direct
-host-suffix, xiami.com, direct
-host-suffix, xiami.net, direct
-host-suffix, xiaohongshu.com, direct
-host-suffix, xiaojukeji.com, direct
-host-suffix, xiecheng.com, direct
-host-suffix, ximalaya.com, direct
-host-suffix, xitek.com, direct
-host-suffix, xiumi.us, direct
-host-suffix, xn--55qx5d, direct
-host-suffix, xn--fiqs8s, direct
-host-suffix, xn--io0a7i, direct
-host-suffix, xslb.net, direct
-host-suffix, xueqiu.com, direct
-host-suffix, xz.pphimalayanrt.com, direct
-host-suffix, yach.me, direct
-host-suffix, yangkeduo.com, direct
-host-suffix, yeepay.com, direct
-host-suffix, yhd.com, direct
-host-suffix, yinxiang.com, direct
-host-suffix, yinyuetai.com, direct
-host-suffix, yixia.com, direct
-host-suffix, youdao.com, direct
-host-suffix, ys168.com, direct
-host-suffix, yuanshen.com, direct
-host-suffix, yuewen.com, direct
-host-suffix, yy.com, direct
-host-suffix, yyets.com, direct
-host-suffix, zealer.com, direct
-host-suffix, zhangzishi.cc, direct
-host-suffix, zhanqi.tv, direct
-host-suffix, zhaopin.com, direct
-host-suffix, zhenguanyu.biz, direct
-host-suffix, zhenguanyu.com, direct
-host-suffix, zhongsou.com, direct
-host-suffix, zhuihd.com, direct
-host-suffix, zijiecdn.com, direct
-host-suffix, zijieimg.net, direct
-host-suffix, zimuzu.io, direct
-host-suffix, zimuzu.tv, direct
-host-suffix, zjbyte.com, direct
-host-suffix, zjbyte.net, direct
-host-suffix, zmz001.com, direct
-host-suffix, zmz2019.com, direct
-host-suffix, zuoyebang.com, direct
-host-suffix, zybang.com, direct
-host-suffix, hongguoduanju.com, direct
-host-suffix, doubao.com, direct
-host-suffix, deepseek.com, direct
-host-suffix, kimi.com, direct
-host-suffix, jianying.com, direct
-host-suffix, huawei.com, direct
-host-suffix, vmall.com, direct
-host-suffix, oppo.com, direct
-host-suffix, 360.com, direct
-host-suffix, ccb.com, direct
-host-suffix, bankcomm.com, direct
-host-suffix, pingan.com, direct
-host-suffix, eastmoney.com, direct
-host-suffix, dangdang.com, direct
-host-suffix, aliyundrive.com, direct
-host-suffix, 115.com, direct
-host-suffix, coolapk.com, direct
-host-suffix, chaoxing.com, direct
-host-suffix, cnki.net, direct
-host-suffix, csdn.net, direct
-host-suffix, 4399.com, direct
-host-suffix, huaweicloud.com, direct
-host-suffix, heytap.com, direct
-host-suffix, oppomobile.com, direct
-host-suffix, 360safe.com, direct
-host-suffix, 360so.com, direct
-host-suffix, aliyundrive.net, direct
-host-suffix, 115cloud.com, direct
-host-suffix, coolapkmarket.com, direct
-host-suffix, xuexitong.com, direct
-host-suffix, csdn.com, direct
-host-suffix, 5054399.com, direct
-host-suffix, wahlap.net, direct
-host-suffix, maimai.wahlap.com, direct
-host-suffix, chunithm.wahlap.com, direct
-host-suffix, tgk-wcaime.wahlap.com, direct
-host-suffix, wandafilm.com, direct
-host-suffix, 58.com, direct
-host-suffix, vip.com, direct
-host-suffix, asus.com, direct
-host-suffix, bestpay.com, direct
-host-suffix, cebbank.com, direct
-host-suffix, lakala.com, direct
-host-suffix, hnair.com, direct
-host-suffix, juneyaoair.com, direct
-host-suffix, shenzhenair.com, direct
-host-suffix, ch.com, direct
-host-suffix, variflight.com, direct
-host-suffix, lianjia.com, direct
-host-suffix, ziroom.com, direct
-host-suffix, deppon.com, direct
-host-suffix, mxbc.com, direct
-host-suffix, zhuanzhuan.com, direct
-host-suffix, xiaomiyoupin.com, direct
-host-suffix, aihuishou.com, direct
-host-suffix, zhipin.com, direct
-host-suffix, 51job.com, direct
-host-suffix, qcc.com, direct
-host-suffix, codoon.com, direct
-host-suffix, lagou.com, direct
-host-suffix, pupumall.com, direct
-host-suffix, xueersi.com, direct
-host-suffix, yuanfudao.com, direct
-# 第二段：CDN/后台/接口域名
-host-suffix, alicdn.com, direct
-host-suffix, tencentcloud.com, direct
-host-suffix, 360buyimg.com, direct
-host-suffix, alicloudccp.com, direct
-host-suffix, aliimg.com, direct
-host-suffix, aliyuncdn.com, direct
-host-suffix, baidustatic.com, direct
-host-suffix, bcebos.com, direct
-host-suffix, biliapi.com, direct
-host-suffix, biliapi.net, direct
-host-suffix, bilivideo.com, direct
-host-suffix, byted-static.com, direct
-host-suffix, bytedns.net, direct
-host-suffix, byteimg.com, direct
-host-suffix, douyincdn.com, direct
-host-suffix, douyinpic.com, direct
-host-suffix, douyinstatic.com, direct
-host-suffix, douyinvod.com, direct
-host-suffix, elemecdn.com, direct
-host-suffix, gtimg.com, direct
-host-suffix, hc-cdn.com, direct
-host-suffix, hdslb.com, direct
-host-suffix, idqqimg.com, direct
-host-suffix, mi-img.com, direct
-host-suffix, mmstat.com, direct
-host-suffix, pstatp.com, direct
-host-suffix, smtcdns.com, direct
-host-suffix, smtcdns.net, direct
-host-suffix, toutiaocdn.com, direct
-host-suffix, zhimg.com, direct
-host-suffix, 00cdn.com, direct
-host-suffix, 71edge.com, direct
-host-suffix, 88cdn.com, direct
-host-suffix, acgvideo.com, direct
-host-suffix, appsimg.com, direct
-host-suffix, b23.net, direct
-host-suffix, bdimg.com, direct
-host-suffix, bdstatic.com, direct
-host-suffix, bytefcdnrd.com, direct
-host-suffix, cainiao.com, direct
-host-suffix, cctvpic.com, direct
-host-suffix, cdnmama.com, direct
-host-suffix, chinamobile.com, direct
-host-suffix, chuimg.com, direct
-host-suffix, cloudxns.net, direct
-host-suffix, didichuxing.com, direct
-host-suffix, douyuscdn.com, direct
-host-suffix, edgesrv.com, direct
-host-suffix, fengkongcloud.com, direct
-host-suffix, ganjistatic1.com, direct
-host-suffix, geilicdn.com, direct
-host-suffix, huxiucdn.com, direct
-host-suffix, ifengimg.com, direct
-host-suffix, iqiyipic.com, direct
-host-suffix, jcloudcs.com, direct
-host-suffix, jdcloud.com, direct
-host-suffix, jianshuapi.com, direct
-host-suffix, jmstatic.com, direct
-host-suffix, kanimg.com, direct
-host-suffix, keepcdn.com, direct
-host-suffix, ksapisrv.com, direct
-host-suffix, kuaishougif.com, direct
-host-suffix, kwaicdn.com, direct
-host-suffix, kwimgs.com, direct
-host-suffix, migucloud.com, direct
-host-suffix, miguvideo.com, direct
-host-suffix, mogucdn.com, direct
-host-suffix, msstatic.com, direct
-host-suffix, myqcloud.com, direct
-host-suffix, p2cdn.com, direct
-host-suffix, pddcdn.com, direct
-host-suffix, pddim.com, direct
-host-suffix, pddpic.com, direct
-host-suffix, pddugc.com, direct
-host-suffix, pinduoduo.net, direct
-host-suffix, ppsimg.com, direct
-host-suffix, qcloud.com, direct
-host-suffix, qcloudcdn.com, direct
-host-suffix, qiyipic.com, direct
-host-suffix, sinaimg.com, direct
-host-suffix, sogoucdn.com, direct
-host-suffix, soufunimg.com, direct
-host-suffix, st.dl.bscstorage.net, direct
-host-suffix, st.dl.eccdnx.com, direct
-host-suffix, st.dl.pinyuncloud.com, direct
-host-suffix, taobaocdn.com, direct
-host-suffix, tbcache.com, direct
-host-suffix, tbcdn.com, direct
-host-suffix, tencent-cloud.net, direct
-host-suffix, thundercdn.com, direct
-host-suffix, tianqistatic.com, direct
-host-suffix, toutiaoapi.com, direct
-host-suffix, toutiaocdn.net, direct
-host-suffix, toutiaocloud.com, direct
-host-suffix, toutiaoimg.com, direct
-host-suffix, tuniucdn.com, direct
-host-suffix, umengcloud.com, direct
-host-suffix, unionpay.com, direct
-host-suffix, weibocdn.com, direct
-host-suffix, wscdns.com, direct
-host-suffix, xhscdn.com, direct
-host-suffix, xhslink.com, direct
-host-suffix, xmcdn.com, direct
-host-suffix, ydstatic.com, direct
-host-suffix, yihaodianimg.com, direct
-host-suffix, ykimg.com, direct
-host-suffix, yunjiasu-cdn.net, direct
-host-suffix, yximgs.com, direct
-host-suffix, yystatic.com, direct
-host-suffix, zijieapi.com, direct
-host-suffix, zijieimg.com, direct
-host-suffix, zjcdn.com, direct
-host-suffix, zmzapi.com, direct
-host-suffix, vmallres.com, direct
-host-suffix, dfcfw.com, direct
-host-suffix, 115cdn.com, direct
-host-suffix, 115img.com, direct
-host-suffix, img4399.com, direct
+# 最后修改：2026-12-15
+HOST-SUFFIX,baidu.com,direct
+HOST-SUFFIX,qq.com,direct
+HOST-SUFFIX,weixin.com,direct
+HOST-SUFFIX,wechat.com,direct
+HOST-SUFFIX,weibo.com,direct
+HOST-SUFFIX,taobao.com,direct
+HOST-SUFFIX,tmall.com,direct
+HOST-SUFFIX,jd.com,direct
+HOST-SUFFIX,alipay.com,direct
+HOST-SUFFIX,alibaba.com,direct
+HOST-SUFFIX,aliyun.com,direct
+HOST-SUFFIX,1688.com,direct
+HOST-SUFFIX,goofish.com,direct
+HOST-SUFFIX,pinduoduo.com,direct
+HOST-SUFFIX,meituan.com,direct
+HOST-SUFFIX,ele.me,direct
+HOST-SUFFIX,zhihu.com,direct
+HOST-SUFFIX,bilibili.com,direct
+HOST-SUFFIX,youku.com,direct
+HOST-SUFFIX,iqiyi.com,direct
+HOST-SUFFIX,mgtv.com,direct
+HOST-SUFFIX,douyin.com,direct
+HOST-SUFFIX,cctv.com,direct
+HOST-SUFFIX,sohu.com,direct
+HOST-SUFFIX,ifeng.com,direct
+HOST-SUFFIX,163.com,direct
+HOST-SUFFIX,126.com,direct
+HOST-SUFFIX,yeah.net,direct
+HOST-SUFFIX,hao123.com,direct
+HOST-SUFFIX,amap.com,direct
+HOST-SUFFIX,gaode.com,direct
+HOST-SUFFIX,didi.com,direct
+HOST-SUFFIX,xinhuanet.com,direct
+HOST-SUFFIX,10010.com,direct
+HOST-SUFFIX,netease.com,direct
+HOST-SUFFIX,kugou.com,direct
+HOST-SUFFIX,douban.com,direct
+HOST-SUFFIX,cnblogs.com,direct
+HOST-SUFFIX,gitee.com,direct
+HOST-SUFFIX,oschina.net,direct
+HOST-SUFFIX,qqmail.com,direct
+HOST-SUFFIX,mi.com,direct
+HOST-SUFFIX,xiaomi.com,direct
+HOST-SUFFIX,honor.com,direct
+HOST-SUFFIX,vivo.com,direct
+HOST-SUFFIX,oneplus.com,direct
+HOST-SUFFIX,lenovo.com,direct
+HOST-SUFFIX,luckincoffee.com,direct
+HOST-SUFFIX,heytea.com,direct
+HOST-SUFFIX,haidilao.com,direct
+HOST-SUFFIX,tencent.com,direct
+HOST-SUFFIX,weiyun.com,direct
+HOST-SUFFIX,wps.com,direct
+HOST-SUFFIX,kingsoft.com,direct
+HOST-SUFFIX,jinshan.com,direct
+HOST-SUFFIX,xunlei.com,direct
+HOST-SUFFIX,thunder.com,direct
+HOST-SUFFIX,moji.com,direct
+HOST-SUFFIX,qweather.com,direct
+HOST-SUFFIX,heweather.com,direct
+HOST-SUFFIX,kuaidi100.com,direct
+HOST-SUFFIX,sf-express.com,direct
+HOST-SUFFIX,zto.com,direct
+HOST-SUFFIX,yundaex.com,direct
+HOST-SUFFIX,unicom.com,direct
+HOST-SUFFIX,cmcc.com,direct
+HOST-SUFFIX,china.com,direct
+HOST-SUFFIX,huanqiu.com,direct
+HOST-SUFFIX,jiemian.com,direct
+HOST-SUFFIX,baidubce.com,direct
+HOST-SUFFIX,meituan.net,direct
+HOST-SUFFIX,huochepiao.com,direct
+HOST-SUFFIX,didiglobal.com,direct
+HOST-SUFFIX,wechatpay.com,direct
+HOST-SUFFIX,10086.com,direct
+HOST-SUFFIX,12306.com,direct
+HOST-SUFFIX,126.net,direct
+HOST-SUFFIX,acg.tv,direct
+HOST-SUFFIX,bdurl.net,direct
+HOST-SUFFIX,bilibili.co,direct
+HOST-SUFFIX,biligame.net,direct
+HOST-SUFFIX,iesdouyin.com,direct
+HOST-SUFFIX,sina.com,direct
+HOST-SUFFIX,tianya.net,direct
+HOST-SUFFIX,tmall.hk,direct
+HOST-SUFFIX,xiaomi.net,direct
+HOST-SUFFIX,xiaomicp.com,direct
+HOST-SUFFIX,127.net,direct
+HOST-SUFFIX,13th.tech,direct
+HOST-SUFFIX,163yun.com,direct
+HOST-SUFFIX,17u.net,direct
+HOST-SUFFIX,360buy.com,direct
+HOST-SUFFIX,71.am,direct
+HOST-SUFFIX,8686c.com,direct
+HOST-SUFFIX,95516.com,direct
+HOST-SUFFIX,a-map.co,direct
+HOST-SUFFIX,a-map.link,direct
+HOST-SUFFIX,a-map.vip,direct
+HOST-SUFFIX,abchina.com,direct
+HOST-SUFFIX,aifang.com,direct
+HOST-SUFFIX,aifcdn.com,direct
+HOST-SUFFIX,algocasts.io,direct
+HOST-SUFFIX,aliapp.org,direct
+HOST-SUFFIX,alibabachengdun.com,direct
+HOST-SUFFIX,alibabausercontent.com,direct
+HOST-SUFFIX,alikunlun.com,direct
+HOST-SUFFIX,alipayobjects.com,direct
+HOST-SUFFIX,alisoft.com,direct
+HOST-SUFFIX,alitrip.com,direct
+HOST-SUFFIX,aliyuncs.com,direct
+HOST-SUFFIX,allawnfs.com,direct
+HOST-SUFFIX,allawno.com,direct
+HOST-SUFFIX,allawntech.com,direct
+HOST-SUFFIX,amemv.com,direct
+HOST-SUFFIX,amemv.net,direct
+HOST-SUFFIX,anav.com,direct
+HOST-SUFFIX,anjuke.com,direct
+HOST-SUFFIX,anjukestatic.com,direct
+HOST-SUFFIX,asklink.com,direct
+HOST-SUFFIX,autonavi.com,direct
+HOST-SUFFIX,b23.tv,direct
+HOST-SUFFIX,baiduapp.com,direct
+HOST-SUFFIX,baidupcs.com,direct
+HOST-SUFFIX,baomitu.com,direct
+HOST-SUFFIX,bdxiguaimg.com,direct
+HOST-SUFFIX,bdxiguastatic.com,direct
+HOST-SUFFIX,bdxiguavod.com,direct
+HOST-SUFFIX,beike.com,direct
+HOST-SUFFIX,biji.com,direct
+HOST-SUFFIX,biligame.com,direct
+HOST-SUFFIX,bilivideo.net,direct
+HOST-SUFFIX,bootcss.com,direct
+HOST-SUFFIX,bytedance.com,direct
+HOST-SUFFIX,bytedance.net,direct
+HOST-SUFFIX,bytednsdoc.com,direct
+HOST-SUFFIX,bytegoofy.com,direct
+HOST-SUFFIX,bytescm.com,direct
+HOST-SUFFIX,bytetos.com,direct
+HOST-SUFFIX,bytexservice.com,direct
+HOST-SUFFIX,c-ctrip.com,direct
+HOST-SUFFIX,c3x.me,direct
+HOST-SUFFIX,cainiaoyizhan.com,direct
+HOST-SUFFIX,calorietech.com,direct
+HOST-SUFFIX,ceair.com,direct
+HOST-SUFFIX,chaipip.com,direct
+HOST-SUFFIX,changdunovel.com,direct
+HOST-SUFFIX,che168.com,direct
+HOST-SUFFIX,cheyaoshi.com,direct
+HOST-SUFFIX,chinaplay.store,direct
+HOST-SUFFIX,chinaunicom.com,direct
+HOST-SUFFIX,citicbank.com,direct
+HOST-SUFFIX,cmbchina.com,direct
+HOST-SUFFIX,cmbimg.com,direct
+HOST-SUFFIX,cmpassport.com,direct
+HOST-SUFFIX,cn,direct
+HOST-SUFFIX,cn163.net,direct
+HOST-SUFFIX,cnmstl.net,direct
+HOST-SUFFIX,colinker.com,direct
+HOST-SUFFIX,csair.com,direct
+HOST-SUFFIX,ctrip.com,direct
+HOST-SUFFIX,ctrip.net,direct
+HOST-SUFFIX,ctripbiz.com,direct
+HOST-SUFFIX,dcarapi.com,direct
+HOST-SUFFIX,dcarimg.com,direct
+HOST-SUFFIX,dcarlive.com,direct
+HOST-SUFFIX,dcarstatic.com,direct
+HOST-SUFFIX,dcarvod.com,direct
+HOST-SUFFIX,dcdapp.com,direct
+HOST-SUFFIX,ddurl.to,direct
+HOST-SUFFIX,dedao.com,direct
+HOST-SUFFIX,dewu.com,direct
+HOST-SUFFIX,dewu.net,direct
+HOST-SUFFIX,dewucdn.com,direct
+HOST-SUFFIX,dhrest.com,direct
+HOST-SUFFIX,dianping.com,direct
+HOST-SUFFIX,didialift.com,direct
+HOST-SUFFIX,dilidili.wang,direct
+HOST-SUFFIX,dingtalk.com,direct
+HOST-SUFFIX,dingtalk.net,direct
+HOST-SUFFIX,dingtalkapps.com,direct
+HOST-SUFFIX,dl.steam.clngaa.com,direct
+HOST-SUFFIX,dns.alidns.com,direct
+HOST-SUFFIX,doh.pub,direct
+HOST-SUFFIX,dongchedi.com,direct
+HOST-SUFFIX,dongchediapp.com,direct
+HOST-SUFFIX,dou.top,direct
+HOST-SUFFIX,doubanio.com,direct
+HOST-SUFFIX,douyinact.com,direct
+HOST-SUFFIX,douyinec.com,direct
+HOST-SUFFIX,douyinliving.com,direct
+HOST-SUFFIX,douyu.com,direct
+HOST-SUFFIX,douyu.tv,direct
+HOST-SUFFIX,douyutv.com,direct
+HOST-SUFFIX,dpfile.com,direct
+HOST-SUFFIX,du8.ltd,direct
+HOST-SUFFIX,duokan.com,direct
+HOST-SUFFIX,duowan.com,direct
+HOST-SUFFIX,dw2.co,direct
+HOST-SUFFIX,dw4.co,direct
+HOST-SUFFIX,dytt8.net,direct
+HOST-SUFFIX,easou.com,direct
+HOST-SUFFIX,eastday.com,direct
+HOST-SUFFIX,ecitic.com,direct
+HOST-SUFFIX,ele.to,direct
+HOST-SUFFIX,element-plus.org,direct
+HOST-SUFFIX,elong.com,direct
+HOST-SUFFIX,elongstatic.com,direct
+HOST-SUFFIX,fang.com,direct
+HOST-SUFFIX,fanqienovel.com,direct
+HOST-SUFFIX,fantasy.tv,direct
+HOST-SUFFIX,feiliao.com,direct
+HOST-SUFFIX,feishu.com,direct
+HOST-SUFFIX,feishu.net,direct
+HOST-SUFFIX,feishucdn.com,direct
+HOST-SUFFIX,feishudoc.com,direct
+HOST-SUFFIX,feishuimg.com,direct
+HOST-SUFFIX,feishumeetings.com,direct
+HOST-SUFFIX,feishupkg.com,direct
+HOST-SUFFIX,feng.com,direct
+HOST-SUFFIX,fir.im,direct
+HOST-SUFFIX,fliggy.com,direct
+HOST-SUFFIX,flyme.com,direct
+HOST-SUFFIX,foxmail.com,direct
+HOST-SUFFIX,fqnovel.com,direct
+HOST-SUFFIX,fqnovelpic.com,direct
+HOST-SUFFIX,fqnovelstatic.com,direct
+HOST-SUFFIX,fqnovelvod.com,direct
+HOST-SUFFIX,frdic.com,direct
+HOST-SUFFIX,fresh-ideas.cc,direct
+HOST-SUFFIX,freshhema.com,direct
+HOST-SUFFIX,ganji.com,direct
+HOST-SUFFIX,geetest.com,direct
+HOST-SUFFIX,ghpym.com,direct
+HOST-SUFFIX,gifshow.com,direct
+HOST-SUFFIX,go2map.com,direct
+HOST-SUFFIX,godic.net,direct
+HOST-SUFFIX,gotokeep.com,direct
+HOST-SUFFIX,guazi.com,direct
+HOST-SUFFIX,guoguo-app.com,direct
+HOST-SUFFIX,gwdang.com,direct
+HOST-SUFFIX,gzlzfm.com,direct
+HOST-SUFFIX,haibian.com,direct
+HOST-SUFFIX,hao123.net,direct
+HOST-SUFFIX,hello-inc.com,direct
+HOST-SUFFIX,hellobike.com,direct
+HOST-SUFFIX,hellolocallife.com,direct
+HOST-SUFFIX,hemamax.com,direct
+HOST-SUFFIX,hemaos.com,direct
+HOST-SUFFIX,heytea-co.com,direct
+HOST-SUFFIX,hichina.com,direct
+HOST-SUFFIX,hihonor.com,direct
+HOST-SUFFIX,hitv.com,direct
+HOST-SUFFIX,hongxiu.com,direct
+HOST-SUFFIX,hoopchina.com,direct
+HOST-SUFFIX,hrtsea.com,direct
+HOST-SUFFIX,huajiao.com,direct
+HOST-SUFFIX,hunantv.com,direct
+HOST-SUFFIX,huoshan.com,direct
+HOST-SUFFIX,huoshanimg.com,direct
+HOST-SUFFIX,huoshanlive.com,direct
+HOST-SUFFIX,huoshanstatic.com,direct
+HOST-SUFFIX,huoshanvideo.net,direct
+HOST-SUFFIX,huoshanvod.com,direct
+HOST-SUFFIX,huoshanzhibo.com,direct
+HOST-SUFFIX,huoshanzhibo.net,direct
+HOST-SUFFIX,hupu.com,direct
+HOST-SUFFIX,huya.com,direct
+HOST-SUFFIX,ibytedapm.com,direct
+HOST-SUFFIX,iciba.com,direct
+HOST-SUFFIX,id6.me,direct
+HOST-SUFFIX,idouyinpic.com,direct
+HOST-SUFFIX,idouyinstatic.com,direct
+HOST-SUFFIX,idouyinvod.com,direct
+HOST-SUFFIX,iesdouyin.net,direct
+HOST-SUFFIX,iflyink.com,direct
+HOST-SUFFIX,iflyrec.com,direct
+HOST-SUFFIX,iflytek.com,direct
+HOST-SUFFIX,igamecj.com,direct
+HOST-SUFFIX,igetget.com,direct
+HOST-SUFFIX,ihuoshanimg.com,direct
+HOST-SUFFIX,ihuoshanvod.com,direct
+HOST-SUFFIX,im9.com,direct
+HOST-SUFFIX,infzm.com,direct
+HOST-SUFFIX,iot-tencent.com,direct
+HOST-SUFFIX,ipip.net,direct
+HOST-SUFFIX,it168.com,direct
+HOST-SUFFIX,ithome.com,direct
+HOST-SUFFIX,ixdzs.com,direct
+HOST-SUFFIX,ixgvideo.com,direct
+HOST-SUFFIX,ixigua.com,direct
+HOST-SUFFIX,ixiguavideo.com,direct
+HOST-SUFFIX,jd.hk,direct
+HOST-SUFFIX,jdcdn.com,direct
+HOST-SUFFIX,jddj.com,direct
+HOST-SUFFIX,jdl.com,direct
+HOST-SUFFIX,jdpay.com,direct
+HOST-SUFFIX,jdwl.com,direct
+HOST-SUFFIX,jianguoyun.com,direct
+HOST-SUFFIX,jianshu.com,direct
+HOST-SUFFIX,jianshu.io,direct
+HOST-SUFFIX,jiathis.com,direct
+HOST-SUFFIX,jingdong.com,direct
+HOST-SUFFIX,jinritoutiao.com,direct
+HOST-SUFFIX,jomodns.com,direct
+HOST-SUFFIX,jumei.com,direct
+HOST-SUFFIX,kaikeba.com,direct
+HOST-SUFFIX,kankan.com,direct
+HOST-SUFFIX,kaola.com,direct
+HOST-SUFFIX,ke.com,direct
+HOST-SUFFIX,keep.com,direct
+HOST-SUFFIX,kgimg.com,direct
+HOST-SUFFIX,knewone.com,direct
+HOST-SUFFIX,koowo.com,direct
+HOST-SUFFIX,koubei.com,direct
+HOST-SUFFIX,ksosoft.com,direct
+HOST-SUFFIX,kspkg.com,direct
+HOST-SUFFIX,ksyun.com,direct
+HOST-SUFFIX,ksyungslb.com,direct
+HOST-SUFFIX,kuaishou.com,direct
+HOST-SUFFIX,kugou.net,direct
+HOST-SUFFIX,kuwo.com,direct
+HOST-SUFFIX,landiannews.com,direct
+HOST-SUFFIX,lanzou.com,direct
+HOST-SUFFIX,lanzoui.com,direct
+HOST-SUFFIX,lanzoux.com,direct
+HOST-SUFFIX,laomo.me,direct
+HOST-SUFFIX,leju.com,direct
+HOST-SUFFIX,lemicp.com,direct
+HOST-SUFFIX,letitfly.me,direct
+HOST-SUFFIX,lizhi.fm,direct
+HOST-SUFFIX,lizhi.io,direct
+HOST-SUFFIX,lizhifm.com,direct
+HOST-SUFFIX,lofter.com,direct
+HOST-SUFFIX,luckincdn.com,direct
+HOST-SUFFIX,luckincoffeecdn.com,direct
+HOST-SUFFIX,luojilab.com,direct
+HOST-SUFFIX,luoo.net,direct
+HOST-SUFFIX,lxdns.com,direct
+HOST-SUFFIX,ly.com,direct
+HOST-SUFFIX,maoyan.com,direct
+HOST-SUFFIX,meilishuo.com,direct
+HOST-SUFFIX,meitu.com,direct
+HOST-SUFFIX,meitudata.com,direct
+HOST-SUFFIX,meitustat.com,direct
+HOST-SUFFIX,meizu.com,direct
+HOST-SUFFIX,miaopai.com,direct
+HOST-SUFFIX,mihoyo.com,direct
+HOST-SUFFIX,miui.com,direct
+HOST-SUFFIX,mob.com,direct
+HOST-SUFFIX,mobike.com,direct
+HOST-SUFFIX,mogoo.com,direct
+HOST-SUFFIX,mogu.com,direct
+HOST-SUFFIX,mogujie.com,direct
+HOST-SUFFIX,moke.com,direct
+HOST-SUFFIX,mpyit.com,direct
+HOST-SUFFIX,mubu.com,direct
+HOST-SUFFIX,mxhichina.com,direct
+HOST-SUFFIX,myapp.com,direct
+HOST-SUFFIX,mybank.com,direct
+HOST-SUFFIX,nruan.com,direct
+HOST-SUFFIX,nuomi.com,direct
+HOST-SUFFIX,onedns.net,direct
+HOST-SUFFIX,onlinedown.net,direct
+HOST-SUFFIX,ourdvs.com,direct
+HOST-SUFFIX,paipai.com,direct
+HOST-SUFFIX,pdfwifi.com,direct
+HOST-SUFFIX,polyv.net,direct
+HOST-SUFFIX,pplive.com,direct
+HOST-SUFFIX,pps.tv,direct
+HOST-SUFFIX,ppstream.com,direct
+HOST-SUFFIX,pptv.com,direct
+HOST-SUFFIX,psbc.com,direct
+HOST-SUFFIX,qbox.me,direct
+HOST-SUFFIX,qdaily.com,direct
+HOST-SUFFIX,qdmm.com,direct
+HOST-SUFFIX,qianqian.com,direct
+HOST-SUFFIX,qidian.com,direct
+HOST-SUFFIX,qimao.com,direct
+HOST-SUFFIX,qin.io,direct
+HOST-SUFFIX,qingting.fm,direct
+HOST-SUFFIX,qiushibaike.com,direct
+HOST-SUFFIX,qiyi.com,direct
+HOST-SUFFIX,qqurl.com,direct
+HOST-SUFFIX,quark.com,direct
+HOST-SUFFIX,qunar.com,direct
+HOST-SUFFIX,qunarzz.com,direct
+HOST-SUFFIX,qwen.ai,direct
+HOST-SUFFIX,qy.net,direct
+HOST-SUFFIX,realme.com,direct
+HOST-SUFFIX,repaik.com,direct
+HOST-SUFFIX,retouchpics.com,direct
+HOST-SUFFIX,rrys.tv,direct
+HOST-SUFFIX,rrys2020.com,direct
+HOST-SUFFIX,ruguoapp.com,direct
+HOST-SUFFIX,runoob.com,direct
+HOST-SUFFIX,sandai.net,direct
+HOST-SUFFIX,sankuai.com,direct
+HOST-SUFFIX,segmentfault.com,direct
+HOST-SUFFIX,servicewechat.com,direct
+HOST-SUFFIX,shimo.im,direct
+HOST-SUFFIX,shimonote.com,direct
+HOST-SUFFIX,shumilou.net,direct
+HOST-SUFFIX,shyhhema.com,direct
+HOST-SUFFIX,simplecd.me,direct
+HOST-SUFFIX,sinaapp.com,direct
+HOST-SUFFIX,smzdm.com,direct
+HOST-SUFFIX,snwx.com,direct
+HOST-SUFFIX,sogo.com,direct
+HOST-SUFFIX,sogou.com,direct
+HOST-SUFFIX,sohu-inc.com,direct
+HOST-SUFFIX,sohucs.com,direct
+HOST-SUFFIX,sohurdc.com,direct
+HOST-SUFFIX,soku.com,direct
+HOST-SUFFIX,soso.com,direct
+HOST-SUFFIX,sspai.com,direct
+HOST-SUFFIX,steamchina.com,direct
+HOST-SUFFIX,suning.com,direct
+HOST-SUFFIX,taihe.com,direct
+HOST-SUFFIX,taopiaopiao.com,direct
+HOST-SUFFIX,tencentmind.com,direct
+HOST-SUFFIX,tenpay.com,direct
+HOST-SUFFIX,th-sjy.com,direct
+HOST-SUFFIX,tianqi.com,direct
+HOST-SUFFIX,tianyancha.com,direct
+HOST-SUFFIX,tianyaui.com,direct
+HOST-SUFFIX,tieba.com,direct
+HOST-SUFFIX,tiebaimg.com,direct
+HOST-SUFFIX,tietuku.com,direct
+HOST-SUFFIX,tiexue.net,direct
+HOST-SUFFIX,tmiaoo.com,direct
+HOST-SUFFIX,toscdn.com,direct
+HOST-SUFFIX,toutiao.com,direct
+HOST-SUFFIX,toutiao11.com,direct
+HOST-SUFFIX,toutiao12.com,direct
+HOST-SUFFIX,toutiao13.com,direct
+HOST-SUFFIX,toutiao14.com,direct
+HOST-SUFFIX,toutiao15.com,direct
+HOST-SUFFIX,toutiaocloud.net,direct
+HOST-SUFFIX,toutiaohao.com,direct
+HOST-SUFFIX,toutiaohao.net,direct
+HOST-SUFFIX,toutiaoimg.net,direct
+HOST-SUFFIX,toutiaopage.com,direct
+HOST-SUFFIX,toutiaostatic.com,direct
+HOST-SUFFIX,toutiaovod.com,direct
+HOST-SUFFIX,ttmeiju.com,direct
+HOST-SUFFIX,tudou.com,direct
+HOST-SUFFIX,tuniu.com,direct
+HOST-SUFFIX,ucweb.com,direct
+HOST-SUFFIX,udache.com,direct
+HOST-SUFFIX,upaiyun.com,direct
+HOST-SUFFIX,upyun.com,direct
+HOST-SUFFIX,uxengine.net,direct
+HOST-SUFFIX,vipshop.com,direct
+HOST-SUFFIX,wandoujia.com,direct
+HOST-SUFFIX,wechatlegal.net,direct
+HOST-SUFFIX,wechatos.net,direct
+HOST-SUFFIX,weico.cc,direct
+HOST-SUFFIX,weidian.com,direct
+HOST-SUFFIX,weiphone.com,direct
+HOST-SUFFIX,weiphone.net,direct
+HOST-SUFFIX,weixinbridge.com,direct
+HOST-SUFFIX,weixinsxy.com,direct
+HOST-SUFFIX,wmsjsteam.com,direct
+HOST-SUFFIX,womai.com,direct
+HOST-SUFFIX,wpscdn.com,direct
+HOST-SUFFIX,wtzw.com,direct
+HOST-SUFFIX,wukong.com,direct
+HOST-SUFFIX,xdrig.com,direct
+HOST-SUFFIX,xiachufang.com,direct
+HOST-SUFFIX,xiami.com,direct
+HOST-SUFFIX,xiami.net,direct
+HOST-SUFFIX,xiaohongshu.com,direct
+HOST-SUFFIX,xiaojukeji.com,direct
+HOST-SUFFIX,xiecheng.com,direct
+HOST-SUFFIX,ximalaya.com,direct
+HOST-SUFFIX,xitek.com,direct
+HOST-SUFFIX,xiumi.us,direct
+HOST-SUFFIX,xn--55qx5d,direct
+HOST-SUFFIX,xn--fiqs8s,direct
+HOST-SUFFIX,xn--io0a7i,direct
+HOST-SUFFIX,xslb.net,direct
+HOST-SUFFIX,xueqiu.com,direct
+HOST-SUFFIX,xz.pphimalayanrt.com,direct
+HOST-SUFFIX,yach.me,direct
+HOST-SUFFIX,yangkeduo.com,direct
+HOST-SUFFIX,yeepay.com,direct
+HOST-SUFFIX,yhd.com,direct
+HOST-SUFFIX,yinxiang.com,direct
+HOST-SUFFIX,yinyuetai.com,direct
+HOST-SUFFIX,yixia.com,direct
+HOST-SUFFIX,youdao.com,direct
+HOST-SUFFIX,ys168.com,direct
+HOST-SUFFIX,yuanshen.com,direct
+HOST-SUFFIX,yuewen.com,direct
+HOST-SUFFIX,yy.com,direct
+HOST-SUFFIX,yyets.com,direct
+HOST-SUFFIX,zealer.com,direct
+HOST-SUFFIX,zhangzishi.cc,direct
+HOST-SUFFIX,zhanqi.tv,direct
+HOST-SUFFIX,zhaopin.com,direct
+HOST-SUFFIX,zhenguanyu.biz,direct
+HOST-SUFFIX,zhenguanyu.com,direct
+HOST-SUFFIX,zhongsou.com,direct
+HOST-SUFFIX,zhuihd.com,direct
+HOST-SUFFIX,zijiecdn.com,direct
+HOST-SUFFIX,zijieimg.net,direct
+HOST-SUFFIX,zimuzu.io,direct
+HOST-SUFFIX,zimuzu.tv,direct
+HOST-SUFFIX,zjbyte.com,direct
+HOST-SUFFIX,zjbyte.net,direct
+HOST-SUFFIX,zmz001.com,direct
+HOST-SUFFIX,zmz2019.com,direct
+HOST-SUFFIX,zuoyebang.com,direct
+HOST-SUFFIX,zybang.com,direct
+HOST-SUFFIX,hongguoduanju.com,direct
+HOST-SUFFIX,doubao.com,direct
+HOST-SUFFIX,deepseek.com,direct
+HOST-SUFFIX,kimi.com,direct
+HOST-SUFFIX,jianying.com,direct
+HOST-SUFFIX,huawei.com,direct
+HOST-SUFFIX,vmall.com,direct
+HOST-SUFFIX,oppo.com,direct
+HOST-SUFFIX,360.com,direct
+HOST-SUFFIX,ccb.com,direct
+HOST-SUFFIX,bankcomm.com,direct
+HOST-SUFFIX,pingan.com,direct
+HOST-SUFFIX,eastmoney.com,direct
+HOST-SUFFIX,dangdang.com,direct
+HOST-SUFFIX,aliyundrive.com,direct
+HOST-SUFFIX,115.com,direct
+HOST-SUFFIX,coolapk.com,direct
+HOST-SUFFIX,chaoxing.com,direct
+HOST-SUFFIX,cnki.net,direct
+HOST-SUFFIX,csdn.net,direct
+HOST-SUFFIX,4399.com,direct
+HOST-SUFFIX,huaweicloud.com,direct
+HOST-SUFFIX,heytap.com,direct
+HOST-SUFFIX,oppomobile.com,direct
+HOST-SUFFIX,360safe.com,direct
+HOST-SUFFIX,360so.com,direct
+HOST-SUFFIX,aliyundrive.net,direct
+HOST-SUFFIX,115cloud.com,direct
+HOST-SUFFIX,coolapkmarket.com,direct
+HOST-SUFFIX,xuexitong.com,direct
+HOST-SUFFIX,csdn.com,direct
+HOST-SUFFIX,5054399.com,direct
+HOST-SUFFIX,wahlap.net,direct
+HOST-SUFFIX,maimai.wahlap.com,direct
+HOST-SUFFIX,chunithm.wahlap.com,direct
+HOST-SUFFIX,tgk-wcaime.wahlap.com,direct
+HOST-SUFFIX,wandafilm.com,direct
+HOST-SUFFIX,58.com,direct
+HOST-SUFFIX,vip.com,direct
+HOST-SUFFIX,asus.com,direct
+HOST-SUFFIX,bestpay.com,direct
+HOST-SUFFIX,cebbank.com,direct
+HOST-SUFFIX,lakala.com,direct
+HOST-SUFFIX,hnair.com,direct
+HOST-SUFFIX,juneyaoair.com,direct
+HOST-SUFFIX,shenzhenair.com,direct
+HOST-SUFFIX,ch.com,direct
+HOST-SUFFIX,variflight.com,direct
+HOST-SUFFIX,lianjia.com,direct
+HOST-SUFFIX,ziroom.com,direct
+HOST-SUFFIX,deppon.com,direct
+HOST-SUFFIX,mxbc.com,direct
+HOST-SUFFIX,zhuanzhuan.com,direct
+HOST-SUFFIX,xiaomiyoupin.com,direct
+HOST-SUFFIX,aihuishou.com,direct
+HOST-SUFFIX,zhipin.com,direct
+HOST-SUFFIX,51job.com,direct
+HOST-SUFFIX,qcc.com,direct
+HOST-SUFFIX,codoon.com,direct
+HOST-SUFFIX,lagou.com,direct
+HOST-SUFFIX,pupumall.com,direct
+HOST-SUFFIX,xueersi.com,direct
+HOST-SUFFIX,yuanfudao.com,direct
+HOST-SUFFIX,alicdn.com,direct
+HOST-SUFFIX,tencentcloud.com,direct
+HOST-SUFFIX,360buyimg.com,direct
+HOST-SUFFIX,alicloudccp.com,direct
+HOST-SUFFIX,aliimg.com,direct
+HOST-SUFFIX,aliyuncdn.com,direct
+HOST-SUFFIX,baidustatic.com,direct
+HOST-SUFFIX,bcebos.com,direct
+HOST-SUFFIX,biliapi.com,direct
+HOST-SUFFIX,biliapi.net,direct
+HOST-SUFFIX,bilivideo.com,direct
+HOST-SUFFIX,byted-static.com,direct
+HOST-SUFFIX,bytedns.net,direct
+HOST-SUFFIX,byteimg.com,direct
+HOST-SUFFIX,douyincdn.com,direct
+HOST-SUFFIX,douyinpic.com,direct
+HOST-SUFFIX,douyinstatic.com,direct
+HOST-SUFFIX,douyinvod.com,direct
+HOST-SUFFIX,elemecdn.com,direct
+HOST-SUFFIX,gtimg.com,direct
+HOST-SUFFIX,hc-cdn.com,direct
+HOST-SUFFIX,hdslb.com,direct
+HOST-SUFFIX,idqqimg.com,direct
+HOST-SUFFIX,mi-img.com,direct
+HOST-SUFFIX,mmstat.com,direct
+HOST-SUFFIX,pstatp.com,direct
+HOST-SUFFIX,smtcdns.com,direct
+HOST-SUFFIX,smtcdns.net,direct
+HOST-SUFFIX,toutiaocdn.com,direct
+HOST-SUFFIX,zhimg.com,direct
+HOST-SUFFIX,00cdn.com,direct
+HOST-SUFFIX,71edge.com,direct
+HOST-SUFFIX,88cdn.com,direct
+HOST-SUFFIX,acgvideo.com,direct
+HOST-SUFFIX,appsimg.com,direct
+HOST-SUFFIX,b23.net,direct
+HOST-SUFFIX,bdimg.com,direct
+HOST-SUFFIX,bdstatic.com,direct
+HOST-SUFFIX,bytefcdnrd.com,direct
+HOST-SUFFIX,cainiao.com,direct
+HOST-SUFFIX,cctvpic.com,direct
+HOST-SUFFIX,cdnmama.com,direct
+HOST-SUFFIX,chinamobile.com,direct
+HOST-SUFFIX,chuimg.com,direct
+HOST-SUFFIX,cloudxns.net,direct
+HOST-SUFFIX,didichuxing.com,direct
+HOST-SUFFIX,douyuscdn.com,direct
+HOST-SUFFIX,edgesrv.com,direct
+HOST-SUFFIX,fengkongcloud.com,direct
+HOST-SUFFIX,ganjistatic1.com,direct
+HOST-SUFFIX,geilicdn.com,direct
+HOST-SUFFIX,huxiucdn.com,direct
+HOST-SUFFIX,ifengimg.com,direct
+HOST-SUFFIX,iqiyipic.com,direct
+HOST-SUFFIX,jcloudcs.com,direct
+HOST-SUFFIX,jdcloud.com,direct
+HOST-SUFFIX,jianshuapi.com,direct
+HOST-SUFFIX,jmstatic.com,direct
+HOST-SUFFIX,kanimg.com,direct
+HOST-SUFFIX,keepcdn.com,direct
+HOST-SUFFIX,ksapisrv.com,direct
+HOST-SUFFIX,kuaishougif.com,direct
+HOST-SUFFIX,kwaicdn.com,direct
+HOST-SUFFIX,kwimgs.com,direct
+HOST-SUFFIX,migucloud.com,direct
+HOST-SUFFIX,miguvideo.com,direct
+HOST-SUFFIX,mogucdn.com,direct
+HOST-SUFFIX,msstatic.com,direct
+HOST-SUFFIX,myqcloud.com,direct
+HOST-SUFFIX,p2cdn.com,direct
+HOST-SUFFIX,pddcdn.com,direct
+HOST-SUFFIX,pddim.com,direct
+HOST-SUFFIX,pddpic.com,direct
+HOST-SUFFIX,pddugc.com,direct
+HOST-SUFFIX,pinduoduo.net,direct
+HOST-SUFFIX,ppsimg.com,direct
+HOST-SUFFIX,qcloud.com,direct
+HOST-SUFFIX,qcloudcdn.com,direct
+HOST-SUFFIX,qiyipic.com,direct
+HOST-SUFFIX,sinaimg.com,direct
+HOST-SUFFIX,sogoucdn.com,direct
+HOST-SUFFIX,soufunimg.com,direct
+HOST-SUFFIX,st.dl.bscstorage.net,direct
+HOST-SUFFIX,st.dl.eccdnx.com,direct
+HOST-SUFFIX,st.dl.pinyuncloud.com,direct
+HOST-SUFFIX,taobaocdn.com,direct
+HOST-SUFFIX,tbcache.com,direct
+HOST-SUFFIX,tbcdn.com,direct
+HOST-SUFFIX,tencent-cloud.net,direct
+HOST-SUFFIX,thundercdn.com,direct
+HOST-SUFFIX,tianqistatic.com,direct
+HOST-SUFFIX,toutiaoapi.com,direct
+HOST-SUFFIX,toutiaocdn.net,direct
+HOST-SUFFIX,toutiaocloud.com,direct
+HOST-SUFFIX,toutiaoimg.com,direct
+HOST-SUFFIX,tuniucdn.com,direct
+HOST-SUFFIX,umengcloud.com,direct
+HOST-SUFFIX,unionpay.com,direct
+HOST-SUFFIX,weibocdn.com,direct
+HOST-SUFFIX,wscdns.com,direct
+HOST-SUFFIX,xhscdn.com,direct
+HOST-SUFFIX,xhslink.com,direct
+HOST-SUFFIX,xmcdn.com,direct
+HOST-SUFFIX,ydstatic.com,direct
+HOST-SUFFIX,yihaodianimg.com,direct
+HOST-SUFFIX,ykimg.com,direct
+HOST-SUFFIX,yunjiasu-cdn.net,direct
+HOST-SUFFIX,yximgs.com,direct
+HOST-SUFFIX,yystatic.com,direct
+HOST-SUFFIX,zijieapi.com,direct
+HOST-SUFFIX,zijieimg.com,direct
+HOST-SUFFIX,zjcdn.com,direct
+HOST-SUFFIX,zmzapi.com,direct
+HOST-SUFFIX,vmallres.com,direct
+HOST-SUFFIX,dfcfw.com,direct
+HOST-SUFFIX,115cdn.com,direct
+HOST-SUFFIX,115img.com,direct
+HOST-SUFFIX,img4399.com,direct
+HOST-SUFFIX,byte-test.com,direct
+HOST-SUFFIX,cloudflareperf.com,direct
+HOST-SUFFIX,cloudflare-cn.com,direct
+HOST-SUFFIX,cf-ns.com,direct
+HOST-SUFFIX,cf-ns.net,direct
+HOST-SUFFIX,cf-ns.tech,direct
+HOST-SUFFIX,snssdk.com,direct
+HOST-SUFFIX,isnssdk.com,direct
+HOST-SUFFIX,bytecdn.com,direct
+HOST-SUFFIX,byteacctimg.com,direct
+HOST-SUFFIX,volces.com,direct
+HOST-SUFFIX,volccdn.com,direct
+HOST-SUFFIX,volcengine.com,direct
+HOST-SUFFIX,volcengineapi.com,direct
+HOST-SUFFIX,oceanengine.com,direct
+HOST-SUFFIX,jinritemai.com,direct
+HOST-SUFFIX,kuaishouzt.com,direct
+HOST-SUFFIX,qzone.com,direct
+HOST-SUFFIX,tencentmusic.com,direct
+HOST-SUFFIX,tencentyun.com,direct
+HOST-SUFFIX,tencentcs.com,direct
+HOST-SUFFIX,qcloudimg.com,direct
+HOST-SUFFIX,cdntip.com,direct
+HOST-SUFFIX,dnspod.com,direct
+HOST-SUFFIX,wegame.com,direct
+HOST-SUFFIX,alidns.com,direct
+HOST-SUFFIX,alibabadns.com,direct
+HOST-SUFFIX,alibaba-inc.com,direct
+HOST-SUFFIX,kunlunca.com,direct
+HOST-SUFFIX,kunlunar.com,direct
+HOST-SUFFIX,alimama.com,direct
+HOST-SUFFIX,tanx.com,direct
+HOST-SUFFIX,etao.com,direct
+HOST-SUFFIX,antgroup.com,direct
+HOST-SUFFIX,antfin.com,direct
+HOST-SUFFIX,yuque.com,direct
+HOST-SUFFIX,cnzz.com,direct
+HOST-SUFFIX,umeng.com,direct
+HOST-SUFFIX,teambition.com,direct
+HOST-SUFFIX,baiducontent.com,direct
+HOST-SUFFIX,bdydns.com,direct
+HOST-SUFFIX,shifen.com,direct
+HOST-SUFFIX,bcehost.com,direct
+HOST-SUFFIX,hao123img.com,direct
+HOST-SUFFIX,duxiaoman.com,direct
+HOST-SUFFIX,hicloud.com,direct
+HOST-SUFFIX,dbankcdn.com,direct
+HOST-SUFFIX,dbankcloud.com,direct
+HOST-SUFFIX,myhuaweicloud.com,direct
+HOST-SUFFIX,miwifi.com,direct
+HOST-SUFFIX,qiniu.com,direct
+HOST-SUFFIX,qiniucdn.com,direct
+HOST-SUFFIX,qiniudns.com,direct
+HOST-SUFFIX,qnssl.com,direct
+HOST-SUFFIX,clouddn.com,direct
+HOST-SUFFIX,ksyuncs.com,direct
+HOST-SUFFIX,chinanetcenter.com,direct
+HOST-SUFFIX,wsdvs.com,direct
+HOST-SUFFIX,wscloudcdn.com,direct
+HOST-SUFFIX,cdn20.com,direct
+HOST-SUFFIX,ccgslb.net,direct
+HOST-SUFFIX,getui.com,direct
+HOST-SUFFIX,getui.net,direct
+HOST-SUFFIX,talkingdata.com,direct
+HOST-SUFFIX,growingio.com,direct
+HOST-SUFFIX,36kr.com,direct
+HOST-SUFFIX,huxiu.com,direct
+HOST-SUFFIX,ifanr.com,direct
+HOST-SUFFIX,geekpark.net,direct
+HOST-SUFFIX,guokr.com,direct
+HOST-SUFFIX,caixin.com,direct
+HOST-SUFFIX,kankanews.com,direct
+HOST-SUFFIX,le.com,direct
+HOST-SUFFIX,letv.com,direct
+HOST-SUFFIX,biliimg.com,direct
+HOST-SUFFIX,miyoushe.com,direct
+HOST-SUFFIX,kurogames.com,direct
+HOST-SUFFIX,hypergryph.com,direct
+HOST-SUFFIX,taptap.com,direct
+HOST-SUFFIX,xd.com,direct
+HOST-SUFFIX,wanmei.com,direct
+HOST-SUFFIX,sdo.com,direct
+HOST-SUFFIX,changyou.com,direct
+HOST-SUFFIX,178.com,direct
+HOST-SUFFIX,ngacn.cc,direct
+HOST-SUFFIX,17173.com,direct
+HOST-SUFFIX,gamersky.com,direct
+HOST-SUFFIX,3dmgame.com,direct
+HOST-SUFFIX,ali213.net,direct
+HOST-SUFFIX,hexun.com,direct
+HOST-SUFFIX,jrj.com,direct
+HOST-SUFFIX,wacai.com,direct
+HOST-SUFFIX,lufax.com,direct
+HOST-SUFFIX,bitauto.com,direct
+HOST-SUFFIX,mafengwo.net,direct
+HOST-SUFFIX,qyer.com,direct
+HOST-SUFFIX,fcbox.com,direct
+HOST-SUFFIX,dmall.com,direct
+HOST-SUFFIX,xuetangx.com,direct
+HOST-SUFFIX,icourse163.org,direct
+HOST-SUFFIX,zhihuishu.com,direct
+HOST-SUFFIX,wjx.top,direct
+HOST-SUFFIX,processon.com,direct
+HOST-SUFFIX,coding.net,direct
+HOST-SUFFIX,gitcode.com,direct
+HOST-SUFFIX,minimaxi.com,direct
+HOST-SUFFIX,stepfun.com,direct
+HOST-SUFFIX,baichuan-ai.com,direct
+HOST-SUFFIX,sensetime.com,direct
+HOST-SUFFIX,95598.com,direct
+HOST-SUFFIX,12377.com,direct
+HOST-SUFFIX,people.com,direct
+HOST-SUFFIX,cyol.com,direct
+HOST-SUFFIX,chinanews.com,direct
+HOST-SUFFIX,china-railway.com,direct
+HOST-SUFFIX,12366.com,direct
+HOST-SUFFIX,icbc.com,direct
+HOST-SUFFIX,bankofchina.com,direct
+HOST-SUFFIX,cgbchina.com,direct
+HOST-SUFFIX,czbank.com,direct
+HOST-SUFFIX,lianlianpay.com,direct
+HOST-SUFFIX,99bill.com,direct
+HOST-SUFFIX,allinpay.com,direct
+HOST-SUFFIX,jdjygold.com,direct
+HOST-SUFFIX,cpic.com,direct
+HOST-SUFFIX,picc.com,direct
+HOST-SUFFIX,taikang.com,direct
+HOST-SUFFIX,zhongan.com,direct
+HOST-SUFFIX,chinalife.com,direct
+HOST-SUFFIX,10jqka.com,direct
+HOST-SUFFIX,htsc.com,direct
+HOST-SUFFIX,gtja.com,direct
+HOST-SUFFIX,citics.com,direct
+HOST-SUFFIX,cls.com,direct
+HOST-SUFFIX,yicai.com,direct
+HOST-SUFFIX,stcn.com,direct
+HOST-SUFFIX,cnstock.com,direct
+HOST-SUFFIX,cnfol.com,direct
+HOST-SUFFIX,jin10.com,direct
+HOST-SUFFIX,wallstreetcn.com,direct
+HOST-SUFFIX,189.com,direct
+HOST-SUFFIX,chinatelecom.com,direct
+HOST-SUFFIX,chinabroadnet.com,direct
+HOST-SUFFIX,10099.com,direct
+HOST-SUFFIX,21cn.com,direct
+HOST-SUFFIX,wo.com,direct
+HOST-SUFFIX,qpic.com,direct
+HOST-SUFFIX,qlogo.com,direct
+HOST-SUFFIX,tenpay.net,direct
+HOST-SUFFIX,qcloudcjgj.com,direct
+HOST-SUFFIX,wechatlegal.com,direct
+HOST-SUFFIX,tencent-cloud.com,direct
+HOST-SUFFIX,qcloudimg.net,direct
+HOST-SUFFIX,myqcloud.net,direct
+HOST-SUFFIX,dnsv1.com,direct
+HOST-SUFFIX,tdnsv5.com,direct
+HOST-SUFFIX,weishi.com,direct
+HOST-SUFFIX,1688cdn.com,direct
+HOST-SUFFIX,alibabacloud.com,direct
+HOST-SUFFIX,aliyun-inc.com,direct
+HOST-SUFFIX,alicloud.com,direct
+HOST-SUFFIX,alivecdn.com,direct
+HOST-SUFFIX,alicontainer.com,direct
+HOST-SUFFIX,taobao.net,direct
+HOST-SUFFIX,tmall.net,direct
+HOST-SUFFIX,fliggy.hk,direct
+HOST-SUFFIX,amap.net,direct
+HOST-SUFFIX,autonavi.net,direct
+HOST-SUFFIX,cainiao.net,direct
+HOST-SUFFIX,dingtalk.cloud,direct
+HOST-SUFFIX,bdstatic.net,direct
+HOST-SUFFIX,baidupan.com,direct
+HOST-SUFFIX,bdpan.com,direct
+HOST-SUFFIX,baifubao.com,direct
+HOST-SUFFIX,nuomi.net,direct
+HOST-SUFFIX,baidubcr.com,direct
+HOST-SUFFIX,bytecdntp.com,direct
+HOST-SUFFIX,bytehwm.com,direct
+HOST-SUFFIX,bytetcc.com,direct
+HOST-SUFFIX,douyinpay.com,direct
+HOST-SUFFIX,chengzijianzhan.com,direct
+HOST-SUFFIX,juliangyinqing.com,direct
+HOST-SUFFIX,tencentmusic.net,direct
+HOST-SUFFIX,kugou.org,direct
+HOST-SUFFIX,kuwo.net,direct
+HOST-SUFFIX,5sing.com,direct
+HOST-SUFFIX,changba.com,direct
+HOST-SUFFIX,missevan.com,direct
+HOST-SUFFIX,maoerfm.com,direct
+HOST-SUFFIX,qianliao.net,direct
+HOST-SUFFIX,huya.net,direct
+HOST-SUFFIX,douyucdn.com,direct
+HOST-SUFFIX,bilicdn1.com,direct
+HOST-SUFFIX,cibntv.net,direct
+HOST-SUFFIX,ott.cibntv.net,direct
+HOST-SUFFIX,wasu.tv,direct
+HOST-SUFFIX,hunantv.net,direct
+HOST-SUFFIX,juejin.im,direct
+HOST-SUFFIX,smartisan.com,direct
+HOST-SUFFIX,jiqizhixin.com,direct
+HOST-SUFFIX,leiphone.com,direct
+HOST-SUFFIX,pingwest.com,direct
+HOST-SUFFIX,tmtpost.com,direct
+HOST-SUFFIX,cyzone.com,direct
+HOST-SUFFIX,iheima.com,direct
+HOST-SUFFIX,woshipm.com,direct
+HOST-SUFFIX,zcool.com,direct
+HOST-SUFFIX,lofter.net,direct
+HOST-SUFFIX,mydrivers.com,direct
+HOST-SUFFIX,zol.com,direct
+HOST-SUFFIX,pconline.com,direct
+HOST-SUFFIX,pcauto.com,direct
+HOST-SUFFIX,yesky.com,direct
+HOST-SUFFIX,enet.com,direct
+HOST-SUFFIX,mop.com,direct
+HOST-SUFFIX,xcar.com,direct
+HOST-SUFFIX,jjwxc.net,direct
+HOST-SUFFIX,zongheng.com,direct
+HOST-SUFFIX,17k.com,direct
+HOST-SUFFIX,faloo.com,direct
+HOST-SUFFIX,kuaikanmanhua.com,direct
+HOST-SUFFIX,u17.com,direct
+HOST-SUFFIX,dmzj.com,direct
+HOST-SUFFIX,tgbus.com,direct
+HOST-SUFFIX,gamersky.net,direct
+HOST-SUFFIX,yystv.com,direct
+HOST-SUFFIX,vgtime.com,direct
+HOST-SUFFIX,4399pk.com,direct
+HOST-SUFFIX,7k7k.com,direct
+HOST-SUFFIX,2345.com,direct
+HOST-SUFFIX,37.com,direct
+HOST-SUFFIX,bilibiligame.net,direct
+HOST-SUFFIX,netease.im,direct
+HOST-SUFFIX,yanxuan.com,direct
+HOST-SUFFIX,kaola.net,direct
+HOST-SUFFIX,vipstatic.com,direct
+HOST-SUFFIX,suning.net,direct
+HOST-SUFFIX,gome.com,direct
+HOST-SUFFIX,secoo.com,direct
+HOST-SUFFIX,youzan.com,direct
+HOST-SUFFIX,youzanyun.com,direct
+HOST-SUFFIX,weimob.com,direct
+HOST-SUFFIX,wandacinemas.com,direct
+HOST-SUFFIX,damai.com,direct
+HOST-SUFFIX,showstart.com,direct
+HOST-SUFFIX,dianping.net,direct
+HOST-SUFFIX,tongcheng.com,direct
+HOST-SUFFIX,ly.net,direct
+HOST-SUFFIX,qunar.net,direct
+HOST-SUFFIX,tuniu.org,direct
+HOST-SUFFIX,byd.com,direct
+HOST-SUFFIX,geely.com,direct
+HOST-SUFFIX,nio.com,direct
+HOST-SUFFIX,xiaopeng.com,direct
+HOST-SUFFIX,lixiang.com,direct
+HOST-SUFFIX,zeekrlife.com,direct
+HOST-SUFFIX,gac.com,direct
+HOST-SUFFIX,changan.com,direct
+HOST-SUFFIX,pcauto.net,direct
+HOST-SUFFIX,autohome.com,direct
+HOST-SUFFIX,yiche.com,direct
+HOST-SUFFIX,anjuke.net,direct
+HOST-SUFFIX,sto.com,direct
+HOST-SUFFIX,yto.net,direct
+HOST-SUFFIX,jtexpress.com,direct
+HOST-SUFFIX,best-inc.com,direct
+HOST-SUFFIX,ane56.com,direct
+HOST-SUFFIX,liepin.com,direct
+HOST-SUFFIX,chinahr.com,direct
+HOST-SUFFIX,58corp.com,direct
+HOST-SUFFIX,zuoyebang.cc,direct
+HOST-SUFFIX,yuanfudao.net,direct
+HOST-SUFFIX,koolearn.com,direct
+HOST-SUFFIX,xdf.com,direct
+HOST-SUFFIX,huatu.com,direct
+HOST-SUFFIX,offcn.com,direct
+HOST-SUFFIX,zxxk.com,direct
+HOST-SUFFIX,wenku.com,direct
+HOST-SUFFIX,docin.com,direct
+HOST-SUFFIX,doc88.com,direct
+HOST-SUFFIX,wps.net,direct
+HOST-SUFFIX,wpsmail.com,direct
+HOST-SUFFIX,mingdao.com,direct
+HOST-SUFFIX,jinshuju.net,direct
+HOST-SUFFIX,wenjuan.com,direct
+HOST-SUFFIX,xiaoe-tech.com,direct
+HOST-SUFFIX,meeting.tencent.com,direct
+HOST-SUFFIX,leancloud.app,direct
+HOST-SUFFIX,qiniup.com,direct
+HOST-SUFFIX,anquanke.com,direct
+HOST-SUFFIX,freebuf.com,direct
+HOST-SUFFIX,huorong.com,direct
+HOST-SUFFIX,360safe.net,direct
+HOST-SUFFIX,360.net,direct
+HOST-SUFFIX,qihoo.com,direct
+HOST-SUFFIX,qhimg.com,direct
+HOST-SUFFIX,qhres.com,direct
+HOST-SUFFIX,qhstatic.com,direct
+HOST-SUFFIX,qhupdate.com,direct
+HOST-SUFFIX,so.com,direct
+HOST-SUFFIX,sogoucdn.net,direct
+HOST-SUFFIX,2345.net,direct
+HOST-SUFFIX,maxthon.com,direct
+HOST-SUFFIX,baofeng.com,direct
+HOST-SUFFIX,sunlogin.com,direct
+HOST-SUFFIX,oray.com,direct
+HOST-SUFFIX,todesk.com,direct
+HOST-SUFFIX,eudic.net,direct
+HOST-SUFFIX,zte.com,direct
+HOST-SUFFIX,hisense.com,direct
+HOST-SUFFIX,tcl.com,direct
+HOST-SUFFIX,haier.com,direct
+HOST-SUFFIX,midea.com,direct
+HOST-SUFFIX,gree.com,direct
+HOST-SUFFIX,dji.com,direct
+HOST-SUFFIX,anker-in.com,direct
+HOST-SUFFIX,ugreen.com,direct
+HOST-SUFFIX,iqoo.com,direct
+HOST-SUFFIX,redmi.com,direct
+HOST-SUFFIX,mi-idc.com,direct
+HOST-SUFFIX,coloros.com,direct
+HOST-SUFFIX,vivo.xyz,direct
+HOST-SUFFIX,dnspod.net,direct
+HOST-SUFFIX,114dns.com,direct
+HOST-SUFFIX,dns.pub,direct
+HOST-SUFFIX,jsdelivr.ren,direct
+HOST-SUFFIX,staticfile.org,direct
+HOST-SUFFIX,staticfile.net,direct
+HOST-SUFFIX,cdnhwc1.com,direct
+HOST-SUFFIX,cdnhwc2.com,direct
+HOST-SUFFIX,bdycdn.com,direct
+HOST-SUFFIX,qingcdn.com,direct
+HOST-SUFFIX,verycloud.com,direct
+HOST-SUFFIX,volcfcdn.com,direct
+HOST-SUFFIX,bytecdnx.com,direct
