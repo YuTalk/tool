@@ -1,4 +1,4 @@
-# 最后修改：2026-12-14 22:39
+# 最后修改：2026-12-17 04:07
 payload:
   - DOMAIN-SUFFIX,baidu.com
   - DOMAIN-SUFFIX,qq.com
@@ -696,3 +696,46 @@ payload:
   - DOMAIN-SUFFIX,115cdn.com
   - DOMAIN-SUFFIX,115img.com
   - DOMAIN-SUFFIX,img4399.com
+  - DOMAIN-SUFFIX,bilibili.tv
+  - DOMAIN-SUFFIX,bilicomics.com
+  - DOMAIN-SUFFIX,biliimg.com
+  - DOMAIN-SUFFIX,iq.com
+  - DOMAIN-SUFFIX,camera360.com
+  - DOMAIN-SUFFIX,chinaso.com
+  - DOMAIN-SUFFIX,21cn.com
+  - DOMAIN-SUFFIX,gitv.tv
+  - DOMAIN-SUFFIX,eyepetizer.net
+  - DOMAIN-SUFFIX,kkmh.com
+  - DOMAIN-SUFFIX,myzaker.com
+  - DOMAIN-SUFFIX,36kr.com
+  - DOMAIN-SUFFIX,coloros.com
+  - DOMAIN-SUFFIX,eudic.net
+  - DOMAIN-SUFFIX,so.com
+  - DOMAIN-SUFFIX,360doc.com
+  - DOMAIN-SUFFIX,chinaz.com
+  - DOMAIN-SUFFIX,docin.com
+  - DOMAIN-SUFFIX,51cto.com
+  - DOMAIN-SUFFIX,chunyuyisheng.com
+  - DOMAIN-SUFFIX,qyer.com
+  - DOMAIN-SUFFIX,3dmgame.com
+  - DOMAIN-SUFFIX,baike.com
+  - DOMAIN-SUFFIX,bosszhipin.com
+  - DOMAIN-SUFFIX,tencentmusic.com
+  - DOMAIN-SUFFIX,pipix.com
+  - DOMAIN-SUFFIX,xiaodu.com
+  - DOMAIN-SUFFIX,huxiu.com
+  - DOMAIN-SUFFIX,wallstreetcn.com
+  - DOMAIN-SUFFIX,yicai.com
+  - DOMAIN-SUFFIX,yuque.com
+  - DOMAIN-SUFFIX,dida365.com
+  - DOMAIN-SUFFIX,gitcode.com
+  - DOMAIN-SUFFIX,cowtransfer.com
+  - DOMAIN-SUFFIX,123pan.com
+  - DOMAIN-SUFFIX,alipan.com
+  - DOMAIN-SUFFIX,139.com
+  - DOMAIN-SUFFIX,webank.com
+  - DOMAIN-SUFFIX,baixing.com
+  - DOMAIN-SUFFIX,babytree.com
+  - DOMAIN-SUFFIX,yiche.com
+  - DOMAIN-SUFFIX,wegame.com
+  - DOMAIN-SUFFIX,gamersky.com
