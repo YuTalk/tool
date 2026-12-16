@@ -66,8 +66,8 @@
       var raw = buf.subarray(f.start, f.end);
       if (f.wire === 2) {
         var payload = buf.subarray(f.payloadStart, f.payloadEnd);
-        if (f.no === 51845067 && countShorts(payload) >= 1) { removed++; changed = true; return; }
-        if (payload.length > 2 && countShorts(payload) >= 1) {
+        if (f.no === 51845067 && countText(payload, "Shorts") >= 1) { removed++; changed = true; return; }
+        if (payload.length > 2 && countText(payload, "Shorts") >= 1) {
           var cleaned = clean(payload, depth + 1);
           if (cleaned !== payload) {
             changed = true;
@@ -82,7 +82,6 @@
   }
   try {
     var out = clean(bytes, 0);
-    if (typeof $notification !== "undefined") $notification.post("YouTube Shorts调试", "长度 " + bytes.length + " cell " + countShorts(bytes) + " reel " + countText(bytes,"reel") + " Shorts " + countText(bytes,"Shorts") + " 删除 " + removed, "");
     if (removed > 0 && out.length < bytes.length) return $done({ body: out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength) });
   } catch (e) {}
   return $done({});
