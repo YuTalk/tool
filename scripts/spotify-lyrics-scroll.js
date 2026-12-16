@@ -147,7 +147,11 @@ Spotify 歌词卡片注入（配合“Spotify歌词翻译”模块使用）
     }
     const id = /\/scrollsita\/v1\/scroll\/spotify:track:([A-Za-z0-9]{22})(?:[?#]|$)/.exec(url)?.[1];
     if (!id) { diagNotify("取不到曲目 ID"); return input; }
-    if (hasLyrics) { diagNotify("已有歌词卡片"); return input; }
+    if (hasLyrics) {
+      diagNotify(`已有歌词卡片（去掉 ${removed} 个广告卡片）`);
+      if (!removed) return input;
+      return join(top.map(f => f === wrapper[0] ? blob(1, join(kept)) : f.raw));
+    }
     // 无条件加卡片：field 5 曲目 URI + field 23 固定歌词 section ID，插最前面
     kept.unshift(blob(1, join([blob(5, string(1, "spotify:track:" + id)), blob(23, string(1, "spotify:section:0JQ5DB6s3cssW5Bo6cGq21"))])));
     diagNotify(`歌词卡片已注入（去掉 ${removed} 个）`);
