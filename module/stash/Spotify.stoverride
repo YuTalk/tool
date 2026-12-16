@@ -1,9 +1,31 @@
 name: 'Spotify Premium'
-desc: '会员配置、首页与播放页去广告；更新时间：2026-12-15 11:25:08'
+desc: '会员配置、首页与播放页去广告；更新时间：2026-12-16 20:30:54'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
-date: '2026-12-15 11:25:08'
-version: '2026-12-15 11:25:08'
+date: '2026-12-16 20:30:54'
+version: '2026-12-16 20:30:54'
+arguments-version: 1
+arguments:
+  hideDiscoveryFeed:
+    type: switch
+    title: 隐藏播放页发现流
+    description: '隐藏播放页下面的发现推荐'
+    default: true
+  hideMembershipInfo:
+    type: switch
+    title: 隐藏会员信息
+    description: '隐藏设置里的会员信息，只改显示'
+    default: true
+  hideAiDj:
+    type: switch
+    title: 隐藏 AI DJ
+    description: '不显示 AI DJ 入口'
+    default: true
+  hidePodcastRecs:
+    type: switch
+    title: 隐藏首页播客推荐
+    description: '去掉首页播客和视频节目推荐，关注的节目还在'
+    default: false
 http:
   mitm:
     - spclient.wg.spotify.com
@@ -12,7 +34,6 @@ http:
   url-rewrite:
     - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/pendragon - reject'
     - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/pam-view-service/ - reject'
-    - '^https://.*37i9dQZF1EYkqdzj48dyYq - reject'
     - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/gabo-receiver-service - reject-200'
   header-rewrite:
     - '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:user-customization-service/v1/customize|nebula/v1/configuration/attributes|remote-config-resolver/v3/configuration)/?(?:\?[^#]*)?$ request-del if-none-match'
@@ -23,7 +44,8 @@ http:
       require-body: true
       binary-mode: true
       max-size: 2097152
-      timeout: 5
+      timeout: 10
+      argument: '{"hidePodcastRecs":${args.hidePodcastRecs|json}}'
     - match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse'
       name: spotify-search
       type: response
@@ -38,6 +60,23 @@ http:
       binary-mode: true
       max-size: 2097152
       timeout: 5
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:watch-feed-entrypoints/v\d+/discovery-from-seed|pam-view-service/)'
+      name: spotify-hide
+      type: request
+      timeout: 5
+      argument: '{"hideDiscoveryFeed":${args.hideDiscoveryFeed|json},"hideMembershipInfo":${args.hideMembershipInfo|json},"hideAiDj":${args.hideAiDj|json}}'
+    - match: '^https://.*37i9dQZF1EYkqdzj48dyYq'
+      name: spotify-hide
+      type: request
+      timeout: 5
+      argument: '{"hideDiscoveryFeed":${args.hideDiscoveryFeed|json},"hideMembershipInfo":${args.hideMembershipInfo|json},"hideAiDj":${args.hideAiDj|json}}'
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/scrollsita/v1/scroll/spotify:track:[A-Za-z0-9]{22}'
+      name: spotify-scroll-ad
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 2097152
+      timeout: 10
 rules:
   - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
   - DOMAIN,aet.spotify.com,REJECT
@@ -52,11 +91,17 @@ rules:
   - DOMAIN,redirect.spotify.net,REJECT
 script-providers:
   spotify-home:
-    url: "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-home.js?v=0e4692c6dc47"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-home-hide.js?v=20261216203054"
     interval: 86400
   spotify-search:
     url: "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-search.js?v=511d67b05081"
     interval: 86400
   spotify-proto:
     url: "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-proto.js?v=c43b7098ce22"
+    interval: 86400
+  spotify-hide:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-hide.js?v=20261216203054"
+    interval: 86400
+  spotify-scroll-ad:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-scroll-ad.js?v=20261216203054"
     interval: 86400
