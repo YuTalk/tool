@@ -1,4 +1,4 @@
-# 最后修改：2026-12-17 04:12
+# 最后修改：2026-12-17 04:14
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -216,7 +216,6 @@ host-suffix, feishuimg.com, direct
 host-suffix, feishumeetings.com, direct
 host-suffix, feishupkg.com, direct
 host-suffix, feng.com, direct
-host-suffix, fir.im, direct
 host-suffix, fliggy.com, direct
 host-suffix, flyme.com, direct
 host-suffix, foxmail.com, direct
@@ -229,7 +228,6 @@ host-suffix, fresh-ideas.cc, direct
 host-suffix, freshhema.com, direct
 host-suffix, ganji.com, direct
 host-suffix, geetest.com, direct
-host-suffix, ghpym.com, direct
 host-suffix, gifshow.com, direct
 host-suffix, go2map.com, direct
 host-suffix, godic.net, direct
@@ -284,7 +282,6 @@ host-suffix, iot-tencent.com, direct
 host-suffix, ipip.net, direct
 host-suffix, it168.com, direct
 host-suffix, ithome.com, direct
-host-suffix, ixdzs.com, direct
 host-suffix, ixgvideo.com, direct
 host-suffix, ixigua.com, direct
 host-suffix, ixiguavideo.com, direct
@@ -322,7 +319,6 @@ host-suffix, landiannews.com, direct
 host-suffix, lanzou.com, direct
 host-suffix, lanzoui.com, direct
 host-suffix, lanzoux.com, direct
-host-suffix, laomo.me, direct
 host-suffix, leju.com, direct
 host-suffix, lemicp.com, direct
 host-suffix, letitfly.me, direct
@@ -351,15 +347,12 @@ host-suffix, mogoo.com, direct
 host-suffix, mogu.com, direct
 host-suffix, mogujie.com, direct
 host-suffix, moke.com, direct
-host-suffix, mpyit.com, direct
 host-suffix, mubu.com, direct
 host-suffix, mxhichina.com, direct
 host-suffix, myapp.com, direct
 host-suffix, mybank.com, direct
-host-suffix, nruan.com, direct
 host-suffix, nuomi.com, direct
 host-suffix, onedns.net, direct
-host-suffix, onlinedown.net, direct
 host-suffix, ourdvs.com, direct
 host-suffix, paipai.com, direct
 host-suffix, pdfwifi.com, direct
@@ -397,12 +390,9 @@ host-suffix, segmentfault.com, direct
 host-suffix, servicewechat.com, direct
 host-suffix, shimo.im, direct
 host-suffix, shimonote.com, direct
-host-suffix, shumilou.net, direct
 host-suffix, shyhhema.com, direct
-host-suffix, simplecd.me, direct
 host-suffix, sinaapp.com, direct
 host-suffix, smzdm.com, direct
-host-suffix, snwx.com, direct
 host-suffix, sogo.com, direct
 host-suffix, sogou.com, direct
 host-suffix, sohu-inc.com, direct
@@ -453,8 +443,6 @@ host-suffix, wechatlegal.net, direct
 host-suffix, wechatos.net, direct
 host-suffix, weico.cc, direct
 host-suffix, weidian.com, direct
-host-suffix, weiphone.com, direct
-host-suffix, weiphone.net, direct
 host-suffix, weixinbridge.com, direct
 host-suffix, weixinsxy.com, direct
 host-suffix, wmsjsteam.com, direct
@@ -726,4 +714,3 @@ host-suffix, baixing.com, direct
 host-suffix, babytree.com, direct
 host-suffix, yiche.com, direct
 host-suffix, wegame.com, direct
-host-suffix, gamersky.com, direct

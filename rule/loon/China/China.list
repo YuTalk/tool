@@ -1,4 +1,4 @@
-# 最后修改：2026-12-17 04:12
+# 最后修改：2026-12-17 04:14
 DOMAIN-SUFFIX,baidu.com
 DOMAIN-SUFFIX,qq.com
 DOMAIN-SUFFIX,weixin.com
@@ -216,7 +216,6 @@ DOMAIN-SUFFIX,feishuimg.com
 DOMAIN-SUFFIX,feishumeetings.com
 DOMAIN-SUFFIX,feishupkg.com
 DOMAIN-SUFFIX,feng.com
-DOMAIN-SUFFIX,fir.im
 DOMAIN-SUFFIX,fliggy.com
 DOMAIN-SUFFIX,flyme.com
 DOMAIN-SUFFIX,foxmail.com
@@ -229,7 +228,6 @@ DOMAIN-SUFFIX,fresh-ideas.cc
 DOMAIN-SUFFIX,freshhema.com
 DOMAIN-SUFFIX,ganji.com
 DOMAIN-SUFFIX,geetest.com
-DOMAIN-SUFFIX,ghpym.com
 DOMAIN-SUFFIX,gifshow.com
 DOMAIN-SUFFIX,go2map.com
 DOMAIN-SUFFIX,godic.net
@@ -284,7 +282,6 @@ DOMAIN-SUFFIX,iot-tencent.com
 DOMAIN-SUFFIX,ipip.net
 DOMAIN-SUFFIX,it168.com
 DOMAIN-SUFFIX,ithome.com
-DOMAIN-SUFFIX,ixdzs.com
 DOMAIN-SUFFIX,ixgvideo.com
 DOMAIN-SUFFIX,ixigua.com
 DOMAIN-SUFFIX,ixiguavideo.com
@@ -322,7 +319,6 @@ DOMAIN-SUFFIX,landiannews.com
 DOMAIN-SUFFIX,lanzou.com
 DOMAIN-SUFFIX,lanzoui.com
 DOMAIN-SUFFIX,lanzoux.com
-DOMAIN-SUFFIX,laomo.me
 DOMAIN-SUFFIX,leju.com
 DOMAIN-SUFFIX,lemicp.com
 DOMAIN-SUFFIX,letitfly.me
@@ -351,15 +347,12 @@ DOMAIN-SUFFIX,mogoo.com
 DOMAIN-SUFFIX,mogu.com
 DOMAIN-SUFFIX,mogujie.com
 DOMAIN-SUFFIX,moke.com
-DOMAIN-SUFFIX,mpyit.com
 DOMAIN-SUFFIX,mubu.com
 DOMAIN-SUFFIX,mxhichina.com
 DOMAIN-SUFFIX,myapp.com
 DOMAIN-SUFFIX,mybank.com
-DOMAIN-SUFFIX,nruan.com
 DOMAIN-SUFFIX,nuomi.com
 DOMAIN-SUFFIX,onedns.net
-DOMAIN-SUFFIX,onlinedown.net
 DOMAIN-SUFFIX,ourdvs.com
 DOMAIN-SUFFIX,paipai.com
 DOMAIN-SUFFIX,pdfwifi.com
@@ -397,12 +390,9 @@ DOMAIN-SUFFIX,segmentfault.com
 DOMAIN-SUFFIX,servicewechat.com
 DOMAIN-SUFFIX,shimo.im
 DOMAIN-SUFFIX,shimonote.com
-DOMAIN-SUFFIX,shumilou.net
 DOMAIN-SUFFIX,shyhhema.com
-DOMAIN-SUFFIX,simplecd.me
 DOMAIN-SUFFIX,sinaapp.com
 DOMAIN-SUFFIX,smzdm.com
-DOMAIN-SUFFIX,snwx.com
 DOMAIN-SUFFIX,sogo.com
 DOMAIN-SUFFIX,sogou.com
 DOMAIN-SUFFIX,sohu-inc.com
@@ -453,8 +443,6 @@ DOMAIN-SUFFIX,wechatlegal.net
 DOMAIN-SUFFIX,wechatos.net
 DOMAIN-SUFFIX,weico.cc
 DOMAIN-SUFFIX,weidian.com
-DOMAIN-SUFFIX,weiphone.com
-DOMAIN-SUFFIX,weiphone.net
 DOMAIN-SUFFIX,weixinbridge.com
 DOMAIN-SUFFIX,weixinsxy.com
 DOMAIN-SUFFIX,wmsjsteam.com
@@ -726,4 +714,3 @@ DOMAIN-SUFFIX,baixing.com
 DOMAIN-SUFFIX,babytree.com
 DOMAIN-SUFFIX,yiche.com
 DOMAIN-SUFFIX,wegame.com
-DOMAIN-SUFFIX,gamersky.com
