@@ -1,9 +1,9 @@
 name: 'YouTube'
-desc: 'YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-16 21:59:56'
+desc: 'YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-16 22:06:55'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-16 21:59:56'
-version: '2026-12-16 21:59:56'
+date: '2026-12-16 22:06:55'
+version: '2026-12-16 22:06:55'
 arguments-version: 1
 arguments:
   background_playback:
@@ -113,8 +113,8 @@ rules:
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 script-providers:
   youtube-request:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216215956"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216220655"
     interval: 86400
   youtube-response:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216215956"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216220655"
     interval: 86400
