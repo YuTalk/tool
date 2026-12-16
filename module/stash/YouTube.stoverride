@@ -1,9 +1,9 @@
 name: 'YouTube'
-desc: 'YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、隐藏 Shorts 与底部按钮、屏蔽频道、字幕翻译；更新时间：2026-12-16 20:36:52'
+desc: 'YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-16 20:41:52'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-16 20:36:52'
-version: '2026-12-16 20:36:52'
+date: '2026-12-16 20:41:52'
+version: '2026-12-16 20:41:52'
 arguments-version: 1
 arguments:
   background_playback:
@@ -11,34 +11,6 @@ arguments:
     title: 后台播放
     description: '切到别的 App 或锁屏声音继续放'
     default: false
-  playback_region:
-    type: select
-    title: 播放请求地区
-    description: 'original 保持现地区，只改地区参数，出口 IP 不变'
-    default: original
-    options:
-      - value: original
-        label: 保持现地区
-      - value: CN
-        label: 中国大陆
-      - value: HK
-        label: 香港
-      - value: TW
-        label: 台湾
-      - value: US
-        label: 美国
-      - value: JP
-        label: 日本
-      - value: KR
-        label: 韩国
-      - value: SG
-        label: 新加坡
-      - value: GB
-        label: 英国
-      - value: DE
-        label: 德国
-      - value: RU
-        label: 俄罗斯
   translation_enabled:
     type: switch
     title: 字幕翻译
@@ -53,10 +25,6 @@ arguments:
         label: 简体中文
       - value: en-US
         label: 美式英语
-  hide_home_shorts:
-    type: switch
-    title: 隐藏首页 Shorts
-    default: false
   hide_shorts_everywhere:
     type: switch
     title: 隐藏所有 Shorts 栏
@@ -71,64 +39,6 @@ arguments:
     title: 隐藏创建按钮
     description: '底部栏有约一小时缓存，重启 App 生效'
     default: false
-  blocked_channels:
-    type: input
-    title: 屏蔽频道
-    description: '频道 ID、@账号或频道名，空格分开；留空不用'
-    default: ''
-  blocked_channels_url:
-    type: input
-    title: 远程屏蔽名单链接
-    description: '公开纯文本直链；留空不用'
-    default: ''
-  blocked_channels_update:
-    type: switch
-    title: 定时更新屏蔽名单
-    description: '每小时拉一次远程屏蔽名单'
-    default: false
-  log_enabled:
-    type: switch
-    title: 日志工具
-    description: '调试用，平时不要开'
-    default: false
-  quality_research:
-    type: switch
-    title: 画质研究采样
-    description: '调试用，平时不要开'
-    default: false
-  media_capture_mode:
-    type: select
-    title: 媒体采样模式
-    default: headers
-    options:
-      - value: headers
-        label: 只记响应头
-      - value: full
-        label: 读整个响应（可能变慢）
-  log_level:
-    type: select
-    title: 日志等级
-    default: info
-    options:
-      - value: info
-        label: 完整记录
-      - value: debug
-        label: 调试
-      - value: warn
-        label: 警告和错误
-      - value: error
-        label: 只记错误
-  capture_budget:
-    type: select
-    title: 日志容量（MB）
-    default: '32'
-    options:
-      - value: '32'
-        label: 32 MB
-      - value: '16'
-        label: 16 MB
-      - value: '64'
-        label: 64 MB
 http:
   mitm:
     - youtubei.googleapis.com
@@ -150,67 +60,57 @@ http:
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"log_enabled":${args.log_enabled|json},"log_level":${args.log_level|json},"capture_budget":${args.capture_budget|json},"playback_region":${args.playback_region|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(?:\?[^#]*)?$'
       name: youtube-request
       type: request
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"log_enabled":${args.log_enabled|json},"log_level":${args.log_level|json},"capture_budget":${args.capture_budget|json},"playback_region":${args.playback_region|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/player/ad_break(?:\?[^#]*)?$'
       name: youtube-request
       type: request
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"log_enabled":${args.log_enabled|json},"log_level":${args.log_level|json},"capture_budget":${args.capture_budget|json},"playback_region":${args.playback_region|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:config|log_event)(?:\?[^#]*)?$'
       name: youtube-response
       type: response
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"log_enabled":${args.log_enabled|json},"log_level":${args.log_level|json},"capture_budget":${args.capture_budget|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/guide(?:\?[^#]*)?$'
       name: youtube-response
       type: response
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"log_enabled":${args.log_enabled|json},"log_level":${args.log_level|json},"capture_budget":${args.capture_budget|json},"hide_shorts_tab":${args.hide_shorts_tab|json},"hide_create_button":${args.hide_create_button|json}}'
+      argument: '{"hide_shorts_tab":${args.hide_shorts_tab|json},"hide_create_button":${args.hide_create_button|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(browse|next|search)(\?[^#]*)?$'
       name: youtube-response
       type: response
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"log_enabled":${args.log_enabled|json},"log_level":${args.log_level|json},"capture_budget":${args.capture_budget|json},"hide_home_shorts":${args.hide_home_shorts|json},"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"blocked_channels":${args.blocked_channels|json},"blocked_channels_url":${args.blocked_channels_url|json}}'
+      argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(\?[^#]*)?$'
       name: youtube-response
       type: response
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"log_enabled":${args.log_enabled|json},"log_level":${args.log_level|json},"capture_budget":${args.capture_budget|json},"background_playback":${args.background_playback|json},"quality_research":${args.quality_research|json}}'
+      argument: '{"background_playback":${args.background_playback|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/reel/reel_watch_sequence(?:\?[^#]*)?$'
       name: youtube-response
       type: response
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"log_enabled":${args.log_enabled|json},"log_level":${args.log_level|json},"capture_budget":${args.capture_budget|json},"background_playback":${args.background_playback|json},"quality_research":${args.quality_research|json}}'
+      argument: '{"background_playback":${args.background_playback|json}}'
 rules:
   - AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
   - AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-cron:
-  script:
-    - name: youtube-request
-      cron: '0 * * * *'
-      timeout: 10
-      argument: '{"blocked_channels_url":${args.blocked_channels_url|json},"blocked_channels_update":${args.blocked_channels_update|json}}'
 script-providers:
   youtube-request:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216203652"
