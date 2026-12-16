@@ -1,6 +1,6 @@
 # 原作者 devchristian1337，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 #!name = YouTube
-#!desc = YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-16 22:28:13
+#!desc = YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-16 22:31:55
 #!openUrl = https://github.com/YuTalk/tool
 #!author = devchristian1337
 #!tag = YouTube, AdBlock
@@ -15,7 +15,6 @@ background_playback = switch,false,type=boolean,tag=后台播放,desc=切到别�
 translation_enabled = switch,false,type=boolean,tag=字幕翻译,desc=把已有字幕翻成下面选的语言；关掉保持原字幕
 translation_target = select,"zh-CN","en-US",type=string,tag=字幕目标语言,desc=zh-CN 简体中文，en-US 美式英语；没字幕的视频翻不了
 hide_shorts_everywhere = switch,false,type=boolean,tag=隐藏所有 Shorts 栏,desc=首页、搜索、订阅、频道页、视频页推荐的 Shorts 栏和底部 Shorts 按钮都去掉
-hide_shorts_tab = switch,false,type=boolean,tag=隐藏 Shorts 按钮,desc=去掉底部 Shorts 按钮；底部栏有约一小时缓存，重启 App 生效
 hide_create_button = switch,false,type=boolean,tag=隐藏创建按钮,desc=去掉底部创建加号按钮；底部栏有约一小时缓存，重启 App 生效
 
 [Rule]
@@ -29,15 +28,15 @@ request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?
 ^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
 
 [Script]
-http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216222813,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_target}],tag=YouTube字幕翻译
-http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216222813,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置请求
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216222813,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置缓存
+http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216223155,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_target}],tag=YouTube字幕翻译
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216223155,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置请求
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216223155,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置缓存
 
-http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216222813,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube播放请求去广告
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216223155,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube播放请求去广告
 
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216222813,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_tab},{hide_shorts_everywhere},{hide_create_button}],tag=YouTube底部按钮
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216222813,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere}],tag=YouTube首页搜索去广告
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216222813,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube播放页去广告与后台播放
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216223155,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere},{hide_create_button}],tag=YouTube底部按钮
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216223155,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere}],tag=YouTube首页搜索去广告
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216223155,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube播放页去广告与后台播放
 
 [Mitm]
 hostname = youtubei.googleapis.com, youtubei-att.googleapis.com, youtube.com, www.youtube.com, m.youtube.com, music.youtube.com, *.googlevideo.com

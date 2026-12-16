@@ -1,9 +1,9 @@
 name: 'YouTube'
-desc: 'YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-16 22:28:13'
+desc: 'YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-16 22:31:55'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-16 22:28:13'
-version: '2026-12-16 22:28:13'
+date: '2026-12-16 22:31:55'
+version: '2026-12-16 22:31:55'
 arguments-version: 1
 arguments:
   background_playback:
@@ -28,11 +28,6 @@ arguments:
   hide_shorts_everywhere:
     type: switch
     title: 隐藏所有 Shorts 栏
-    default: false
-  hide_shorts_tab:
-    type: switch
-    title: 隐藏 Shorts 按钮
-    description: '底部栏有约一小时缓存，重启 App 生效'
     default: false
   hide_create_button:
     type: switch
@@ -84,7 +79,7 @@ http:
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"hide_shorts_tab":${args.hide_shorts_tab|json},"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"hide_create_button":${args.hide_create_button|json}}'
+      argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"hide_create_button":${args.hide_create_button|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(browse|next|search)(\?[^#]*)?$'
       name: youtube-response
       type: response
@@ -113,8 +108,8 @@ rules:
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 script-providers:
   youtube-request:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216222813"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216223155"
     interval: 86400
   youtube-response:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216222813"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216223155"
     interval: 86400
