@@ -1,4 +1,4 @@
-# 最后修改：2026-12-17 04:07
+# 最后修改：2026-12-17 04:11
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -717,7 +717,6 @@ host-suffix, docin.com, direct
 host-suffix, 51cto.com, direct
 host-suffix, chunyuyisheng.com, direct
 host-suffix, qyer.com, direct
-host-suffix, 3dmgame.com, direct
 host-suffix, baike.com, direct
 host-suffix, bosszhipin.com, direct
 host-suffix, tencentmusic.com, direct

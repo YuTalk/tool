@@ -1,4 +1,4 @@
-# 最后修改：2026-12-17 04:07
+# 最后修改：2026-12-17 04:11
 payload:
   - DOMAIN-SUFFIX,baidu.com
   - DOMAIN-SUFFIX,qq.com
@@ -717,7 +717,6 @@ payload:
   - DOMAIN-SUFFIX,51cto.com
   - DOMAIN-SUFFIX,chunyuyisheng.com
   - DOMAIN-SUFFIX,qyer.com
-  - DOMAIN-SUFFIX,3dmgame.com
   - DOMAIN-SUFFIX,baike.com
   - DOMAIN-SUFFIX,bosszhipin.com
   - DOMAIN-SUFFIX,tencentmusic.com
