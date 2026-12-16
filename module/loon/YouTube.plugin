@@ -1,0 +1,58 @@
+# 原作者 devchristian1337，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
+#!name = YouTube
+#!desc = YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、隐藏 Shorts 与底部按钮、屏蔽频道、字幕翻译；更新时间：2026-12-16 20:36:52
+#!openUrl = https://github.com/YuTalk/tool
+#!author = devchristian1337
+#!tag = YouTube, AdBlock
+#!system = iOS,iPadOS,macOS
+#!loon_version = 3.5.1(983)
+#!homepage = https://github.com/devchristian1337/loon-plugins
+#!icon = https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png
+#!date = 2026-12-16
+
+[Argument]
+background_playback = switch,false,type=boolean,tag=后台播放,desc=切到别的 App 或锁屏声音继续放；直播和受限内容仍由 YouTube 决定
+playback_region = select,"original","CN","HK","TW","US","JP","KR","SG","GB","DE","RU",type=string,tag=播放请求地区,desc=original 保持现地区；只改播放请求的地区参数，出口 IP 不变，不影响去广告
+translation_enabled = switch,false,type=boolean,tag=字幕翻译,desc=把已有字幕翻成下面选的语言；关掉保持原字幕
+translation_target = select,"zh-CN","en-US",type=string,tag=字幕目标语言,desc=zh-CN 简体中文，en-US 美式英语；没字幕的视频翻不了
+hide_home_shorts = switch,false,type=boolean,tag=隐藏首页 Shorts,desc=去掉首页 Shorts 栏，其他页面保留
+hide_shorts_everywhere = switch,false,type=boolean,tag=隐藏所有 Shorts 栏,desc=首页、搜索、订阅、频道页的 Shorts 栏都去掉；开了这个不用再开首页那个
+hide_shorts_tab = switch,false,type=boolean,tag=隐藏 Shorts 按钮,desc=去掉底部 Shorts 按钮；底部栏有约一小时缓存，重启 App 生效
+hide_create_button = switch,false,type=boolean,tag=隐藏创建按钮,desc=去掉底部创建加号按钮；底部栏有约一小时缓存，重启 App 生效
+blocked_channels = input,"",type=string,tag=屏蔽频道,desc=填频道 ID、@账号或频道名，空格分开；留空不用
+blocked_channels_url = input,"",type=string,tag=远程屏蔽名单链接,desc=公开的纯文本直链，如 GitHub Raw；留空不用
+blocked_channels_update = switch,false,type=boolean,tag=定时更新屏蔽名单,desc=每小时拉一次远程屏蔽名单；没填远程链接不用开
+log_enabled = switch,false,type=boolean,tag=日志工具,desc=调试用，平时不要开
+quality_research = switch,false,type=boolean,tag=画质研究采样,desc=调试用，日志工具开着才生效，平时不要开
+media_capture_mode = select,"headers","full",type=string,tag=媒体采样模式,desc=调试用；headers 只记响应头，full 读整个响应可能变慢
+log_level = select,"info","debug","warn","error",type=string,tag=日志等级,desc=调试用；info 完整记录，error 只记错误
+capture_budget = select,"32","16","64",type=string,tag=日志容量（MB）,desc=调试用；日志最多占多少 MB
+
+[Rule]
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube\//i then reject_video(200)
+^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
+
+[Script]
+cron "0 * * * *" script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216203652,timeout=10,enable={blocked_channels_update},argument=[{blocked_channels_url}],tag=YouTube定时更新屏蔽名单
+http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216203652,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_target}],tag=YouTube字幕翻译
+request if ${url} ~= /^https:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?[^#]*)?$/i && ${request.method} == "POST" && ${log_enabled} == true && ${quality_research} == true then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216203652", {${log_enabled}, ${log_level}, ${capture_budget}, ${quality_research}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube画质采样"
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:browse|next|search|reel\/reel_watch_sequence)(?:\?[^#]*)?$|^https:\/\/[\w-]+\.googlevideo\.com\/videoplayback\?[^#]*$|^http:\/\/youtube-logs\.invalid(?::80)?(?:\/[^#]*)?$|^https:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216203652,requires-body=false,timeout=10,enable={log_enabled},argument=[{log_enabled},{log_level},{capture_budget},{background_playback},{media_capture_mode},{quality_research}],tag=YouTube日志
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216203652,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{playback_region}],tag=YouTube配置请求
+response if ${url} ~= /^https:\/\/[\w-]+\.googlevideo\.com\/(?:videoplayback|initplayback)(?:\?[^#]*)?$/i && ${log_enabled} == true && ${media_capture_mode} == "full" then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216203652", {${log_enabled}, ${log_level}, ${capture_budget}, ${media_capture_mode}}) with requires_body=true, binary_body_mode=true, timeout=30, tag="YouTube媒体采样"
+http-response ^https:\/\/[\w-]+\.googlevideo\.com\/(?:videoplayback|initplayback)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216203652,requires-body=false,timeout=10,enable={log_enabled},argument=[{log_enabled},{log_level},{capture_budget}],tag=YouTube媒体日志
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216203652,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget}],tag=YouTube配置缓存
+
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216203652,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{playback_region}],tag=YouTube播放请求去广告
+
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216203652,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{hide_shorts_tab},{hide_create_button}],tag=YouTube底部按钮
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216203652,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{hide_home_shorts},{hide_shorts_everywhere},{blocked_channels},{blocked_channels_url}],tag=YouTube首页搜索去广告
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216203652,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{background_playback},{quality_research}],tag=YouTube播放页去广告与后台播放
+
+[Mitm]
+hostname = youtubei.googleapis.com, youtubei-att.googleapis.com, youtube.com, www.youtube.com, m.youtube.com, music.youtube.com, *.googlevideo.com
