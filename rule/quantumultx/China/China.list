@@ -1,4 +1,4 @@
-# 最后修改：2026-12-17 04:11
+# 最后修改：2026-12-17 04:12
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -175,7 +175,6 @@ host-suffix, dewucdn.com, direct
 host-suffix, dhrest.com, direct
 host-suffix, dianping.com, direct
 host-suffix, didialift.com, direct
-host-suffix, dilidili.wang, direct
 host-suffix, dingtalk.com, direct
 host-suffix, dingtalk.net, direct
 host-suffix, dingtalkapps.com, direct
@@ -198,7 +197,6 @@ host-suffix, duokan.com, direct
 host-suffix, duowan.com, direct
 host-suffix, dw2.co, direct
 host-suffix, dw4.co, direct
-host-suffix, dytt8.net, direct
 host-suffix, easou.com, direct
 host-suffix, eastday.com, direct
 host-suffix, ecitic.com, direct
@@ -391,8 +389,6 @@ host-suffix, reading.snssdk.com, direct
 host-suffix, realme.com, direct
 host-suffix, repaik.com, direct
 host-suffix, retouchpics.com, direct
-host-suffix, rrys.tv, direct
-host-suffix, rrys2020.com, direct
 host-suffix, ruguoapp.com, direct
 host-suffix, runoob.com, direct
 host-suffix, sandai.net, direct
@@ -444,7 +440,6 @@ host-suffix, toutiaoimg.net, direct
 host-suffix, toutiaopage.com, direct
 host-suffix, toutiaostatic.com, direct
 host-suffix, toutiaovod.com, direct
-host-suffix, ttmeiju.com, direct
 host-suffix, tudou.com, direct
 host-suffix, tuniu.com, direct
 host-suffix, ucweb.com, direct
@@ -495,7 +490,6 @@ host-suffix, ys168.com, direct
 host-suffix, yuanshen.com, direct
 host-suffix, yuewen.com, direct
 host-suffix, yy.com, direct
-host-suffix, yyets.com, direct
 host-suffix, zealer.com, direct
 host-suffix, zhangzishi.cc, direct
 host-suffix, zhanqi.tv, direct
@@ -506,12 +500,8 @@ host-suffix, zhongsou.com, direct
 host-suffix, zhuihd.com, direct
 host-suffix, zijiecdn.com, direct
 host-suffix, zijieimg.net, direct
-host-suffix, zimuzu.io, direct
-host-suffix, zimuzu.tv, direct
 host-suffix, zjbyte.com, direct
 host-suffix, zjbyte.net, direct
-host-suffix, zmz001.com, direct
-host-suffix, zmz2019.com, direct
 host-suffix, zuoyebang.com, direct
 host-suffix, zybang.com, direct
 host-suffix, hongguoduanju.com, direct
@@ -690,7 +680,6 @@ host-suffix, yystatic.com, direct
 host-suffix, zijieapi.com, direct
 host-suffix, zijieimg.com, direct
 host-suffix, zjcdn.com, direct
-host-suffix, zmzapi.com, direct
 host-suffix, vmallres.com, direct
 host-suffix, dfcfw.com, direct
 host-suffix, 115cdn.com, direct

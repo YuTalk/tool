@@ -1,4 +1,4 @@
-# 最后修改：2026-12-17 04:11
+# 最后修改：2026-12-17 04:12
 payload:
   - DOMAIN-SUFFIX,baidu.com
   - DOMAIN-SUFFIX,qq.com
@@ -176,7 +176,6 @@ payload:
   - DOMAIN-SUFFIX,dhrest.com
   - DOMAIN-SUFFIX,dianping.com
   - DOMAIN-SUFFIX,didialift.com
-  - DOMAIN-SUFFIX,dilidili.wang
   - DOMAIN-SUFFIX,dingtalk.com
   - DOMAIN-SUFFIX,dingtalk.net
   - DOMAIN-SUFFIX,dingtalkapps.com
@@ -199,7 +198,6 @@ payload:
   - DOMAIN-SUFFIX,duowan.com
   - DOMAIN-SUFFIX,dw2.co
   - DOMAIN-SUFFIX,dw4.co
-  - DOMAIN-SUFFIX,dytt8.net
   - DOMAIN-SUFFIX,easou.com
   - DOMAIN-SUFFIX,eastday.com
   - DOMAIN-SUFFIX,ecitic.com
@@ -392,8 +390,6 @@ payload:
   - DOMAIN-SUFFIX,realme.com
   - DOMAIN-SUFFIX,repaik.com
   - DOMAIN-SUFFIX,retouchpics.com
-  - DOMAIN-SUFFIX,rrys.tv
-  - DOMAIN-SUFFIX,rrys2020.com
   - DOMAIN-SUFFIX,ruguoapp.com
   - DOMAIN-SUFFIX,runoob.com
   - DOMAIN-SUFFIX,sandai.net
@@ -445,7 +441,6 @@ payload:
   - DOMAIN-SUFFIX,toutiaopage.com
   - DOMAIN-SUFFIX,toutiaostatic.com
   - DOMAIN-SUFFIX,toutiaovod.com
-  - DOMAIN-SUFFIX,ttmeiju.com
   - DOMAIN-SUFFIX,tudou.com
   - DOMAIN-SUFFIX,tuniu.com
   - DOMAIN-SUFFIX,ucweb.com
@@ -496,7 +491,6 @@ payload:
   - DOMAIN-SUFFIX,yuanshen.com
   - DOMAIN-SUFFIX,yuewen.com
   - DOMAIN-SUFFIX,yy.com
-  - DOMAIN-SUFFIX,yyets.com
   - DOMAIN-SUFFIX,zealer.com
   - DOMAIN-SUFFIX,zhangzishi.cc
   - DOMAIN-SUFFIX,zhanqi.tv
@@ -507,12 +501,8 @@ payload:
   - DOMAIN-SUFFIX,zhuihd.com
   - DOMAIN-SUFFIX,zijiecdn.com
   - DOMAIN-SUFFIX,zijieimg.net
-  - DOMAIN-SUFFIX,zimuzu.io
-  - DOMAIN-SUFFIX,zimuzu.tv
   - DOMAIN-SUFFIX,zjbyte.com
   - DOMAIN-SUFFIX,zjbyte.net
-  - DOMAIN-SUFFIX,zmz001.com
-  - DOMAIN-SUFFIX,zmz2019.com
   - DOMAIN-SUFFIX,zuoyebang.com
   - DOMAIN-SUFFIX,zybang.com
   - DOMAIN-SUFFIX,hongguoduanju.com
@@ -690,7 +680,6 @@ payload:
   - DOMAIN-SUFFIX,zijieapi.com
   - DOMAIN-SUFFIX,zijieimg.com
   - DOMAIN-SUFFIX,zjcdn.com
-  - DOMAIN-SUFFIX,zmzapi.com
   - DOMAIN-SUFFIX,vmallres.com
   - DOMAIN-SUFFIX,dfcfw.com
   - DOMAIN-SUFFIX,115cdn.com
