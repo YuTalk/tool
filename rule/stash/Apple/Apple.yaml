@@ -4,7 +4,6 @@ payload:
   - DOMAIN-SUFFIX,icloud.com
   - DOMAIN-SUFFIX,mzstatic.com
   - DOMAIN-SUFFIX,cdn-apple.com
-  - DOMAIN-SUFFIX,ks-cdn.com
   - DOMAIN-SUFFIX,apple-cloudkit.com
   - DOMAIN-SUFFIX,icloud-content.com
   - DOMAIN-SUFFIX,aaplimg.com
