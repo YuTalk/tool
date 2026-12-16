@@ -66,14 +66,15 @@
       var raw = buf.subarray(f.start, f.end);
       if (f.wire === 2) {
         var payload = buf.subarray(f.payloadStart, f.payloadEnd);
-        if (f.no === 51845067 && countText(payload, "Shorts") >= 1) { removed++; changed = true; return; }
         if (payload.length > 2 && countText(payload, "Shorts") >= 1) {
+          var before = removed;
           var cleaned = clean(payload, depth + 1);
-          if (cleaned !== payload) {
+          if (removed > before && cleaned !== payload) {
             changed = true;
             parts.push(concat([Uint8Array.from(encodeVarint(f.no * 8 + 2)), Uint8Array.from(encodeVarint(cleaned.length)), cleaned]));
             return;
           }
+          if (payload.length < 200000 && countText(payload, "reel") >= 3) { removed++; changed = true; return; }
         }
       }
       parts.push(raw);
