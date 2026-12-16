@@ -81,6 +81,7 @@
   }
   try {
     var out = clean(bytes, 0);
+    if (typeof $notification !== "undefined") $notification.post("YouTube Shorts调试", "长度 " + bytes.length + " shorts标记 " + countShorts(bytes) + " 删除 " + removed, "");
     if (removed > 0 && out.length < bytes.length) return $done({ body: out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength) });
   } catch (e) {}
   return $done({});
