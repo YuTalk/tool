@@ -1,8 +1,7 @@
 // 视频页 Shorts 栏删除：get_watch/next 响应里去掉含多个 shorts_video_cell 的栏
 (function () {
   var arg = typeof $argument !== "undefined" ? $argument : {};
-  var on = arg.hide_shorts_everywhere === true || arg.hide_shorts_everywhere === "true";
-  if (!on || typeof $response === "undefined" || !$response.body) return $done({});
+  if ( typeof $response === "undefined" || !$response.body) return $done({});
   var body = $response.body;
   var bytes = body instanceof Uint8Array ? body : new Uint8Array(body);
   function readVarint(buf, pos) {
@@ -66,7 +65,7 @@
       var raw = buf.subarray(f.start, f.end);
       if (f.wire === 2) {
         var payload = buf.subarray(f.payloadStart, f.payloadEnd);
-        if (payload.length > 300 && countShorts(payload) >= 2) { removed++; changed = true; return; }
+        if (f.no === 51845067 && countShorts(payload) >= 1) { removed++; changed = true; return; }
         if (payload.length > 2 && countShorts(payload) >= 1) {
           var cleaned = clean(payload, depth + 1);
           if (cleaned !== payload) {
