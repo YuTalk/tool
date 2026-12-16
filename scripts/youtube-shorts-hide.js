@@ -49,6 +49,7 @@
     }
     return count;
   }
+  function countText(buf, needle) { var c=0; outer: for (var i=0;i+needle.length<=buf.length;i++){ for(var j=0;j<needle.length;j++) if(buf[i+j]!==needle.charCodeAt(j)) continue outer; c++; i+=needle.length-1;} return c; }
   function concat(parts) {
     var total = 0; parts.forEach(function (p) { total += p.length; });
     var out = new Uint8Array(total), off = 0;
@@ -81,7 +82,7 @@
   }
   try {
     var out = clean(bytes, 0);
-    if (typeof $notification !== "undefined") $notification.post("YouTube Shorts调试", "长度 " + bytes.length + " shorts标记 " + countShorts(bytes) + " 删除 " + removed, "");
+    if (typeof $notification !== "undefined") $notification.post("YouTube Shorts调试", "长度 " + bytes.length + " cell " + countShorts(bytes) + " reel " + countText(bytes,"reel") + " Shorts " + countText(bytes,"Shorts") + " 删除 " + removed, "");
     if (removed > 0 && out.length < bytes.length) return $done({ body: out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength) });
   } catch (e) {}
   return $done({});
