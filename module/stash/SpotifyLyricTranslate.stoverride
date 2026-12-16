@@ -1,9 +1,9 @@
 name: 'Spotify歌词翻译'
-desc: 'Spotify歌词翻译为中文；翻译 API 需自行在参数里添加（Google 不用）；更新时间：2026-12-15 11:43:31'
+desc: 'Spotify歌词翻译为中文；翻译 API 需自行在参数里添加（Google 不用）；更新时间：2026-12-16 19:23:39'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
-date: '2026-12-15 11:43:31'
-version: '2026-12-15 11:43:31'
+date: '2026-12-16 19:23:39'
+version: '2026-12-16 19:23:39'
 arguments-version: 1
 arguments:
   vendor:
@@ -31,17 +31,6 @@ arguments:
         label: 日语
       - value: KO
         label: 韩语
-  types:
-    type: select
-    title: 歌词类型
-    default: 'Translate,External'
-    options:
-      - value: 'Translate,External'
-        label: 翻译加补词（默认）
-      - value: Translate
-        label: 只翻译不补词
-      - value: External
-        label: 只补词不翻译
   srcAll:
     type: switch
     title: 全部翻译
@@ -67,15 +56,6 @@ arguments:
     title: 翻译韩语歌词
     description: '关掉则韩语歌不翻'
     default: true
-  lrcVendor:
-    type: select
-    title: 补词来源
-    default: NeteaseMusic
-    options:
-      - value: NeteaseMusic
-        label: 网易云（默认）
-      - value: QQMusic
-        label: QQ 音乐
   logLevel:
     type: select
     title: 日志等级
@@ -120,7 +100,7 @@ http:
       binary-mode: true
       max-size: 2097152
       timeout: 30
-      argument: 'vendor=${args.vendor}&msKey=${args.msKey}&msRegion=${args.msRegion}&appid=${args.appid}&securityKey=${args.securityKey}&types=${args.types}&srcAll=${args.srcAll}&srcZH=${args.srcZH}&srcEN=${args.srcEN}&srcJA=${args.srcJA}&srcKO=${args.srcKO}&targetLang=${args.targetLang}&lrcVendor=${args.lrcVendor}&logLevel=${args.logLevel}'
+      argument: 'vendor=${args.vendor}&msKey=${args.msKey}&msRegion=${args.msRegion}&appid=${args.appid}&securityKey=${args.securityKey}&srcAll=${args.srcAll}&srcZH=${args.srcZH}&srcEN=${args.srcEN}&srcJA=${args.srcJA}&srcKO=${args.srcKO}&targetLang=${args.targetLang}&logLevel=${args.logLevel}'
     - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:extended-metadata/v0/extended-metadata|metadata/4/track/[a-f0-9]{32}|connect-state/v1/devices/)'
       name: spotify-lyrics-metadata
       type: response
@@ -139,7 +119,7 @@ http:
       argument: 'logLevel=${args.logLevel}'
 script-providers:
   spotify-lyric-translate:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=20261215114331"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=20261216192339"
     interval: 86400
   spotify-lyrics-metadata:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30"
