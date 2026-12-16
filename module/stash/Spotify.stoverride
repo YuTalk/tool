@@ -1,31 +1,9 @@
 name: 'Spotify Premium'
-desc: '会员配置、首页与播放页去广告；更新时间：2026-12-16 20:30:54'
+desc: '会员配置、首页与播放页去广告；更新时间：2026-12-16 22:38:53'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
-date: '2026-12-16 20:30:54'
-version: '2026-12-16 20:30:54'
-arguments-version: 1
-arguments:
-  hideDiscoveryFeed:
-    type: switch
-    title: 隐藏播放页发现流
-    description: '隐藏播放页下面的发现推荐'
-    default: true
-  hideMembershipInfo:
-    type: switch
-    title: 隐藏会员信息
-    description: '隐藏设置里的会员信息，只改显示'
-    default: true
-  hideAiDj:
-    type: switch
-    title: 隐藏 AI DJ
-    description: '不显示 AI DJ 入口'
-    default: true
-  hidePodcastRecs:
-    type: switch
-    title: 隐藏首页播客推荐
-    description: '去掉首页播客和视频节目推荐，关注的节目还在'
-    default: false
+date: '2026-12-16 22:38:53'
+version: '2026-12-16 22:38:53'
 http:
   mitm:
     - spclient.wg.spotify.com
@@ -45,7 +23,7 @@ http:
       binary-mode: true
       max-size: 2097152
       timeout: 10
-      argument: '{"hidePodcastRecs":${args.hidePodcastRecs|json}}'
+      argument: '{"hidePodcastRecs":false}'
     - match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse'
       name: spotify-search
       type: response
@@ -64,12 +42,12 @@ http:
       name: spotify-hide
       type: request
       timeout: 5
-      argument: '{"hideDiscoveryFeed":${args.hideDiscoveryFeed|json},"hideMembershipInfo":${args.hideMembershipInfo|json},"hideAiDj":${args.hideAiDj|json}}'
+      argument: '{"hideDiscoveryFeed":true,"hideMembershipInfo":true,"hideAiDj":true}'
     - match: '^https://.*37i9dQZF1EYkqdzj48dyYq'
       name: spotify-hide
       type: request
       timeout: 5
-      argument: '{"hideDiscoveryFeed":${args.hideDiscoveryFeed|json},"hideMembershipInfo":${args.hideMembershipInfo|json},"hideAiDj":${args.hideAiDj|json}}'
+      argument: '{"hideDiscoveryFeed":true,"hideMembershipInfo":true,"hideAiDj":true}'
     - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/scrollsita/v1/scroll/spotify:track:[A-Za-z0-9]{22}'
       name: spotify-scroll-ad
       type: response
