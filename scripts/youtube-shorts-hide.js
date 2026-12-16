@@ -1,89 +1,58 @@
-// 视频页 Shorts 栏删除：get_watch/next 响应里去掉含多个 shorts_video_cell 的栏
+// 视频页 Shorts 栏删除
 (function () {
-  var arg = typeof $argument !== "undefined" ? $argument : {};
-  if ( typeof $response === "undefined" || !$response.body) return $done({});
+  if (typeof $response === "undefined" || !$response.body) return $done({});
   var body = $response.body;
   var bytes = body instanceof Uint8Array ? body : new Uint8Array(body);
-  function readVarint(buf, pos) {
+  var str = "";
+  for (var i = 0; i < bytes.length; i += 8192) str += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  if (str.indexOf("Shorts") < 0) return $done({});
+  function has(needle, start, end) { var p = str.indexOf(needle, start); return p >= 0 && p + needle.length <= end; }
+  function count(needle, start, end) { var c = 0, p = start; while ((p = str.indexOf(needle, p)) >= 0 && p + needle.length <= end) { c++; p += needle.length; } return c; }
+  function readVarint(pos, end) {
     var result = 0, shift = 0;
-    while (pos < buf.length) {
-      var b = buf[pos++];
-      result += (b & 127) * Math.pow(2, shift);
-      if (!(b & 128)) return { value: result, pos: pos };
-      shift += 7;
-      if (shift > 56) throw new Error("varint");
-    }
-    throw new Error("truncated");
+    while (pos < end) { var b = bytes[pos++]; result += (b & 127) * Math.pow(2, shift); if (!(b & 128)) return { value: result, pos: pos }; shift += 7; if (shift > 56) throw 0; }
+    throw 0;
   }
-  function encodeVarint(v) {
-    var out = [];
-    do { var b = v % 128; v = Math.floor(v / 128); out.push(v ? b | 128 : b); } while (v);
-    return out;
-  }
-  function parse(buf) {
-    var fields = [], pos = 0;
-    while (pos < buf.length) {
-      var start = pos;
-      var tag = readVarint(buf, pos); pos = tag.pos;
-      var no = Math.floor(tag.value / 8), wire = tag.value % 8;
-      if (no <= 0) throw new Error("field");
-      var payloadStart = pos, payloadEnd = pos;
-      if (wire === 0) { var r = readVarint(buf, pos); pos = r.pos; payloadEnd = pos; }
-      else if (wire === 1) { pos += 8; payloadEnd = pos; }
-      else if (wire === 5) { pos += 4; payloadEnd = pos; }
-      else if (wire === 2) {
-        var len = readVarint(buf, pos); pos = len.pos;
-        payloadStart = pos; pos += len.value; payloadEnd = pos;
-        if (pos > buf.length) throw new Error("truncated");
-      } else throw new Error("wire");
-      if (pos > buf.length) throw new Error("truncated");
-      fields.push({ no: no, wire: wire, start: start, end: pos, payloadStart: payloadStart, payloadEnd: payloadEnd });
-    }
-    return fields;
-  }
-  function countShorts(buf) {
-    var needle = "shorts_video_cell", count = 0;
-    outer: for (var i = 0; i + needle.length <= buf.length; i++) {
-      for (var j = 0; j < needle.length; j++) if (buf[i + j] !== needle.charCodeAt(j)) continue outer;
-      count++; i += needle.length - 1;
-    }
-    return count;
-  }
-  function countText(buf, needle) { var c=0; outer: for (var i=0;i+needle.length<=buf.length;i++){ for(var j=0;j<needle.length;j++) if(buf[i+j]!==needle.charCodeAt(j)) continue outer; c++; i+=needle.length-1;} return c; }
-  function concat(parts) {
-    var total = 0; parts.forEach(function (p) { total += p.length; });
-    var out = new Uint8Array(total), off = 0;
-    parts.forEach(function (p) { out.set(p, off); off += p.length; });
-    return out;
-  }
+  function encodeVarint(v) { var out = []; do { var b = v % 128; v = Math.floor(v / 128); out.push(v ? b | 128 : b); } while (v); return Uint8Array.from(out); }
+  function concat(parts) { var t = 0; parts.forEach(function (p) { t += p.length; }); var out = new Uint8Array(t), o = 0; parts.forEach(function (p) { out.set(p, o); o += p.length; }); return out; }
   var removed = 0;
-  function clean(buf, depth) {
-    if (depth > 24) return buf;
-    var fields;
-    try { fields = parse(buf); } catch (e) { return buf; }
+  function clean(start, end, depth) {
+    if (depth > 24) return null;
+    var fields = [], pos = start;
+    try {
+      while (pos < end) {
+        var fs = pos, tag = readVarint(pos, end); pos = tag.pos;
+        var no = Math.floor(tag.value / 8), wire = tag.value % 8;
+        if (no <= 0) throw 0;
+        var ps = pos, pe = pos;
+        if (wire === 0) { pos = readVarint(pos, end).pos; pe = pos; }
+        else if (wire === 1) { pos += 8; pe = pos; }
+        else if (wire === 5) { pos += 4; pe = pos; }
+        else if (wire === 2) { var len = readVarint(pos, end); pos = len.pos; ps = pos; pos += len.value; pe = pos; }
+        else throw 0;
+        if (pos > end) throw 0;
+        fields.push({ no: no, wire: wire, start: fs, end: pos, ps: ps, pe: pe });
+      }
+    } catch (e) { return null; }
     var parts = [], changed = false;
     fields.forEach(function (f) {
-      var raw = buf.subarray(f.start, f.end);
-      if (f.wire === 2) {
-        var payload = buf.subarray(f.payloadStart, f.payloadEnd);
-        if (payload.length > 2 && countText(payload, "Shorts") >= 1) {
-          var before = removed;
-          var cleaned = clean(payload, depth + 1);
-          if (removed > before && cleaned !== payload) {
-            changed = true;
-            parts.push(concat([Uint8Array.from(encodeVarint(f.no * 8 + 2)), Uint8Array.from(encodeVarint(cleaned.length)), cleaned]));
-            return;
-          }
-          if (payload.length < 200000 && countText(payload, "reel") >= 3) { removed++; changed = true; return; }
+      if (f.wire === 2 && f.pe - f.ps > 2 && has("Shorts", f.ps, f.pe)) {
+        var before = removed;
+        var cleaned = clean(f.ps, f.pe, depth + 1);
+        if (removed > before && cleaned) {
+          changed = true;
+          parts.push(concat([encodeVarint(f.no * 8 + 2), encodeVarint(cleaned.length), cleaned]));
+          return;
         }
+        if (f.pe - f.ps < 200000 && count("reel", f.ps, f.pe) >= 3) { removed++; changed = true; return; }
       }
-      parts.push(raw);
+      parts.push(bytes.subarray(f.start, f.end));
     });
-    return changed ? concat(parts) : buf;
+    return changed ? concat(parts) : null;
   }
   try {
-    var out = clean(bytes, 0);
-    if (removed > 0 && out.length < bytes.length) return $done({ body: out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength) });
+    var out = clean(0, bytes.length, 0);
+    if (removed > 0 && out) return $done({ body: out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength) });
   } catch (e) {}
   return $done({});
 })();
