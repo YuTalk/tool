@@ -1,9 +1,9 @@
 name: 'YouTube'
-desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 11:47:19'
+desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 12:10:28'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-17 11:47:19'
-version: '2026-12-17 11:47:19'
+date: '2026-12-17 12:10:28'
+version: '2026-12-17 12:10:28'
 arguments-version: 1
 arguments:
   background_playback:
@@ -16,6 +16,11 @@ arguments:
     title: 字幕翻译
     description: '把已有字幕翻成下面选的语言'
     default: false
+  lyric_translation:
+    type: switch
+    title: 歌词翻译
+    description: 'YouTube Music 外语歌词原文下加中文译文，不用会员；中文歌词不翻'
+    default: true
   translation_target:
     type: select
     title: 字幕目标语言
@@ -87,6 +92,13 @@ http:
       binary-mode: true
       timeout: 10
       argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json}}'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/browse(?:\?[^#]*)?$'
+      name: youtube-music-lyrics
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 15
+      argument: '{"lyric_translation":${args.lyric_translation|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(\?[^#]*)?$'
       name: youtube-response
       type: response
@@ -107,9 +119,12 @@ rules:
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 script-providers:
+  youtube-music-lyrics:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-music-lyrics.js?v=20261217121028"
+    interval: 86400
   youtube-request:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217114719"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217121028"
     interval: 86400
   youtube-response:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217114719"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217121028"
     interval: 86400
