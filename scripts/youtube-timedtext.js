@@ -86,14 +86,20 @@
     var xmlSegments = segments;
   }
   if (!texts.length) { $done({}); return; }
+  // 已是目标语言就不翻：中文视频翻中文纯属白等，长视频整段翻译还会超时致「加载字幕时出错」
+  var sample = texts.join("").slice(0, 4000);
+  var han = (sample.match(/[\u4e00-\u9fff]/g) || []).length;
+  var latin = (sample.match(/[A-Za-z]/g) || []).length;
+  if (target === "zh-CN" && han > 20 && han / Math.max(1, han + latin) > 0.3) { $done({}); return; }
+  if (target === "en-US" && latin > 50 && han / Math.max(1, han + latin) < 0.05) { $done({}); return; }
 
   function postText(url, data, headers, cb) {
     if (isQX) {
       $task.fetch({ url: url, method: "POST", headers: headers, body: data }).then(function (r) { cb(r && r.statusCode === 200 ? r.body : null); }, function () { cb(null); });
     } else if (isStash) {
-      $httpClient.post({ url: url, headers: headers, body: data, timeout: 15 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
+      $httpClient.post({ url: url, headers: headers, body: data, timeout: 6 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
     } else {
-      $httpClient.post({ url: url, headers: headers, body: data, timeout: 15000 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
+      $httpClient.post({ url: url, headers: headers, body: data, timeout: 6000 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
     }
   }
 
@@ -101,9 +107,9 @@
     if (isQX) {
       $task.fetch({ url: url }).then(function (r) { cb(r && r.statusCode === 200 ? r.body : null); }, function () { cb(null); });
     } else if (isStash) {
-      $httpClient.get({ url: url, timeout: 15 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
+      $httpClient.get({ url: url, timeout: 6 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
     } else {
-      $httpClient.get({ url: url, timeout: 15000 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
+      $httpClient.get({ url: url, timeout: 6000 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
     }
   }
 
@@ -114,16 +120,22 @@
     cur.push(i); curLen += t.length + 1;
   });
   if (cur.length) chunks.push(cur);
-  var results = new Array(texts.length), ci = 0;
+  var results = new Array(texts.length), ci = 0, finished = false;
+  var deadline = setTimeout(function () { if (!finished) { finished = true; $done({}); } }, 12000);
+  var remaining = chunks.length;
+  function chunkDone() {
+    if (finished) return;
+    if (ci < chunks.length) nextChunk();
+    if (--remaining > 0) return;
+    finished = true; clearTimeout(deadline);
+    results.forEach(function (t, i) { if (t) setters[i](t); });
+    $done({ body: isJson ? JSON.stringify(json) : xmlSegments.join("") });
+  }
   function nextChunk() {
-    if (ci >= chunks.length) {
-      results.forEach(function (t, i) { if (t) setters[i](t); });
-      $done({ body: isJson ? JSON.stringify(json) : xmlSegments.join("") });
-      return;
-    }
+    if (finished) return;
     var idxs = chunks[ci++];
     var query = idxs.map(function (i) { return texts[i]; }).join("\n");
-    function fail() { $done({}); }
+    function fail() { if (!finished) { finished = true; clearTimeout(deadline); $done({}); } }
     if (!isMS && !isBaidu) {
       getText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=" + target + "&q=" + encodeURIComponent(query), function (resp) {
         var lines = null;
@@ -134,7 +146,7 @@
         } catch (e) {}
         if (lines && lines.length === idxs.length) {
           idxs.forEach(function (idx, j) { results[idx] = lines[j].trim(); });
-          nextChunk(); return;
+          chunkDone(); return;
         }
         getText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + target + "&dt=t&q=" + encodeURIComponent(query), function (resp2) {
           try {
@@ -143,7 +155,7 @@
             var lines2 = joined.split("\n");
             if (lines2.length !== idxs.length) { fail(); return; }
             idxs.forEach(function (idx, j) { results[idx] = lines2[j].trim(); });
-            nextChunk();
+            chunkDone();
           } catch (e) { fail(); }
         });
       });
@@ -156,7 +168,7 @@
             var lines = JSON.parse(resp)[0].translations[0].text.split("\n");
             if (lines.length !== idxs.length) { fail(); return; }
             idxs.forEach(function (idx, j) { results[idx] = lines[j].trim(); });
-            nextChunk();
+            chunkDone();
           } catch (e) { fail(); }
         });
     } else {
@@ -171,10 +183,10 @@
             var arr = JSON.parse(resp).trans_result || [];
             if (arr.length !== idxs.length) { fail(); return; }
             idxs.forEach(function (idx, j) { results[idx] = String(arr[j].dst || "").trim(); });
-            nextChunk();
+            chunkDone();
           } catch (e) { fail(); }
         });
     }
   }
-  nextChunk();
+  for (var w = 0; w < Math.min(6, chunks.length); w++) nextChunk();
 })();
