@@ -1,6 +1,6 @@
 # 原作者 devchristian1337，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 #!name = YouTube
-#!desc = YouTube 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-16 22:57:43
+#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 11:47:19
 #!openUrl = https://github.com/YuTalk/tool
 #!author = devchristian1337
 #!tag = YouTube, AdBlock
@@ -8,10 +8,10 @@
 #!loon_version = 3.5.1(983)
 #!homepage = https://github.com/devchristian1337/loon-plugins
 #!icon = https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png
-#!date = 2026-12-16
+#!date = 2026-12-17
 
 [Argument]
-background_playback = switch,false,type=boolean,tag=后台播放,desc=切到别的 App 或锁屏声音继续放；直播和受限内容仍由 YouTube 决定
+background_playback = switch,false,type=boolean,tag=后台播放,desc=YouTube 与 YouTube Music 切到别的 App 或锁屏声音继续放；直播和受限内容仍由 YouTube 决定
 translation_enabled = switch,false,type=boolean,tag=字幕翻译,desc=把已有字幕翻成下面选的语言；关掉保持原字幕
 translation_target = select,"zh-CN","en-US",type=string,tag=字幕目标语言,desc=zh-CN 简体中文，en-US 美式英语；没字幕的视频翻不了
 hide_shorts_everywhere = switch,false,type=boolean,tag=隐藏 Shorts 按钮,desc=首页、搜索的 Shorts 栏和底部 Shorts 按钮都去掉
@@ -24,19 +24,19 @@ AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube\//i then reject_video(200)
+request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube(?:music)?\//i then reject_video(200)
 ^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
 
 [Script]
-http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216225743,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_target}],tag=YouTube字幕翻译
-http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216225743,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置请求
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216225743,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置缓存
+http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217114719,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_target}],tag=YouTube字幕翻译
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217114719,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置请求
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217114719,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置缓存
 
-http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261216225743,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube播放请求去广告
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217114719,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube播放请求去广告
 
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216225743,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere},{hide_create_button}],tag=YouTube底部按钮
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216225743,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere}],tag=YouTube首页搜索去广告
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261216225743,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube播放页去广告与后台播放
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217114719,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere},{hide_create_button}],tag=YouTube底部按钮
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217114719,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere}],tag=YouTube首页搜索去广告
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217114719,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube播放页去广告与后台播放
 
 [Mitm]
 hostname = youtubei.googleapis.com, youtubei-att.googleapis.com, youtube.com, www.youtube.com, m.youtube.com, music.youtube.com, *.googlevideo.com
