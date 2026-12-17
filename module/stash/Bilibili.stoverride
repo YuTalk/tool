@@ -1,10 +1,12 @@
 name: 哔哩哔哩去广告
 desc: |-
   去除哔哩哔哩广告
-  更新时间：2026-12-17 13:29:00
+  更新时间：2026-12-17 16:21:00
 category: stash
+author: 'kokoryh【原版】 YuTalk【整理】'
+homepage: 'https://github.com/kokoryh/Sparkle'
 icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_old.png
-version: '2026-12-17 13:29:00'
+version: '2026-12-17 16:21:00'
 arguments-version: 1
 arguments:
   purifyComment:
@@ -125,7 +127,7 @@ http:
       require-body: true
       binary-mode: true
       timeout: 10
-      argument: '{"bsbPolicy":${args.bsbPolicy|json},"logLevel":${args.logLevel|json}}'
+      argument: '{"bsb":${args.sponsorBlock|json},"bsbPolicy":${args.bsbPolicy|json},"logLevel":${args.logLevel|json}}'
     - match: '^https:\/\/api\.live\.bilibili\.com\/xlive\/(app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(Room|User))\?'
       name: bilibili.live
       type: response

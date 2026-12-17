@@ -1,14 +1,14 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 name: 'YouTube'
-desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 15:29:37'
+desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 16:21:00'
 homepage: 'https://github.com/devchristian1337/loon-plugins'
 openUrl: 'https://github.com/devchristian1337/loon-plugins'
 author: 'devchristian1337【原版】 YuTalk【魔改】'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-17 15:29:37'
-version: '2026-12-17 15:29:37'
+date: '2026-12-17 16:21:00'
+version: '2026-12-17 16:21:00'
 arguments-version: 1
 arguments:
   background_playback:
@@ -19,7 +19,7 @@ arguments:
   translation_vendor:
     type: select
     title: 翻译来源
-    description: '字幕和歌词共用；谷歌免费不用填密钥；微软必填密钥和地区；百度必填 appid 和密钥'
+    description: '字幕和歌词共用；谷歌免费不用填密钥；微软需密钥和地区、百度需 appid 和密钥，缺了弹通知提醒（1 小时内只弹一次）并自动回退谷歌翻译'
     default: Google
     options:
       - value: Google
@@ -31,7 +31,7 @@ arguments:
   lyric_translation:
     type: switch
     title: 歌词翻译
-    description: '歌词翻译'
+    description: 'YouTube Music 歌词原文下追加译文，翻译来源与目标语言和字幕共用；关掉则不翻译'
     default: true
   translation_enabled:
     type: switch
@@ -41,6 +41,7 @@ arguments:
   translation_target:
     type: select
     title: 目标语言
+    description: '字幕和歌词共用；简体中文或美式英语'
     default: zh-CN
     options:
       - value: zh-CN
@@ -50,6 +51,7 @@ arguments:
   logLevel:
     type: select
     title: 日志等级
+    description: '默认只弹报错；报错加来源会多弹翻译来源通知；全部连调试信息都弹'
     default: WARN
     options:
       - value: WARN
@@ -61,6 +63,7 @@ arguments:
   hide_shorts_everywhere:
     type: switch
     title: 隐藏 Shorts 按钮
+    description: '首页、搜索的 Shorts 栏和底部 Shorts 按钮都去掉'
     default: false
   hide_create_button:
     type: switch
@@ -70,22 +73,22 @@ arguments:
   msKey:
     type: input
     title: 微软翻译密钥
-    description: '选微软翻译时必填'
+    description: '选微软翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
     default: ''
   msRegion:
     type: input
     title: 微软翻译地区
-    description: '选微软翻译时必填，如 eastasia'
+    description: '选微软翻译时必填，如 eastasia；缺了弹通知提醒并自动回退谷歌翻译'
     default: ''
   appid:
     type: input
     title: 百度翻译 appid
-    description: '选百度翻译时必填'
+    description: '选百度翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
     default: ''
   securityKey:
     type: input
     title: 百度翻译密钥
-    description: '选百度翻译时必填'
+    description: '选百度翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
     default: ''
 http:
   mitm:
@@ -175,10 +178,10 @@ rules:
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 script-providers:
   youtube-timedtext:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217152937"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217162100"
     interval: 86400
   youtube-browse:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217152937"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217162100"
     interval: 86400
   youtube-request:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217130440"

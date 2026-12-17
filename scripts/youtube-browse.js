@@ -257,15 +257,24 @@
         $httpClient.post({ url: url, headers: headers, body: body, timeout: 8000 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
       }
     }
-    function notifyMissing(text) { logMsg("WARN", text); }
+    function notifyMissing(text) {
+      // 缺密钥通知节流：1 小时内只弹一次（持久化时间戳，QX 用 $prefs、Loon/Stash 用 $persistentStore），免得每首歌都弹
+      try {
+        var key = "youtube-lyric-missing-key-at", now = Date.now(), last = 0;
+        if (typeof $prefs !== "undefined") { last = Number($prefs.valueForKey(key) || 0); if (!(last && now - last < 3600000)) $prefs.setValueForKey(String(now), key); }
+        else if (typeof $persistentStore !== "undefined") { last = Number($persistentStore.read(key) || 0); if (!(last && now - last < 3600000)) $persistentStore.write(String(now), key); }
+        if (last && now - last < 3600000) return;
+      } catch (e) {}
+      logMsg("WARN", text);
+    }
     var vendor = String(lyricOpts.translation_vendor || lyricOpts.lyric_vendor || "谷歌翻译").toLowerCase();
     var target = String(lyricOpts.translation_target || "zh-CN").toLowerCase() === "en-us" ? "en-US" : "zh-CN";
     var msKey = String(lyricOpts.msKey || "").trim(), msRegion = String(lyricOpts.msRegion || "").trim().toLowerCase();
     var baiduAppid = String(lyricOpts.appid || "").trim(), baiduKey = String(lyricOpts.securityKey || "").trim();
     var isMS = vendor.indexOf("微软") >= 0 || vendor === "microsoft";
     var isBaidu = vendor.indexOf("百度") >= 0 || vendor === "baidu";
-    if (isMS && (!msKey || !msRegion)) { notifyMissing("选了微软翻译，但没填密钥或地区，歌词不翻译"); cb(null); return; }
-    if (isBaidu && (!baiduAppid || !baiduKey)) { notifyMissing("选了百度翻译，但没填 appid 或密钥，歌词不翻译"); cb(null); return; }
+    if (isMS && (!msKey || !msRegion)) { notifyMissing("选了微软翻译，但没填密钥或地区，已回退谷歌翻译"); isMS = false; }
+    if (isBaidu && (!baiduAppid || !baiduKey)) { notifyMissing("选了百度翻译，但没填 appid 或密钥，已回退谷歌翻译"); isBaidu = false; }
     // 百度小块串行间隔（标准版单次1000字、每秒1次），微软逐行数组保对齐；失败回退谷歌，部分成功先显示
     var chunkLimit = isBaidu ? 900 : (isMS ? 9000 : 4500);
     var maxLines = isMS ? 100 : 100000;

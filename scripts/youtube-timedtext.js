@@ -80,9 +80,18 @@
   if (!body) { $done({}); return; }
   var reqLang = String(param(String((typeof $request !== "undefined" && $request && $request.url) || ""), "lang") || "").toLowerCase();
   if ((target === "zh-CN" && /^zh/.test(reqLang)) || (target === "en-US" && /^en/.test(reqLang))) { logMsg("DEBUG", "原字幕已是目标语言（" + reqLang + "），不翻译"); $done({}); return; }
-  function notifyMissing(text) { logMsg("WARN", text); }
-  if (isMS && (!msKey || !msRegion)) { notifyMissing("选了微软翻译，但没填密钥或地区，字幕不翻译"); $done({}); return; }
-  if (isBaidu && (!baiduAppid || !baiduKey)) { notifyMissing("选了百度翻译，但没填 appid 或密钥，字幕不翻译"); $done({}); return; }
+  function notifyMissing(text) {
+    // 缺密钥通知节流：1 小时内只弹一次（持久化时间戳，QX 用 $prefs、Loon/Stash 用 $persistentStore），免得每条字幕都弹
+    try {
+      var key = "youtube-subtitle-missing-key-at", now = Date.now(), last = 0;
+      if (typeof $prefs !== "undefined") { last = Number($prefs.valueForKey(key) || 0); if (!(last && now - last < 3600000)) $prefs.setValueForKey(String(now), key); }
+      else if (typeof $persistentStore !== "undefined") { last = Number($persistentStore.read(key) || 0); if (!(last && now - last < 3600000)) $persistentStore.write(String(now), key); }
+      if (last && now - last < 3600000) return;
+    } catch (e) {}
+    logMsg("WARN", text);
+  }
+  if (isMS && (!msKey || !msRegion)) { notifyMissing("选了微软翻译，但没填密钥或地区，已回退谷歌翻译"); isMS = false; }
+  if (isBaidu && (!baiduAppid || !baiduKey)) { notifyMissing("选了百度翻译，但没填 appid 或密钥，已回退谷歌翻译"); isBaidu = false; }
 
   // 收集字幕文本：json3 的 segs[].utf8，或 XML 的 <s>/<text> 内容
   var isJson = /^\s*\{/.test(body);

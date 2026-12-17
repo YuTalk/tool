@@ -1,8 +1,10 @@
 #!name=哔哩哔哩去广告
-#!desc=去除哔哩哔哩广告；更新时间：2026-12-17 13:29:00
+#!desc=去除哔哩哔哩广告；更新时间：2026-12-17 16:21:00
 #!openUrl=https://apps.apple.com/app/id736536022
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_old.png
 #!tag=Enhancement
+#!author=kokoryh【原版】 YuTalk【整理】
+#!homepage=https://github.com/kokoryh/Sparkle
 #!system=iOS,iPadOS
 #!system_version=15
 #!loon_version=3.5.1(992)

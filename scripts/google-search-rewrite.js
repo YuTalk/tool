@@ -2,16 +2,16 @@
 // 匹配与 MITM 以配套模块为准（QX：module/quantumultx/GoogleSearch.qx.conf；Loon：module/loon/GoogleSearch.plugin；Stash：module/stash/GoogleSearch.stoverride）
 
 function runtimeCode() {
-    console.log("runtimeCode")
-    setInterval(() => {
+    var runs = 0;
+    var timer = setInterval(() => {
+        if (++runs > 20) { clearInterval(timer); return; }
         const queryList = [
-            "#bottomads", // 赞助商广告
+            "#bottomads", "#tads", // 赞助商广告（底部+顶部）
         ]
         queryList.forEach(query => {
             let tag = document.querySelector(query)
             if (tag) {
                 tag.remove()
-                console.log(`remove ${query}`)
             }
         })
 
@@ -43,7 +43,7 @@ function runtimeCode() {
                 e.parentElement?.parentElement?.parentElement?.parentElement?.parentElement?.remove()
             }
         })
-    }, 100)
+    }, 500)
 
 
 }
@@ -66,7 +66,7 @@ function injectScript(html, code) {
             return;
         }
         var headers = $response.headers || {};
-        var ct = headers["Content-Type"] || headers["content-type"] || "";
+        var ct = ""; for (var hk in headers) { if (hk.toLowerCase() === "content-type") { ct = headers[hk]; break; } }
         if (!/text\/html/i.test(ct)) {
             $done({});
             return;

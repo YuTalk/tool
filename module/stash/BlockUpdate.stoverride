@@ -1,9 +1,9 @@
 name: '屏蔽iOS系统更新'
-desc: '拦截系统更新检查域名，开启后检查不到 iOS 更新；想更新时关闭本覆写。；更新时间：2026-12-16 18:02:15'
+desc: '拦截系统更新检查域名，开启后检查不到 iOS 更新；想更新时关闭本覆写；更新时间：2026-12-17 16:21:00'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Reject.png'
 category: '功能增强'
-date: '2026-12-16 18:02:15'
-version: '2026-12-16 18:02:15'
+date: '2026-12-17 16:21:00'
+version: '2026-12-17 16:21:00'
 
 rules:
   - 'DOMAIN,mesu.apple.com,REJECT'

@@ -1,8 +1,8 @@
 #!name=谷歌搜索去广告
-#!desc=谷歌搜索结果页去广告：赞助商广告、图片、相关问题、视频、短视频、用户还搜索了、图书、参演电视剧；更新时间：2026-12-12 12:48:38
+#!desc=谷歌搜索结果页去广告：赞助商广告、图片、相关问题、视频、短视频、用户还搜索了、图书、参演电视剧；更新时间：2026-12-17 16:21:00
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Google_Search.png
 #!tag=去广告
-#!date=2026-12-12
+#!date=2026-12-17
 
 # 注意：
 # 1. [Rewrite] 用新语法：原 Stash 的 header-rewrite（response-del content-security-policy）改成 response.header.del，
@@ -12,10 +12,10 @@
 # 3. 原 Stash 的 force-http-engine（www.google.com）Loon 插件里没有对应写法，已去掉
 
 [Rewrite]
-response if ${url} ~= /^https:\/\/www\.google\.com\// then response.header.del("content-security-policy")
+response if ${url} ~= /^https:\/\/www\.google\.com\/search(?:\?|$)/ then response.header.del("content-security-policy")
 
 [Script]
-response if ${url} ~= /^https?:\/\/www\.google\.com\/search\?q=.*$/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/google-search-rewrite.js") with requires_body=true, timeout=5, tag="google-search-rewrite"
+response if ${url} ~= /^https?:\/\/www\.google\.com\/search\?(?:[^#]*&)?q=.*$/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/google-search-rewrite.js?v=20261217162100") with requires_body=true, timeout=5, tag="google-search-rewrite"
 
 [MitM]
 hostname = www.google.com

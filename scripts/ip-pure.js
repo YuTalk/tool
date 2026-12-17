@@ -156,6 +156,7 @@
   function fetchJSON(url, route, cb, headers, timeoutMs) {
     if (isQX) {
       var opts = route === "DIRECT" ? { policy: "direct" } : (nodeName !== "当前节点" ? { policy: nodeName } : {});
+      opts.timeout = timeoutMs || 4000; // QX opts.timeout 按毫秒传（与 Loon 一致），真机待验
       $task.fetch({ url: url, headers: headers || {}, opts: opts }).then(function (r) {
         try { cb(JSON.parse(r.body)); } catch (e) { cb(null); }
       }, function () { cb(null); });

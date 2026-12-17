@@ -1,9 +1,12 @@
 name: 'Spotify Premium'
-desc: '会员配置、首页与播放页去广告、歌词翻译；更新时间：2026-12-17 16:12:53'
+desc: '会员配置、首页与播放页去广告、歌词翻译；更新时间：2026-12-17 16:21:00'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
-date: '2026-12-17 16:12:53'
-version: '2026-12-17 16:12:53'
+author: 'Reukix【会员去广告】 app2smile【歌词翻译原版】 YuTalk【魔改】'
+homepage: 'https://github.com/Reukix/ukix'
+# 原作者主页：Reukix https://github.com/Reukix/ukix ；app2smile https://github.com/app2smile/rules ；YuTalk 魔改 https://github.com/YuTalk/tool
+date: '2026-12-17 16:21:00'
+version: '2026-12-17 16:21:00'
 arguments-version: 1
 arguments:
   lyricTranslate:
@@ -14,7 +17,7 @@ arguments:
   vendor:
     type: select
     title: 翻译来源
-    description: '谷歌免费不用填密钥；微软必填密钥和地区；百度必填 appid 和密钥；缺了弹通知提醒、歌词不翻译，保存不拦截'
+    description: '谷歌免费不用填密钥；微软需密钥和地区、百度需 appid 和密钥，缺了弹通知提醒并自动回退谷歌翻译，保存不拦截'
     default: Google
     options:
       - value: Google
@@ -37,22 +40,22 @@ arguments:
   msKey:
     type: input
     title: 微软翻译密钥
-    description: '选微软翻译时必填，缺了弹通知提醒、歌词不翻译'
+    description: '选微软翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
     default: ''
   msRegion:
     type: input
     title: 微软翻译地区
-    description: '选微软翻译时必填，如 eastasia；缺了弹通知提醒、歌词不翻译'
+    description: '选微软翻译时必填，如 eastasia；缺了弹通知提醒并自动回退谷歌翻译'
     default: ''
   appid:
     type: input
     title: 百度翻译 appid
-    description: '选百度翻译时必填，缺了弹通知提醒、歌词不翻译'
+    description: '选百度翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
     default: ''
   securityKey:
     type: input
     title: 百度翻译密钥
-    description: '选百度翻译时必填，缺了弹通知提醒、歌词不翻译'
+    description: '选百度翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
     default: ''
 http:
   mitm:
@@ -113,14 +116,6 @@ http:
       max-size: 2097152
       timeout: 30
       argument: 'lyricTranslate=${args.lyricTranslate}&vendor=${args.vendor}&msKey=${args.msKey}&msRegion=${args.msRegion}&appid=${args.appid}&securityKey=${args.securityKey}&logLevel=${args.logLevel}'
-    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:extended-metadata/v0/extended-metadata|metadata/4/track/[a-f0-9]{32}|connect-state/v1/devices/)'
-      name: spotify-lyrics-metadata
-      type: response
-      require-body: true
-      binary-mode: true
-      max-size: 2097152
-      timeout: 5
-      argument: 'logLevel=${args.logLevel}'
 rules:
   - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
   - DOMAIN,aet.spotify.com,REJECT
@@ -151,7 +146,4 @@ script-providers:
     interval: 86400
   spotify-lyric-translate:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=20261217161253"
-    interval: 86400
-  spotify-lyrics-metadata:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30"
     interval: 86400
