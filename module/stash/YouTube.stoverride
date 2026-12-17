@@ -1,10 +1,13 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 name: 'YouTube'
-desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 12:23:54'
+desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 12:25:35'
+homepage: 'https://github.com/YuTalk/tool'
+openUrl: 'https://github.com/devchristian1337/loon-plugins'
+author: 'devchristian1337 原版，YuTalk 魔改'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-17 12:23:54'
-version: '2026-12-17 12:23:54'
+date: '2026-12-17 12:25:35'
+version: '2026-12-17 12:25:35'
 arguments-version: 1
 arguments:
   background_playback:
