@@ -1,6 +1,7 @@
 // YouTube 视频字幕翻译（魔改新增）：翻译来源与歌词翻译共用「翻译来源」「目标语言」设置
 // 谷歌翻译：响应阶段用免费接口翻译字幕文本（不改 timedtext 签名链接，加 tlang 会 429 致字幕加载出错）
 // 微软/百度翻译：请求不加 tlang，响应阶段把字幕文本逐行翻译后替换
+// App 内切换字幕翻译语言会给 timedtext 加 tlang，抓包实测服务器返回 429 致「加载字幕时出错」；请求阶段去掉 tlang 拿原字幕，响应阶段由插件翻译
 (function () {
   var opts = {};
   try {
@@ -34,11 +35,27 @@
 
   // ---- 请求阶段 ----
   // 不再给 timedtext 签名链接加 tlang：实测加了返回 429，App 显示「加载字幕时出错」。
-  // 谷歌翻译改到响应阶段自己翻译字幕文本，和微软/百度同一条路。
-  if (typeof $response === "undefined" || !$response) { $done({}); return; }
+  // App 内切换字幕翻译语言时请求自带 tlang（抓包：只多 tlang=hi 就从 200 变 429），
+  // 字幕翻译开着就去掉 tlang 拿原字幕，响应阶段由插件翻成目标语言。
+  if (typeof $response === "undefined" || !$response) {
+    if (!enabled || typeof $request === "undefined" || !$request.url) { $done({}); return; }
+    var reqUrl = String($request.url);
+    var qIndex = reqUrl.indexOf("?");
+    if (qIndex < 0) { $done({}); return; }
+    var kept = reqUrl.slice(qIndex + 1).split("&").filter(function (part) {
+      return part.split("=")[0].toLowerCase() !== "tlang";
+    });
+    var newUrl = reqUrl.slice(0, qIndex) + (kept.length ? "?" + kept.join("&") : "");
+    if (newUrl === reqUrl) { $done({}); return; }
+    var pathMatch = newUrl.match(/^https?:\/\/[^\/]+(\/[^#]*)/);
+    $done({ url: newUrl, path: pathMatch ? pathMatch[1] : newUrl });
+    return;
+  }
 
   // ---- 响应阶段：只有微软/百度需要自己翻译字幕文本 ----
   if (!enabled) { $done({}); return; }
+  var respStatus = $response.status || $response.statusCode || 200;
+  if (respStatus >= 400) { $done({}); return; } // 错误页不翻译，避免把 429 页面当字幕处理
   var body = typeof $response.body === "string" ? $response.body : "";
   if (!body) { $done({}); return; }
   function notifyMissing(text) {

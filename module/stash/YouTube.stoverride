@@ -1,14 +1,14 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 name: 'YouTube'
-desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 13:35:19'
+desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 13:39:12'
 homepage: 'https://github.com/devchristian1337/loon-plugins'
 openUrl: 'https://github.com/devchristian1337/loon-plugins'
 author: 'devchristian1337【原版】 YuTalk【魔改】'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-17 13:35:19'
-version: '2026-12-17 13:35:19'
+date: '2026-12-17 13:39:12'
+version: '2026-12-17 13:39:12'
 arguments-version: 1
 arguments:
   background_playback:
@@ -88,6 +88,12 @@ http:
   script:
     - match: '^https://(?:www\.|m\.)?youtube\.com/api/timedtext\?[^#]+$'
       name: youtube-timedtext
+      type: request
+      require-body: false
+      timeout: 10
+      argument: '{"translation_enabled":${args.translation_enabled|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json}}'
+    - match: '^https://(?:www\.|m\.)?youtube\.com/api/timedtext\?[^#]+$'
+      name: youtube-timedtext
       type: response
       require-body: true
       timeout: 20
@@ -158,7 +164,7 @@ rules:
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 script-providers:
   youtube-timedtext:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217133519"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217133912"
     interval: 86400
   youtube-browse:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217130440"
