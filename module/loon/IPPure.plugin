@@ -1,8 +1,8 @@
 #!name=IP纯净度
-#!desc=长按节点查入口、出口、中转与纯净度，手动触发不耗电。；更新时间：2026-12-17 08:26:29
+#!desc=长按节点查入口、出口、中转与纯净度，手动触发不耗电。；更新时间：2026-12-17 08:34:24
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Global.png
 #!tag=功能增强
 #!date=2026-12-17
 
 [Script]
-generic then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ip-pure.js") with tag="IP纯净度", timeout=30
+generic then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ip-pure.js?v=20261217083424") with tag="IP纯净度", timeout=30

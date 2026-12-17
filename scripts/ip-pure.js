@@ -1,9 +1,10 @@
 // IP纯净度 · 节点详情（Loon 长按节点 / QX 长按节点 / Stash 长按节点磁贴）
-// 数据源：ip-api.com（入口/出口位置与运营商）、my.ippure.com（纯净度系数/住宅机房/原生广播）
+// 数据源：ipwho.is（入口位置，中国城市更准，失败回退 ip-api.com）、ip-api.com（出口位置与运营商）、my.ippure.com（纯净度主源，未收录时备用 ipfastcheck.com / ffraud.com）
 // 只在手动触发时运行，无定时任务。
 (function () {
   var IPAPI = "http://ip-api.com/json/?lang=zh-CN&fields=status,country,countryCode,regionName,city,lat,lon,timezone,isp,org,as,query,proxy,hosting,mobile";
   var IPPURE = "https://my.ippure.com/v1/info";
+  var IPWHO = "https://ipwho.is/?lang=zh-CN";
   var isQX = typeof $task !== "undefined" && typeof $configuration !== "undefined";
   var isStash = typeof $script !== "undefined" && $script.type === "tile";
   var nodeName = "当前节点";
@@ -25,10 +26,16 @@
     if (/China Unicom|CNC/i.test(s)) return "中国联通";
     return s || "未知";
   }
-  function scoreText(j) {
-    if (!j || typeof j.fraudScore !== "number") return "未知（数据源未返回）";
-    var s = j.fraudScore, level = s <= 20 ? "🟢 纯净" : s <= 50 ? "🟡 一般" : s <= 80 ? "🟠 偏脏" : "🔴 很脏";
-    return s + "% · " + level;
+  function scoreText(j, fb) {
+    var s = j && typeof j.fraudScore === "number" ? j.fraudScore : (fb && typeof fb.score === "number" ? fb.score : null);
+    if (s == null) return "查不到（主源未收录该 IP，备用源也未返回，机房 IP 常见）";
+    var level = s <= 20 ? "🟢 纯净" : s <= 50 ? "🟡 一般" : s <= 80 ? "🟠 偏脏" : "🔴 很脏";
+    return s + "% · " + level + (j && typeof j.fraudScore === "number" ? "" : "（备用源）");
+  }
+  function normWho(d) {
+    if (!d || !d.success) return null;
+    return { query: d.ip, country: d.country, countryCode: d.country_code, regionName: d.region, city: d.city,
+      isp: d.connection && (d.connection.isp || d.connection.org), org: d.connection && d.connection.org };
   }
 
   // route: "DIRECT" 直连入口 / "NODE" 经节点出口
@@ -52,7 +59,7 @@
     }
   }
 
-  function render(entry, exit, pure) {
+  function render(entry, exit, pure, fb) {
     var transit = "未知";
     if (entry && exit && entry.query && exit.query) {
       transit = entry.query === exit.query ? "无中转（入口=出口）"
@@ -70,9 +77,9 @@
       ["ASN", (exit && exit.as) || (pure && pure.asn ? "AS" + pure.asn + " " + (pure.asOrganization || "") : "未知")],
       ["时区", (exit && exit.timezone) || (pure && pure.timezone) || "未知"],
       ["坐标", exit && exit.lat != null ? exit.lat + ", " + exit.lon : "未知"],
-      ["纯净度系数", scoreText(pure)],
-      ["IP 属性", pure && typeof pure.isResidential === "boolean" ? (pure.isResidential ? "住宅 IP" : "机房 IP") : (exit && typeof exit.hosting === "boolean" ? (exit.hosting ? "机房 IP" : "非机房 IP") : "未知")],
-      ["IP 来源", pure && typeof pure.isBroadcast === "boolean" ? (pure.isBroadcast ? "广播 IP" : "原生 IP") : "未知"],
+      ["纯净度系数", scoreText(pure, fb)],
+      ["IP 属性", pure && typeof pure.isResidential === "boolean" ? (pure.isResidential ? "住宅 IP" : "机房 IP") : (fb && fb.type ? (fb.type === "datacenter" ? "机房 IP" : fb.type === "residential" ? "住宅 IP" : fb.type) : (exit && typeof exit.hosting === "boolean" ? (exit.hosting ? "机房 IP" : "非机房 IP") : "未知"))],
+      ["IP 来源", pure && typeof pure.isBroadcast === "boolean" ? (pure.isBroadcast ? "广播 IP" : "原生 IP") : "未知（主源未收录该 IP）"],
       ["代理标记", exit && typeof exit.proxy === "boolean" ? (exit.proxy ? "被标记为代理/VPN" : "未标记代理") : "未知"],
       ["移动网络", exit && typeof exit.mobile === "boolean" ? (exit.mobile ? "是" : "否") : "未知"]
     ];
@@ -89,10 +96,27 @@
   }
 
   function run() {
-    fetchJSON(IPAPI, "DIRECT", function (entry) {
-      fetchJSON(IPAPI, "NODE", function (exit) {
-        fetchJSON(IPPURE, "NODE", function (pure) { render(entry, exit, pure); });
-      });
+    fetchJSON(IPWHO, "DIRECT", function (who) {
+      var entry = normWho(who);
+      var go = function () {
+        fetchJSON(IPAPI, "NODE", function (exit) {
+          fetchJSON(IPPURE, "NODE", function (pure) {
+            if (pure && typeof pure.fraudScore === "number") { render(entry, exit, pure, null); return; }
+            var ip = (exit && exit.query) || (pure && pure.ip);
+            if (!ip) { render(entry, exit, pure, null); return; }
+            fetchJSON("https://ipfastcheck.com/short/" + ip, "DIRECT", function (f) {
+              var d = f && f.ok && f.data;
+              if (d && d.extra && typeof d.extra.fraud_score === "number") {
+                render(entry, exit, pure, { score: d.extra.fraud_score, type: d.net && d.net.type }); return;
+              }
+              fetchJSON("https://api.ffraud.com/public/ip/" + ip, "DIRECT", function (g) {
+                render(entry, exit, pure, g && typeof g.fraud_score === "number" ? { score: g.fraud_score, type: g.hosting ? "datacenter" : null } : null);
+              });
+            });
+          });
+        });
+      };
+      if (entry) go(); else fetchJSON(IPAPI, "DIRECT", function (e) { entry = e; go(); });
     });
   }
 
