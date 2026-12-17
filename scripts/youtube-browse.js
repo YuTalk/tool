@@ -2,7 +2,7 @@
 // 为什么合并：Loon/QX/Stash 同一响应只执行第一条匹配的 response 脚本，
 // browse 若分两条写，排后面的歌词翻译永远轮不到。所以 browse 只挂这一条：
 // 先跑原版去广告逻辑，再对歌词页响应做歌词翻译，最后统一 $done。
-// 歌词原理：歌词页是 youtubei/v1/browse 请求（browseId 以 MPLYt 开头），响应是 protobuf。
+// 歌词原理：老大抓包证实 iOS Music 歌词走 youtubei/v1/get_panel（旧 browse MPLYt 也保留），响应是 protobuf。
 // 同步歌词在扩展字段 465160965(timedLyricsRender) -> 4(timedLyricsContent) -> 1(重复 runs) -> 1(text)；
 // 纯文本歌词在扩展字段 221496734(musicDescriptionShelfRenderer) -> 3(description) -> 1(runs) -> 1(text)。
 // 只翻译不补词：原文行后追加中文译文行，翻译失败原样返回。免费源 clients5，失败回退 gtx。
@@ -36,7 +36,10 @@
       for (var i = 0; i + 5 <= b.length; i++) if (b[i] === 77 && b[i+1] === 80 && b[i+2] === 76 && b[i+3] === 89 && b[i+4] === 116) return true;
       return false;
     }
-    var isLyricsPage = containsMPLY(reqBytes) || containsMPLY(bytes); // Loon response 脚本拿不到请求体，歌词页 browse_id 在响应 responseContext 里
+    var reqUrl = (typeof $request !== "undefined" && $request) ? String($request.url || "") : "";
+    var isGetPanel = /\/youtubei\/v1\/get_panel(?:\?[^#]*)?$/.test(reqUrl);
+    // get_panel 是歌词面板接口（抓包证实）；普通面板没有歌词字段时 walk 找不到歌词行、不发翻译请求
+    var isLyricsPage = isGetPanel || containsMPLY(reqBytes) || containsMPLY(bytes);
 
     function readVarint(b, pos) {
       var result = 0, shift = 0, start = pos;
