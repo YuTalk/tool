@@ -36,7 +36,7 @@
       for (var i = 0; i + 5 <= b.length; i++) if (b[i] === 77 && b[i+1] === 80 && b[i+2] === 76 && b[i+3] === 89 && b[i+4] === 116) return true;
       return false;
     }
-    var isLyricsPage = containsMPLY(reqBytes);
+    var isLyricsPage = containsMPLY(reqBytes) || containsMPLY(bytes); // Loon response 脚本拿不到请求体，歌词页 browse_id 在响应 responseContext 里
 
     function readVarint(b, pos) {
       var result = 0, shift = 0, start = pos;
@@ -130,7 +130,7 @@
     }
 
     function walk(b, depth) {
-      if (depth > 12 || b.length < 2) return null;
+      if (depth > 40 || b.length < 2) return null;
       var fields = parseFields(b); if (!fields) return null;
       var changed = false, parts = [];
       for (var i = 0; i < fields.length; i++) {

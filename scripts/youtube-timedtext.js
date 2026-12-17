@@ -1,5 +1,5 @@
 // YouTube 视频字幕翻译（魔改新增）：翻译来源与歌词翻译共用「翻译来源」「目标语言」设置
-// 谷歌翻译：请求阶段给 timedtext 加 tlang，走 YouTube 自带翻译（原作者逻辑）
+// 谷歌翻译：响应阶段用免费接口翻译字幕文本（不改 timedtext 签名链接，加 tlang 会 429 致字幕加载出错）
 // 微软/百度翻译：请求不加 tlang，响应阶段把字幕文本逐行翻译后替换
 (function () {
   var opts = {};
@@ -33,37 +33,12 @@
   }
 
   // ---- 请求阶段 ----
-  if (typeof $response === "undefined" || !$response) {
-    if (!enabled || isMS || isBaidu || !$request || String($request.method || "GET").toUpperCase() !== "GET") { $done({}); return; }
-    var url = String($request.url || "");
-    if (!/^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$/i.test(url)) { $done({}); return; }
-    var lang = param(url, "lang");
-    if (!lang || !/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(lang)) { $done({}); return; }
-    var sparams = param(url, "sparams");
-    if (sparams && /(?:^|,)tlang(?:,|$)/i.test(sparams)) { $done({}); return; }
-    var l = lang.toLowerCase();
-    var same = target === "zh-CN" ? (l === "zh-cn" || l === "zh-hans") : (l === "en" || l === "en-us");
-    var tlang = target === "zh-CN" ? "zh-Hans" : "en";
-    var base = url.slice(0, url.indexOf("?"));
-    var parts = url.slice(url.indexOf("?") + 1).split("&");
-    var seen = false;
-    for (var i = 0; i < parts.length; i++) {
-      var eq = parts[i].indexOf("=");
-      var k = eq < 0 ? parts[i] : parts[i].slice(0, eq);
-      if (k.toLowerCase() === "tlang") {
-        if (seen) { $done({}); return; }
-        if (same) { parts.splice(i, 1); i--; } else parts[i] = k + "=" + encodeURIComponent(tlang);
-        seen = true;
-      }
-    }
-    if (!seen && !same) parts.push("tlang=" + encodeURIComponent(tlang));
-    var newUrl = base + "?" + parts.join("&");
-    $done(newUrl === url ? {} : { url: newUrl });
-    return;
-  }
+  // 不再给 timedtext 签名链接加 tlang：实测加了返回 429，App 显示「加载字幕时出错」。
+  // 谷歌翻译改到响应阶段自己翻译字幕文本，和微软/百度同一条路。
+  if (typeof $response === "undefined" || !$response) { $done({}); return; }
 
   // ---- 响应阶段：只有微软/百度需要自己翻译字幕文本 ----
-  if (!enabled || (!isMS && !isBaidu)) { $done({}); return; }
+  if (!enabled) { $done({}); return; }
   var body = typeof $response.body === "string" ? $response.body : "";
   if (!body) { $done({}); return; }
   function notifyMissing(text) {
@@ -84,15 +59,16 @@
   if (isJson) {
     try { json = JSON.parse(body); } catch (e) { $done({}); return; }
     (json.events || []).forEach(function (ev) {
-      (ev.segs || []).forEach(function (seg) {
-        if (seg && typeof seg.utf8 === "string" && seg.utf8.trim()) {
-          texts.push(seg.utf8.replace(/\n/g, " "));
-          setters.push(function (t) { seg.utf8 = t; });
-        }
+      var segs = (ev.segs || []).filter(function (seg) { return seg && typeof seg.utf8 === "string"; });
+      var joined = segs.map(function (seg) { return seg.utf8; }).join("").replace(/\n/g, " ").trim();
+      if (!joined) return;
+      texts.push(joined);
+      setters.push(function (t) {
+        segs.forEach(function (seg, i) { seg.utf8 = i === 0 ? t : ""; });
       });
     });
   } else {
-    var re = /(<(?:s|text)(?:\s[^>]*)?>)([^<]+)(<\/(?:s|text)>)/g, m, segments = [], last = 0;
+    var re = /(<(?:s|text|p)(?:\s[^>]*)?>)([^<]+)(<\/(?:s|text|p)>)/g, m, segments = [], last = 0;
     while ((m = re.exec(body))) {
       segments.push(body.slice(last, m.index));
       (function (open, raw, close) {
@@ -121,6 +97,16 @@
     }
   }
 
+  function getText(url, cb) {
+    if (isQX) {
+      $task.fetch({ url: url }).then(function (r) { cb(r && r.statusCode === 200 ? r.body : null); }, function () { cb(null); });
+    } else if (isStash) {
+      $httpClient.get({ url: url, timeout: 15 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
+    } else {
+      $httpClient.get({ url: url, timeout: 15000 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
+    }
+  }
+
   // 分块翻译，逐行对齐；任一块失败则整体原样返回
   var chunks = [], cur = [], curLen = 0;
   texts.forEach(function (t, i) {
@@ -138,7 +124,30 @@
     var idxs = chunks[ci++];
     var query = idxs.map(function (i) { return texts[i]; }).join("\n");
     function fail() { $done({}); }
-    if (isMS) {
+    if (!isMS && !isBaidu) {
+      getText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=" + target + "&q=" + encodeURIComponent(query), function (resp) {
+        var lines = null;
+        try {
+          var result = JSON.parse(resp);
+          var translated = Array.isArray(result) ? (typeof result[0] === "string" ? result[0] : (Array.isArray(result[0]) ? result[0][0] : null)) : null;
+          if (translated) lines = String(translated).split("\n");
+        } catch (e) {}
+        if (lines && lines.length === idxs.length) {
+          idxs.forEach(function (idx, j) { results[idx] = lines[j].trim(); });
+          nextChunk(); return;
+        }
+        getText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + target + "&dt=t&q=" + encodeURIComponent(query), function (resp2) {
+          try {
+            var segs = JSON.parse(resp2)[0];
+            var joined = segs.map(function (x) { return x[0]; }).join("");
+            var lines2 = joined.split("\n");
+            if (lines2.length !== idxs.length) { fail(); return; }
+            idxs.forEach(function (idx, j) { results[idx] = lines2[j].trim(); });
+            nextChunk();
+          } catch (e) { fail(); }
+        });
+      });
+    } else if (isMS) {
       postText("https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=" + (target === "zh-CN" ? "zh-Hans" : "en"),
         JSON.stringify([{ Text: query }]),
         { "Ocp-Apim-Subscription-Key": opts.msKey, "Ocp-Apim-Subscription-Region": opts.msRegion, "Content-Type": "application/json" },
