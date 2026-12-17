@@ -61,6 +61,7 @@ const options = {
     debug: 'false',
     types: 'Translate,External',
     sourceLang: 'AUTO',
+    lyricTranslate: true,
     srcAll: true, srcZH: true, srcEN: true, srcJA: true, srcKO: true,
     targetLang: 'ZH',
     lrcVendor: 'NeteaseMusic',
@@ -173,7 +174,7 @@ function infoMsg(title, body) { logMsg('INFO', title, body); }
 function dbgMsg(title, body) { logMsg('DEBUG', title, body); }
 
 // 歌词类型：Types 参数含 Translate 就翻译，含 External 就补词；默认两者都做
-function doTranslate() { return true; }
+function doTranslate() { return switchOn('lyricTranslate'); }
 function doExternal() { return false; }
 
 // 源语言 / 目标语言（归一化成大写；写错了默认 AUTO / ZH）

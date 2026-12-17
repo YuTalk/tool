@@ -1,9 +1,97 @@
 name: 'Spotify Premium'
-desc: '会员配置、首页与播放页去广告；更新时间：2026-12-16 22:38:53'
+desc: '会员配置、首页与播放页去广告、歌词翻译；更新时间：2026-12-17 12:12:53'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png'
 category: 'stash'
-date: '2026-12-16 22:38:53'
-version: '2026-12-16 22:38:53'
+date: '2026-12-17 12:12:53'
+version: '2026-12-17 12:12:53'
+arguments-version: 1
+arguments:
+  lyricTranslate:
+    type: switch
+    title: 歌词翻译
+    description: '关掉则歌词不翻译，会员和去广告不受影响'
+    default: true
+  vendor:
+    type: select
+    title: 翻译来源
+    description: '谷歌免费不用填密钥；微软必填密钥和地区；百度必填 appid 和密钥；缺了弹通知提醒、歌词不翻译，保存不拦截'
+    default: Google
+    options:
+      - value: Google
+        label: 谷歌翻译（免费免密钥）
+      - value: Microsoft
+        label: 微软翻译
+      - value: Baidu
+        label: 百度翻译
+  targetLang:
+    type: select
+    title: 目标语言
+    default: ZH
+    options:
+      - value: ZH
+        label: 中文
+      - value: EN
+        label: 英语
+      - value: JA
+        label: 日语
+      - value: KO
+        label: 韩语
+  srcAll:
+    type: switch
+    title: 全部翻译
+    description: '开着什么都翻；关掉则只翻下面选中的语言'
+    default: false
+  srcZH:
+    type: switch
+    title: 翻译中文歌词
+    description: '只要是中文歌词就翻，不管简体繁体（全部翻译关掉时生效）'
+    default: true
+  srcEN:
+    type: switch
+    title: 翻译英语歌词
+    description: '关掉则英语歌不翻'
+    default: true
+  srcJA:
+    type: switch
+    title: 翻译日语歌词
+    description: '关掉则日语歌不翻'
+    default: true
+  srcKO:
+    type: switch
+    title: 翻译韩语歌词
+    description: '关掉则韩语歌不翻'
+    default: true
+  logLevel:
+    type: select
+    title: 日志等级
+    default: WARN
+    options:
+      - value: WARN
+        label: 只弹报错（默认）
+      - value: INFO
+        label: 报错加来源
+      - value: DEBUG
+        label: 全部
+  msKey:
+    type: input
+    title: 微软翻译密钥
+    description: '选微软翻译时必填，缺了弹通知提醒、歌词不翻译'
+    default: ''
+  msRegion:
+    type: input
+    title: 微软翻译地区
+    description: '选微软翻译时必填，如 eastasia；缺了弹通知提醒、歌词不翻译'
+    default: ''
+  appid:
+    type: input
+    title: 百度翻译 appid
+    description: '选百度翻译时必填，缺了弹通知提醒、歌词不翻译'
+    default: ''
+  securityKey:
+    type: input
+    title: 百度翻译密钥
+    description: '选百度翻译时必填，缺了弹通知提醒、歌词不翻译'
+    default: ''
 http:
   mitm:
     - spclient.wg.spotify.com
@@ -55,6 +143,22 @@ http:
       binary-mode: true
       max-size: 2097152
       timeout: 10
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/color-lyrics/v2/track/'
+      name: spotify-lyric-translate
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 2097152
+      timeout: 30
+      argument: 'lyricTranslate=${args.lyricTranslate}&vendor=${args.vendor}&msKey=${args.msKey}&msRegion=${args.msRegion}&appid=${args.appid}&securityKey=${args.securityKey}&srcAll=${args.srcAll}&srcZH=${args.srcZH}&srcEN=${args.srcEN}&srcJA=${args.srcJA}&srcKO=${args.srcKO}&targetLang=${args.targetLang}&logLevel=${args.logLevel}'
+    - match: '^https://(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?/(?:extended-metadata/v0/extended-metadata|metadata/4/track/[a-f0-9]{32}|connect-state/v1/devices/)'
+      name: spotify-lyrics-metadata
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 2097152
+      timeout: 5
+      argument: 'logLevel=${args.logLevel}'
 rules:
   - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
   - DOMAIN,aet.spotify.com,REJECT
@@ -82,4 +186,10 @@ script-providers:
     interval: 86400
   spotify-scroll-ad:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-scroll-ad.js?v=20261216203054"
+    interval: 86400
+  spotify-lyric-translate:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=20261217121253"
+    interval: 86400
+  spotify-lyrics-metadata:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30"
     interval: 86400
