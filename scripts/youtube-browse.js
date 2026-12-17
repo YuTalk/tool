@@ -218,7 +218,7 @@
     }
 
     var isQX = typeof $task !== "undefined" && typeof $configuration !== "undefined";
-    var isStash = typeof $script !== "undefined";
+    var isStash = typeof $environment !== "undefined" && $environment && ($environment["stash-version"] || $environment["stash-build"]); // 不能用 $script 判断：Loon 也有 $script，会误判成 Stash，翻译请求超时 8 被当 8 毫秒
     function fetchText(url, doneCb) {
       if (isQX) {
         $task.fetch({ url: url }).then(function (r) { doneCb(r && r.statusCode === 200 ? r.body : null); }, function () { doneCb(null); });

@@ -9,7 +9,7 @@
     }
   } catch (e) {}
   var isQX = typeof $task !== "undefined" && typeof $configuration !== "undefined";
-  var isStash = typeof $script !== "undefined";
+  var isStash = typeof $environment !== "undefined" && $environment && ($environment["stash-version"] || $environment["stash-build"]); // 不能用 $script 判断：Loon 也有 $script，会误判成 Stash，翻译请求超时 8 被当 8 毫秒
   // QX 无设置项：默认开、谷歌翻译、简体中文
   var enabled = typeof opts.translation_enabled === "undefined" ? isQX
     : (opts.translation_enabled === true || opts.translation_enabled === "true" || opts.translation_enabled === 1);
