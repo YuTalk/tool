@@ -2,6 +2,7 @@
 // 谷歌翻译：响应阶段用免费接口翻译字幕文本（不改 timedtext 签名链接，加 tlang 会 429 致字幕加载出错）
 // 微软/百度翻译：请求不加 tlang，响应阶段把字幕文本逐行翻译后替换；百度标准版限频（每秒1次、单次1000字）故小块串行间隔发送，微软逐行数组发送保对齐；失败回退谷歌、部分成功先显示、错误弹通知
 // App 内切换字幕翻译语言会给 timedtext 加 tlang，抓包实测服务器返回 429 致「加载字幕时出错」；请求阶段去掉 tlang 拿原字幕，响应阶段由插件翻译
+// 绝不卡加载：原字幕语言已是目标语言直接放行；总截止6.5秒（旧版百度17秒/谷歌微软12秒超过App等待时间，中文长视频仍报加载出错），到时原样/部分放行；百度长字幕串行必超时改谷歌并行
 (function () {
   var opts = {};
   try {
@@ -60,6 +61,8 @@
   if (respStatus >= 400) { $done({}); return; } // 错误页不翻译，避免把 429 页面当字幕处理
   var body = typeof $response.body === "string" ? $response.body : "";
   if (!body) { $done({}); return; }
+  var reqLang = String(param(String((typeof $request !== "undefined" && $request && $request.url) || ""), "lang") || "").toLowerCase();
+  if ((target === "zh-CN" && /^zh/.test(reqLang)) || (target === "en-US" && /^en/.test(reqLang))) { $done({}); return; }
   function notifyMissing(text) {
     try { if (typeof $notification !== "undefined") $notification.post("字幕翻译", "", text); } catch (e) {}
   }
@@ -109,16 +112,16 @@
   var sample = texts.join("").slice(0, 4000);
   var han = (sample.match(/[\u4e00-\u9fff]/g) || []).length;
   var latin = (sample.match(/[A-Za-z]/g) || []).length;
-  if (target === "zh-CN" && han > 20 && han / Math.max(1, han + latin) > 0.3) { $done({}); return; }
+  if (target === "zh-CN" && han > 10 && han / Math.max(1, han + latin) > 0.15) { $done({}); return; }
   if (target === "en-US" && latin > 50 && han / Math.max(1, han + latin) < 0.05) { $done({}); return; }
 
   function postText(url, data, headers, cb) {
     if (isQX) {
       $task.fetch({ url: url, method: "POST", headers: headers, body: data }).then(function (r) { cb(r && r.statusCode === 200 ? r.body : (r ? r.body : null), r ? r.statusCode : 0); }, function () { cb(null, 0); });
     } else if (isStash) {
-      $httpClient.post({ url: url, headers: headers, body: data, timeout: 6 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
+      $httpClient.post({ url: url, headers: headers, body: data, timeout: 3.5 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
     } else {
-      $httpClient.post({ url: url, headers: headers, body: data, timeout: 6000 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
+      $httpClient.post({ url: url, headers: headers, body: data, timeout: 3500 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
     }
   }
 
@@ -126,9 +129,9 @@
     if (isQX) {
       $task.fetch({ url: url }).then(function (r) { cb(r && r.statusCode === 200 ? r.body : (r ? r.body : null), r ? r.statusCode : 0); }, function () { cb(null, 0); });
     } else if (isStash) {
-      $httpClient.get({ url: url, timeout: 6 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
+      $httpClient.get({ url: url, timeout: 3.5 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
     } else {
-      $httpClient.get({ url: url, timeout: 6000 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
+      $httpClient.get({ url: url, timeout: 3500 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
     }
   }
 
@@ -142,16 +145,26 @@
     cur.push(i); curLen += t.length + 1;
   });
   if (cur.length) chunks.push(cur);
+  if (isBaidu && chunks.length > 4) { // 百度串行每块至少1.1秒，长字幕必超App等待时间：改谷歌并行，绝不卡加载
+    isBaidu = false; chunks = []; cur = []; curLen = 0;
+    texts.forEach(function (t, i) {
+      if (curLen + t.length > 3500 && cur.length) { chunks.push(cur); cur = []; curLen = 0; }
+      cur.push(i); curLen += t.length + 1;
+    });
+    if (cur.length) chunks.push(cur);
+  }
   var results = new Array(texts.length), ci = 0, finished = false, notified = {};
   function notifyOnce(key, text) { if (notified[key]) return; notified[key] = 1; notifyMissing(text); }
   function finishAll() {
     if (finished) return;
     finished = true; clearTimeout(deadline);
-    var any = false;
-    results.forEach(function (t, i) { if (t) { setters[i](t); any = true; } });
-    $done(any ? { body: isJson ? JSON.stringify(json) : xmlSegments.join("") } : {});
+    try {
+      var any = false;
+      results.forEach(function (t, i) { if (t) { setters[i](t); any = true; } });
+      $done(any ? { body: isJson ? JSON.stringify(json) : xmlSegments.join("") } : {});
+    } catch (e) { $done({}); }
   }
-  var deadline = setTimeout(finishAll, isBaidu ? 17000 : 12000);
+  var deadline = setTimeout(finishAll, 6500);
   var remaining = chunks.length, lastBaiduAt = 0;
   function chunkDone() {
     if (finished) return;
