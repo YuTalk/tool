@@ -242,10 +242,11 @@
       try { if (typeof $notification !== "undefined") $notification.post("歌词翻译", "", text); } catch (e) {}
     }
     var query = queryLines.join("\n");
-    var vendor = String(lyricOpts.lyric_vendor || "谷歌翻译").toLowerCase();
+    var vendor = String(lyricOpts.translation_vendor || lyricOpts.lyric_vendor || "谷歌翻译").toLowerCase();
+    var target = String(lyricOpts.translation_target || "zh-CN").toLowerCase() === "en-us" ? "en-US" : "zh-CN";
     if (vendor.indexOf("微软") >= 0 || vendor === "microsoft") {
       if (!String(lyricOpts.msKey || "").trim() || !String(lyricOpts.msRegion || "").trim()) { notifyMissing("选了微软翻译，但没填密钥或地区，歌词不翻译"); cb(null); return; }
-      postText("https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=zh-Hans", JSON.stringify([{ Text: query }]),
+      postText("https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=" + (target === "zh-CN" ? "zh-Hans" : "en") + "", JSON.stringify([{ Text: query }]),
         { "Ocp-Apim-Subscription-Key": lyricOpts.msKey, "Ocp-Apim-Subscription-Region": lyricOpts.msRegion, "Content-Type": "application/json" }, function (body) {
           var map = null;
           try { map = buildMap(JSON.parse(body)[0].translations[0].text); } catch (e) {}
@@ -255,7 +256,7 @@
       if (!String(lyricOpts.appid || "").trim() || !String(lyricOpts.securityKey || "").trim()) { notifyMissing("选了百度翻译，但没填 appid 或密钥，歌词不翻译"); cb(null); return; }
       var salt = Date.now();
       var sign = md5(String(lyricOpts.appid) + query + salt + String(lyricOpts.securityKey));
-      var form = "q=" + encodeURIComponent(query) + "&from=auto&to=zh&appid=" + encodeURIComponent(lyricOpts.appid) + "&salt=" + salt + "&sign=" + sign;
+      var form = "q=" + encodeURIComponent(query) + "&from=auto&to=" + (target === "zh-CN" ? "zh" : "en") + "&appid=" + encodeURIComponent(lyricOpts.appid) + "&salt=" + salt + "&sign=" + sign;
       postText("https://fanyi-api.baidu.com/api/trans/vip/translate", form,
         { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, function (body) {
           var map = null;
@@ -268,7 +269,7 @@
           applyAndDone(map);
         });
     } else {
-      fetchText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=zh-CN&q=" + encodeURIComponent(query), function (body) {
+      fetchText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=" + target + "&q=" + encodeURIComponent(query), function (body) {
         var map = null;
         try {
           var result = JSON.parse(body);
@@ -276,7 +277,7 @@
           map = buildMap(translated);
         } catch (e) {}
         if (map) { applyAndDone(map); return; }
-        fetchText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" + encodeURIComponent(query), function (body2) {
+        fetchText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + target + "&dt=t&q=" + encodeURIComponent(query), function (body2) {
           var map2 = null;
           try {
             var segs = JSON.parse(body2)[0];

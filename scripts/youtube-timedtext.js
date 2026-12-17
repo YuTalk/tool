@@ -1,0 +1,171 @@
+// YouTube 视频字幕翻译（魔改新增）：翻译来源与歌词翻译共用「翻译来源」「目标语言」设置
+// 谷歌翻译：请求阶段给 timedtext 加 tlang，走 YouTube 自带翻译（原作者逻辑）
+// 微软/百度翻译：请求不加 tlang，响应阶段把字幕文本逐行翻译后替换
+(function () {
+  var opts = {};
+  try {
+    if (typeof $argument !== "undefined" && $argument) {
+      opts = typeof $argument === "object" ? $argument : JSON.parse(String($argument));
+    }
+  } catch (e) {}
+  var isQX = typeof $task !== "undefined" && typeof $configuration !== "undefined";
+  var isStash = typeof $script !== "undefined";
+  // QX 无设置项：默认开、谷歌翻译、简体中文
+  var enabled = typeof opts.translation_enabled === "undefined" ? isQX
+    : (opts.translation_enabled === true || opts.translation_enabled === "true" || opts.translation_enabled === 1);
+  var vendor = String(opts.translation_vendor || opts.lyric_vendor || "谷歌翻译").toLowerCase();
+  var isMS = vendor.indexOf("微软") >= 0 || vendor === "microsoft";
+  var isBaidu = vendor.indexOf("百度") >= 0 || vendor === "baidu";
+  var target = String(opts.translation_target || "zh-CN").toLowerCase() === "en-us" ? "en-US" : "zh-CN";
+
+  let md5;!function(){"use strict";function t(t){if(t)d[0]=d[16]=d[1]=d[2]=d[3]=d[4]=d[5]=d[6]=d[7]=d[8]=d[9]=d[10]=d[11]=d[12]=d[13]=d[14]=d[15]=0,this.blocks=d,this.buffer8=l;else if(a){var r=new ArrayBuffer(68);this.buffer8=new Uint8Array(r),this.blocks=new Uint32Array(r)}else this.blocks=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];this.h0=this.h1=this.h2=this.h3=this.start=this.bytes=this.hBytes=0,this.finalized=this.hashed=!1,this.first=!0}var r="input is invalid type",e="object"==typeof window,i=e?window:{};i.JS_MD5_NO_WINDOW&&(e=!1);var s=!e&&"object"==typeof self,h=!i.JS_MD5_NO_NODE_JS&&"object"==typeof process&&process.versions&&process.versions.node;h?i=global:s&&(i=self);var f=!i.JS_MD5_NO_COMMON_JS&&"object"==typeof module&&module.exports,o="function"==typeof define&&define.amd,a=!i.JS_MD5_NO_ARRAY_BUFFER&&"undefined"!=typeof ArrayBuffer,n="0123456789abcdef".split(""),u=[128,32768,8388608,-2147483648],y=[0,8,16,24],c=["hex","array","digest","buffer","arrayBuffer","base64"],p="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(""),d=[],l;if(a){var A=new ArrayBuffer(68);l=new Uint8Array(A),d=new Uint32Array(A)}!i.JS_MD5_NO_NODE_JS&&Array.isArray||(Array.isArray=function(t){return"[object Array]"===Object.prototype.toString.call(t)}),!a||!i.JS_MD5_NO_ARRAY_BUFFER_IS_VIEW&&ArrayBuffer.isView||(ArrayBuffer.isView=function(t){return"object"==typeof t&&t.buffer&&t.buffer.constructor===ArrayBuffer});var b=function(r){return function(e){return new t(!0).update(e)[r]()}},v=function(){var r=b("hex");h&&(r=w(r)),r.create=function(){return new t},r.update=function(t){return r.create().update(t)};for(var e=0;e<c.length;++e){var i=c[e];r[i]=b(i)}return r},w=function(t){var e=eval("require('crypto')"),i=eval("require('buffer').Buffer"),s=function(s){if("string"==typeof s)return e.createHash("md5").update(s,"utf8").digest("hex");if(null===s||void 0===s)throw r;return s.constructor===ArrayBuffer&&(s=new Uint8Array(s)),Array.isArray(s)||ArrayBuffer.isView(s)||s.constructor===i?e.createHash("md5").update(new i(s)).digest("hex"):t(s)};return s};t.prototype.update=function(t){if(!this.finalized){var e,i=typeof t;if("string"!==i){if("object"!==i)throw r;if(null===t)throw r;if(a&&t.constructor===ArrayBuffer)t=new Uint8Array(t);else if(!(Array.isArray(t)||a&&ArrayBuffer.isView(t)))throw r;e=!0}for(var s,h,f=0,o=t.length,n=this.blocks,u=this.buffer8;f<o;){if(this.hashed&&(this.hashed=!1,n[0]=n[16],n[16]=n[1]=n[2]=n[3]=n[4]=n[5]=n[6]=n[7]=n[8]=n[9]=n[10]=n[11]=n[12]=n[13]=n[14]=n[15]=0),e)if(a)for(h=this.start;f<o&&h<64;++f)u[h++]=t[f];else for(h=this.start;f<o&&h<64;++f)n[h>>2]|=t[f]<<y[3&h++];else if(a)for(h=this.start;f<o&&h<64;++f)(s=t.charCodeAt(f))<128?u[h++]=s:s<2048?(u[h++]=192|s>>6,u[h++]=128|63&s):s<55296||s>=57344?(u[h++]=224|s>>12,u[h++]=128|s>>6&63,u[h++]=128|63&s):(s=65536+((1023&s)<<10|1023&t.charCodeAt(++f)),u[h++]=240|s>>18,u[h++]=128|s>>12&63,u[h++]=128|s>>6&63,u[h++]=128|63&s);else for(h=this.start;f<o&&h<64;++f)(s=t.charCodeAt(f))<128?n[h>>2]|=s<<y[3&h++]:s<2048?(n[h>>2]|=(192|s>>6)<<y[3&h++],n[h>>2]|=(128|63&s)<<y[3&h++]):s<55296||s>=57344?(n[h>>2]|=(224|s>>12)<<y[3&h++],n[h>>2]|=(128|s>>6&63)<<y[3&h++],n[h>>2]|=(128|63&s)<<y[3&h++]):(s=65536+((1023&s)<<10|1023&t.charCodeAt(++f)),n[h>>2]|=(240|s>>18)<<y[3&h++],n[h>>2]|=(128|s>>12&63)<<y[3&h++],n[h>>2]|=(128|s>>6&63)<<y[3&h++],n[h>>2]|=(128|63&s)<<y[3&h++]);this.lastByteIndex=h,this.bytes+=h-this.start,h>=64?(this.start=h-64,this.hash(),this.hashed=!0):this.start=h}return this.bytes>4294967295&&(this.hBytes+=this.bytes/4294967296<<0,this.bytes=this.bytes%4294967296),this}},t.prototype.finalize=function(){if(!this.finalized){this.finalized=!0;var t=this.blocks,r=this.lastByteIndex;t[r>>2]|=u[3&r],r>=56&&(this.hashed||this.hash(),t[0]=t[16],t[16]=t[1]=t[2]=t[3]=t[4]=t[5]=t[6]=t[7]=t[8]=t[9]=t[10]=t[11]=t[12]=t[13]=t[14]=t[15]=0),t[14]=this.bytes<<3,t[15]=this.hBytes<<3|this.bytes>>>29,this.hash()}},t.prototype.hash=function(){var t,r,e,i,s,h,f=this.blocks;this.first?r=((r=((t=((t=f[0]-680876937)<<7|t>>>25)-271733879<<0)^(e=((e=(-271733879^(i=((i=(-1732584194^2004318071&t)+f[1]-117830708)<<12|i>>>20)+t<<0)&(-271733879^t))+f[2]-1126478375)<<17|e>>>15)+i<<0)&(i^t))+f[3]-1316259209)<<22|r>>>10)+e<<0:(t=this.h0,r=this.h1,e=this.h2,r=((r+=((t=((t+=((i=this.h3)^r&(e^i))+f[0]-680876936)<<7|t>>>25)+r<<0)^(e=((e+=(r^(i=((i+=(e^t&(r^e))+f[1]-389564586)<<12|i>>>20)+t<<0)&(t^r))+f[2]+606105819)<<17|e>>>15)+i<<0)&(i^t))+f[3]-1044525330)<<22|r>>>10)+e<<0),r=((r+=((t=((t+=(i^r&(e^i))+f[4]-176418897)<<7|t>>>25)+r<<0)^(e=((e+=(r^(i=((i+=(e^t&(r^e))+f[5]+1200080426)<<12|i>>>20)+t<<0)&(t^r))+f[6]-1473231341)<<17|e>>>15)+i<<0)&(i^t))+f[7]-45705983)<<22|r>>>10)+e<<0,r=((r+=((t=((t+=(i^r&(e^i))+f[8]+1770035416)<<7|t>>>25)+r<<0)^(e=((e+=(r^(i=((i+=(e^t&(r^e))+f[9]-1958414417)<<12|i>>>20)+t<<0)&(t^r))+f[10]-42063)<<17|e>>>15)+i<<0)&(i^t))+f[11]-1990404162)<<22|r>>>10)+e<<0,r=((r+=((t=((t+=(i^r&(e^i))+f[12]+1804603682)<<7|t>>>25)+r<<0)^(e=((e+=(r^(i=((i+=(e^t&(r^e))+f[13]-40341101)<<12|i>>>20)+t<<0)&(t^r))+f[14]-1502002290)<<17|e>>>15)+i<<0)&(i^t))+f[15]+1236535329)<<22|r>>>10)+e<<0,r=((r+=((i=((i+=(r^e&((t=((t+=(e^i&(r^e))+f[1]-165796510)<<5|t>>>27)+r<<0)^r))+f[6]-1069501632)<<9|i>>>23)+t<<0)^t&((e=((e+=(t^r&(i^t))+f[11]+643717713)<<14|e>>>18)+i<<0)^i))+f[0]-373897302)<<20|r>>>12)+e<<0,r=((r+=((i=((i+=(r^e&((t=((t+=(e^i&(r^e))+f[5]-701558691)<<5|t>>>27)+r<<0)^r))+f[10]+38016083)<<9|i>>>23)+t<<0)^t&((e=((e+=(t^r&(i^t))+f[15]-660478335)<<14|e>>>18)+i<<0)^i))+f[4]-405537848)<<20|r>>>12)+e<<0,r=((r+=((i=((i+=(r^e&((t=((t+=(e^i&(r^e))+f[9]+568446438)<<5|t>>>27)+r<<0)^r))+f[14]-1019803690)<<9|i>>>23)+t<<0)^t&((e=((e+=(t^r&(i^t))+f[3]-187363961)<<14|e>>>18)+i<<0)^i))+f[8]+1163531501)<<20|r>>>12)+e<<0,r=((r+=((i=((i+=(r^e&((t=((t+=(e^i&(r^e))+f[13]-1444681467)<<5|t>>>27)+r<<0)^r))+f[2]-51403784)<<9|i>>>23)+t<<0)^t&((e=((e+=(t^r&(i^t))+f[7]+1735328473)<<14|e>>>18)+i<<0)^i))+f[12]-1926607734)<<20|r>>>12)+e<<0,r=((r+=((h=(i=((i+=((s=r^e)^(t=((t+=(s^i)+f[5]-378558)<<4|t>>>28)+r<<0))+f[8]-2022574463)<<11|i>>>21)+t<<0)^t)^(e=((e+=(h^r)+f[11]+1839030562)<<16|e>>>16)+i<<0))+f[14]-35309556)<<23|r>>>9)+e<<0,r=((r+=((h=(i=((i+=((s=r^e)^(t=((t+=(s^i)+f[1]-1530992060)<<4|t>>>28)+r<<0))+f[4]+1272893353)<<11|i>>>21)+t<<0)^t)^(e=((e+=(h^r)+f[7]-155497632)<<16|e>>>16)+i<<0))+f[10]-1094730640)<<23|r>>>9)+e<<0,r=((r+=((h=(i=((i+=((s=r^e)^(t=((t+=(s^i)+f[13]+681279174)<<4|t>>>28)+r<<0))+f[0]-358537222)<<11|i>>>21)+t<<0)^t)^(e=((e+=(h^r)+f[3]-722521979)<<16|e>>>16)+i<<0))+f[6]+76029189)<<23|r>>>9)+e<<0,r=((r+=((h=(i=((i+=((s=r^e)^(t=((t+=(s^i)+f[9]-640364487)<<4|t>>>28)+r<<0))+f[12]-421815835)<<11|i>>>21)+t<<0)^t)^(e=((e+=(h^r)+f[15]+530742520)<<16|e>>>16)+i<<0))+f[2]-995338651)<<23|r>>>9)+e<<0,r=((r+=((i=((i+=(r^((t=((t+=(e^(r|~i))+f[0]-198630844)<<6|t>>>26)+r<<0)|~e))+f[7]+1126891415)<<10|i>>>22)+t<<0)^((e=((e+=(t^(i|~r))+f[14]-1416354905)<<15|e>>>17)+i<<0)|~t))+f[5]-57434055)<<21|r>>>11)+e<<0,r=((r+=((i=((i+=(r^((t=((t+=(e^(r|~i))+f[12]+1700485571)<<6|t>>>26)+r<<0)|~e))+f[3]-1894986606)<<10|i>>>22)+t<<0)^((e=((e+=(t^(i|~r))+f[10]-1051523)<<15|e>>>17)+i<<0)|~t))+f[1]-2054922799)<<21|r>>>11)+e<<0,r=((r+=((i=((i+=(r^((t=((t+=(e^(r|~i))+f[8]+1873313359)<<6|t>>>26)+r<<0)|~e))+f[15]-30611744)<<10|i>>>22)+t<<0)^((e=((e+=(t^(i|~r))+f[6]-1560198380)<<15|e>>>17)+i<<0)|~t))+f[13]+1309151649)<<21|r>>>11)+e<<0,r=((r+=((i=((i+=(r^((t=((t+=(e^(r|~i))+f[4]-145523070)<<6|t>>>26)+r<<0)|~e))+f[11]-1120210379)<<10|i>>>22)+t<<0)^((e=((e+=(t^(i|~r))+f[2]+718787259)<<15|e>>>17)+i<<0)|~t))+f[9]-343485551)<<21|r>>>11)+e<<0,this.first?(this.h0=t+1732584193<<0,this.h1=r-271733879<<0,this.h2=e-1732584194<<0,this.h3=i+271733878<<0,this.first=!1):(this.h0=this.h0+t<<0,this.h1=this.h1+r<<0,this.h2=this.h2+e<<0,this.h3=this.h3+i<<0)},t.prototype.hex=function(){this.finalize();var t=this.h0,r=this.h1,e=this.h2,i=this.h3;return n[t>>4&15]+n[15&t]+n[t>>12&15]+n[t>>8&15]+n[t>>20&15]+n[t>>16&15]+n[t>>28&15]+n[t>>24&15]+n[r>>4&15]+n[15&r]+n[r>>12&15]+n[r>>8&15]+n[r>>20&15]+n[r>>16&15]+n[r>>28&15]+n[r>>24&15]+n[e>>4&15]+n[15&e]+n[e>>12&15]+n[e>>8&15]+n[e>>20&15]+n[e>>16&15]+n[e>>28&15]+n[e>>24&15]+n[i>>4&15]+n[15&i]+n[i>>12&15]+n[i>>8&15]+n[i>>20&15]+n[i>>16&15]+n[i>>28&15]+n[i>>24&15]},t.prototype.toString=t.prototype.hex,t.prototype.digest=function(){this.finalize();var t=this.h0,r=this.h1,e=this.h2,i=this.h3;return[255&t,t>>8&255,t>>16&255,t>>24&255,255&r,r>>8&255,r>>16&255,r>>24&255,255&e,e>>8&255,e>>16&255,e>>24&255,255&i,i>>8&255,i>>16&255,i>>24&255]},t.prototype.array=t.prototype.digest,t.prototype.arrayBuffer=function(){this.finalize();var t=new ArrayBuffer(16),r=new Uint32Array(t);return r[0]=this.h0,r[1]=this.h1,r[2]=this.h2,r[3]=this.h3,t},t.prototype.buffer=t.prototype.arrayBuffer,t.prototype.base64=function(){for(var t,r,e,i="",s=this.array(),h=0;h<15;)t=s[h++],r=s[h++],e=s[h++],i+=p[t>>>2]+p[63&(t<<4|r>>>4)]+p[63&(r<<2|e>>>6)]+p[63&e];return t=s[h],i+=p[t>>>2]+p[t<<4&63]+"=="};var _=v();f?module.exports=_:(md5=i.md5=_,o&&define(function(){return _}))}();
+
+  function param(url, name) {
+    var q = url.split("?")[1] || "";
+    var parts = q.split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf("=");
+      if ((eq < 0 ? parts[i] : parts[i].slice(0, eq)).toLowerCase() === name) {
+        try { return decodeURIComponent(eq < 0 ? "" : parts[i].slice(eq + 1).replace(/\+/g, "%20")); } catch (e) { return null; }
+      }
+    }
+    return null;
+  }
+
+  // ---- 请求阶段 ----
+  if (typeof $response === "undefined" || !$response) {
+    if (!enabled || isMS || isBaidu || !$request || String($request.method || "GET").toUpperCase() !== "GET") { $done({}); return; }
+    var url = String($request.url || "");
+    if (!/^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$/i.test(url)) { $done({}); return; }
+    var lang = param(url, "lang");
+    if (!lang || !/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(lang)) { $done({}); return; }
+    var sparams = param(url, "sparams");
+    if (sparams && /(?:^|,)tlang(?:,|$)/i.test(sparams)) { $done({}); return; }
+    var l = lang.toLowerCase();
+    var same = target === "zh-CN" ? (l === "zh-cn" || l === "zh-hans") : (l === "en" || l === "en-us");
+    var tlang = target === "zh-CN" ? "zh-Hans" : "en";
+    var base = url.slice(0, url.indexOf("?"));
+    var parts = url.slice(url.indexOf("?") + 1).split("&");
+    var seen = false;
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf("=");
+      var k = eq < 0 ? parts[i] : parts[i].slice(0, eq);
+      if (k.toLowerCase() === "tlang") {
+        if (seen) { $done({}); return; }
+        if (same) { parts.splice(i, 1); i--; } else parts[i] = k + "=" + encodeURIComponent(tlang);
+        seen = true;
+      }
+    }
+    if (!seen && !same) parts.push("tlang=" + encodeURIComponent(tlang));
+    var newUrl = base + "?" + parts.join("&");
+    $done(newUrl === url ? {} : { url: newUrl });
+    return;
+  }
+
+  // ---- 响应阶段：只有微软/百度需要自己翻译字幕文本 ----
+  if (!enabled || (!isMS && !isBaidu)) { $done({}); return; }
+  var body = typeof $response.body === "string" ? $response.body : "";
+  if (!body) { $done({}); return; }
+  function notifyMissing(text) {
+    try { if (typeof $notification !== "undefined") $notification.post("字幕翻译", "", text); } catch (e) {}
+  }
+  if (isMS && (!String(opts.msKey || "").trim() || !String(opts.msRegion || "").trim())) { notifyMissing("选了微软翻译，但没填密钥或地区，字幕不翻译"); $done({}); return; }
+  if (isBaidu && (!String(opts.appid || "").trim() || !String(opts.securityKey || "").trim())) { notifyMissing("选了百度翻译，但没填 appid 或密钥，字幕不翻译"); $done({}); return; }
+
+  // 收集字幕文本：json3 的 segs[].utf8，或 XML 的 <s>/<text> 内容
+  var isJson = /^\s*\{/.test(body);
+  var json = null, texts = [], setters = [];
+  function decodeXml(s) {
+    return s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&");
+  }
+  function encodeXml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  if (isJson) {
+    try { json = JSON.parse(body); } catch (e) { $done({}); return; }
+    (json.events || []).forEach(function (ev) {
+      (ev.segs || []).forEach(function (seg) {
+        if (seg && typeof seg.utf8 === "string" && seg.utf8.trim()) {
+          texts.push(seg.utf8.replace(/\n/g, " "));
+          setters.push(function (t) { seg.utf8 = t; });
+        }
+      });
+    });
+  } else {
+    var re = /(<(?:s|text)(?:\s[^>]*)?>)([^<]+)(<\/(?:s|text)>)/g, m, segments = [], last = 0;
+    while ((m = re.exec(body))) {
+      segments.push(body.slice(last, m.index));
+      (function (open, raw, close) {
+        var idx = segments.length;
+        segments.push(open + raw + close);
+        var text = decodeXml(raw);
+        if (text.trim()) {
+          texts.push(text.replace(/\n/g, " "));
+          setters.push(function (t) { segments[idx] = open + encodeXml(t) + close; });
+        }
+      })(m[1], m[2], m[3]);
+      last = m.index + m[0].length;
+    }
+    segments.push(body.slice(last));
+    var xmlSegments = segments;
+  }
+  if (!texts.length) { $done({}); return; }
+
+  function postText(url, data, headers, cb) {
+    if (isQX) {
+      $task.fetch({ url: url, method: "POST", headers: headers, body: data }).then(function (r) { cb(r && r.statusCode === 200 ? r.body : null); }, function () { cb(null); });
+    } else if (isStash) {
+      $httpClient.post({ url: url, headers: headers, body: data, timeout: 15 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
+    } else {
+      $httpClient.post({ url: url, headers: headers, body: data, timeout: 15000 }, function (e, r, d) { cb(!e && r && r.status === 200 ? d : null); });
+    }
+  }
+
+  // 分块翻译，逐行对齐；任一块失败则整体原样返回
+  var chunks = [], cur = [], curLen = 0;
+  texts.forEach(function (t, i) {
+    if (curLen + t.length > 3500 && cur.length) { chunks.push(cur); cur = []; curLen = 0; }
+    cur.push(i); curLen += t.length + 1;
+  });
+  if (cur.length) chunks.push(cur);
+  var results = new Array(texts.length), ci = 0;
+  function nextChunk() {
+    if (ci >= chunks.length) {
+      results.forEach(function (t, i) { if (t) setters[i](t); });
+      $done({ body: isJson ? JSON.stringify(json) : xmlSegments.join("") });
+      return;
+    }
+    var idxs = chunks[ci++];
+    var query = idxs.map(function (i) { return texts[i]; }).join("\n");
+    function fail() { $done({}); }
+    if (isMS) {
+      postText("https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=" + (target === "zh-CN" ? "zh-Hans" : "en"),
+        JSON.stringify([{ Text: query }]),
+        { "Ocp-Apim-Subscription-Key": opts.msKey, "Ocp-Apim-Subscription-Region": opts.msRegion, "Content-Type": "application/json" },
+        function (resp) {
+          try {
+            var lines = JSON.parse(resp)[0].translations[0].text.split("\n");
+            if (lines.length !== idxs.length) { fail(); return; }
+            idxs.forEach(function (idx, j) { results[idx] = lines[j].trim(); });
+            nextChunk();
+          } catch (e) { fail(); }
+        });
+    } else {
+      var salt = Date.now() + ci;
+      var sign = md5(String(opts.appid) + query + salt + String(opts.securityKey));
+      var form = "q=" + encodeURIComponent(query) + "&from=auto&to=" + (target === "zh-CN" ? "zh" : "en") +
+        "&appid=" + encodeURIComponent(opts.appid) + "&salt=" + salt + "&sign=" + sign;
+      postText("https://fanyi-api.baidu.com/api/trans/vip/translate", form,
+        { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+        function (resp) {
+          try {
+            var arr = JSON.parse(resp).trans_result || [];
+            if (arr.length !== idxs.length) { fail(); return; }
+            idxs.forEach(function (idx, j) { results[idx] = String(arr[j].dst || "").trim(); });
+            nextChunk();
+          } catch (e) { fail(); }
+        });
+    }
+  }
+  nextChunk();
+})();
