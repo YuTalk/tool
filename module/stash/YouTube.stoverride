@@ -1,14 +1,14 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 name: 'YouTube'
-desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 13:56:58'
+desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 15:29:37'
 homepage: 'https://github.com/devchristian1337/loon-plugins'
 openUrl: 'https://github.com/devchristian1337/loon-plugins'
 author: 'devchristian1337【原版】 YuTalk【魔改】'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-17 13:56:58'
-version: '2026-12-17 13:56:58'
+date: '2026-12-17 15:29:37'
+version: '2026-12-17 15:29:37'
 arguments-version: 1
 arguments:
   background_playback:
@@ -47,6 +47,17 @@ arguments:
         label: 简体中文
       - value: en-US
         label: 美式英语
+  logLevel:
+    type: select
+    title: 日志等级
+    default: WARN
+    options:
+      - value: WARN
+        label: 只弹报错（默认）
+      - value: INFO
+        label: 报错加来源
+      - value: DEBUG
+        label: 全部
   hide_shorts_everywhere:
     type: switch
     title: 隐藏 Shorts 按钮
@@ -91,13 +102,13 @@ http:
       type: request
       require-body: false
       timeout: 10
-      argument: '{"translation_enabled":${args.translation_enabled|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json}}'
+      argument: '{"translation_enabled":${args.translation_enabled|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json},"logLevel":${args.logLevel|json}}'
     - match: '^https://(?:www\.|m\.)?youtube\.com/api/timedtext\?[^#]+$'
       name: youtube-timedtext
       type: response
       require-body: true
       timeout: 10
-      argument: '{"translation_enabled":${args.translation_enabled|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json}}'
+      argument: '{"translation_enabled":${args.translation_enabled|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json},"logLevel":${args.logLevel|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/log_event(?:\?[^#]*)?$'
       name: youtube-request
       type: request
@@ -142,7 +153,7 @@ http:
       require-body: true
       binary-mode: true
       timeout: 30
-      argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"lyric_translation":${args.lyric_translation|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json}}'
+      argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"lyric_translation":${args.lyric_translation|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json},"logLevel":${args.logLevel|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(\?[^#]*)?$'
       name: youtube-response
       type: response
@@ -164,10 +175,10 @@ rules:
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 script-providers:
   youtube-timedtext:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217135658"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217152937"
     interval: 86400
   youtube-browse:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217134943"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217152937"
     interval: 86400
   youtube-request:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217130440"
