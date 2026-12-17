@@ -1,7 +1,7 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 #!name = YouTube
-#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 13:11:56
+#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 13:13:39
 #!openUrl = https://github.com/devchristian1337/loon-plugins
 #!author = devchristian1337【原版】 YuTalk【魔改】
 #!tag = YouTube, AdBlock
@@ -13,9 +13,9 @@
 
 [Argument]
 background_playback = switch,false,type=boolean,tag=后台播放,desc=YouTube 与 YouTube Music 切到别的 App 或锁屏声音继续放；直播和受限内容仍由 YouTube 决定
-translation_enabled = switch,false,type=boolean,tag=字幕翻译,desc=把已有字幕翻成下面选的语言；关掉保持原字幕
 translation_vendor = select,"谷歌翻译","微软翻译","百度翻译",type=string,tag=翻译来源,desc=字幕和歌词共用；谷歌免费免密钥，微软/百度需在下方填密钥
 lyric_translation = switch,true,type=boolean,tag=歌词翻译,desc=歌词翻译
+translation_enabled = switch,false,type=boolean,tag=字幕翻译,desc=把已有字幕翻成下面选的语言；关掉保持原字幕
 translation_target = select,"zh-CN","en-US",type=string,tag=目标语言,desc=字幕和歌词共用；zh-CN 简体中文，en-US 美式英语
 hide_shorts_everywhere = switch,false,type=boolean,tag=隐藏 Shorts 按钮,desc=首页、搜索的 Shorts 栏和底部 Shorts 按钮都去掉
 hide_create_button = switch,false,type=boolean,tag=隐藏创建按钮,desc=去掉底部创建加号按钮；底部栏有约一小时缓存，重启 App 生效
