@@ -1,5 +1,5 @@
 // IP纯净度 · 节点详情（Loon 长按节点 / QX 长按节点 / Stash 长按节点磁贴）
-// 数据源：ipwho.is（入口位置，中国城市更准，失败回退 ip-api.com）、ip-api.com（出口位置与运营商）、IPPure 官网系数（my.123169.xyz 为官网 IPv4 镜像，与 my.ippure.com 并行竞速；官网域名走 IPv6 时不返回系数，镜像无 AAAA 强制 IPv4。官网真查不到时备用 ipfastcheck.com / ffraud.com 估算）
+// 入口数据源可在插件设置切换：ipwho.is（默认，中国城市较准）、IPinfo、IP2Location.com、keycdn Tools、ip-api.com；失败自动回退 ipwho.is 再 ip-api.com。出口位置与运营商用 ip-api.com、IPPure 官网系数（my.123169.xyz 为官网 IPv4 镜像，与 my.ippure.com 并行竞速；官网域名走 IPv6 时不返回系数，镜像无 AAAA 强制 IPv4。官网真查不到时备用 ipfastcheck.com / ffraud.com 估算）
 // 只在手动触发时运行，无定时任务。
 (function () {
   var IPAPI = "http://ip-api.com/json/?lang=zh-CN&fields=status,country,countryCode,regionName,city,lat,lon,timezone,isp,org,as,query,proxy,hosting,mobile";
@@ -9,6 +9,13 @@
   var isQX = typeof $task !== "undefined" && typeof $configuration !== "undefined";
   var isStash = typeof $script !== "undefined" && $script.type === "tile";
   var nodeName = "当前节点";
+  var entrySource = "ipwho.is";
+  try {
+    if (typeof $argument !== "undefined" && $argument) {
+      var argObj = typeof $argument === "object" ? $argument : JSON.parse(String($argument));
+      if (argObj && argObj.entry_source) entrySource = String(argObj.entry_source);
+    }
+  } catch (e) {}
 
   function flag(c) {
     if (!c || c.length !== 2) return "";
@@ -39,22 +46,38 @@
       isp: d.connection && (d.connection.isp || d.connection.org), org: d.connection && d.connection.org };
   }
 
+  var COUNTRY_CN = { CN: "中国", US: "美国", TW: "台湾", HK: "香港", JP: "日本", SG: "新加坡", KR: "韩国", GB: "英国", DE: "德国", FR: "法国", CA: "加拿大", AU: "澳大利亚" };
+  function normIpinfo(d) {
+    if (!d || !d.ip) return null;
+    return { query: d.ip, country: COUNTRY_CN[d.country] || d.country, countryCode: d.country, regionName: d.region, city: d.city, isp: d.org, org: d.org };
+  }
+  function normIp2loc(d) {
+    if (!d || !d.ip) return null;
+    return { query: d.ip, country: COUNTRY_CN[d.country_code] || d.country_name, countryCode: d.country_code, regionName: d.region_name, city: d.city_name, isp: d.as, org: d.as };
+  }
+  function normKeycdn(d) {
+    var g = d && d.data && d.data.geo;
+    if (!g || !g.ip || g.ip === "127.0.0.1") return null;
+    return { query: g.ip, country: COUNTRY_CN[g.country_code] || g.country_name, countryCode: g.country_code, regionName: g.region_name, city: g.city, isp: g.isp, org: g.isp };
+  }
+  function normIpapi(d) { return d && d.status === "success" ? d : null; }
+
   // route: "DIRECT" 直连入口 / "NODE" 经节点出口
-  function fetchJSON(url, route, cb) {
+  function fetchJSON(url, route, cb, headers) {
     if (isQX) {
       var opts = route === "DIRECT" ? { policy: "direct" } : (nodeName !== "当前节点" ? { policy: nodeName } : {});
-      $task.fetch({ url: url, opts: opts }).then(function (r) {
+      $task.fetch({ url: url, headers: headers || {}, opts: opts }).then(function (r) {
         try { cb(JSON.parse(r.body)); } catch (e) { cb(null); }
       }, function () { cb(null); });
     } else if (isStash) {
-      var headers = route === "DIRECT" ? { "X-Stash-Selected-Proxy": encodeURIComponent("DIRECT") } : {};
-      $httpClient.get({ url: url, headers: headers, timeout: 4 }, function (e, r, d) {
+      var h = {}; if (headers) for (var k in headers) h[k] = headers[k]; if (route === "DIRECT") h["X-Stash-Selected-Proxy"] = encodeURIComponent("DIRECT");
+      $httpClient.get({ url: url, headers: h, timeout: 4 }, function (e, r, d) {
         try { cb(e ? null : JSON.parse(d)); } catch (x) { cb(null); }
       });
     } else {
       // Loon：timeout 单位毫秒；node 指定 DIRECT 或节点名
       var node = route === "DIRECT" ? "DIRECT" : nodeName;
-      $httpClient.get({ url: url, node: node, timeout: 4000 }, function (e, r, d) {
+      $httpClient.get({ url: url, headers: headers || {}, node: node, timeout: 4000 }, function (e, r, d) {
         try { cb(e ? null : JSON.parse(d)); } catch (x) { cb(null); }
       });
     }
@@ -72,6 +95,7 @@
       ["入口 IP", (entry && entry.query) || "未知"],
       ["入口位置", loc(entry)],
       ["入口运营商", ispName(entry)],
+      ["入口数据源", entrySource],
       ["出口 IP", (exit && exit.query) || (pure && pure.ip) || "未知"],
       ["出口位置", loc(exit)],
       ["出口运营商", ispName(exit)],
@@ -118,11 +142,34 @@
         fbDone(g && typeof g.fraud_score === "number" ? { score: g.fraud_score, type: g.hosting ? "datacenter" : null } : null);
       });
     }
-    fetchJSON(IPWHO, "DIRECT", function (who) {
-      entry = normWho(who);
-      if (entry) step();
-      else fetchJSON(IPAPI, "DIRECT", function (e) { entry = e; step(); });
-    });
+    function entryFallback() {
+      if (entrySource === "ipwho.is") {
+        fetchJSON(IPAPI, "DIRECT", function (e) { entry = normIpapi(e); step(); });
+      } else {
+        fetchJSON(IPWHO, "DIRECT", function (who) {
+          entry = normWho(who);
+          if (entry) step();
+          else fetchJSON(IPAPI, "DIRECT", function (e) { entry = normIpapi(e); step(); });
+        });
+      }
+    }
+    if (entrySource === "IPinfo") {
+      fetchJSON("https://ipinfo.io/json", "DIRECT", function (d) { entry = normIpinfo(d); if (entry) step(); else entryFallback(); });
+    } else if (entrySource === "IP2Location.com") {
+      fetchJSON("https://api.ip2location.io/", "DIRECT", function (d) { entry = normIp2loc(d); if (entry) step(); else entryFallback(); });
+    } else if (entrySource === "keycdn Tools") {
+      fetchJSON("https://api.ipify.org?format=json", "DIRECT", function (d) {
+        if (!d || !d.ip) { entryFallback(); return; }
+        fetchJSON("https://tools.keycdn.com/geo.json?host=" + d.ip, "DIRECT", function (g) {
+          entry = normKeycdn(g); if (entry) step(); else entryFallback();
+        }, { "User-Agent": "keycdn-tools:https://example.com" });
+      });
+    } else if (entrySource === "ip-api.com") {
+      fetchJSON(IPAPI, "DIRECT", function (e) { entry = normIpapi(e); if (entry) step(); else entryFallback(); });
+    } else {
+      entrySource = "ipwho.is";
+      fetchJSON(IPWHO, "DIRECT", function (who) { entry = normWho(who); if (entry) step(); else entryFallback(); });
+    }
     fetchJSON(IPAPI, "NODE", function (e) { exit = e; step(); });
     function pureDone(e) {
       if (e && typeof e.fraudScore === "number") pure = e;
