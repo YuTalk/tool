@@ -1,0 +1,110 @@
+// IP纯净度 · 节点详情（Loon 长按节点 / QX 长按节点 / Stash 长按节点磁贴）
+// 数据源：ip-api.com（入口/出口位置与运营商）、my.ippure.com（纯净度系数/住宅机房/原生广播）
+// 只在手动触发时运行，无定时任务。
+(function () {
+  var IPAPI = "http://ip-api.com/json/?lang=zh-CN&fields=status,country,countryCode,regionName,city,lat,lon,timezone,isp,org,as,query,proxy,hosting,mobile";
+  var IPPURE = "https://my.ippure.com/v1/info";
+  var isQX = typeof $task !== "undefined" && typeof $configuration !== "undefined";
+  var isStash = typeof $script !== "undefined" && $script.type === "tile";
+  var nodeName = "当前节点";
+
+  function flag(c) {
+    if (!c || c.length !== 2) return "";
+    return String.fromCodePoint.apply(null, c.toUpperCase().split("").map(function (x) { return 127397 + x.charCodeAt(0); }));
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function loc(d) {
+    if (!d) return "未知";
+    var parts = [flag(d.countryCode), d.country, d.regionName, d.city].filter(Boolean);
+    return parts.length ? parts.join(" ") : "未知";
+  }
+  function ispName(d) {
+    var s = (d && (d.isp || d.org)) || "";
+    if (/China Mobile|CMNET/i.test(s)) return "中国移动";
+    if (/Chinanet|China Telecom/i.test(s)) return "中国电信";
+    if (/China Unicom|CNC/i.test(s)) return "中国联通";
+    return s || "未知";
+  }
+  function scoreText(j) {
+    if (!j || typeof j.fraudScore !== "number") return "未知（数据源未返回）";
+    var s = j.fraudScore, level = s <= 20 ? "🟢 纯净" : s <= 50 ? "🟡 一般" : s <= 80 ? "🟠 偏脏" : "🔴 很脏";
+    return s + "% · " + level;
+  }
+
+  // route: "DIRECT" 直连入口 / "NODE" 经节点出口
+  function fetchJSON(url, route, cb) {
+    if (isQX) {
+      var opts = route === "DIRECT" ? { policy: "direct" } : (nodeName !== "当前节点" ? { policy: nodeName } : {});
+      $task.fetch({ url: url, opts: opts }).then(function (r) {
+        try { cb(JSON.parse(r.body)); } catch (e) { cb(null); }
+      }, function () { cb(null); });
+    } else if (isStash) {
+      var headers = route === "DIRECT" ? { "X-Stash-Selected-Proxy": encodeURIComponent("DIRECT") } : {};
+      $httpClient.get({ url: url, headers: headers, timeout: 10 }, function (e, r, d) {
+        try { cb(e ? null : JSON.parse(d)); } catch (x) { cb(null); }
+      });
+    } else {
+      // Loon：timeout 单位毫秒；node 指定 DIRECT 或节点名
+      var node = route === "DIRECT" ? "DIRECT" : nodeName;
+      $httpClient.get({ url: url, node: node, timeout: 8000 }, function (e, r, d) {
+        try { cb(e ? null : JSON.parse(d)); } catch (x) { cb(null); }
+      });
+    }
+  }
+
+  function render(entry, exit, pure) {
+    var transit = "未知";
+    if (entry && exit && entry.query && exit.query) {
+      transit = entry.query === exit.query ? "无中转（入口=出口）"
+        : (entry.countryCode && exit.countryCode && entry.countryCode !== exit.countryCode ? "跨境中转" : "同国中转");
+    }
+    var rows = [
+      ["节点", nodeName],
+      ["链路", transit],
+      ["入口 IP", (entry && entry.query) || "未知"],
+      ["入口位置", loc(entry)],
+      ["入口运营商", ispName(entry)],
+      ["出口 IP", (exit && exit.query) || (pure && pure.ip) || "未知"],
+      ["出口位置", loc(exit)],
+      ["出口运营商", ispName(exit)],
+      ["ASN", (exit && exit.as) || (pure && pure.asn ? "AS" + pure.asn + " " + (pure.asOrganization || "") : "未知")],
+      ["时区", (exit && exit.timezone) || (pure && pure.timezone) || "未知"],
+      ["坐标", exit && exit.lat != null ? exit.lat + ", " + exit.lon : "未知"],
+      ["纯净度系数", scoreText(pure)],
+      ["IP 属性", pure && typeof pure.isResidential === "boolean" ? (pure.isResidential ? "住宅 IP" : "机房 IP") : (exit && typeof exit.hosting === "boolean" ? (exit.hosting ? "机房 IP" : "非机房 IP") : "未知")],
+      ["IP 来源", pure && typeof pure.isBroadcast === "boolean" ? (pure.isBroadcast ? "广播 IP" : "原生 IP") : "未知"],
+      ["代理标记", exit && typeof exit.proxy === "boolean" ? (exit.proxy ? "被标记为代理/VPN" : "未标记代理") : "未知"],
+      ["移动网络", exit && typeof exit.mobile === "boolean" ? (exit.mobile ? "是" : "否") : "未知"]
+    ];
+    if (isStash) {
+      $done({ title: "🌿 IP纯净度", content: rows.map(function (r) { return r[0] + "：" + r[1]; }).join("\n") });
+    } else if (isQX) {
+      $notify("🌿 IP纯净度", nodeName, rows.map(function (r) { return r[0] + "：" + r[1]; }).join("\n"));
+      $done();
+    } else {
+      var html = '<p style="font-family:-apple-system;font-size:large">' +
+        rows.map(function (r) { return "<b>" + esc(r[0]) + "</b> : " + esc(r[1]); }).join("</br>") + "</p>";
+      $done({ title: "🌿 IP纯净度", htmlMessage: html });
+    }
+  }
+
+  function run() {
+    fetchJSON(IPAPI, "DIRECT", function (entry) {
+      fetchJSON(IPAPI, "NODE", function (exit) {
+        fetchJSON(IPPURE, "NODE", function (pure) { render(entry, exit, pure); });
+      });
+    });
+  }
+
+  if (isQX) {
+    $configuration.sendMessage({ action: "get_server_description" }).then(function (r) {
+      try { var o = typeof r === "string" ? JSON.parse(r) : r; if (o && o.policy) nodeName = o.policy; } catch (e) {}
+      run();
+    }, function () { run(); });
+  } else if (!isStash && typeof $environment !== "undefined" && $environment.params) {
+    nodeName = $environment.params.node || nodeName;
+    run();
+  } else {
+    run();
+  }
+})();
