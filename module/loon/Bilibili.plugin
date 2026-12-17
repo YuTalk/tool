@@ -1,5 +1,5 @@
 #!name=哔哩哔哩去广告
-#!desc=拜托，没有广告的哔哩哔哩真的超酷的；更新时间：2026-12-17 13:20:11
+#!desc=拜托，没有广告的哔哩哔哩真的超酷的；更新时间：2026-12-17 13:23:42
 #!openUrl=https://apps.apple.com/app/id736536022
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_old.png
 #!tag=Enhancement
@@ -12,7 +12,7 @@
 purifyComment=switch,true,tag=[评论区]过滤置顶评论广告
 bsb=switch,true,tag=空降助手,desc=跳过视频中的赞助商片段
 bsbHost=select,"bsb.prts.cc","bsb.mugendaimewtype.com",tag=空降助手服务器,desc=主服务器 bsb.prts.cc，备用 bsb.mugendaimewtype.com
-bsbPolicy=select,"PROXY","DIRECT",tag=空降助手策略,desc=空降助手请求走什么线路
+bsbPolicy=input,"PROXY",tag=空降助手策略,desc=填写策略组名称，默认 PROXY
 logLevel=select,"error","warn","info","debug","off",tag=日志等级
 
 [Rule]
