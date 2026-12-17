@@ -89,7 +89,6 @@
 
     var lyricLines = [];
     var transMap = null;
-    function isChinese(s) { return /[一-鿿]/.test(s) && !/[぀-ヿ가-힯]/.test(s); }
 
     function processRuns(b, wholeText) {
       var fields = parseFields(b); if (!fields) return null;
@@ -180,7 +179,7 @@
     lyricLines.forEach(function (l) {
       l.text.split("\n").forEach(function (line) {
         var t = line.trim();
-        if (t && !isChinese(t) && !seen[t]) { seen[t] = 1; queryLines.push(t); }
+        if (t && !seen[t]) { seen[t] = 1; queryLines.push(t); }
       });
     });
     if (!queryLines.length) { cb(null); return; }
