@@ -47,13 +47,13 @@
       }, function () { cb(null); });
     } else if (isStash) {
       var headers = route === "DIRECT" ? { "X-Stash-Selected-Proxy": encodeURIComponent("DIRECT") } : {};
-      $httpClient.get({ url: url, headers: headers, timeout: 10 }, function (e, r, d) {
+      $httpClient.get({ url: url, headers: headers, timeout: 4 }, function (e, r, d) {
         try { cb(e ? null : JSON.parse(d)); } catch (x) { cb(null); }
       });
     } else {
       // Loon：timeout 单位毫秒；node 指定 DIRECT 或节点名
       var node = route === "DIRECT" ? "DIRECT" : nodeName;
-      $httpClient.get({ url: url, node: node, timeout: 8000 }, function (e, r, d) {
+      $httpClient.get({ url: url, node: node, timeout: 4000 }, function (e, r, d) {
         try { cb(e ? null : JSON.parse(d)); } catch (x) { cb(null); }
       });
     }
@@ -96,28 +96,34 @@
   }
 
   function run() {
+    var entry, exit, pure, left = 3, done = false;
+    function finish(fb) { if (!done) { done = true; render(entry, exit, pure, fb || null); } }
+    function step() {
+      if (--left > 0) return;
+      if (pure && typeof pure.fraudScore === "number") { finish(null); return; }
+      var ip = (exit && exit.query) || (pure && pure.ip);
+      if (!ip) { finish(null); return; }
+      var got = false, pending = 2;
+      function fbDone(fb) {
+        if (got) return;
+        if (fb) { got = true; finish(fb); }
+        else if (--pending === 0) finish(null);
+      }
+      fetchJSON("https://ipfastcheck.com/short/" + ip, "DIRECT", function (f) {
+        var d = f && f.ok && f.data;
+        fbDone(d && d.extra && typeof d.extra.fraud_score === "number" ? { score: d.extra.fraud_score, type: d.net && d.net.type } : null);
+      });
+      fetchJSON("https://api.ffraud.com/public/ip/" + ip, "DIRECT", function (g) {
+        fbDone(g && typeof g.fraud_score === "number" ? { score: g.fraud_score, type: g.hosting ? "datacenter" : null } : null);
+      });
+    }
     fetchJSON(IPWHO, "DIRECT", function (who) {
-      var entry = normWho(who);
-      var go = function () {
-        fetchJSON(IPAPI, "NODE", function (exit) {
-          fetchJSON(IPPURE, "NODE", function (pure) {
-            if (pure && typeof pure.fraudScore === "number") { render(entry, exit, pure, null); return; }
-            var ip = (exit && exit.query) || (pure && pure.ip);
-            if (!ip) { render(entry, exit, pure, null); return; }
-            fetchJSON("https://ipfastcheck.com/short/" + ip, "DIRECT", function (f) {
-              var d = f && f.ok && f.data;
-              if (d && d.extra && typeof d.extra.fraud_score === "number") {
-                render(entry, exit, pure, { score: d.extra.fraud_score, type: d.net && d.net.type }); return;
-              }
-              fetchJSON("https://api.ffraud.com/public/ip/" + ip, "DIRECT", function (g) {
-                render(entry, exit, pure, g && typeof g.fraud_score === "number" ? { score: g.fraud_score, type: g.hosting ? "datacenter" : null } : null);
-              });
-            });
-          });
-        });
-      };
-      if (entry) go(); else fetchJSON(IPAPI, "DIRECT", function (e) { entry = e; go(); });
+      entry = normWho(who);
+      if (entry) step();
+      else fetchJSON(IPAPI, "DIRECT", function (e) { entry = e; step(); });
     });
+    fetchJSON(IPAPI, "NODE", function (e) { exit = e; step(); });
+    fetchJSON(IPPURE, "NODE", function (e) { pure = e; step(); });
   }
 
   if (isQX) {
