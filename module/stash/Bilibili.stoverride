@@ -3,10 +3,10 @@ desc: |-
   拜托，没有广告的哔哩哔哩真的超酷的
   过滤哔哩哔哩广告、移除青少年模式弹窗和互动式弹幕、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议 iOS 15 以上设备使用，且必须启用 MitM-over-HTTP/2 功能。
   去广告全靠 MITM：请确认已开启 MITM、MitM over HTTP/2，并在 iOS 设置里信任证书。
-  更新时间：2026-12-14 09:00:02
+  更新时间：2026-12-17 13:18:36
 category: stash
 icon: https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/bilibili_old.png
-version: '2026-12-14 09:00:02'
+version: '2026-12-17 13:18:36'
 arguments-version: 1
 arguments:
   displayUpList:
@@ -42,8 +42,8 @@ arguments:
   bsbPolicy:
     type: input
     title: 空降助手走什么线路
-    default: 兜底后备策略
-    description: 空降助手请求走哪个策略组，默认兜底后备策略，可改成其他策略组名。
+    default: PROXY
+    description: 空降助手请求走哪个策略组，默认 PROXY，可改成其他策略组名。
 rules:
   - 'DOMAIN,bsb.prts.cc,${args.bsbPolicy}'
   - 'DOMAIN,bsb.mugendaimewtype.com,${args.bsbPolicy}'
