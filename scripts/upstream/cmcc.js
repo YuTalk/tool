@@ -1,3 +1,4 @@
+// 原作者：your98k https://github.com/your98k/Rule-Hub
 /**
  * 中国移动 · 中国移动 APP「签到赢好礼」每日签到
  *

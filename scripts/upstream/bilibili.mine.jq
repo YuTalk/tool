@@ -1,3 +1,4 @@
+# 原作者：kokoryh https://github.com/kokoryh/Sparkle
 .data |= (
     del(.answer, .live_tip, .vip_section, .vip_section_v2, .modular_vip_section) | 
     .vip_type = 2 | 

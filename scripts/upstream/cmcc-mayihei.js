@@ -1,3 +1,4 @@
+// 原作者：MaYIHEI https://github.com/MaYIHEI/paperclip
 /**
  * 中国移动 · 中国移动 APP「签到赢好礼」每日签到
  *

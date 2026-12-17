@@ -1,3 +1,4 @@
+// 原作者：your98k https://github.com/your98k/Rule-Hub
 (function () {
   "use strict";
 

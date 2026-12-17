@@ -1,3 +1,4 @@
+# 原作者：kokoryh https://github.com/kokoryh/Sparkle
 .data.tab = [
     {
         pos: 1,
