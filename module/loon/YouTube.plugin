@@ -1,7 +1,7 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 #!name = YouTube
-#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 13:39:12
+#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 13:49:43
 #!openUrl = https://github.com/devchristian1337/loon-plugins
 #!author = devchristian1337【原版】 YuTalk【魔改】
 #!tag = YouTube, AdBlock
@@ -35,8 +35,8 @@ request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?
 ^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
 
 [Script]
-http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217133912,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey}],tag=YouTube字幕翻译请求
-http-response ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217133912,requires-body=true,timeout=20,enable={translation_enabled},argument=[{translation_enabled},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey}],tag=YouTube字幕翻译
+http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217134943,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey}],tag=YouTube字幕翻译请求
+http-response ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217134943,requires-body=true,timeout=20,enable={translation_enabled},argument=[{translation_enabled},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey}],tag=YouTube字幕翻译
 http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置请求
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置缓存
 
@@ -44,7 +44,7 @@ http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music
 
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere},{hide_create_button}],tag=YouTube底部按钮
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere}],tag=YouTube搜索去广告
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:browse|get_panel)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=30,argument=[{hide_shorts_everywhere},{lyric_translation},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey}],tag=YouTube首页去广告与Music歌词翻译get_panel
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:browse|get_panel)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217134943,requires-body=true,binary-body-mode=true,timeout=30,argument=[{hide_shorts_everywhere},{lyric_translation},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey}],tag=YouTube首页去广告与Music歌词翻译get_panel
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube播放页去广告与后台播放
 
 [Mitm]

@@ -224,78 +224,154 @@
     var isStash = typeof $environment !== "undefined" && $environment && ($environment["stash-version"] || $environment["stash-build"]); // 不能用 $script 判断：Loon 也有 $script，会误判成 Stash，翻译请求超时 8 被当 8 毫秒
     function fetchText(url, doneCb) {
       if (isQX) {
-        $task.fetch({ url: url }).then(function (r) { doneCb(r && r.statusCode === 200 ? r.body : null); }, function () { doneCb(null); });
+        $task.fetch({ url: url }).then(function (r) { doneCb(r && r.statusCode === 200 ? r.body : (r ? r.body : null), r ? r.statusCode : 0); }, function () { doneCb(null, 0); });
       } else if (isStash) {
-        $httpClient.get({ url: url, timeout: 8 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : null); });
+        $httpClient.get({ url: url, timeout: 8 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
       } else {
         // Loon timeout 单位毫秒
-        $httpClient.get({ url: url, timeout: 8000 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : null); });
+        $httpClient.get({ url: url, timeout: 8000 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
       }
     }
     function postText(url, body, headers, doneCb) {
       if (isQX) {
-        $task.fetch({ url: url, method: "POST", headers: headers, body: body }).then(function (r) { doneCb(r && r.statusCode === 200 ? r.body : null); }, function () { doneCb(null); });
+        $task.fetch({ url: url, method: "POST", headers: headers, body: body }).then(function (r) { doneCb(r && r.statusCode === 200 ? r.body : (r ? r.body : null), r ? r.statusCode : 0); }, function () { doneCb(null, 0); });
       } else if (isStash) {
-        $httpClient.post({ url: url, headers: headers, body: body, timeout: 8 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : null); });
+        $httpClient.post({ url: url, headers: headers, body: body, timeout: 8 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
       } else {
-        $httpClient.post({ url: url, headers: headers, body: body, timeout: 8000 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : null); });
+        $httpClient.post({ url: url, headers: headers, body: body, timeout: 8000 }, function (e, r, d) { doneCb(!e && r && r.status === 200 ? d : (d || null), r ? r.status : 0); });
       }
     }
     function notifyMissing(text) {
       try { if (typeof $notification !== "undefined") $notification.post("歌词翻译", "", text); } catch (e) {}
     }
-    var query = queryLines.join("\n");
     var vendor = String(lyricOpts.translation_vendor || lyricOpts.lyric_vendor || "谷歌翻译").toLowerCase();
     var target = String(lyricOpts.translation_target || "zh-CN").toLowerCase() === "en-us" ? "en-US" : "zh-CN";
-    if (vendor.indexOf("微软") >= 0 || vendor === "microsoft") {
-      if (!String(lyricOpts.msKey || "").trim() || !String(lyricOpts.msRegion || "").trim()) { notifyMissing("选了微软翻译，但没填密钥或地区，歌词不翻译"); cb(null); return; }
-      postText("https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=" + (target === "zh-CN" ? "zh-Hans" : "en") + "", JSON.stringify([{ Text: query }]),
-        { "Ocp-Apim-Subscription-Key": lyricOpts.msKey, "Ocp-Apim-Subscription-Region": lyricOpts.msRegion, "Content-Type": "application/json" }, function (body) {
-          var map = null;
-          try { map = buildMap(JSON.parse(body)[0].translations[0].text); } catch (e) {}
-          applyAndDone(map);
-        });
-    } else if (vendor.indexOf("百度") >= 0 || vendor === "baidu") {
-      if (!String(lyricOpts.appid || "").trim() || !String(lyricOpts.securityKey || "").trim()) { notifyMissing("选了百度翻译，但没填 appid 或密钥，歌词不翻译"); cb(null); return; }
-      var salt = Date.now();
-      var sign = md5(String(lyricOpts.appid) + query + salt + String(lyricOpts.securityKey));
-      var form = "q=" + encodeURIComponent(query) + "&from=auto&to=" + (target === "zh-CN" ? "zh" : "en") + "&appid=" + encodeURIComponent(lyricOpts.appid) + "&salt=" + salt + "&sign=" + sign;
-      postText("https://fanyi-api.baidu.com/api/trans/vip/translate", form,
-        { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, function (body) {
-          var map = null;
-          try {
-            var arr = JSON.parse(body).trans_result || [];
-            map = {};
-            arr.forEach(function (t) { if (t.src && t.dst && t.src.trim() !== t.dst.trim()) map[t.src.trim()] = t.dst.trim(); });
-            if (!Object.keys(map).length) map = null;
-          } catch (e) {}
-          applyAndDone(map);
-        });
-    } else {
+    var msKey = String(lyricOpts.msKey || "").trim(), msRegion = String(lyricOpts.msRegion || "").trim().toLowerCase();
+    var baiduAppid = String(lyricOpts.appid || "").trim(), baiduKey = String(lyricOpts.securityKey || "").trim();
+    var isMS = vendor.indexOf("微软") >= 0 || vendor === "microsoft";
+    var isBaidu = vendor.indexOf("百度") >= 0 || vendor === "baidu";
+    if (isMS && (!msKey || !msRegion)) { notifyMissing("选了微软翻译，但没填密钥或地区，歌词不翻译"); cb(null); return; }
+    if (isBaidu && (!baiduAppid || !baiduKey)) { notifyMissing("选了百度翻译，但没填 appid 或密钥，歌词不翻译"); cb(null); return; }
+    // 百度小块串行间隔（标准版单次1000字、每秒1次），微软逐行数组保对齐；失败回退谷歌，部分成功先显示
+    var chunkLimit = isBaidu ? 900 : (isMS ? 9000 : 4500);
+    var maxLines = isMS ? 100 : 100000;
+    var chunks = [], cur = [], curLen = 0;
+    queryLines.forEach(function (line, i) {
+      if ((curLen + line.length > chunkLimit || cur.length >= maxLines) && cur.length) { chunks.push(cur); cur = []; curLen = 0; }
+      cur.push(i); curLen += line.length + 1;
+    });
+    if (cur.length) chunks.push(cur);
+    var lineResults = new Array(queryLines.length), ci = 0, remaining = chunks.length, doneFlag = false, notified = {}, lastBaiduAt = 0;
+    function notifyOnce(key, text) { if (notified[key]) return; notified[key] = 1; notifyMissing(text); }
+    function finishChunks() {
+      if (doneFlag) return;
+      doneFlag = true;
+      var map = {}, any = false;
+      queryLines.forEach(function (line, i) {
+        var dst = lineResults[i] ? String(lineResults[i]).trim() : "";
+        if (dst && dst !== line) { map[line] = dst; any = true; }
+      });
+      applyAndDone(any ? map : null);
+    }
+    var guard = setTimeout(finishChunks, 25000);
+    function chunkDone() {
+      if (doneFlag) return;
+      if (--remaining <= 0) { clearTimeout(guard); finishChunks(); return; }
+      if (ci < chunks.length) nextChunk();
+    }
+    function applyLines(idxs, lines) {
+      if (lines) idxs.forEach(function (idx, j) { if (lines[j] && String(lines[j]).trim()) lineResults[idx] = String(lines[j]).trim(); });
+      chunkDone();
+    }
+    function googleChunk(idxs, query, done) {
       fetchText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=" + target + "&q=" + encodeURIComponent(query), function (body) {
-        var map = null;
+        var lines = null;
         try {
           var result = JSON.parse(body);
           var translated = Array.isArray(result) ? (typeof result[0] === "string" ? result[0] : (Array.isArray(result[0]) ? result[0][0] : null)) : null;
-          map = buildMap(translated);
+          if (translated) lines = String(translated).split("\n");
         } catch (e) {}
-        if (map) { applyAndDone(map); return; }
+        if (lines && lines.length === idxs.length) { done(lines); return; }
         fetchText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + target + "&dt=t&q=" + encodeURIComponent(query), function (body2) {
-          var map2 = null;
           try {
             var segs = JSON.parse(body2)[0];
-            var joined = segs.map(function (x) { return x[0]; }).join("");
-            map2 = buildMap(joined);
-            if (!map2) {
-              map2 = {};
-              segs.forEach(function (x) { if (x[1] && x[0]) map2[String(x[1]).trim()] = String(x[0]).trim(); });
-              if (!Object.keys(map2).length) map2 = null;
-            }
-          } catch (e) {}
-          applyAndDone(map2);
+            var lines2 = segs.map(function (x) { return x[0]; }).join("").split("\n");
+            if (lines2.length === idxs.length) { done(lines2); return; }
+            var bySrc = {};
+            segs.forEach(function (x) { if (x[1] && x[0]) bySrc[String(x[1]).trim()] = String(x[0]).trim(); });
+            var mapped = idxs.map(function (i) { return bySrc[queryLines[i]] || ""; });
+            done(mapped.some(function (x) { return x; }) ? mapped : null);
+          } catch (e) { done(null); }
         });
       });
     }
+    function fallback(idxs, query) { googleChunk(idxs, query, function (lines) { applyLines(idxs, lines); }); }
+    function baiduErrorText(code) {
+      var map = { "52003": "百度翻译未授权用户，检查 appid 是否开通翻译服务，已回退谷歌", "54001": "百度翻译签名错误，检查 appid 和密钥是否填对，已回退谷歌",
+        "54003": "百度翻译请求太频繁，已回退谷歌", "54004": "百度翻译账户余额不足，已回退谷歌", "58000": "百度翻译 IP 受限，检查百度控制台 IP 白名单，已回退谷歌",
+        "58002": "百度翻译服务已关闭，已回退谷歌", "90107": "百度翻译认证未通过，检查实名认证，已回退谷歌" };
+      return map[String(code)] || ("百度翻译出错（" + code + "），已回退谷歌");
+    }
+    function nextChunk() {
+      if (doneFlag || ci >= chunks.length) return;
+      var idxs = chunks[ci++];
+      var query = idxs.map(function (i) { return queryLines[i]; }).join("\n");
+      if (!isMS && !isBaidu) { googleChunk(idxs, query, function (lines) { applyLines(idxs, lines); }); return; }
+      if (isMS) {
+        var payload = idxs.map(function (i) { return { Text: queryLines[i] }; });
+        postText("https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=" + (target === "zh-CN" ? "zh-Hans" : "en"),
+          JSON.stringify(payload),
+          { "Ocp-Apim-Subscription-Key": msKey, "Ocp-Apim-Subscription-Region": msRegion, "Content-Type": "application/json; charset=UTF-8" },
+          function (body, status) {
+            try {
+              var arr = JSON.parse(body);
+              if (Array.isArray(arr) && arr.length === idxs.length) {
+                applyLines(idxs, arr.map(function (x) { return x.translations && x.translations[0] ? x.translations[0].text : ""; }));
+                return;
+              }
+              var msg = arr && arr.error ? (arr.error.code + " " + (arr.error.message || "")) : ("HTTP " + status);
+              notifyOnce("ms", "微软翻译出错（" + msg + "），检查密钥和地区，已回退谷歌");
+            } catch (e) { notifyOnce("ms", "微软翻译无响应（HTTP " + status + "），已回退谷歌"); }
+            fallback(idxs, query);
+          });
+        return;
+      }
+      var wait = Math.max(0, lastBaiduAt + 1100 - Date.now());
+      setTimeout(function () {
+        if (doneFlag) return;
+        (function attempt(retried) {
+          lastBaiduAt = Date.now();
+          var salt = Date.now() + ci;
+          var sign = md5(baiduAppid + query + salt + baiduKey);
+          var form = "q=" + encodeURIComponent(query) + "&from=auto&to=" + (target === "zh-CN" ? "zh" : "en") + "&appid=" + encodeURIComponent(baiduAppid) + "&salt=" + salt + "&sign=" + sign;
+          postText("https://fanyi-api.baidu.com/api/trans/vip/translate", form,
+            { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, function (body, status) {
+              var obj = null;
+              try { obj = JSON.parse(body); } catch (e) {}
+              if (obj && obj.error_code) {
+                if (String(obj.error_code) === "54003" && !retried && !doneFlag) {
+                  setTimeout(function () { if (!doneFlag) attempt(true); }, 1200);
+                  return;
+                }
+                notifyOnce("baidu" + obj.error_code, baiduErrorText(obj.error_code));
+                fallback(idxs, query); return;
+              }
+              var arr = obj ? (obj.trans_result || []) : [];
+              if (arr.length === idxs.length) { applyLines(idxs, arr.map(function (x) { return x.dst || ""; })); return; }
+              if (arr.length) {
+                var bySrc = {};
+                arr.forEach(function (x) { if (x.src) bySrc[String(x.src).trim()] = x.dst; });
+                var lines = idxs.map(function (i) { return bySrc[queryLines[i]] || ""; });
+                if (lines.some(function (x) { return x; })) { applyLines(idxs, lines); return; }
+              }
+              notifyOnce("baidu-http", "百度翻译无响应（HTTP " + status + "），已回退谷歌");
+              fallback(idxs, query);
+            });
+        })(false);
+      }, wait);
+    }
+    var workers = isBaidu ? 1 : (isMS ? 2 : 3);
+    for (var w = 0; w < Math.min(workers, chunks.length); w++) nextChunk();
   }
 
   // 拦截原版去广告脚本的 $done：拿到它改完的响应体，再做歌词翻译后统一放行
