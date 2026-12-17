@@ -3,13 +3,13 @@
 Spotify 歌词翻译 + 无歌词时从外部补词
 
 功能：
-1. 有官方歌词：按翻译源（Google/Microsoft/Baidu）翻译成目标语言，译文直接替换原文 lines[i].words（大字显示译文），language 改成目标语言代码，原文放进 alternatives（小字显示原文，Spotify 翻译按钮可切换）。
+1. 有官方歌词：统一全部翻译成中文，双语显示——原文 lines 在上，中文译文放进 alternatives 在下，不设语言选项。
 2. 无官方歌词（Spotify 返回 404，或 200 但没有语言信息）：自动从外部补歌词：
    先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再按补词来源（网易云/QQ 音乐）搜索并取歌词，先用选的那个，找不到再试另一个；
    网易云给了翻译就直接用翻译，没有翻译就走翻译源翻译；最后把状态码改回 200 返回。
    补词任何一步失败（搜不到、两家都没有歌词、网络超时等）都原样放行，不影响正常歌词显示。
 3. 歌词类型 Types：Translate 只翻译不补词，External 只补词不翻译，默认两者都做。
-4. 语言选择：源语言 AUTO 自动（默认）、目标语言 ZH 中文（默认），可选 EN/JA/KO/DE/FR/ES/TR/KM 等；三家翻译接口的语言代码。
+4. 语言：不设语言选项，什么语言的歌词都统一全部翻译成中文。
 5. 日志等级 LogLevel：OFF 什么都不弹、ERROR 只弹报错、WARN 报错+警告（默认）、INFO 再多弹提示、DEBUG 全都弹、ALL 和 DEBUG 一样。
 
 需要的模块参数：
@@ -17,7 +17,6 @@ Spotify 歌词翻译 + 无歌词时从外部补词
 - appid / securityKey：百度翻译 APP ID 与密钥（选 Baidu 时必填）
 - msKey / msRegion：微软翻译密钥与地区（选 Microsoft 时必填）
 - types：歌词类型 Translate,External（默认两者都做）
-- sourceLang / targetLang：源语言 AUTO / 目标语言 ZH
 - lrcVendor：补词来源 NeteaseMusic 网易云（默认）/ QQMusic QQ 音乐
 - logLevel：日志等级 WARN（默认）
 
@@ -49,7 +48,7 @@ Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?s
 // 注意: QX 版只用 Google，不用填密钥；选 Microsoft / Baidu 时才要填对应密钥，没填会弹通知提醒，歌词不翻译。
 // 翻译源 vendor：Google（默认，免费免密钥）、Microsoft（需 msKey + msRegion）、Baidu（需 appid + securityKey）
 // 歌词类型 types：Translate 翻译、External 补词，默认两者都做；只写 Translate 就不补词，只写 External 就不翻译
-// 源语言 sourceLang：AUTO 自动（默认），目标语言 targetLang：ZH 中文（默认），可选 EN/JA/KO/DE/FR/ES/TR/KM 等
+// 语言：不设选项，统一全部翻译成中文，双语原文在上、译文在下
 // 补词来源 lrcVendor：NeteaseMusic 网易云（默认）、QQMusic QQ 音乐；先用选的那个，找不到再试另一个
 // 日志等级 logLevel：OFF 什么都不弹、ERROR 只弹报错、WARN 报错+警告（默认）、INFO 再多弹提示、DEBUG 全都弹、ALL 和 DEBUG 一样
 const options = {
@@ -62,8 +61,6 @@ const options = {
     types: 'Translate,External',
     sourceLang: 'AUTO',
     lyricTranslate: true,
-    srcAll: true, srcZH: true, srcEN: true, srcJA: true, srcKO: true,
-    targetLang: 'ZH',
     lrcVendor: 'NeteaseMusic',
     logLevel: 'WARN'
 };
@@ -182,13 +179,7 @@ function sourceLang() {
     const l = String(options.sourceLang || 'AUTO').trim().toUpperCase();
     return (l in LANG_GOOGLE) ? l : 'AUTO';
 }
-function targetLang() {
-    const raw = String(options.targetLang || 'ZH').trim();
-    const cnMap = { '中文': 'ZH', '简体中文': 'ZH', '繁体中文': 'ZH', '英语': 'EN', '日语': 'JA', '韩语': 'KO', '德语': 'DE', '法语': 'FR', '西班牙语': 'ES', '土耳其语': 'TR', '高棉语': 'KM' };
-    let l = cnMap[raw] || raw.toUpperCase();
-    if (l === 'ZH-HANS' || l === 'ZH-HANT') l = 'ZH'; // 目标语言统一中文，旧简繁选项归一
-    return (l in LANG_GOOGLE && l !== 'AUTO') ? l : 'ZH';
-}
+function targetLang() { return 'ZH'; } // 不设语言选项，统一全部翻译成中文
 // 源语言多选：每种语言一个开关（srcZH/srcEN/...），默认全开=全部翻；
 // 关掉的语言不翻译、原样返回。没传开关参数时（QX）默认全开。
 const SRC_SWITCHES = { 'ZH-HANS': 'srcZH', 'ZH-HANT': 'srcZH', EN: 'srcEN', JA: 'srcJA', KO: 'srcKO' }; // 中文只留一个开关，简繁都由 srcZH 管
@@ -261,13 +252,6 @@ function simplifyPronoun(s) {
 function translateLyrics(colorLyricsResponseObj, targetStatus) {
     parseArguments();
     const detected = detectSrcLang(colorLyricsResponseObj);
-    if (!srcEnabled(detected)) {
-        console.log('源语言 ' + detected + ' 未选中，不翻译原样返回');
-        if (targetStatus) finishWithBody(ColorLyricsResponse.toBinary(colorLyricsResponseObj), targetStatus);
-        else if (typeof done === 'function' && typeof $done === 'undefined') done();
-        else $done({});
-        return;
-    }
     const vendor = vendorName();
     const src = detected;
     const tgt = targetLang();
@@ -283,16 +267,10 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         // 走 INFO 级：日志等级 INFO（默认+来源）与 DEBUG（全部）时显示，WARN（默认）时不显示
         const vendorCN = { 'google': '谷歌', 'microsoft': '微软', 'baidu': '百度' }[vendor] || vendor;
         infoMsg('歌词翻译', '来自' + vendorCN + '翻译');
-        // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
-        const origLanguage = colorLyricsResponseObj.lyrics.language;
-        const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
-        // 译文直接替换原文：逐行写回 lines[i].words（时间戳 startTimeMs/endTimeMs 不动），
-        // language 改成目标语言代码（中文 z1，其他语言小写 ISO 代码）；原文放进 alternatives（大字译文 + 小字原文，Spotify 翻译按钮可切换）
-        colorLyricsResponseObj.lyrics.lines.forEach(line => {
-            line.words = simplifyPronoun(transMap.get(line.words) || line.words || '');
-        });
-        colorLyricsResponseObj.lyrics.language = spotifyLangCode();
-        colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
+        // 双语：原文 lines 不动在上，中文译文逐行对齐放进 alternatives 在下
+        const transWords = colorLyricsResponseObj.lyrics.lines.map(line =>
+            simplifyPronoun(transMap.get(line.words) || line.words || ''));
+        colorLyricsResponseObj.lyrics.alternatives = [{ language: spotifyLangCode(), lines: transWords }];
         // 构造新数据
         const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
         finishWithBody(body, targetStatus);
@@ -610,18 +588,12 @@ function fillLyricsFromNetEase(onFail) {
                 console.log(`补词成功：${lines.length} 行，语言 ${lang}`);
                 infoMsg("补词成功", `共 ${lines.length} 行，语言 ${lang}`);
                 // g. 有网易云翻译直接用；没有翻译且原文不是中文，走百度翻译
-                if (!isEmptyLyric(tlyricText) && srcEnabled(detectSrcLang(colorLyricsResponseObj))) {
+                if (!isEmptyLyric(tlyricText)) {
                     const tLines = parseLrc(tlyricText);
                     const tMap = new Map(tLines.map(l => [l.startTimeMs, l.words]));
-                    // 先保存原文（语言 + 每一行），翻译后放进 alternatives 做小字原文
-                    const origLanguage = colorLyricsResponseObj.lyrics.language;
-                    const origWords = colorLyricsResponseObj.lyrics.lines.map(l => l.words);
-                    // 译文直接替换原文 lines（大字译文），原文放进 alternatives（小字原文，可切换）
-                    colorLyricsResponseObj.lyrics.lines.forEach(l => {
-                        l.words = tMap.get(l.startTimeMs) || l.words || '';
-                    });
-                    colorLyricsResponseObj.lyrics.language = 'z1';
-                    colorLyricsResponseObj.lyrics.alternatives = [{ language: origLanguage, lines: origWords }];
+                    // 双语：原文 lines 不动在上，译文放进 alternatives 在下
+                    const transWords = colorLyricsResponseObj.lyrics.lines.map(l => tMap.get(l.startTimeMs) || l.words || '');
+                    colorLyricsResponseObj.lyrics.alternatives = [{ language: 'z1', lines: transWords }];
                     // h. 编码返回，状态码改回 200
                     const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
                     finishWithBody(body, 200);

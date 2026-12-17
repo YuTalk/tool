@@ -1,5 +1,5 @@
 #!name=Spotify Premium
-#!desc=会员配置、首页与播放页去广告、歌词翻译；更新时间：2026-12-17 12:12:53
+#!desc=会员配置、首页与播放页去广告、歌词翻译；更新时间：2026-12-17 13:09:08
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png
 #!tag=Spotify
 #!date=2026-12-17
@@ -11,14 +11,8 @@
 
 
 [Argument]
-lyricTranslate = switch,true,type=boolean,tag=歌词翻译,desc=关掉则歌词不翻译，会员和去广告不受影响
+lyricTranslate = switch,true,type=boolean,tag=歌词翻译,desc=双语原文在上译文在下，统一全部翻译成中文；关掉则不翻译
 vendor = select,"谷歌翻译","微软翻译","百度翻译",type=string,tag=翻译来源,desc=谷歌免费免密钥；微软/百度需在下方填密钥
-targetLang = select,"中文","英语","日语","韩语",type=string,tag=目标语言,desc=译文翻成哪种语言
-srcAll = switch,false,type=boolean,tag=全部翻译,desc=开着什么都翻；关掉则只翻下面选中的语言
-srcZH = switch,true,type=boolean,tag=翻译中文歌词,desc=只要是中文歌词就翻，不管简体繁体（全部翻译关掉时生效）
-srcEN = switch,true,type=boolean,tag=翻译英语歌词,desc=关掉则英语歌不翻
-srcJA = switch,true,type=boolean,tag=翻译日语歌词,desc=关掉则日语歌不翻
-srcKO = switch,true,type=boolean,tag=翻译韩语歌词,desc=关掉则韩语歌不翻
 logLevel = select,"只弹报错","报错加来源","全部",type=string,tag=日志等级,desc=默认只弹报错
 msKey = input,"",type=string,tag=微软翻译密钥,desc=选微软翻译时必填
 msRegion = input,"",type=string,tag=微软翻译地区,desc=选微软翻译时必填，如 eastasia
@@ -54,7 +48,7 @@ http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::4
 
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22} script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-scroll-ad.js?v=20261216203054, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify播放页去广告
 
-response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\//i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=20261217121253", {${lyricTranslate}, ${vendor}, ${srcAll},${srcZH},${srcEN},${srcJA},${srcKO}, ${targetLang}, ${logLevel}, ${msKey}, ${msRegion}, ${appid}, ${securityKey}}) with requires_body=true, binary_body_mode=true, timeout=30, tag="Spotify歌词翻译"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\//i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyric-external.js?v=20261217130908", {${lyricTranslate}, ${vendor}, ${logLevel}, ${msKey}, ${msRegion}, ${appid}, ${securityKey}}) with requires_body=true, binary_body_mode=true, timeout=30, tag="Spotify歌词翻译"
 response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-f0-9]{32}|connect-state\/v1\/devices\/)/i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/spotify-lyrics-metadata.js?v=30", {${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify元数据翻转"
 
 [Mitm]
