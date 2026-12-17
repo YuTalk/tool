@@ -3,7 +3,7 @@
 Spotify 歌词翻译 + 无歌词时从外部补词
 
 功能：
-1. 有官方歌词：统一全部翻译成中文，双语显示——原文 lines 在上，中文译文放进 alternatives 在下，不设语言选项。
+1. 有官方歌词：统一全部翻译成中文，双语显示——原文在上、中文译文在下，双语直接写进主歌词 lines，alternatives 同时保留译文，不设语言选项。
 2. 无官方歌词（Spotify 返回 404，或 200 但没有语言信息）：自动从外部补歌词：
    先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再按补词来源（网易云/QQ 音乐）搜索并取歌词，先用选的那个，找不到再试另一个；
    网易云给了翻译就直接用翻译，没有翻译就走翻译源翻译；最后把状态码改回 200 返回。
@@ -260,24 +260,37 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
         .filter(words => words && words !== '♪')
         .filter((v, i, a) => a.indexOf(v) === i);
     const query = queryLines.join('\n');
-    const onResult = (transMap) => {
-        if (!transMap) { $done({}); return; }
+    const onResult = (transMap, actualVendor) => {
+        if (!transMap || !transMap.size) { errMsg('歌词翻译', '翻译失败，歌词保持原文'); $done({}); return; }
         console.log('翻译成功');
         // 翻译来源通知：每次翻译成功都弹一条，告诉用户这首歌是谁翻的（谷歌/微软/百度），方便确认参数改没改对
         // 走 INFO 级：日志等级 INFO（默认+来源）与 DEBUG（全部）时显示，WARN（默认）时不显示
-        const vendorCN = { 'google': '谷歌', 'microsoft': '微软', 'baidu': '百度' }[vendor] || vendor;
+        const vendorCN = { 'google': '谷歌', 'microsoft': '微软', 'baidu': '百度' }[actualVendor || vendor] || (actualVendor || vendor);
         infoMsg('歌词翻译', '来自' + vendorCN + '翻译');
-        // 双语：原文 lines 不动在上，中文译文逐行对齐放进 alternatives 在下
+        // 双语直接写进主歌词：每行原文在上、中文译文在下；alternatives 同时保留译文
         const transWords = colorLyricsResponseObj.lyrics.lines.map(line =>
             simplifyPronoun(transMap.get(line.words) || line.words || ''));
+        colorLyricsResponseObj.lyrics.lines = colorLyricsResponseObj.lyrics.lines.map((line, i) => {
+            const orig = line.words || '';
+            const trans = transWords[i] || '';
+            const words = (orig && trans && trans !== orig) ? orig + '\n' + trans : (trans || orig);
+            return Object.assign({}, line, { words });
+        });
         colorLyricsResponseObj.lyrics.alternatives = [{ language: spotifyLangCode(), lines: transWords }];
+        colorLyricsResponseObj.lyrics.language = spotifyLangCode();
         // 构造新数据
         const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
         finishWithBody(body, targetStatus);
     };
-    if (vendor === 'microsoft') translateMicrosoft(query, queryLines, onResult, src, tgt);
-    else if (vendor === 'baidu') translateBaidu(query, onResult, src, tgt);
-    else translateGoogle(query, onResult, src, tgt); // 默认 Google，免费免密钥
+    if (vendor === 'microsoft') translateMicrosoft(query, queryLines, (m) => {
+        if (m && m.size) onResult(m, 'microsoft');
+        else { infoMsg('歌词翻译', '微软翻译失败，改用谷歌翻译'); translateGoogle(query, (g) => onResult(g, 'google'), src, tgt); }
+    }, src, tgt);
+    else if (vendor === 'baidu') translateBaidu(query, (m) => {
+        if (m && m.size) onResult(m, 'baidu');
+        else { infoMsg('歌词翻译', '百度翻译失败，改用谷歌翻译'); translateGoogle(query, (g) => onResult(g, 'google'), src, tgt); }
+    }, src, tgt);
+    else translateGoogle(query, (g) => onResult(g, 'google'), src, tgt); // 默认 Google，免费免密钥
 }
 
 // Google 免费接口（translate.googleapis.com），不用密钥
@@ -288,28 +301,45 @@ function translateLyrics(colorLyricsResponseObj, targetStatus) {
 function translateGoogle(query, cb, src, tgt) {
     const srcCode = LANG_GOOGLE[src] || 'auto';
     const tgtCode = LANG_GOOGLE[tgt] || 'zh';
-    if (targetIsChinese()) { tryGoogleFallback(query, cb, srcCode, tgtCode); return; }
+    // 中文目标先走 clients5（繁转简更稳），失败回退主接口；其他语言反过来。两边都失败才报错
+    if (targetIsChinese()) {
+        tryGoogleFallback(query, (m) => {
+            if (m && m.size) cb(m);
+            else tryGoogleMain(query, cb, srcCode, tgtCode);
+        }, srcCode, tgtCode);
+    } else {
+        tryGoogleMain(query, (m) => {
+            if (m && m.size) cb(m);
+            else tryGoogleFallback(query, cb, srcCode, tgtCode);
+        }, srcCode, tgtCode);
+    }
+}
+
+// 谷歌主接口（translate.googleapis.com）
+function tryGoogleMain(query, cb, srcCode, tgtCode) {
     const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + srcCode + "&tl=" + tgtCode + "&dt=t&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
-        if (!error && response && response.status === 200) {
-            let result;
-            try { result = JSON.parse(data); } catch (e) { return tryGoogleFallback(query, cb, srcCode, tgtCode); }
-            const sentences = result && result[0];
-            if (!Array.isArray(sentences)) { return tryGoogleFallback(query, cb, srcCode, tgtCode); }
-            const transMap = new Map();
-            for (const seg of sentences) {
-                if (Array.isArray(seg) && seg[1] != null && seg[0] != null) {
-                    const src = String(seg[1]).trim();
-                    const dst = String(seg[0]).trim();
-                    if (src && dst) transMap.set(src, dst);
-                }
+        if (error || !response || response.status !== 200) { cb(null); return; }
+        let result;
+        try { result = JSON.parse(data); } catch (e) { cb(null); return; }
+        const sentences = result && result[0];
+        if (!Array.isArray(sentences)) { cb(null); return; }
+        const transMap = new Map();
+        for (const seg of sentences) {
+            if (Array.isArray(seg) && seg[1] != null && seg[0] != null) {
+                const srcLine = String(seg[1]).trim();
+                const dstLine = String(seg[0]).trim();
+                if (srcLine && dstLine) transMap.set(srcLine, dstLine);
             }
-            if (!transMap.size) { return tryGoogleFallback(query, cb, srcCode, tgtCode); }
-            cb(transMap);
-            return;
         }
-        // 主接口失败（限流 429 等），静默走备用接口，不弹报错
-        tryGoogleFallback(query, cb, srcCode, tgtCode);
+        // 主接口按段返回，段与行对不齐时按行顺序兜底对齐
+        if (!transMap.size) {
+            const dstText = sentences.map(seg => Array.isArray(seg) ? String(seg[0] || '') : '').join('');
+            const qLines = query.split('\n');
+            const dLines = dstText.split('\n');
+            qLines.forEach((line, i) => { const d = (dLines[i] || '').trim(); if (line.trim() && d) transMap.set(line.trim(), d); });
+        }
+        cb(transMap.size ? transMap : null);
     });
 }
 
@@ -318,17 +348,15 @@ function tryGoogleFallback(query, cb, srcCode, tgtCode) {
     const langPair = "sl=" + srcCode + "&tl=" + tgtCode;
     const url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&" + langPair + "&q=" + encodeURIComponent(query);
     commonApi.get({ url, timeout: NET_TIMEOUT }, (error, response, data) => {
-        if (error) { errMsg('谷歌翻译', `备用接口error错误${error}`); cb(null); return; }
-        if (!response || response.status !== 200) { errMsg('谷歌翻译', `备用接口响应不为200:${response && response.status}`); cb(null); return; }
+        if (error || !response || response.status !== 200) { cb(null); return; }
         let result;
-        try { result = JSON.parse(data); } catch (e) { errMsg('谷歌翻译', '备用接口返回解析失败'); cb(null); return; }
-        // 备用接口返回格式：sl=auto 时是 [["译文","en"]]（result[0][0] 是译文）；兼容 ["译文"] 这种格式（result[0] 本身就是译文）
+        try { result = JSON.parse(data); } catch (e) { cb(null); return; }
         let translated = null;
         if (Array.isArray(result) && result.length) {
             if (typeof result[0] === 'string') translated = result[0];
             else if (Array.isArray(result[0])) translated = result[0][0];
         }
-        if (typeof translated !== 'string' || !translated.trim()) { errMsg('谷歌翻译', '备用接口没有译文'); cb(null); return; }
+        if (typeof translated !== 'string' || !translated.trim()) { cb(null); return; }
         const queryLines = query.split('\n');
         const transLines = translated.split('\n');
         const transMap = new Map();
@@ -336,8 +364,7 @@ function tryGoogleFallback(query, cb, srcCode, tgtCode) {
             const dst = (transLines[i] || '').trim();
             if (line.trim() && dst) transMap.set(line.trim(), dst);
         });
-        if (!transMap.size) { errMsg('谷歌翻译', '备用接口没有译文'); cb(null); return; }
-        cb(transMap);
+        cb(transMap.size ? transMap : null);
     });
 }
 
@@ -345,12 +372,13 @@ function tryGoogleFallback(query, cb, srcCode, tgtCode) {
 // 接口返回整段译文，换行保留：按行与去重后的原文行一一对应
 // 源语言 AUTO 时不传 from 参数，由微软自动检测
 function translateMicrosoft(query, queryLines, cb, src, tgt) {
-    const {msKey, msRegion} = options;
+    const msKey = String(options.msKey || '').trim();
+    const msRegion = String(options.msRegion || '').trim().toLowerCase();
     const missing = [];
     if (!String(msKey || '').trim()) missing.push('msKey（微软翻译密钥）');
     if (!String(msRegion || '').trim()) missing.push('msRegion（微软翻译地区，如 eastasia）');
     if (missing.length) { missingKeyMsg('微软翻译', '选了微软翻译，但没填' + missing.join('、') + '，请在模块参数里填好；没填歌词不翻译'); cb(null); return; }
-    const region = String(msRegion || '').trim();
+    const region = msRegion;
     const headers = { 'Ocp-Apim-Subscription-Key': msKey, 'Content-Type': 'application/json' };
     if (region) headers['Ocp-Apim-Subscription-Region'] = region;
     const srcCode = LANG_MICROSOFT[src] || '';
@@ -381,7 +409,8 @@ function translateMicrosoft(query, queryLines, cb, src, tgt) {
 
 // 百度翻译（原版逻辑抽出）
 function translateBaidu(query, cb, src, tgt) {
-    const {appid, securityKey} = options;
+    const appid = String(options.appid || '').trim();
+    const securityKey = String(options.securityKey || '').trim();
     const missing = [];
     if (!String(appid || '').trim()) missing.push('appid（百度翻译 APP ID）');
     if (!String(securityKey || '').trim()) missing.push('securityKey（百度翻译密钥）');
@@ -421,9 +450,9 @@ function translateBaidu(query, cb, src, tgt) {
             cb(null); return;
         }
         // 因为采用了批量翻译,如果歌词为多种语言,只会翻译其中的一种语言
-        const transArr = (baiduResult.trans_result || []).filter(trans => trans.src !== trans.dst)
-            .map(trans => [trans.src, trans.dst]);
-        cb(new Map(transArr));
+        const transArr = (baiduResult.trans_result || []).map(trans => [trans.src, trans.dst]).filter(([a, b]) => a && b);
+        const baiduMap = new Map(transArr);
+        cb(baiduMap.size ? baiduMap : null);
     });
 }
 
@@ -591,9 +620,16 @@ function fillLyricsFromNetEase(onFail) {
                 if (!isEmptyLyric(tlyricText)) {
                     const tLines = parseLrc(tlyricText);
                     const tMap = new Map(tLines.map(l => [l.startTimeMs, l.words]));
-                    // 双语：原文 lines 不动在上，译文放进 alternatives 在下
+                    // 双语直接写进主歌词：原文在上、译文在下；alternatives 同时保留译文
                     const transWords = colorLyricsResponseObj.lyrics.lines.map(l => tMap.get(l.startTimeMs) || l.words || '');
+                    colorLyricsResponseObj.lyrics.lines = colorLyricsResponseObj.lyrics.lines.map((line, i) => {
+                        const orig = line.words || '';
+                        const trans = transWords[i] || '';
+                        const words = (orig && trans && trans !== orig) ? orig + '\n' + trans : (trans || orig);
+                        return Object.assign({}, line, { words });
+                    });
                     colorLyricsResponseObj.lyrics.alternatives = [{ language: 'z1', lines: transWords }];
+                    colorLyricsResponseObj.lyrics.language = 'z1';
                     // h. 编码返回，状态码改回 200
                     const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
                     finishWithBody(body, 200);
