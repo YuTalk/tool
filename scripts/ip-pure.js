@@ -1,9 +1,10 @@
 // IP纯净度 · 节点详情（Loon 长按节点 / QX 长按节点 / Stash 长按节点磁贴）
-// 数据源：ipwho.is（入口位置，中国城市更准，失败回退 ip-api.com）、ip-api.com（出口位置与运营商）、my.ippure.com（纯净度主源，未收录时备用 ipfastcheck.com / ffraud.com）
+// 数据源：ipwho.is（入口位置，中国城市更准，失败回退 ip-api.com）、ip-api.com（出口位置与运营商）、IPPure 官网系数（my.123169.xyz 为官网 IPv4 镜像，与 my.ippure.com 并行竞速；官网域名走 IPv6 时不返回系数，镜像无 AAAA 强制 IPv4。官网真查不到时备用 ipfastcheck.com / ffraud.com 估算）
 // 只在手动触发时运行，无定时任务。
 (function () {
   var IPAPI = "http://ip-api.com/json/?lang=zh-CN&fields=status,country,countryCode,regionName,city,lat,lon,timezone,isp,org,as,query,proxy,hosting,mobile";
-  var IPPURE = "https://my.ippure.com/v1/info";
+  var IPPURE = "https://my.123169.xyz/v1/info";
+  var IPPURE2 = "https://my.ippure.com/v1/info";
   var IPWHO = "https://ipwho.is/?lang=zh-CN";
   var isQX = typeof $task !== "undefined" && typeof $configuration !== "undefined";
   var isStash = typeof $script !== "undefined" && $script.type === "tile";
@@ -29,8 +30,8 @@
   function scoreText(j, fb) {
     var s = j && typeof j.fraudScore === "number" ? j.fraudScore : (fb && typeof fb.score === "number" ? fb.score : null);
     if (s == null) return "查不到（主源未收录该 IP，备用源也未返回，机房 IP 常见）";
-    var level = s <= 20 ? "🟢 纯净" : s <= 50 ? "🟡 一般" : s <= 80 ? "🟠 偏脏" : "🔴 很脏";
-    return s + "% · " + level + (j && typeof j.fraudScore === "number" ? "" : "（备用源）");
+    var level = s <= 15 ? "🟢 纯净" : s <= 40 ? "🟢 一般" : s <= 70 ? "🟡 轻度风险" : s <= 85 ? "🟠 中度风险" : "🔴 高风险";
+    return s + "% · " + level + (j && typeof j.fraudScore === "number" ? "" : "（备用源估算）");
   }
   function normWho(d) {
     if (!d || !d.success) return null;
@@ -96,7 +97,7 @@
   }
 
   function run() {
-    var entry, exit, pure, left = 3, done = false;
+    var entry, exit, pure, left = 4, done = false;
     function finish(fb) { if (!done) { done = true; render(entry, exit, pure, fb || null); } }
     function step() {
       if (--left > 0) return;
@@ -123,7 +124,13 @@
       else fetchJSON(IPAPI, "DIRECT", function (e) { entry = e; step(); });
     });
     fetchJSON(IPAPI, "NODE", function (e) { exit = e; step(); });
-    fetchJSON(IPPURE, "NODE", function (e) { pure = e; step(); });
+    function pureDone(e) {
+      if (e && typeof e.fraudScore === "number") pure = e;
+      else if (!pure) pure = e;
+      step();
+    }
+    fetchJSON(IPPURE, "NODE", pureDone);
+    fetchJSON(IPPURE2, "NODE", pureDone);
   }
 
   if (isQX) {
