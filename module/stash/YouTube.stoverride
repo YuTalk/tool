@@ -1,14 +1,14 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 name: 'YouTube'
-desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 12:33:49'
+desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-17 12:35:52'
 homepage: 'https://github.com/devchristian1337/loon-plugins'
 openUrl: 'https://github.com/devchristian1337/loon-plugins'
 author: 'devchristian1337【原版】 YuTalk【魔改】'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-17 12:33:49'
-version: '2026-12-17 12:33:49'
+date: '2026-12-17 12:35:52'
+version: '2026-12-17 12:35:52'
 arguments-version: 1
 arguments:
   background_playback:
@@ -90,7 +90,7 @@ http:
       binary-mode: true
       timeout: 10
       argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"hide_create_button":${args.hide_create_button|json}}'
-    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(browse|next|search)(\?[^#]*)?$'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(next|search)(\?[^#]*)?$'
       name: youtube-response
       type: response
       require-body: true
@@ -98,12 +98,12 @@ http:
       timeout: 10
       argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/browse(?:\?[^#]*)?$'
-      name: youtube-music-lyrics
+      name: youtube-browse
       type: response
       require-body: true
       binary-mode: true
       timeout: 15
-      argument: '{"lyric_translation":${args.lyric_translation|json}}'
+      argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"lyric_translation":${args.lyric_translation|json}}'
     - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(\?[^#]*)?$'
       name: youtube-response
       type: response
@@ -124,12 +124,12 @@ rules:
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 script-providers:
-  youtube-music-lyrics:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-music-lyrics.js?v=20261217121028"
+  youtube-browse:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217123552"
     interval: 86400
   youtube-request:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217121028"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217123552"
     interval: 86400
   youtube-response:
-    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217121028"
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217123552"
     interval: 86400
