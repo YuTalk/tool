@@ -1,11 +1,12 @@
 #!name=IP纯净度
-#!desc=长按节点查入口、出口、中转与纯净度，手动触发不耗电。；更新时间：2026-12-17 08:45:24
+#!desc=长按节点查入口、出口、中转与纯净度，手动触发不耗电。；更新时间：2026-12-17 08:50:04
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Global.png
 #!tag=功能增强
 #!date=2026-12-17
 
 [Argument]
-entry_source = select,"ipwho.is","IPinfo","IP2Location.com","keycdn Tools","ip-api.com",type=string,tag=入口数据源,desc=入口位置用哪个源查，默认 ipwho.is 中国城市较准；失败自动回退
+entry_source = select,"ipwho.is","IPinfo","IP2Location.com","keycdn Tools","ip-api.com",type=string,tag=入口数据源,desc=入口位置用哪个源查，默认 ipwho.is 中国城市较准；失败自动回退，结果里会标实际用的源
+translate_cn = switch,true,type=boolean,tag=中文翻译,desc=英文城市、运营商等翻译成中文显示，默认开
 
 [Script]
-generic then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ip-pure.js?v=20261217084524", {${entry_source}}) with tag="IP纯净度", timeout=30
+generic then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ip-pure.js?v=20261217085004", {${entry_source}, ${translate_cn}}) with tag="IP纯净度", timeout=30
