@@ -1,18 +1,18 @@
 name: '中国移动 去广告'
-desc: '中国移动首页、通信、搜索与我的页模块定制化净化及 Cookie 获取，净化默认全开、只保留 Cookie 抓取开关，需 MitM；无自动签到；更新时间：2026-12-18 23:10:44'
+desc: '中国移动首页、通信、搜索与我的页模块定制化净化及 Cookie 获取，净化默认全开、只保留 Cookie 抓取开关，需 MitM；无自动签到；更新时间：2026-12-18 23:12:33'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile.png'
 openUrl: 'https://apps.apple.com/app/id583700738'
 category: '去广告, 功能增强'
 author: 'your98k【去广告】 YuTalk【整理】'
 homepage: 'https://github.com/your98k/Rule-Hub'
 # 原作者主页：your98k https://github.com/your98k/Rule-Hub
-version: '2026-12-18 23:10:44'
+version: '2026-12-18 23:12:33'
 arguments-version: 1
 arguments:
   CookieCapture:
     type: switch
     title: '是否开启 Cookie 抓取'
-    default: true
+    default: false
     description: '开关：开启后抓取登录 Cookie 保存；关闭后不再抓取。'
 
 http:
@@ -72,8 +72,8 @@ http:
 
 script-providers:
   ChinaMobile_ads:
-    url: 'https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads.js?v=20261218231044'
+    url: 'https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads.js?v=20261218231233'
     interval: 86400
   cmcc_cookie:
-    url: 'https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-cookie.js?v=20261218231044'
+    url: 'https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-cookie.js?v=20261218231233'
     interval: 86400
