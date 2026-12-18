@@ -1,0 +1,15 @@
+#!name = YouTube后台保活 Beta
+#!desc = YouTube 与 YouTube Music 后台保活：切歌/续播(next)与播放(player/get_watch)响应里补后台标记；更新时间：2026-12-19 02:44:21
+#!author = YuTalk
+#!tag = YouTube
+#!system = iOS,iPadOS,macOS
+#!loon_version = 3.5.1(983)
+#!homepage = https://github.com/YuTalk/tool
+#!icon = https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png
+#!date = 2026-12-19
+
+[Script]
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch|next)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-background-keepalive.js?v=20261219024421,requires-body=true,timeout=10,tag=YouTube后台保活 Beta
+
+[Mitm]
+hostname = youtubei.googleapis.com, youtubei-att.googleapis.com, youtube.com, www.youtube.com, m.youtube.com, music.youtube.com

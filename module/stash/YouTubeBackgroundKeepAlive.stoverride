@@ -1,0 +1,26 @@
+name: 'YouTube后台保活 Beta'
+desc: 'YouTube 与 YouTube Music 后台保活：切歌/续播(next)与播放(player/get_watch)响应里补后台标记；更新时间：2026-12-19 02:44:21'
+homepage: 'https://github.com/YuTalk/tool'
+author: 'YuTalk'
+icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
+category: 'stash'
+date: '2026-12-19 02:44:21'
+version: '2026-12-19 02:44:21'
+http:
+  mitm:
+    - 'youtubei.googleapis.com'
+    - 'youtubei-att.googleapis.com'
+    - 'youtube.com'
+    - 'www.youtube.com'
+    - 'm.youtube.com'
+    - 'music.youtube.com'
+  script:
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch|next)(?:\?[^#]*)?$'
+      name: youtube-background-keepalive
+      type: response
+      require-body: true
+      timeout: 10
+script-providers:
+  youtube-background-keepalive:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-background-keepalive.js?v=20261219024421"
+    interval: 86400
