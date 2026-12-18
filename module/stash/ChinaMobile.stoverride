@@ -1,12 +1,12 @@
 name: '中国移动 去广告'
-desc: '中国移动首页、通信、搜索与我的页模块定制化净化及签到小组件 Cookie 获取，支持多开关，需 MitM；本版只有抓 Cookie、无自动签到（QX 版带每日签到）；更新时间：2026-12-17 16:21:00'
+desc: '中国移动首页、通信、搜索与我的页模块定制化净化及 Cookie 获取，支持多开关，需 MitM；无自动签到；更新时间：2026-12-18 23:09:04'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile.png'
 openUrl: 'https://apps.apple.com/app/id583700738'
 category: '去广告, 功能增强'
-author: 'your98k【去广告与抓 Cookie】 MaYIHEI【签到脚本原作者】 YuTalk【整理】'
+author: 'your98k【去广告】 YuTalk【整理】'
 homepage: 'https://github.com/your98k/Rule-Hub'
-# 原作者主页：your98k https://github.com/your98k/Rule-Hub ；MaYIHEI https://github.com/MaYIHEI/paperclip
-version: '2026-12-17 16:21:00'
+# 原作者主页：your98k https://github.com/your98k/Rule-Hub
+version: '2026-12-18 23:09:04'
 arguments-version: 1
 arguments:
   BottomClean:
@@ -134,6 +134,11 @@ arguments:
     title: '[我的] 隐藏-生活服务'
     default: false
     description: '开关：开启后隐藏「生活服务」。若该入口是你常用功能，请保持关闭。'
+  CookieCapture:
+    type: switch
+    title: '是否开启 Cookie 抓取'
+    default: true
+    description: '开关：开启后抓取登录 Cookie 保存；关闭后不再抓取。'
 
 http:
   mitm:
@@ -143,8 +148,6 @@ http:
     - 'touch.10086.cn'
     - 'ad.mcloud.139.com'
     - '10086.cn'
-    - 'clientaccess.10086.cn'
-    - 'h5.bj.10086.cn'
 
   mock:
     - match: '^https?://(?:client\.app\.coc|app)\.10086\.cn/biz-orange/DN/(?:explorePage/getAdverList|init/startInit|emotionMarket)(?:\?|$)'
@@ -189,26 +192,17 @@ http:
       type: 'response'
       require-body: true
       timeout: 10
-    - name: 'cmcc'
+    - name: 'cmcc_cookie'
       match: '^https://client\.app\.coc\.10086\.cn/biz-orange/[LD]N/uam(onekey|randcode)login/autoLogin'
       type: 'request'
       require-body: true
       timeout: 10
-    - name: 'cmcc'
-      match: '^https://clientaccess\.10086\.cn/biz-orange/BN/scoreQueryService/getScoreQuery'
-      type: 'request'
-      require-body: true
-      timeout: 10
-    - name: 'cmcc'
-      match: '^https://h5\.bj\.10086\.cn/ActSignIn2023/doPrize'
-      type: 'request'
-      require-body: true
-      timeout: 10
+      argument: '{"CookieCapture":${args.CookieCapture|json}}'
 
 script-providers:
   ChinaMobile_ads:
     url: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js'
     interval: 86400
-  cmcc:
-    url: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js'
+  cmcc_cookie:
+    url: 'https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-cookie.js?v=20261218230904'
     interval: 86400

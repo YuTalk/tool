@@ -1,21 +1,21 @@
 #!name=中国移动去广告
-#!desc=中国移动首页、通信、搜索与我的页模块定制化净化及签到小组件 Cookie 获取，支持多开关，需 MitM；本版只有抓 Cookie、无自动签到（QX 版带每日签到）；更新时间：2026-12-17 16:21:00
+#!desc=中国移动首页、通信、搜索与我的页模块定制化净化及 Cookie 获取，支持多开关，需 MitM；无自动签到；更新时间：2026-12-18 23:09:04
 #!openUrl=https://apps.apple.com/app/id583700738
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile.png
 #!tag=去广告,功能增强
-#!author=your98k【去广告与抓 Cookie】 MaYIHEI【签到脚本原作者】 YuTalk【整理】
+#!author=your98k【去广告】 YuTalk【整理】
 #!homepage=https://github.com/your98k/Rule-Hub
-# 原作者主页：your98k https://github.com/your98k/Rule-Hub ；MaYIHEI https://github.com/MaYIHEI/paperclip
+# 原作者主页：your98k https://github.com/your98k/Rule-Hub
 #!system=iOS,iPadOS
 #!system_version=15
 #!loon_version=3.5.1(983)
-#!date=2026-12-17
+#!date=2026-12-18
 
 # 注意：
-# 1. 参数共 25 个，默认值按源文件：默认 true 的是 BottomClean、SearchPageClean、HomeBasicClean、CommunicationAdClean、MineClean、ServicePageClean，其余默认 false。
+# 1. 参数共 26 个，默认值按源文件：默认 true 的是 BottomClean、SearchPageClean、HomeBasicClean、CommunicationAdClean、MineClean、ServicePageClean，其余默认 false。
 # 2. 本文件用 Loon 3.5.1(983) 起的新版 Script / Rewrite 语法（官方文档 https://nsloon.app/en/docs/Plugin/、https://nsloon.app/en/docs/Rewrite/rewrite_v2/）；新语法里 requires-body 写作 requires_body。
-# 4. cmcc 的 3 条脚本只抓 Cookie、没有 argument，本文件同样不传；本版无自动签到定时任务。
-# 5. 本模块的 cmcc 脚本抓登录 Cookie，与仓库已有的 10086 话费查询模块（module/stash/china-mobile-hark-stash-all-in-one.stoverride）有重叠：两者都监听 client.app.coc.10086.cn 的 autoLogin 请求并抓 Cookie/登录凭证，保存位置不同（cmcc.js 用 cmcc_login 等键，话费查询模块用自带存储），同时启用会重复抓取、可能互相覆盖会话；两个模块不要同时开，只留一个抓 Cookie。
+# 4. Cookie 抓取 1 条（autoLogin 登录信封），由 CookieCapture 开关控制，关掉不抓；无自动签到。原查积分、签到标识两条已删（查积分条脚本本就不处理、签到标识属签到功能）。
+# 5. 本模块的 Cookie 抓取脚本抓登录 Cookie，与仓库已有的 10086 话费查询模块（module/stash/china-mobile-hark-stash-all-in-one.stoverride）有重叠：两者都监听 client.app.coc.10086.cn 的 autoLogin 请求并抓 Cookie/登录凭证，保存位置不同（cmcc-cookie.js 用 cmcc_login 键，话费查询模块用自带存储），同时启用会重复抓取、可能互相覆盖会话；两个模块不要同时开，只留一个抓 Cookie。
 
 [Argument]
 BottomClean=switch,true,type=boolean,tag=[底栏] 隐藏-AI灵犀,desc=开关：开启后隐藏「AI灵犀」。若该入口是你常用功能，请保持关闭。
@@ -43,6 +43,7 @@ HideMyRingtone=switch,false,type=boolean,tag=[我的] 隐藏-我的彩铃,desc=�
 HideMyCloudDrive=switch,false,type=boolean,tag=[我的] 隐藏-我的云盘,desc=开关：开启后隐藏「我的云盘」。若该入口是你常用功能，请保持关闭。
 HideMyToolbox=switch,false,type=boolean,tag=[我的] 隐藏-百宝箱,desc=开关：开启后隐藏「百宝箱」。若该入口是你常用功能，请保持关闭。
 HideMyLifeServices=switch,false,type=boolean,tag=[我的] 隐藏-生活服务,desc=开关：开启后隐藏「生活服务」。若该入口是你常用功能，请保持关闭。
+CookieCapture=switch,true,type=boolean,tag=是否开启 Cookie 抓取,desc=开关：开启后抓取登录 Cookie 保存；关闭后不再抓取。
 
 [Rewrite]
 # mock 1：广告接口直接返回 404 空 body（源文件 mock 第 1 条，status-code 404、空 body；新语法 response.body.mock 第 3 个参数就是状态码）
@@ -58,9 +59,8 @@ response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN
 response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/call\/cson\/nativeCallAct\/queryPrompt(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${CommunicationAdClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
 response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)\/biz-orange\/DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${MineClean}, ${HideMyCheckIn}, ${HideMyMarketing}, ${HideMyServices}, ${HideMyFamilyCube}, ${HideMyDevicesCube}, ${HideMyMiniProgram}, ${HideMyDigitalHuman}, ${HideMySelections}, ${HideMyGroup}, ${HideMyRingtone}, ${HideMyCloudDrive}, ${HideMyToolbox}, ${HideMyLifeServices}, ${ServicePageClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
 response if ${url} ~= /^https:\/\/(?:(?:h\.app\.coc\.10086\.cn\/biz-orange\/DH\/(?:message_query\/message\/query\/list|myCardVoucher\/getBannerList)|app\.10086\.cn\/biz-orange\/DA\/commonBoard\/getCommonBoard)(?:\?.*)?|(touch\.10086\.cn\/i\/v1\/cust\/(?:aiMainQry|iopBatchQry)\/[^?]+(?:\?.*)?))$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js") with requires_body=true, timeout=10, tag="ChinaMobile_ads"
-request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(onekey|randcode)login\/autoLogin/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js") with requires_body=true, timeout=10, tag="cmcc"
-request if ${url} ~= /^https:\/\/clientaccess\.10086\.cn\/biz-orange\/BN\/scoreQueryService\/getScoreQuery/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js") with requires_body=true, timeout=10, tag="cmcc"
-request if ${url} ~= /^https:\/\/h5\.bj\.10086\.cn\/ActSignIn2023\/doPrize/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/cmcc.js") with requires_body=true, timeout=10, tag="cmcc"
+
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(onekey|randcode)login\/autoLogin/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-cookie.js?v=20261218230904", {${CookieCapture}}) with requires_body=true, timeout=10, tag="cmcc_cookie"
 
 [MitM]
-hostname = client.app.coc.10086.cn, h.app.coc.10086.cn, app.10086.cn, touch.10086.cn, ad.mcloud.139.com, 10086.cn, clientaccess.10086.cn, h5.bj.10086.cn
+hostname = client.app.coc.10086.cn, h.app.coc.10086.cn, app.10086.cn, touch.10086.cn, ad.mcloud.139.com, 10086.cn
