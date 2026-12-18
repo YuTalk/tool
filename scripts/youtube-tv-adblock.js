@@ -1,3 +1,5 @@
+// 2026-12-18 深查诊断版 2026-12-18 10:28:00：只加执行诊断通知（10分钟最多一次）与 ArrayBuffer 容错，拦截逻辑不动。
+// 没弹通知=脚本没执行（tvOS YouTube 主链接 www.youtube.com 强制 HTTP/3 不能 MITM、TCP 疑证书固定）。
 // Apple TV YouTube 去广告（Loon 专用）
 // 方法来源：Eric Draken, Block YouTube Ads on AppleTV by Decrypting and Stripping Ads from Protobuf
 // https://ericdraken.com/pfsense-decrypt-ad-traffic/
@@ -13,9 +15,21 @@
 // 标记、字段、端点、规则、MITM 全不动，仍须标签长度覆盖标记才改，不新增请求脚本。
 // 仍须广告段字段标签长度覆盖标记才改，误伤面与上一版基本一致。
 (function () {
+  function diag(msg) {
+    try {
+      var key = 'yttv-diag-20261218102800';
+      var last = 0;
+      try { last = parseInt($persistentStore.read(key) || '0', 10) || 0; } catch (e) {}
+      var now = Date.now();
+      if (now - last < 600000) return;
+      try { $persistentStore.write(String(now), key); } catch (e) {}
+      $notification.post('YouTube TV去广告诊断', '脚本已执行', msg);
+    } catch (e) {}
+  }
   try {
   var body = $response && $response.body;
-  if (!body || !(body instanceof Uint8Array) || body.length === 0) return $done({});
+  if (body && body instanceof ArrayBuffer) body = new Uint8Array(body);
+  if (!body || !(body instanceof Uint8Array) || body.length === 0) { diag('响应体为空或非二进制，类型=' + typeof body); return $done({}); }
 
   var MARKERS = ['pagead', 'doubleclick'];
   var FIELDS = [50195462, 49399797];
@@ -52,7 +66,7 @@
       if (matchesAt(i, bytes)) markers.push(i);
     }
   });
-  if (!markers.length) return $done({});
+  if (!markers.length) { diag('已执行但没找到广告标记，响应长度=' + body.length); return $done({}); }
 
   FIELDS.forEach(function (field) {
     var tag = tagBytes(field), denatured = tagBytes(field - 1);
@@ -74,6 +88,7 @@
     });
   });
 
+  diag('标记=' + markers.length + '，改字节段=' + Object.keys(changed).length + '，响应长度=' + body.length);
   if (!Object.keys(changed).length) return $done({});
   $done({ body: body });
   } catch (e) { return $done({}); }

@@ -13,8 +13,12 @@
 # 播放中途广告段走 player/ad_break 时整段响应没被脚本处理，广告就漏；
 # 脚本逻辑、标记、字段、回溯、规则、MITM 全不动，仍只响应阶段改字节、
 # 异常原样放行，不新增请求脚本、不扩 MITM、不加拒绝规则，先真机测这一项。
+# 2026-12-18 深查：老大反馈没任何变化。Loon 官方频道明示 tvOS YouTube 主链接 www.youtube.com
+# 强制 HTTP/3 不能 MITM、其余 TCP 疑证书固定，脚本很可能根本没执行，之前没广告或为随机。
+# 本版不盲加拦截，只加诊断通知：脚本真执行就弹一次（10分钟最多一次，含标记数/改字节数）；
+# 电视刷新后开 YouTube 没弹通知=脚本没执行（MITM/端点没通），弹了再看数字定下一步。拦截逻辑一字不动。
 #!name = YouTube TV去广告
-#!desc = Apple TV YouTube 去广告（只 tvOS，Protobuf 改字节，标记 pagead+doubleclick，回溯 8192，端点含 player/ad_break）；更新时间：2026-12-18 10:22:43
+#!desc = Apple TV YouTube 去广告（只 tvOS，Protobuf 改字节，标记 pagead+doubleclick，回溯 8192，端点含 player/ad_break）；更新时间：2026-12-18 10:28:00
 #!openUrl = https://github.com/YuTalk/tool
 #!author = YuTalk
 #!tag = YouTube, AppleTV, AdBlock
@@ -29,7 +33,7 @@ AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Script]
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com)\/youtubei\/v1\/(?:browse|next|search|player/ad_break|player|get_watch|guide)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-tv-adblock.js?v=20261218102106,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube电视去广告
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com)\/youtubei\/v1\/(?:browse|next|search|player/ad_break|player|get_watch|guide)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-tv-adblock.js?v=20261218102800,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube电视去广告
 
 [Mitm]
 hostname = youtubei.googleapis.com, youtubei-att.googleapis.com
