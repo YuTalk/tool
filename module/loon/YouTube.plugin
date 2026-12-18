@@ -1,7 +1,7 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 #!name = YouTube
-#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放（后台保活：切歌续播与播放心跳都补后台标记）、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-19 03:02:24
+#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放（Beta 版多后台保活：切歌续播也补后台标记）、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-19 03:04:09
 #!openUrl = https://github.com/devchristian1337/loon-plugins
 #!author = devchristian1337【原版】 YuTalk【魔改】
 #!tag = YouTube, AdBlock
@@ -9,7 +9,7 @@
 #!loon_version = 3.5.1(983)
 #!homepage = https://github.com/devchristian1337/loon-plugins
 #!icon = https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png
-#!date = 2026-12-19
+#!date=2026-12-19
 
 [Argument]
 background_playback = switch,false,type=boolean,tag=后台播放,desc=YouTube 与 YouTube Music 切到别的 App 或锁屏声音继续放；直播和受限内容仍由 YouTube 决定
@@ -45,7 +45,6 @@ http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music
 
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere},{hide_create_button}],tag=YouTube底部按钮
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube搜索去广告与后台保活
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/heartbeat(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-background-keepalive.js?v=20261219030224,requires-body=true,binary-body-mode=true,timeout=10,enable={background_playback},argument=[{background_playback}],tag=YouTube心跳后台登记
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:browse|get_panel)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217162100,requires-body=true,binary-body-mode=true,timeout=30,argument=[{hide_shorts_everywhere},{lyric_translation},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey},{logLevel}],tag=YouTube首页去广告与Music歌词翻译get_panel
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube播放页去广告与后台播放
 
