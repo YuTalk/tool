@@ -6,9 +6,10 @@
 # 2026-12-18 回退：加大版导致网络失败，已撤请求阶段脚本、www.youtube.com MITM、googlevideo UDP 拒绝、
 # doubleclick/googlesyndication 拒绝、多标记多字段与 JSON 改写，回到第一版；
 # 只保留只 tvOS 限定，脚本加异常兜底原样放行。回退版网络正常但首页播放页都有广告，
-# 本版只加最安全一项：标记由 /pagead/ 放宽到 pagead（多抓 pagead2 等变体），其余一字不动，先真机测这一项。
+# 上版播放页一度没广告、首页大屏没广告，但推荐流还有、播放页时有时无；
+# 本版只加最安全一项：新增 doubleclick 标记，其余一字不动，先真机测这一项。
 #!name = YouTube TV去广告
-#!desc = Apple TV YouTube 去广告（只 tvOS，Protobuf 改字节，标记放宽 pagead）；更新时间：2026-12-18 10:14:25
+#!desc = Apple TV YouTube 去广告（只 tvOS，Protobuf 改字节，标记 pagead+doubleclick）；更新时间：2026-12-18 10:17:48
 #!openUrl = https://github.com/YuTalk/tool
 #!author = YuTalk
 #!tag = YouTube, AppleTV, AdBlock
@@ -23,7 +24,7 @@ AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [Script]
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com)\/youtubei\/v1\/(?:browse|next|search|player|get_watch|guide)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-tv-adblock.js?v=20261218101425,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube电视去广告
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com)\/youtubei\/v1\/(?:browse|next|search|player|get_watch|guide)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-tv-adblock.js?v=20261218101748,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube电视去广告
 
 [Mitm]
 hostname = youtubei.googleapis.com, youtubei-att.googleapis.com
