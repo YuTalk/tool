@@ -1,17 +1,20 @@
 // Apple TV YouTube 去广告（Loon 专用）
 // 方法来源：Eric Draken, Block YouTube Ads on AppleTV by Decrypting and Stripping Ads from Protobuf
 // https://ericdraken.com/pfsense-decrypt-ad-traffic/
-// 原理：YouTube 响应是 Protobuf。先找广告标记 /pagead/，再向前回溯广告段字段标签，
+// 原理：YouTube 响应是 Protobuf。先找广告标记 pagead，再向前回溯广告段字段标签，
 // 把字段号减 1（50195462→50195461、49399797→49399796），客户端把整段当未知字段忽略。
 // 只改标签字节，不解码整包；找不到或校验不过就原样放行，绝不弄坏响应。
 // 2026-12-18 回退版：加大版导致网络失败，已撤请求阶段脚本/www MITM/googlevideo 拒绝/多标记多字段，
-// 回到第一版（真机播放页有效）逻辑，只加 try/catch 兜底，脚本任何异常都原样放行不弄坏网络。
+// 回到第一版逻辑，只加 try/catch 兜底，脚本任何异常都原样放行不弄坏网络。
+// 回退版网络正常但首页播放页都有广告，本版只加最安全一项：标记由 /pagead/ 放宽到 pagead，
+// 多抓 pagead2.googlesyndication.com 等不带斜杠的变体；字段、回溯、端点、规则全不动。
+// 仍须广告段字段标签长度覆盖标记才改，误伤面与回退版基本一致。
 (function () {
   try {
   var body = $response && $response.body;
   if (!body || !(body instanceof Uint8Array) || body.length === 0) return $done({});
 
-  var MARKER = [0x2f, 0x70, 0x61, 0x67, 0x65, 0x61, 0x64, 0x2f]; // /pagead/
+  var MARKER = [0x70, 0x61, 0x67, 0x65, 0x61, 0x64]; // pagead
   var FIELDS = [50195462, 49399797];
   var BACKTRACK = 4096;
 
@@ -68,4 +71,3 @@
   $done({ body: body });
   } catch (e) { return $done({}); }
 })();
-
