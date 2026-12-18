@@ -1,0 +1,25 @@
+# Apple TV YouTube 去广告（Loon 专用，老大 2026-12-18 下令只做 Loon）
+# 方法来源 Eric Draken 的 Protobuf 改字节法：找 /pagead/ 标记回溯广告段字段标签，字段号减 1 整段失效
+# https://ericdraken.com/pfsense-decrypt-ad-traffic/
+# 现有 YouTube 插件上游明示不支持 tvOS（#!system 也没写 tvOS），所以电视装了没效果；本插件专给电视
+# 用前须在 Apple TV 的 Loon 里开启 MITM 并安装信任 Loon CA 证书；真机效果待老大验证
+#!name = YouTube TV去广告
+#!desc = Apple TV YouTube 去广告（Protobuf 改字节）；更新时间：2026-12-18 09:59:18
+#!openUrl = https://github.com/YuTalk/tool
+#!author = YuTalk
+#!tag = YouTube, AppleTV, AdBlock
+#!system = tvOS,iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!homepage = https://ericdraken.com/pfsense-decrypt-ad-traffic/
+#!icon = https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png
+#!date = 2026-12-18
+
+[Rule]
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[Script]
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com)\/youtubei\/v1\/(?:browse|next|search|player|get_watch|guide)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-tv-adblock.js?v=20261218095918,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube电视去广告
+
+[Mitm]
+hostname = youtubei.googleapis.com, youtubei-att.googleapis.com
