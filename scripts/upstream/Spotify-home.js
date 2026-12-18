@@ -1,3 +1,4 @@
+// 原作者：Reukix https://github.com/Reukix/ukix
 // Casita HomeResponse: field 1 contains repeated section entries in field 1.
 // A section's nested field 1 is its identifier; keep all other fields verbatim.
 (() => {
