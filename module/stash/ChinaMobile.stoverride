@@ -1,139 +1,14 @@
 name: '中国移动 去广告'
-desc: '中国移动首页、通信、搜索与我的页模块定制化净化及 Cookie 获取，支持多开关，需 MitM；无自动签到；更新时间：2026-12-18 23:09:04'
+desc: '中国移动首页、通信、搜索与我的页模块定制化净化及 Cookie 获取，净化默认全开、只保留 Cookie 抓取开关，需 MitM；无自动签到；更新时间：2026-12-18 23:10:44'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile.png'
 openUrl: 'https://apps.apple.com/app/id583700738'
 category: '去广告, 功能增强'
 author: 'your98k【去广告】 YuTalk【整理】'
 homepage: 'https://github.com/your98k/Rule-Hub'
 # 原作者主页：your98k https://github.com/your98k/Rule-Hub
-version: '2026-12-18 23:09:04'
+version: '2026-12-18 23:10:44'
 arguments-version: 1
 arguments:
-  BottomClean:
-    type: switch
-    title: '[底栏] 隐藏-AI灵犀'
-    default: true
-    description: '开关：开启后隐藏「AI灵犀」。若该入口是你常用功能，请保持关闭。'
-  SearchPageClean:
-    type: switch
-    title: '[搜索] 页面净化'
-    default: true
-    description: '开关：控制「搜索 页面净化」。关闭后该项不再处理，出现异常可改回默认。'
-  HomeBasicClean:
-    type: switch
-    title: '[首页] 基础净化'
-    default: true
-    description: '开关：控制「首页 基础净化」。关闭后该项不再处理，出现异常可改回默认。'
-  HideTopFamily:
-    type: switch
-    title: '[首页] 隐藏-爱家'
-    default: false
-    description: '开关：开启后隐藏「爱家」。若该入口是你常用功能，请保持关闭。'
-  HideTopAge:
-    type: switch
-    title: '[首页] 隐藏-网龄'
-    default: false
-    description: '开关：开启后隐藏「网龄」。若该入口是你常用功能，请保持关闭。'
-  HideTopPhone:
-    type: switch
-    title: '[首页] 隐藏-手机'
-    default: false
-    description: '开关：开启后隐藏「手机」。若该入口是你常用功能，请保持关闭。'
-  HideTopNearby:
-    type: switch
-    title: '[首页] 隐藏-附近厅'
-    default: false
-    description: '开关：开启后隐藏「附近厅」。若该入口是你常用功能，请保持关闭。'
-  HideTopAI:
-    type: switch
-    title: '[首页] 隐藏-AI尝鲜'
-    default: false
-    description: '开关：开启后隐藏「AI尝鲜」。若该入口是你常用功能，请保持关闭。'
-  HideTopEnterprise:
-    type: switch
-    title: '[首页] 隐藏-政企'
-    default: false
-    description: '开关：开启后隐藏「政企」。若该入口是你常用功能，请保持关闭。'
-  CommunicationAdClean:
-    type: switch
-    title: '[通信] 页面净化'
-    default: true
-    description: '开关：控制「通信 页面净化」。关闭后该项不再处理，出现异常可改回默认。'
-  MineClean:
-    type: switch
-    title: '[我的] 基础净化'
-    default: true
-    description: '开关：控制「我的 基础净化」。关闭后该项不再处理，出现异常可改回默认。'
-  ServicePageClean:
-    type: switch
-    title: '[我的] 我的服务-广告净化'
-    default: true
-    description: '开关：控制「我的 我的服务-广告净化」。关闭后该项不再处理，出现异常可改回默认。'
-  HideMyCheckIn:
-    type: switch
-    title: '[我的] 隐藏-签到浮窗'
-    default: false
-    description: '开关：开启后隐藏「签到浮窗」。若该入口是你常用功能，请保持关闭。'
-  HideMyMarketing:
-    type: switch
-    title: '[我的] 隐藏-营销区域'
-    default: false
-    description: '开关：开启后隐藏「营销区域」。若该入口是你常用功能，请保持关闭。'
-  HideMyServices:
-    type: switch
-    title: '[我的] 隐藏-我的服务'
-    default: false
-    description: '开关：开启后隐藏「我的服务」。若该入口是你常用功能，请保持关闭。'
-  HideMyFamilyCube:
-    type: switch
-    title: '[我的] 隐藏-我的家庭'
-    default: false
-    description: '开关：开启后隐藏「我的家庭」。若该入口是你常用功能，请保持关闭。'
-  HideMyDevicesCube:
-    type: switch
-    title: '[我的] 隐藏-我的设备'
-    default: false
-    description: '开关：开启后隐藏「我的设备」。若该入口是你常用功能，请保持关闭。'
-  HideMyMiniProgram:
-    type: switch
-    title: '[我的] 隐藏-我的账户'
-    default: false
-    description: '开关：开启后隐藏「我的账户」。若该入口是你常用功能，请保持关闭。'
-  HideMyDigitalHuman:
-    type: switch
-    title: '[我的] 隐藏-AI智能助理'
-    default: false
-    description: '开关：开启后隐藏「AI智能助理」。若该入口是你常用功能，请保持关闭。'
-  HideMySelections:
-    type: switch
-    title: '[我的] 隐藏-我的优选'
-    default: false
-    description: '开关：开启后隐藏「我的优选」。若该入口是你常用功能，请保持关闭。'
-  HideMyGroup:
-    type: switch
-    title: '[我的] 隐藏-我的集团'
-    default: false
-    description: '开关：开启后隐藏「我的集团」。若该入口是你常用功能，请保持关闭。'
-  HideMyRingtone:
-    type: switch
-    title: '[我的] 隐藏-我的彩铃'
-    default: false
-    description: '开关：开启后隐藏「我的彩铃」。若该入口是你常用功能，请保持关闭。'
-  HideMyCloudDrive:
-    type: switch
-    title: '[我的] 隐藏-我的云盘'
-    default: false
-    description: '开关：开启后隐藏「我的云盘」。若该入口是你常用功能，请保持关闭。'
-  HideMyToolbox:
-    type: switch
-    title: '[我的] 隐藏-百宝箱'
-    default: false
-    description: '开关：开启后隐藏「百宝箱」。若该入口是你常用功能，请保持关闭。'
-  HideMyLifeServices:
-    type: switch
-    title: '[我的] 隐藏-生活服务'
-    default: false
-    description: '开关：开启后隐藏「生活服务」。若该入口是你常用功能，请保持关闭。'
   CookieCapture:
     type: switch
     title: '是否开启 Cookie 抓取'
@@ -168,25 +43,21 @@ http:
       type: 'response'
       require-body: true
       timeout: 10
-      argument: '{"HomeBasicClean":${args.HomeBasicClean|json},"HideTopFamily":${args.HideTopFamily|json},"HideTopAge":${args.HideTopAge|json},"HideTopPhone":${args.HideTopPhone|json},"HideTopNearby":${args.HideTopNearby|json},"HideTopAI":${args.HideTopAI|json},"HideTopEnterprise":${args.HideTopEnterprise|json},"BottomClean":${args.BottomClean|json}}'
     - name: 'ChinaMobile_ads'
       match: '^https://(?:client\.app\.coc\.10086\.cn/biz-orange/DN/searchWord/getSearchWordInfo|h\.app\.coc\.10086\.cn/ngpsie/psieapi/psiesearchsdkserver/search/homePage/(?:searchIndex|mobilePreferenceInfo))(?:\?.*)?$'
       type: 'response'
       require-body: true
       timeout: 10
-      argument: '{"SearchPageClean":${args.SearchPageClean|json}}'
     - name: 'ChinaMobile_ads'
       match: '^https://client\.app\.coc\.10086\.cn/biz-orange/DN/call/cson/nativeCallAct/queryPrompt(?:\?.*)?$'
       type: 'response'
       require-body: true
       timeout: 10
-      argument: '{"CommunicationAdClean":${args.CommunicationAdClean|json}}'
     - name: 'ChinaMobile_ads'
       match: '^https://(?:client\.app\.coc\.10086\.cn/biz-orange/DN/myPageNew/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)/biz-orange/DA/baseServiceFunction/getAdverList)(?:\?.*)?$'
       type: 'response'
       require-body: true
       timeout: 10
-      argument: '{"MineClean":${args.MineClean|json},"HideMyCheckIn":${args.HideMyCheckIn|json},"HideMyMarketing":${args.HideMyMarketing|json},"HideMyServices":${args.HideMyServices|json},"HideMyFamilyCube":${args.HideMyFamilyCube|json},"HideMyDevicesCube":${args.HideMyDevicesCube|json},"HideMyMiniProgram":${args.HideMyMiniProgram|json},"HideMyDigitalHuman":${args.HideMyDigitalHuman|json},"HideMySelections":${args.HideMySelections|json},"HideMyGroup":${args.HideMyGroup|json},"HideMyRingtone":${args.HideMyRingtone|json},"HideMyCloudDrive":${args.HideMyCloudDrive|json},"HideMyToolbox":${args.HideMyToolbox|json},"HideMyLifeServices":${args.HideMyLifeServices|json},"ServicePageClean":${args.ServicePageClean|json}}'
     - name: 'ChinaMobile_ads'
       match: '^https://(?:(?:h\.app\.coc\.10086\.cn/biz-orange/DH/(?:message_query/message/query/list|myCardVoucher/getBannerList)|app\.10086\.cn/biz-orange/DA/commonBoard/getCommonBoard)(?:\?.*)?|(touch\.10086\.cn/i/v1/cust/(?:aiMainQry|iopBatchQry)/[^?]+(?:\?.*)?))$'
       type: 'response'
@@ -201,8 +72,8 @@ http:
 
 script-providers:
   ChinaMobile_ads:
-    url: 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js'
+    url: 'https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads.js?v=20261218231044'
     interval: 86400
   cmcc_cookie:
-    url: 'https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-cookie.js?v=20261218230904'
+    url: 'https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-cookie.js?v=20261218231044'
     interval: 86400

@@ -1,5 +1,5 @@
 #!name=中国移动去广告
-#!desc=中国移动首页、通信、搜索与我的页模块定制化净化及 Cookie 获取，支持多开关，需 MitM；无自动签到；更新时间：2026-12-18 23:09:04
+#!desc=中国移动首页、通信、搜索与我的页模块定制化净化及 Cookie 获取，净化默认全开、只保留 Cookie 抓取开关，需 MitM；无自动签到；更新时间：2026-12-18 23:10:44
 #!openUrl=https://apps.apple.com/app/id583700738
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/chinamobile.png
 #!tag=去广告,功能增强
@@ -12,37 +12,12 @@
 #!date=2026-12-18
 
 # 注意：
-# 1. 参数共 26 个，默认值按源文件：默认 true 的是 BottomClean、SearchPageClean、HomeBasicClean、CommunicationAdClean、MineClean、ServicePageClean，其余默认 false。
+# 1. 净化开关已全部删掉、默认全开（脚本默认值全 true）；设置只保留 CookieCapture 一个开关。
 # 2. 本文件用 Loon 3.5.1(983) 起的新版 Script / Rewrite 语法（官方文档 https://nsloon.app/en/docs/Plugin/、https://nsloon.app/en/docs/Rewrite/rewrite_v2/）；新语法里 requires-body 写作 requires_body。
 # 4. Cookie 抓取 1 条（autoLogin 登录信封），由 CookieCapture 开关控制，关掉不抓；无自动签到。原查积分、签到标识两条已删（查积分条脚本本就不处理、签到标识属签到功能）。
 # 5. 本模块的 Cookie 抓取脚本抓登录 Cookie，与仓库已有的 10086 话费查询模块（module/stash/china-mobile-hark-stash-all-in-one.stoverride）有重叠：两者都监听 client.app.coc.10086.cn 的 autoLogin 请求并抓 Cookie/登录凭证，保存位置不同（cmcc-cookie.js 用 cmcc_login 键，话费查询模块用自带存储），同时启用会重复抓取、可能互相覆盖会话；两个模块不要同时开，只留一个抓 Cookie。
 
 [Argument]
-BottomClean=switch,true,type=boolean,tag=[底栏] 隐藏-AI灵犀,desc=开关：开启后隐藏「AI灵犀」。若该入口是你常用功能，请保持关闭。
-SearchPageClean=switch,true,type=boolean,tag=[搜索] 页面净化,desc=开关：控制「搜索 页面净化」。关闭后该项不再处理，出现异常可改回默认。
-HomeBasicClean=switch,true,type=boolean,tag=[首页] 基础净化,desc=开关：控制「首页 基础净化」。关闭后该项不再处理，出现异常可改回默认。
-HideTopFamily=switch,false,type=boolean,tag=[首页] 隐藏-爱家,desc=开关：开启后隐藏「爱家」。若该入口是你常用功能，请保持关闭。
-HideTopAge=switch,false,type=boolean,tag=[首页] 隐藏-网龄,desc=开关：开启后隐藏「网龄」。若该入口是你常用功能，请保持关闭。
-HideTopPhone=switch,false,type=boolean,tag=[首页] 隐藏-手机,desc=开关：开启后隐藏「手机」。若该入口是你常用功能，请保持关闭。
-HideTopNearby=switch,false,type=boolean,tag=[首页] 隐藏-附近厅,desc=开关：开启后隐藏「附近厅」。若该入口是你常用功能，请保持关闭。
-HideTopAI=switch,false,type=boolean,tag=[首页] 隐藏-AI尝鲜,desc=开关：开启后隐藏「AI尝鲜」。若该入口是你常用功能，请保持关闭。
-HideTopEnterprise=switch,false,type=boolean,tag=[首页] 隐藏-政企,desc=开关：开启后隐藏「政企」。若该入口是你常用功能，请保持关闭。
-CommunicationAdClean=switch,true,type=boolean,tag=[通信] 页面净化,desc=开关：控制「通信 页面净化」。关闭后该项不再处理，出现异常可改回默认。
-MineClean=switch,true,type=boolean,tag=[我的] 基础净化,desc=开关：控制「我的 基础净化」。关闭后该项不再处理，出现异常可改回默认。
-ServicePageClean=switch,true,type=boolean,tag=[我的] 我的服务-广告净化,desc=开关：控制「我的 我的服务-广告净化」。关闭后该项不再处理，出现异常可改回默认。
-HideMyCheckIn=switch,false,type=boolean,tag=[我的] 隐藏-签到浮窗,desc=开关：开启后隐藏「签到浮窗」。若该入口是你常用功能，请保持关闭。
-HideMyMarketing=switch,false,type=boolean,tag=[我的] 隐藏-营销区域,desc=开关：开启后隐藏「营销区域」。若该入口是你常用功能，请保持关闭。
-HideMyServices=switch,false,type=boolean,tag=[我的] 隐藏-我的服务,desc=开关：开启后隐藏「我的服务」。若该入口是你常用功能，请保持关闭。
-HideMyFamilyCube=switch,false,type=boolean,tag=[我的] 隐藏-我的家庭,desc=开关：开启后隐藏「我的家庭」。若该入口是你常用功能，请保持关闭。
-HideMyDevicesCube=switch,false,type=boolean,tag=[我的] 隐藏-我的设备,desc=开关：开启后隐藏「我的设备」。若该入口是你常用功能，请保持关闭。
-HideMyMiniProgram=switch,false,type=boolean,tag=[我的] 隐藏-我的账户,desc=开关：开启后隐藏「我的账户」。若该入口是你常用功能，请保持关闭。
-HideMyDigitalHuman=switch,false,type=boolean,tag=[我的] 隐藏-AI智能助理,desc=开关：开启后隐藏「AI智能助理」。若该入口是你常用功能，请保持关闭。
-HideMySelections=switch,false,type=boolean,tag=[我的] 隐藏-我的优选,desc=开关：开启后隐藏「我的优选」。若该入口是你常用功能，请保持关闭。
-HideMyGroup=switch,false,type=boolean,tag=[我的] 隐藏-我的集团,desc=开关：开启后隐藏「我的集团」。若该入口是你常用功能，请保持关闭。
-HideMyRingtone=switch,false,type=boolean,tag=[我的] 隐藏-我的彩铃,desc=开关：开启后隐藏「我的彩铃」。若该入口是你常用功能，请保持关闭。
-HideMyCloudDrive=switch,false,type=boolean,tag=[我的] 隐藏-我的云盘,desc=开关：开启后隐藏「我的云盘」。若该入口是你常用功能，请保持关闭。
-HideMyToolbox=switch,false,type=boolean,tag=[我的] 隐藏-百宝箱,desc=开关：开启后隐藏「百宝箱」。若该入口是你常用功能，请保持关闭。
-HideMyLifeServices=switch,false,type=boolean,tag=[我的] 隐藏-生活服务,desc=开关：开启后隐藏「生活服务」。若该入口是你常用功能，请保持关闭。
 CookieCapture=switch,true,type=boolean,tag=是否开启 Cookie 抓取,desc=开关：开启后抓取登录 Cookie 保存；关闭后不再抓取。
 
 [Rewrite]
@@ -54,13 +29,13 @@ response if ${url} ~= /^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:D
 response if ${url} ~= /^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos(?:\?|$)/ then response.json.jq(`if type == "object" then .body = [] else . end`)
 
 [Script]
-response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:homePage\/getTopAreaList|multipleInterfaces\/aggregationData|init\/getNavigation|bottomNavigationService\/getNavigationInfo)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${HomeBasicClean}, ${HideTopFamily}, ${HideTopAge}, ${HideTopPhone}, ${HideTopNearby}, ${HideTopAI}, ${HideTopEnterprise}, ${BottomClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
-response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/searchWord\/getSearchWordInfo|h\.app\.coc\.10086\.cn\/ngpsie\/psieapi\/psiesearchsdkserver\/search\/homePage\/(?:searchIndex|mobilePreferenceInfo))(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${SearchPageClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
-response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/call\/cson\/nativeCallAct\/queryPrompt(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${CommunicationAdClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
-response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)\/biz-orange\/DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js", {${MineClean}, ${HideMyCheckIn}, ${HideMyMarketing}, ${HideMyServices}, ${HideMyFamilyCube}, ${HideMyDevicesCube}, ${HideMyMiniProgram}, ${HideMyDigitalHuman}, ${HideMySelections}, ${HideMyGroup}, ${HideMyRingtone}, ${HideMyCloudDrive}, ${HideMyToolbox}, ${HideMyLifeServices}, ${ServicePageClean}}) with requires_body=true, timeout=10, tag="ChinaMobile_ads"
-response if ${url} ~= /^https:\/\/(?:(?:h\.app\.coc\.10086\.cn\/biz-orange\/DH\/(?:message_query\/message\/query\/list|myCardVoucher\/getBannerList)|app\.10086\.cn\/biz-orange\/DA\/commonBoard\/getCommonBoard)(?:\?.*)?|(touch\.10086\.cn\/i\/v1\/cust\/(?:aiMainQry|iopBatchQry)\/[^?]+(?:\?.*)?))$/ then script("https://raw.githubusercontent.com/your98k/Rule-Hub/main/Script/ChinaMobile.ads.js") with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:homePage\/getTopAreaList|multipleInterfaces\/aggregationData|init\/getNavigation|bottomNavigationService\/getNavigationInfo)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads.js?v=20261218231044") with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/searchWord\/getSearchWordInfo|h\.app\.coc\.10086\.cn\/ngpsie\/psieapi\/psiesearchsdkserver\/search\/homePage\/(?:searchIndex|mobilePreferenceInfo))(?:\?.*)?$/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads.js?v=20261218231044") with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/call\/cson\/nativeCallAct\/queryPrompt(?:\?.*)?$/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads.js?v=20261218231044") with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/(?:client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew|(?:client\.app\.coc\.10086\.cn|h\.app\.coc\.10086\.cn)\/biz-orange\/DA\/baseServiceFunction\/getAdverList)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads.js?v=20261218231044") with requires_body=true, timeout=10, tag="ChinaMobile_ads"
+response if ${url} ~= /^https:\/\/(?:(?:h\.app\.coc\.10086\.cn\/biz-orange\/DH\/(?:message_query\/message\/query\/list|myCardVoucher\/getBannerList)|app\.10086\.cn\/biz-orange\/DA\/commonBoard\/getCommonBoard)(?:\?.*)?|(touch\.10086\.cn\/i\/v1\/cust\/(?:aiMainQry|iopBatchQry)\/[^?]+(?:\?.*)?))$/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/ChinaMobile.ads.js?v=20261218231044") with requires_body=true, timeout=10, tag="ChinaMobile_ads"
 
-request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(onekey|randcode)login\/autoLogin/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-cookie.js?v=20261218230904", {${CookieCapture}}) with requires_body=true, timeout=10, tag="cmcc_cookie"
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/[LD]N\/uam(onekey|randcode)login\/autoLogin/ then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/cmcc-cookie.js?v=20261218231044", {${CookieCapture}}) with requires_body=true, timeout=10, tag="cmcc_cookie"
 
 [MitM]
 hostname = client.app.coc.10086.cn, h.app.coc.10086.cn, app.10086.cn, touch.10086.cn, ad.mcloud.139.com, 10086.cn
