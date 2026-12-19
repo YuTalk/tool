@@ -1,4 +1,4 @@
-# 最后修改：2026-12-20 07:30
+# 最后修改：2026-12-20 07:43
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -98,6 +98,8 @@ host-suffix, a-map.co, direct
 host-suffix, a-map.link, direct
 host-suffix, a-map.vip, direct
 host-suffix, abchina.com, direct
+host-suffix, 300hu.com, direct
+host-suffix, 7477.com, direct
 host-suffix, aifang.com, direct
 host-suffix, aifcdn.com, direct
 host-suffix, algocasts.io, direct
@@ -136,10 +138,12 @@ host-suffix, bytecdn.com, direct
 host-suffix, bytedance.com, direct
 host-suffix, bytedance.net, direct
 host-suffix, bytednsdoc.com, direct
+host-suffix, byteeffecttos.com, direct
 host-suffix, bytegecko.com, direct
 host-suffix, bytegoofy.com, direct
 host-suffix, bytehwm.com, direct
 host-suffix, bytescm.com, direct
+host-suffix, bytetcc.com, direct
 host-suffix, bytetos.com, direct
 host-suffix, bytexservice.com, direct
 host-suffix, c-ctrip.com, direct
@@ -158,6 +162,7 @@ host-suffix, cmbchina.com, direct
 host-suffix, cmbimg.com, direct
 host-suffix, cmpassport.com, direct
 host-suffix, cn, direct
+host-suffix, cmpay.com, direct
 host-suffix, cn163.net, direct
 host-suffix, cnmstl.net, direct
 host-suffix, colinker.com, direct
@@ -250,6 +255,7 @@ host-suffix, hellobike.com, direct
 host-suffix, hellolocallife.com, direct
 host-suffix, hemamax.com, direct
 host-suffix, hemaos.com, direct
+host-suffix, heytapmobi.com, direct
 host-suffix, heytea-co.com, direct
 host-suffix, hichina.com, direct
 host-suffix, hihonor.com, direct
@@ -294,6 +300,7 @@ host-suffix, ixigua.com, direct
 host-suffix, ixiguavideo.com, direct
 host-suffix, jd.hk, direct
 host-suffix, jdcdn.com, direct
+host-suffix, jdcloud-oss.com, direct
 host-suffix, jddj.com, direct
 host-suffix, jdl.com, direct
 host-suffix, jdpay.com, direct
@@ -313,6 +320,7 @@ host-suffix, ke.com, direct
 host-suffix, keep.com, direct
 host-suffix, kgimg.com, direct
 host-suffix, knewone.com, direct
+host-suffix, komect.com, direct
 host-suffix, koowo.com, direct
 host-suffix, koubei.com, direct
 host-suffix, ksosoft.com, direct
@@ -348,6 +356,7 @@ host-suffix, meizu.com, direct
 host-suffix, miaopai.com, direct
 host-suffix, mihoyo.com, direct
 host-suffix, miui.com, direct
+host-suffix, mmarket.com, direct
 host-suffix, mob.com, direct
 host-suffix, mobike.com, direct
 host-suffix, mogoo.com, direct
@@ -390,6 +399,7 @@ host-suffix, realme.com, direct
 host-suffix, repaik.com, direct
 host-suffix, retouchpics.com, direct
 host-suffix, ruguoapp.com, direct
+host-suffix, rumt-zh.com, direct
 host-suffix, runoob.com, direct
 host-suffix, sandai.net, direct
 host-suffix, sankuai.com, direct
@@ -446,6 +456,7 @@ host-suffix, upaiyun.com, direct
 host-suffix, upyun.com, direct
 host-suffix, uxengine.net, direct
 host-suffix, vipshop.com, direct
+host-suffix, volcvideos.com, direct
 host-suffix, wandoujia.com, direct
 host-suffix, wechatlegal.net, direct
 host-suffix, wechatos.net, direct
@@ -458,6 +469,7 @@ host-suffix, womai.com, direct
 host-suffix, wpscdn.com, direct
 host-suffix, wtzw.com, direct
 host-suffix, wukong.com, direct
+host-suffix, wxgateway.com, direct
 host-suffix, xdrig.com, direct
 host-suffix, xiachufang.com, direct
 host-suffix, xiami.com, direct

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-20 07:30
+# 最后修改：2026-12-20 07:43
 DOMAIN-SUFFIX,baidu.com
 DOMAIN-SUFFIX,qq.com
 DOMAIN-SUFFIX,weixin.com
@@ -98,6 +98,8 @@ DOMAIN-SUFFIX,a-map.co
 DOMAIN-SUFFIX,a-map.link
 DOMAIN-SUFFIX,a-map.vip
 DOMAIN-SUFFIX,abchina.com
+DOMAIN-SUFFIX,300hu.com
+DOMAIN-SUFFIX,7477.com
 DOMAIN-SUFFIX,aifang.com
 DOMAIN-SUFFIX,aifcdn.com
 DOMAIN-SUFFIX,algocasts.io
@@ -136,10 +138,12 @@ DOMAIN-SUFFIX,bytecdn.com
 DOMAIN-SUFFIX,bytedance.com
 DOMAIN-SUFFIX,bytedance.net
 DOMAIN-SUFFIX,bytednsdoc.com
+DOMAIN-SUFFIX,byteeffecttos.com
 DOMAIN-SUFFIX,bytegecko.com
 DOMAIN-SUFFIX,bytegoofy.com
 DOMAIN-SUFFIX,bytehwm.com
 DOMAIN-SUFFIX,bytescm.com
+DOMAIN-SUFFIX,bytetcc.com
 DOMAIN-SUFFIX,bytetos.com
 DOMAIN-SUFFIX,bytexservice.com
 DOMAIN-SUFFIX,c-ctrip.com
@@ -158,6 +162,7 @@ DOMAIN-SUFFIX,cmbchina.com
 DOMAIN-SUFFIX,cmbimg.com
 DOMAIN-SUFFIX,cmpassport.com
 DOMAIN-SUFFIX,cn
+DOMAIN-SUFFIX,cmpay.com
 DOMAIN-SUFFIX,cn163.net
 DOMAIN-SUFFIX,cnmstl.net
 DOMAIN-SUFFIX,colinker.com
@@ -250,6 +255,7 @@ DOMAIN-SUFFIX,hellobike.com
 DOMAIN-SUFFIX,hellolocallife.com
 DOMAIN-SUFFIX,hemamax.com
 DOMAIN-SUFFIX,hemaos.com
+DOMAIN-SUFFIX,heytapmobi.com
 DOMAIN-SUFFIX,heytea-co.com
 DOMAIN-SUFFIX,hichina.com
 DOMAIN-SUFFIX,hihonor.com
@@ -294,6 +300,7 @@ DOMAIN-SUFFIX,ixigua.com
 DOMAIN-SUFFIX,ixiguavideo.com
 DOMAIN-SUFFIX,jd.hk
 DOMAIN-SUFFIX,jdcdn.com
+DOMAIN-SUFFIX,jdcloud-oss.com
 DOMAIN-SUFFIX,jddj.com
 DOMAIN-SUFFIX,jdl.com
 DOMAIN-SUFFIX,jdpay.com
@@ -313,6 +320,7 @@ DOMAIN-SUFFIX,ke.com
 DOMAIN-SUFFIX,keep.com
 DOMAIN-SUFFIX,kgimg.com
 DOMAIN-SUFFIX,knewone.com
+DOMAIN-SUFFIX,komect.com
 DOMAIN-SUFFIX,koowo.com
 DOMAIN-SUFFIX,koubei.com
 DOMAIN-SUFFIX,ksosoft.com
@@ -348,6 +356,7 @@ DOMAIN-SUFFIX,meizu.com
 DOMAIN-SUFFIX,miaopai.com
 DOMAIN-SUFFIX,mihoyo.com
 DOMAIN-SUFFIX,miui.com
+DOMAIN-SUFFIX,mmarket.com
 DOMAIN-SUFFIX,mob.com
 DOMAIN-SUFFIX,mobike.com
 DOMAIN-SUFFIX,mogoo.com
@@ -390,6 +399,7 @@ DOMAIN-SUFFIX,realme.com
 DOMAIN-SUFFIX,repaik.com
 DOMAIN-SUFFIX,retouchpics.com
 DOMAIN-SUFFIX,ruguoapp.com
+DOMAIN-SUFFIX,rumt-zh.com
 DOMAIN-SUFFIX,runoob.com
 DOMAIN-SUFFIX,sandai.net
 DOMAIN-SUFFIX,sankuai.com
@@ -446,6 +456,7 @@ DOMAIN-SUFFIX,upaiyun.com
 DOMAIN-SUFFIX,upyun.com
 DOMAIN-SUFFIX,uxengine.net
 DOMAIN-SUFFIX,vipshop.com
+DOMAIN-SUFFIX,volcvideos.com
 DOMAIN-SUFFIX,wandoujia.com
 DOMAIN-SUFFIX,wechatlegal.net
 DOMAIN-SUFFIX,wechatos.net
@@ -458,6 +469,7 @@ DOMAIN-SUFFIX,womai.com
 DOMAIN-SUFFIX,wpscdn.com
 DOMAIN-SUFFIX,wtzw.com
 DOMAIN-SUFFIX,wukong.com
+DOMAIN-SUFFIX,wxgateway.com
 DOMAIN-SUFFIX,xdrig.com
 DOMAIN-SUFFIX,xiachufang.com
 DOMAIN-SUFFIX,xiami.com
