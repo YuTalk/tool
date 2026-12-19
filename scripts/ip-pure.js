@@ -156,8 +156,7 @@
   function fetchJSON(url, route, cb, headers, timeoutMs) {
     if (isQX) {
       var opts = route === "DIRECT" ? { policy: "direct" } : (nodeName !== "当前节点" ? { policy: nodeName } : {});
-      opts.timeout = timeoutMs || 4000; // QX opts.timeout 按毫秒传（与 Loon 一致），真机待验
-      $task.fetch({ url: url, headers: headers || {}, opts: opts }).then(function (r) {
+      $task.fetch({ url: url, headers: headers || {}, opts: opts, timeout: timeoutMs || 4000 }).then(function (r) {
         try { cb(JSON.parse(r.body)); } catch (e) { cb(null); }
       }, function () { cb(null); });
     } else if (isStash) {
@@ -201,9 +200,6 @@
     ];
     if (isStash) {
       $done({ title: "🌿 IP纯净度", content: rows.map(function (r) { return r[0] + "：" + r[1]; }).join("\n") });
-    } else if (isQX) {
-      $notify("🌿 IP纯净度", nodeName, rows.map(function (r) { return r[0] + "：" + r[1]; }).join("\n"));
-      $done();
     } else {
       var html = '<p style="font-family:-apple-system;font-size:large">' +
         rows.map(function (r) { return "<b>" + esc(r[0]) + "</b> : " + esc(r[1]); }).join("</br>") + "</p>";
@@ -279,10 +275,15 @@
   }
 
   if (isQX) {
-    $configuration.sendMessage({ action: "get_server_description" }).then(function (r) {
-      try { var o = typeof r === "string" ? JSON.parse(r) : r; if (o && o.policy) nodeName = o.policy; } catch (e) {}
+    if (typeof $environment !== "undefined" && $environment.params) {
+      nodeName = String($environment.params);
       run();
-    }, function () { run(); });
+    } else {
+      $configuration.sendMessage({ action: "get_server_description" }).then(function (r) {
+        try { var o = typeof r === "string" ? JSON.parse(r) : r; if (o && o.policy) nodeName = o.policy; } catch (e) {}
+        run();
+      }, function () { run(); });
+    }
   } else if (!isStash && typeof $environment !== "undefined" && $environment.params) {
     nodeName = $environment.params.node || nodeName;
     run();
