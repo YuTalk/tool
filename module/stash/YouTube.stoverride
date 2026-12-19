@@ -1,14 +1,14 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 name: 'YouTube'
-desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放（Beta 版多后台保活：切歌续播也补后台标记）、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；更新时间：2026-12-19 03:04:09'
+desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放（多后台保活：切歌续播也补后台标记）、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；拦继续观看提醒；更新时间：2026-12-19 17:54:00'
 homepage: 'https://github.com/devchristian1337/loon-plugins'
 openUrl: 'https://github.com/devchristian1337/loon-plugins'
 author: 'devchristian1337【原版】 YuTalk【魔改】'
 icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
 category: 'stash'
-date: '2026-12-19 02:47:14'
-version: '2026-12-19 02:47:14'
+date: '2026-12-19 17:54:00'
+version: '2026-12-19 17:54:00'
 arguments-version: 1
 arguments:
   background_playback:
@@ -171,6 +171,11 @@ http:
       binary-mode: true
       timeout: 10
       argument: '{"background_playback":${args.background_playback|json},"hide_shorts_everywhere":${args.hide_shorts_everywhere|json}}'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:next|browse|config)(?:\?[^#]*)?$'
+      name: youtube-continue
+      type: request
+      require-body: true
+      timeout: 10
 rules:
   - AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
   - AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
@@ -188,4 +193,7 @@ script-providers:
     interval: 86400
   youtube-response:
     url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440"
+    interval: 86400
+  youtube-continue:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-continue.js?v=20261219175400"
     interval: 86400
