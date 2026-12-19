@@ -1,0 +1,199 @@
+# 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
+# 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
+name: 'YouTube Beta'
+desc: 'YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），可选后台播放（Beta 版多后台保活：切歌续播也补后台标记）、字幕翻译、歌词翻译、隐藏 Shorts 与底部按钮；Beta 多拦继续观看提醒（试用，不保证）；更新时间：2026-12-19 17:18:00'
+homepage: 'https://github.com/devchristian1337/loon-plugins'
+openUrl: 'https://github.com/devchristian1337/loon-plugins'
+author: 'devchristian1337【原版】 YuTalk【魔改】'
+icon: 'https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/YouTube.png'
+category: 'stash'
+date: '2026-12-19 17:18:00'
+version: '2026-12-19 17:18:00'
+arguments-version: 1
+arguments:
+  background_playback:
+    type: switch
+    title: 后台播放
+    description: 'YouTube 与 YouTube Music 切到别的 App 或锁屏声音继续放'
+    default: false
+  translation_vendor:
+    type: select
+    title: 翻译来源
+    description: '字幕和歌词共用；谷歌免费不用填密钥；微软需密钥和地区、百度需 appid 和密钥，缺了弹通知提醒（1 小时内只弹一次）并自动回退谷歌翻译'
+    default: Google
+    options:
+      - value: Google
+        label: 谷歌翻译（免费免密钥）
+      - value: Microsoft
+        label: 微软翻译
+      - value: Baidu
+        label: 百度翻译
+  lyric_translation:
+    type: switch
+    title: 歌词翻译
+    description: 'YouTube Music 歌词原文下追加译文，翻译来源与目标语言和字幕共用；关掉则不翻译'
+    default: true
+  translation_enabled:
+    type: switch
+    title: 字幕翻译
+    description: '把已有字幕翻成下面选的语言'
+    default: false
+  translation_target:
+    type: select
+    title: 目标语言
+    description: '字幕和歌词共用；简体中文或美式英语'
+    default: zh-CN
+    options:
+      - value: zh-CN
+        label: 简体中文
+      - value: en-US
+        label: 美式英语
+  logLevel:
+    type: select
+    title: 日志等级
+    description: '默认只弹报错；报错加来源会多弹翻译来源通知；全部连调试信息都弹'
+    default: WARN
+    options:
+      - value: WARN
+        label: 只弹报错（默认）
+      - value: INFO
+        label: 报错加来源
+      - value: DEBUG
+        label: 全部
+  hide_shorts_everywhere:
+    type: switch
+    title: 隐藏 Shorts 按钮
+    description: '首页、搜索的 Shorts 栏和底部 Shorts 按钮都去掉'
+    default: false
+  hide_create_button:
+    type: switch
+    title: 隐藏创建按钮
+    description: '底部栏有约一小时缓存，重启 App 生效'
+    default: false
+  msKey:
+    type: input
+    title: 微软翻译密钥
+    description: '选微软翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
+    default: ''
+  msRegion:
+    type: input
+    title: 微软翻译地区
+    description: '选微软翻译时必填，如 eastasia；缺了弹通知提醒并自动回退谷歌翻译'
+    default: ''
+  appid:
+    type: input
+    title: 百度翻译 appid
+    description: '选百度翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
+    default: ''
+  securityKey:
+    type: input
+    title: 百度翻译密钥
+    description: '选百度翻译时必填，缺了弹通知提醒并自动回退谷歌翻译'
+    default: ''
+http:
+  mitm:
+    - youtubei.googleapis.com
+    - youtubei-att.googleapis.com
+    - youtube.com
+    - www.youtube.com
+    - m.youtube.com
+    - music.youtube.com
+    - '*.googlevideo.com'
+  script:
+    - match: '^https://(?:www\.|m\.)?youtube\.com/api/timedtext\?[^#]+$'
+      name: youtube-timedtext
+      type: request
+      require-body: false
+      timeout: 10
+      argument: '{"translation_enabled":${args.translation_enabled|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json},"logLevel":${args.logLevel|json}}'
+    - match: '^https://(?:www\.|m\.)?youtube\.com/api/timedtext\?[^#]+$'
+      name: youtube-timedtext
+      type: response
+      require-body: true
+      timeout: 10
+      argument: '{"translation_enabled":${args.translation_enabled|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json},"logLevel":${args.logLevel|json}}'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/log_event(?:\?[^#]*)?$'
+      name: youtube-request
+      type: request
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(?:\?[^#]*)?$'
+      name: youtube-request
+      type: request
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/player/ad_break(?:\?[^#]*)?$'
+      name: youtube-request
+      type: request
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:config|log_event)(?:\?[^#]*)?$'
+      name: youtube-response
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/guide(?:\?[^#]*)?$'
+      name: youtube-response
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+      argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"hide_create_button":${args.hide_create_button|json}}'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(next|search)(\?[^#]*)?$'
+      name: youtube-response
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+      argument: '{"background_playback":${args.background_playback|json},"hide_shorts_everywhere":${args.hide_shorts_everywhere|json}}'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:browse|get_panel)(?:\?[^#]*)?$'
+      name: youtube-browse
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 30
+      argument: '{"hide_shorts_everywhere":${args.hide_shorts_everywhere|json},"lyric_translation":${args.lyric_translation|json},"translation_vendor":${args.translation_vendor|json},"translation_target":${args.translation_target|json},"msKey":${args.msKey|json},"msRegion":${args.msRegion|json},"appid":${args.appid|json},"securityKey":${args.securityKey|json},"logLevel":${args.logLevel|json}}'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:player|get_watch)(\?[^#]*)?$'
+      name: youtube-response
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+      argument: '{"background_playback":${args.background_playback|json},"hide_shorts_everywhere":${args.hide_shorts_everywhere|json}}'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/reel/reel_watch_sequence(?:\?[^#]*)?$'
+      name: youtube-response
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+      argument: '{"background_playback":${args.background_playback|json},"hide_shorts_everywhere":${args.hide_shorts_everywhere|json}}'
+    - match: '^https://(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)/youtubei/v1/(?:next|browse|config)(?:\?[^#]*)?$'
+      name: youtube-continue-beta
+      type: request
+      require-body: true
+      timeout: 10
+rules:
+  - AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+  - AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+  - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
+  - AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+script-providers:
+  youtube-timedtext:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-timedtext.js?v=20261217162100"
+    interval: 86400
+  youtube-browse:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-browse.js?v=20261217162100"
+    interval: 86400
+  youtube-request:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-request.min.js?v=20261217130440"
+    interval: 86400
+  youtube-response:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/upstream/youtube-response.min.js?v=20261217130440"
+    interval: 86400
+  youtube-continue-beta:
+    url: "https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-continue-beta.js?v=20261219171800"
+    interval: 86400
