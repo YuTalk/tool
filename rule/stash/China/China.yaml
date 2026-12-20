@@ -1,4 +1,4 @@
-# 最后修改：2026-12-20 13:21
+# 最后修改：2026-12-21 07:12
 payload:
   - DOMAIN-SUFFIX,baidu.com
   - DOMAIN-SUFFIX,qq.com
@@ -755,3 +755,5 @@ payload:
   - DOMAIN-SUFFIX,cdngslb.com
   - DOMAIN-SUFFIX,wasu.tv
   - DOMAIN-SUFFIX,chengzijianzhan.com
+  - DOMAIN-SUFFIX,ndcpp.com
+  - DOMAIN-SUFFIX,ks-cdn.com

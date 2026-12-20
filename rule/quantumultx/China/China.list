@@ -1,4 +1,4 @@
-# 最后修改：2026-12-20 13:21
+# 最后修改：2026-12-21 07:12
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -755,3 +755,5 @@ host-suffix, alibabadns.com, direct
 host-suffix, cdngslb.com, direct
 host-suffix, wasu.tv, direct
 host-suffix, chengzijianzhan.com, direct
+host-suffix, ndcpp.com, direct
+host-suffix, ks-cdn.com, direct

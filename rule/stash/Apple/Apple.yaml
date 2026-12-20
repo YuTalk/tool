@@ -1,4 +1,4 @@
-# 最后修改：2026-12-16 02:20
+# 最后修改：2026-12-21 07:12
 payload:
   - DOMAIN-SUFFIX,apple.com
   - DOMAIN-SUFFIX,icloud.com
@@ -20,3 +20,4 @@ payload:
   - DOMAIN-SUFFIX,apple-mapkit.com
   - DOMAIN-SUFFIX,me.com
   - DOMAIN-SUFFIX,appsto.re
+  - DOMAIN-SUFFIX,qtlcdn.com
