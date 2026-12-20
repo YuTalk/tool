@@ -141,6 +141,7 @@ payload:
   - DOMAIN-SUFFIX,bytednsdoc.com
   - DOMAIN-SUFFIX,byteeffecttos.com
   - DOMAIN-SUFFIX,bytegecko.com
+  - DOMAIN-SUFFIX,bytegeckoext.com
   - DOMAIN-SUFFIX,bytegoofy.com
   - DOMAIN-SUFFIX,bytehwm.com
   - DOMAIN-SUFFIX,bytescm.com
@@ -150,6 +151,7 @@ payload:
   - DOMAIN-SUFFIX,c-ctrip.com
   - DOMAIN-SUFFIX,c3x.me
   - DOMAIN-SUFFIX,cainiaoyizhan.com
+  - DOMAIN-SUFFIX,caiyunapp.com
   - DOMAIN-SUFFIX,calorietech.com
   - DOMAIN-SUFFIX,ceair.com
   - DOMAIN-SUFFIX,chaipip.com
@@ -195,6 +197,7 @@ payload:
   - DOMAIN-SUFFIX,dongchediapp.com
   - DOMAIN-SUFFIX,dou.top
   - DOMAIN-SUFFIX,doubanio.com
+  - DOMAIN-SUFFIX,doupay.com
   - DOMAIN-SUFFIX,douyinact.com
   - DOMAIN-SUFFIX,douyinec.com
   - DOMAIN-SUFFIX,douyinliving.com
@@ -424,6 +427,7 @@ payload:
   - DOMAIN-SUFFIX,suning.com
   - DOMAIN-SUFFIX,taihe.com
   - DOMAIN-SUFFIX,taopiaopiao.com
+  - DOMAIN-SUFFIX,tencentdi.com
   - DOMAIN-SUFFIX,tencentmind.com
   - DOMAIN-SUFFIX,tenpay.com
   - DOMAIN-SUFFIX,th-sjy.com
