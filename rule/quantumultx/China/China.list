@@ -135,6 +135,7 @@ host-suffix, biligame.com, direct
 host-suffix, bilivideo.net, direct
 host-suffix, bootcss.com, direct
 host-suffix, bytecdn.com, direct
+host-suffix, byted-ug.com, direct
 host-suffix, bytedance.com, direct
 host-suffix, bytedance.net, direct
 host-suffix, bytednsdoc.com, direct
@@ -143,6 +144,8 @@ host-suffix, bytegecko.com, direct
 host-suffix, bytegeckoext.com, direct
 host-suffix, bytegoofy.com, direct
 host-suffix, bytehwm.com, direct
+host-suffix, bytemaimg.com, direct
+host-suffix, bytemastatic.com, direct
 host-suffix, bytescm.com, direct
 host-suffix, bytetcc.com, direct
 host-suffix, bytetos.com, direct
@@ -215,6 +218,7 @@ host-suffix, ecitic.com, direct
 host-suffix, ecombdapi.com, direct
 host-suffix, ecombdimg.com, direct
 host-suffix, ecombdpage.com, direct
+host-suffix, ecombdstatic.com, direct
 host-suffix, ele.to, direct
 host-suffix, element-plus.org, direct
 host-suffix, elong.com, direct
@@ -313,6 +317,7 @@ host-suffix, jianshu.com, direct
 host-suffix, jianshu.io, direct
 host-suffix, jiathis.com, direct
 host-suffix, jingdong.com, direct
+host-suffix, jinritemai.com, direct
 host-suffix, jinritoutiao.com, direct
 host-suffix, jomodns.com, direct
 host-suffix, jumei.com, direct
@@ -329,6 +334,7 @@ host-suffix, koubei.com, direct
 host-suffix, ksosoft.com, direct
 host-suffix, kspkg.com, direct
 host-suffix, ksyun.com, direct
+host-suffix, ksyuncdn.com, direct
 host-suffix, ksyungslb.com, direct
 host-suffix, kuaishou.com, direct
 host-suffix, kugou.net, direct
@@ -460,6 +466,7 @@ host-suffix, upaiyun.com, direct
 host-suffix, upyun.com, direct
 host-suffix, uxengine.net, direct
 host-suffix, vipshop.com, direct
+host-suffix, volcvideo.com, direct
 host-suffix, volcvideos.com, direct
 host-suffix, wandoujia.com, direct
 host-suffix, wechatlegal.net, direct

@@ -136,6 +136,7 @@ payload:
   - DOMAIN-SUFFIX,bilivideo.net
   - DOMAIN-SUFFIX,bootcss.com
   - DOMAIN-SUFFIX,bytecdn.com
+  - DOMAIN-SUFFIX,byted-ug.com
   - DOMAIN-SUFFIX,bytedance.com
   - DOMAIN-SUFFIX,bytedance.net
   - DOMAIN-SUFFIX,bytednsdoc.com
@@ -144,6 +145,8 @@ payload:
   - DOMAIN-SUFFIX,bytegeckoext.com
   - DOMAIN-SUFFIX,bytegoofy.com
   - DOMAIN-SUFFIX,bytehwm.com
+  - DOMAIN-SUFFIX,bytemaimg.com
+  - DOMAIN-SUFFIX,bytemastatic.com
   - DOMAIN-SUFFIX,bytescm.com
   - DOMAIN-SUFFIX,bytetcc.com
   - DOMAIN-SUFFIX,bytetos.com
@@ -216,6 +219,7 @@ payload:
   - DOMAIN-SUFFIX,ecombdapi.com
   - DOMAIN-SUFFIX,ecombdimg.com
   - DOMAIN-SUFFIX,ecombdpage.com
+  - DOMAIN-SUFFIX,ecombdstatic.com
   - DOMAIN-SUFFIX,ele.to
   - DOMAIN-SUFFIX,element-plus.org
   - DOMAIN-SUFFIX,elong.com
@@ -314,6 +318,7 @@ payload:
   - DOMAIN-SUFFIX,jianshu.io
   - DOMAIN-SUFFIX,jiathis.com
   - DOMAIN-SUFFIX,jingdong.com
+  - DOMAIN-SUFFIX,jinritemai.com
   - DOMAIN-SUFFIX,jinritoutiao.com
   - DOMAIN-SUFFIX,jomodns.com
   - DOMAIN-SUFFIX,jumei.com
@@ -330,6 +335,7 @@ payload:
   - DOMAIN-SUFFIX,ksosoft.com
   - DOMAIN-SUFFIX,kspkg.com
   - DOMAIN-SUFFIX,ksyun.com
+  - DOMAIN-SUFFIX,ksyuncdn.com
   - DOMAIN-SUFFIX,ksyungslb.com
   - DOMAIN-SUFFIX,kuaishou.com
   - DOMAIN-SUFFIX,kugou.net
@@ -461,6 +467,7 @@ payload:
   - DOMAIN-SUFFIX,upyun.com
   - DOMAIN-SUFFIX,uxengine.net
   - DOMAIN-SUFFIX,vipshop.com
+  - DOMAIN-SUFFIX,volcvideo.com
   - DOMAIN-SUFFIX,volcvideos.com
   - DOMAIN-SUFFIX,wandoujia.com
   - DOMAIN-SUFFIX,wechatlegal.net
