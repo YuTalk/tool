@@ -1,4 +1,4 @@
-# 最后修改：2026-12-20 11:45
+# 最后修改：2026-12-20 13:21
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -751,3 +751,5 @@ host-suffix, yhgfb-cn-static.com, direct
 host-suffix, dailygn.com, direct
 host-suffix, ctobsnssdk.com, direct
 host-suffix, tianwenca.com, direct
+host-suffix, alibabadns.com, direct
+host-suffix, cdngslb.com, direct

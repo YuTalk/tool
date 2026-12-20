@@ -1,4 +1,4 @@
-# 最后修改：2026-12-20 11:45
+# 最后修改：2026-12-20 13:21
 DOMAIN-SUFFIX,baidu.com
 DOMAIN-SUFFIX,qq.com
 DOMAIN-SUFFIX,weixin.com
@@ -751,3 +751,5 @@ DOMAIN-SUFFIX,yhgfb-cn-static.com
 DOMAIN-SUFFIX,dailygn.com
 DOMAIN-SUFFIX,ctobsnssdk.com
 DOMAIN-SUFFIX,tianwenca.com
+DOMAIN-SUFFIX,alibabadns.com
+DOMAIN-SUFFIX,cdngslb.com
