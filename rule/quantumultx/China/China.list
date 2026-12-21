@@ -1,4 +1,4 @@
-# 最后修改：2026-12-21 07:12
+# 最后修改：2026-12-21 10:54
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
 host-suffix, weixin.com, direct
@@ -21,6 +21,20 @@ host-suffix, youku.com, direct
 host-suffix, iqiyi.com, direct
 host-suffix, mgtv.com, direct
 host-suffix, douyin.com, direct
+host, ma5-normal-lf.zijieapi.com, direct
+host, polaris5-normal-gl2.zijieapi.com, direct
+host, ma3-normal-lf.zijieapi.com, direct
+host, bsync3-normal-jj.zijieapi.com, direct
+host, saveu5-normal-lf.zijieapi.com, direct
+host, mssdk3-normal-lf.zijieapi.com, direct
+host, abtest3-misc-lf.zijieapi.com, direct
+host, vcs-lf.zijieapi.com, direct
+host, tnc0-alisc1.zijieapi.com, direct
+host, live-player-log.zijieapi.com, direct
+host, gecko.zijieapi.com, direct
+host, verify-lf.zijieapi.com, direct
+host, tnc0-aliec2.zijieapi.com, direct
+host, keyhub.zijieapi.com, direct
 host-suffix, cctv.com, direct
 host-suffix, sohu.com, direct
 host-suffix, ifeng.com, direct

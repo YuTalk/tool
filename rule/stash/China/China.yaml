@@ -1,4 +1,4 @@
-# 最后修改：2026-12-21 07:12
+# 最后修改：2026-12-21 10:54
 payload:
   - DOMAIN-SUFFIX,baidu.com
   - DOMAIN-SUFFIX,qq.com
@@ -22,6 +22,20 @@ payload:
   - DOMAIN-SUFFIX,iqiyi.com
   - DOMAIN-SUFFIX,mgtv.com
   - DOMAIN-SUFFIX,douyin.com
+  - DOMAIN,ma5-normal-lf.zijieapi.com
+  - DOMAIN,polaris5-normal-gl2.zijieapi.com
+  - DOMAIN,ma3-normal-lf.zijieapi.com
+  - DOMAIN,bsync3-normal-jj.zijieapi.com
+  - DOMAIN,saveu5-normal-lf.zijieapi.com
+  - DOMAIN,mssdk3-normal-lf.zijieapi.com
+  - DOMAIN,abtest3-misc-lf.zijieapi.com
+  - DOMAIN,vcs-lf.zijieapi.com
+  - DOMAIN,tnc0-alisc1.zijieapi.com
+  - DOMAIN,live-player-log.zijieapi.com
+  - DOMAIN,gecko.zijieapi.com
+  - DOMAIN,verify-lf.zijieapi.com
+  - DOMAIN,tnc0-aliec2.zijieapi.com
+  - DOMAIN,keyhub.zijieapi.com
   - DOMAIN-SUFFIX,cctv.com
   - DOMAIN-SUFFIX,sohu.com
   - DOMAIN-SUFFIX,ifeng.com
