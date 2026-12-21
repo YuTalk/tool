@@ -1,4 +1,4 @@
-# 最后修改：2026-12-21 07:12
+# 最后修改：2026-12-22 02:39
 DOMAIN-SUFFIX,apple.com,DIRECT
 DOMAIN-SUFFIX,icloud.com,DIRECT
 DOMAIN-SUFFIX,mzstatic.com,DIRECT
@@ -20,3 +20,5 @@ DOMAIN-SUFFIX,apple-mapkit.com,DIRECT
 DOMAIN-SUFFIX,me.com,DIRECT
 DOMAIN-SUFFIX,appsto.re,DIRECT
 DOMAIN-SUFFIX,qtlcdn.com,DIRECT
+DOMAIN-SUFFIX,itunes-apple.com.akadns.net,DIRECT
+DOMAIN-SUFFIX,lb-apple.com.akadns.net,DIRECT
