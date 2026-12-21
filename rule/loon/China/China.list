@@ -1,4 +1,4 @@
-# 最后修改：2026-12-21 10:55
+# 最后修改：2026-12-21 11:02
 DOMAIN-SUFFIX,10010.com
 DOMAIN-SUFFIX,10086.com
 DOMAIN-SUFFIX,115.com
@@ -29,7 +29,6 @@ DOMAIN-SUFFIX,a-map.co
 DOMAIN-SUFFIX,a-map.link
 DOMAIN-SUFFIX,a-map.vip
 DOMAIN-SUFFIX,abchina.com
-DOMAIN,abtest3-misc-lf.zijieapi.com
 DOMAIN-SUFFIX,acg.tv
 DOMAIN-SUFFIX,aifang.com
 DOMAIN-SUFFIX,aifcdn.com
@@ -81,7 +80,6 @@ DOMAIN-SUFFIX,biligame.com
 DOMAIN-SUFFIX,biligame.net
 DOMAIN-SUFFIX,bilivideo.net
 DOMAIN-SUFFIX,bootcss.com
-DOMAIN,bsync3-normal-jj.zijieapi.com
 DOMAIN-SUFFIX,bytecdn.com
 DOMAIN-SUFFIX,byted-ug.com
 DOMAIN-SUFFIX,bytedance.com
@@ -220,7 +218,6 @@ DOMAIN-SUFFIX,fresh-ideas.cc
 DOMAIN-SUFFIX,freshhema.com
 DOMAIN-SUFFIX,ganji.com
 DOMAIN-SUFFIX,gaode.com
-DOMAIN,gecko.zijieapi.com
 DOMAIN-SUFFIX,geetest.com
 DOMAIN-SUFFIX,gifshow.com
 DOMAIN-SUFFIX,gitee.com
@@ -323,7 +320,6 @@ DOMAIN-SUFFIX,kankan.com
 DOMAIN-SUFFIX,kaola.com
 DOMAIN-SUFFIX,ke.com
 DOMAIN-SUFFIX,keep.com
-DOMAIN,keyhub.zijieapi.com
 DOMAIN-SUFFIX,kgimg.com
 DOMAIN-SUFFIX,kimi.com
 DOMAIN-SUFFIX,kingsoft.com
@@ -352,7 +348,6 @@ DOMAIN-SUFFIX,lemicp.com
 DOMAIN-SUFFIX,lenovo.com
 DOMAIN-SUFFIX,letitfly.me
 DOMAIN-SUFFIX,lianjia.com
-DOMAIN,live-player-log.zijieapi.com
 DOMAIN-SUFFIX,lizhi.fm
 DOMAIN-SUFFIX,lizhi.io
 DOMAIN-SUFFIX,lizhifm.com
@@ -364,8 +359,6 @@ DOMAIN-SUFFIX,luojilab.com
 DOMAIN-SUFFIX,luoo.net
 DOMAIN-SUFFIX,lxdns.com
 DOMAIN-SUFFIX,ly.com
-DOMAIN,ma3-normal-lf.zijieapi.com
-DOMAIN,ma5-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,maimai.wahlap.com
 DOMAIN-SUFFIX,maoyan.com
 DOMAIN-SUFFIX,meilishuo.com
@@ -388,7 +381,6 @@ DOMAIN-SUFFIX,mogu.com
 DOMAIN-SUFFIX,mogujie.com
 DOMAIN-SUFFIX,moji.com
 DOMAIN-SUFFIX,moke.com
-DOMAIN,mssdk3-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,mubu.com
 DOMAIN-SUFFIX,mxbc.com
 DOMAIN-SUFFIX,mxhichina.com
@@ -406,7 +398,6 @@ DOMAIN-SUFFIX,paipai.com
 DOMAIN-SUFFIX,pdfwifi.com
 DOMAIN-SUFFIX,pinduoduo.com
 DOMAIN-SUFFIX,pingan.com
-DOMAIN,polaris5-normal-gl2.zijieapi.com
 DOMAIN-SUFFIX,polyv.net
 DOMAIN-SUFFIX,pplive.com
 DOMAIN-SUFFIX,pps.tv
@@ -443,7 +434,6 @@ DOMAIN-SUFFIX,rumt-zh.com
 DOMAIN-SUFFIX,runoob.com
 DOMAIN-SUFFIX,sandai.net
 DOMAIN-SUFFIX,sankuai.com
-DOMAIN,saveu5-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,segmentfault.com
 DOMAIN-SUFFIX,servicewechat.com
 DOMAIN-SUFFIX,sf-express.com
@@ -487,8 +477,6 @@ DOMAIN-SUFFIX,tiexue.net
 DOMAIN-SUFFIX,tmall.com
 DOMAIN-SUFFIX,tmall.hk
 DOMAIN-SUFFIX,tmiaoo.com
-DOMAIN,tnc0-aliec2.zijieapi.com
-DOMAIN,tnc0-alisc1.zijieapi.com
 DOMAIN-SUFFIX,toscdn.com
 DOMAIN-SUFFIX,toutiao.com
 DOMAIN-SUFFIX,toutiao11.com
@@ -512,8 +500,6 @@ DOMAIN-SUFFIX,upaiyun.com
 DOMAIN-SUFFIX,upyun.com
 DOMAIN-SUFFIX,uxengine.net
 DOMAIN-SUFFIX,variflight.com
-DOMAIN,vcs-lf.zijieapi.com
-DOMAIN,verify-lf.zijieapi.com
 DOMAIN-SUFFIX,vip.com
 DOMAIN-SUFFIX,vipshop.com
 DOMAIN-SUFFIX,vivo.com
@@ -592,6 +578,7 @@ DOMAIN-SUFFIX,zhipin.com
 DOMAIN-SUFFIX,zhongsou.com
 DOMAIN-SUFFIX,zhuanzhuan.com
 DOMAIN-SUFFIX,zhuihd.com
+DOMAIN-SUFFIX,zijieapi.com
 DOMAIN-SUFFIX,zijiecdn.com
 DOMAIN-SUFFIX,zijieimg.net
 DOMAIN-SUFFIX,ziroom.com

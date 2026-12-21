@@ -1,4 +1,4 @@
-# 最后修改：2026-12-21 10:55
+# 最后修改：2026-12-21 11:02
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -29,7 +29,6 @@ host-suffix, a-map.co, direct
 host-suffix, a-map.link, direct
 host-suffix, a-map.vip, direct
 host-suffix, abchina.com, direct
-host, abtest3-misc-lf.zijieapi.com, direct
 host-suffix, acg.tv, direct
 host-suffix, aifang.com, direct
 host-suffix, aifcdn.com, direct
@@ -81,7 +80,6 @@ host-suffix, biligame.com, direct
 host-suffix, biligame.net, direct
 host-suffix, bilivideo.net, direct
 host-suffix, bootcss.com, direct
-host, bsync3-normal-jj.zijieapi.com, direct
 host-suffix, bytecdn.com, direct
 host-suffix, byted-ug.com, direct
 host-suffix, bytedance.com, direct
@@ -220,7 +218,6 @@ host-suffix, fresh-ideas.cc, direct
 host-suffix, freshhema.com, direct
 host-suffix, ganji.com, direct
 host-suffix, gaode.com, direct
-host, gecko.zijieapi.com, direct
 host-suffix, geetest.com, direct
 host-suffix, gifshow.com, direct
 host-suffix, gitee.com, direct
@@ -323,7 +320,6 @@ host-suffix, kankan.com, direct
 host-suffix, kaola.com, direct
 host-suffix, ke.com, direct
 host-suffix, keep.com, direct
-host, keyhub.zijieapi.com, direct
 host-suffix, kgimg.com, direct
 host-suffix, kimi.com, direct
 host-suffix, kingsoft.com, direct
@@ -352,7 +348,6 @@ host-suffix, lemicp.com, direct
 host-suffix, lenovo.com, direct
 host-suffix, letitfly.me, direct
 host-suffix, lianjia.com, direct
-host, live-player-log.zijieapi.com, direct
 host-suffix, lizhi.fm, direct
 host-suffix, lizhi.io, direct
 host-suffix, lizhifm.com, direct
@@ -364,8 +359,6 @@ host-suffix, luojilab.com, direct
 host-suffix, luoo.net, direct
 host-suffix, lxdns.com, direct
 host-suffix, ly.com, direct
-host, ma3-normal-lf.zijieapi.com, direct
-host, ma5-normal-lf.zijieapi.com, direct
 host-suffix, maimai.wahlap.com, direct
 host-suffix, maoyan.com, direct
 host-suffix, meilishuo.com, direct
@@ -388,7 +381,6 @@ host-suffix, mogu.com, direct
 host-suffix, mogujie.com, direct
 host-suffix, moji.com, direct
 host-suffix, moke.com, direct
-host, mssdk3-normal-lf.zijieapi.com, direct
 host-suffix, mubu.com, direct
 host-suffix, mxbc.com, direct
 host-suffix, mxhichina.com, direct
@@ -406,7 +398,6 @@ host-suffix, paipai.com, direct
 host-suffix, pdfwifi.com, direct
 host-suffix, pinduoduo.com, direct
 host-suffix, pingan.com, direct
-host, polaris5-normal-gl2.zijieapi.com, direct
 host-suffix, polyv.net, direct
 host-suffix, pplive.com, direct
 host-suffix, pps.tv, direct
@@ -443,7 +434,6 @@ host-suffix, rumt-zh.com, direct
 host-suffix, runoob.com, direct
 host-suffix, sandai.net, direct
 host-suffix, sankuai.com, direct
-host, saveu5-normal-lf.zijieapi.com, direct
 host-suffix, segmentfault.com, direct
 host-suffix, servicewechat.com, direct
 host-suffix, sf-express.com, direct
@@ -487,8 +477,6 @@ host-suffix, tiexue.net, direct
 host-suffix, tmall.com, direct
 host-suffix, tmall.hk, direct
 host-suffix, tmiaoo.com, direct
-host, tnc0-aliec2.zijieapi.com, direct
-host, tnc0-alisc1.zijieapi.com, direct
 host-suffix, toscdn.com, direct
 host-suffix, toutiao.com, direct
 host-suffix, toutiao11.com, direct
@@ -512,8 +500,6 @@ host-suffix, upaiyun.com, direct
 host-suffix, upyun.com, direct
 host-suffix, uxengine.net, direct
 host-suffix, variflight.com, direct
-host, vcs-lf.zijieapi.com, direct
-host, verify-lf.zijieapi.com, direct
 host-suffix, vip.com, direct
 host-suffix, vipshop.com, direct
 host-suffix, vivo.com, direct
@@ -592,6 +578,7 @@ host-suffix, zhipin.com, direct
 host-suffix, zhongsou.com, direct
 host-suffix, zhuanzhuan.com, direct
 host-suffix, zhuihd.com, direct
+host-suffix, zijieapi.com, direct
 host-suffix, zijiecdn.com, direct
 host-suffix, zijieimg.net, direct
 host-suffix, ziroom.com, direct

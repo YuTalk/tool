@@ -1,4 +1,4 @@
-# 最后修改：2026-12-21 10:55
+# 最后修改：2026-12-21 11:02
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -42,7 +42,6 @@ payload:
   - DOMAIN-SUFFIX,a-map.link
   - DOMAIN-SUFFIX,a-map.vip
   - DOMAIN-SUFFIX,abchina.com
-  - DOMAIN,abtest3-misc-lf.zijieapi.com
   - DOMAIN-SUFFIX,acg.tv
   - DOMAIN-SUFFIX,acgvideo.com
   - DOMAIN-SUFFIX,aifang.com
@@ -117,7 +116,6 @@ payload:
   - DOMAIN-SUFFIX,bilivideo.net
   - DOMAIN-SUFFIX,bootcss.com
   - DOMAIN-SUFFIX,bosszhipin.com
-  - DOMAIN,bsync3-normal-jj.zijieapi.com
   - DOMAIN-SUFFIX,bytecdn.com
   - DOMAIN-SUFFIX,byted-static.com
   - DOMAIN-SUFFIX,byted-ug.com
@@ -291,7 +289,6 @@ payload:
   - DOMAIN-SUFFIX,ganji.com
   - DOMAIN-SUFFIX,ganjistatic1.com
   - DOMAIN-SUFFIX,gaode.com
-  - DOMAIN,gecko.zijieapi.com
   - DOMAIN-SUFFIX,geetest.com
   - DOMAIN-SUFFIX,geilicdn.com
   - DOMAIN-SUFFIX,gifshow.com
@@ -414,7 +411,6 @@ payload:
   - DOMAIN-SUFFIX,ke.com
   - DOMAIN-SUFFIX,keep.com
   - DOMAIN-SUFFIX,keepcdn.com
-  - DOMAIN,keyhub.zijieapi.com
   - DOMAIN-SUFFIX,kgimg.com
   - DOMAIN-SUFFIX,kimi.com
   - DOMAIN-SUFFIX,kingsoft.com
@@ -450,7 +446,6 @@ payload:
   - DOMAIN-SUFFIX,lenovo.com
   - DOMAIN-SUFFIX,letitfly.me
   - DOMAIN-SUFFIX,lianjia.com
-  - DOMAIN,live-player-log.zijieapi.com
   - DOMAIN-SUFFIX,lizhi.fm
   - DOMAIN-SUFFIX,lizhi.io
   - DOMAIN-SUFFIX,lizhifm.com
@@ -462,8 +457,6 @@ payload:
   - DOMAIN-SUFFIX,luoo.net
   - DOMAIN-SUFFIX,lxdns.com
   - DOMAIN-SUFFIX,ly.com
-  - DOMAIN,ma3-normal-lf.zijieapi.com
-  - DOMAIN,ma5-normal-lf.zijieapi.com
   - DOMAIN-SUFFIX,maimai.wahlap.com
   - DOMAIN-SUFFIX,maoyan.com
   - DOMAIN-SUFFIX,meilishuo.com
@@ -491,7 +484,6 @@ payload:
   - DOMAIN-SUFFIX,mogujie.com
   - DOMAIN-SUFFIX,moji.com
   - DOMAIN-SUFFIX,moke.com
-  - DOMAIN,mssdk3-normal-lf.zijieapi.com
   - DOMAIN-SUFFIX,msstatic.com
   - DOMAIN-SUFFIX,mubu.com
   - DOMAIN-SUFFIX,mxbc.com
@@ -520,7 +512,6 @@ payload:
   - DOMAIN-SUFFIX,pinduoduo.net
   - DOMAIN-SUFFIX,pingan.com
   - DOMAIN-SUFFIX,pipix.com
-  - DOMAIN,polaris5-normal-gl2.zijieapi.com
   - DOMAIN-SUFFIX,polyv.net
   - DOMAIN-SUFFIX,pplive.com
   - DOMAIN-SUFFIX,pps.tv
@@ -563,7 +554,6 @@ payload:
   - DOMAIN-SUFFIX,runoob.com
   - DOMAIN-SUFFIX,sandai.net
   - DOMAIN-SUFFIX,sankuai.com
-  - DOMAIN,saveu5-normal-lf.zijieapi.com
   - DOMAIN-SUFFIX,searchpstatp.com
   - DOMAIN-SUFFIX,segmentfault.com
   - DOMAIN-SUFFIX,servicewechat.com
@@ -626,8 +616,6 @@ payload:
   - DOMAIN-SUFFIX,tmall.com
   - DOMAIN-SUFFIX,tmall.hk
   - DOMAIN-SUFFIX,tmiaoo.com
-  - DOMAIN,tnc0-aliec2.zijieapi.com
-  - DOMAIN,tnc0-alisc1.zijieapi.com
   - DOMAIN-SUFFIX,toscdn.com
   - DOMAIN-SUFFIX,toutiao.com
   - DOMAIN-SUFFIX,toutiao11.com
@@ -659,8 +647,6 @@ payload:
   - DOMAIN-SUFFIX,upyun.com
   - DOMAIN-SUFFIX,uxengine.net
   - DOMAIN-SUFFIX,variflight.com
-  - DOMAIN,vcs-lf.zijieapi.com
-  - DOMAIN,verify-lf.zijieapi.com
   - DOMAIN-SUFFIX,vip.com
   - DOMAIN-SUFFIX,vipshop.com
   - DOMAIN-SUFFIX,vivo.com
@@ -771,3 +757,4 @@ payload:
   - DOMAIN-SUFFIX,zto.com
   - DOMAIN-SUFFIX,zuoyebang.com
   - DOMAIN-SUFFIX,zybang.com
+  - DOMAIN-SUFFIX,zijieapi.com
