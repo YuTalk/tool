@@ -1,4 +1,16 @@
-# 最后修改：2026-12-21 17:34
+# 最后修改：2026-12-21 22:25
+host-suffix, ab-ct.ru, reject
 host-suffix, adverty.com, reject
+host-suffix, calltouch.ru, reject
 host-suffix, doubleclick-cn.net, reject
+host-suffix, doubleverify.com, reject
+host-suffix, dv.tech, reject
+host-suffix, gadsme.com, reject
+host-suffix, mxptint.net, reject
+host-suffix, openx.net, reject
+host-suffix, playblogs.ru, reject
 host-suffix, qrstuvwxyzab.com, reject
+host-suffix, servedbyopenx.org, reject
+host-suffix, xinqiucc.com, reject
+host-suffix, yandex.com, reject
+host-suffix, yandex.ru, reject
