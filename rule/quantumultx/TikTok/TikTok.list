@@ -1,4 +1,4 @@
-# 最后修改：2026-12-11 02:44
+# 最后修改：2026-12-21 11:01
 host-suffix, bytedapm.com, TikTok
 host-suffix, bytegecko-i18n.com, TikTok
 host-suffix, byteintlapi.com, TikTok
@@ -20,6 +20,7 @@ host-suffix, tiktokv.com, TikTok
 host-suffix, tiktokv.us, TikTok
 host-suffix, ttwebview.com, TikTok
 host-suffix, ttwstatic.com, TikTok
+host, mon.zijieapi.com, TikTok
 host, lf16-effectcdn.byteeffecttos-g.com, TikTok
 host, lf16-pkgcdn.pitaya-clientai.com, TikTok
 host, p16-tiktokcdn-com.akamaized.net, TikTok
