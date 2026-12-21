@@ -1,3 +1,4 @@
-# 最后修改：2026-12-21 11:13
+# 最后修改：2026-12-21 17:34
 host-suffix, adverty.com, reject
+host-suffix, doubleclick-cn.net, reject
 host-suffix, qrstuvwxyzab.com, reject
