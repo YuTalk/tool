@@ -1,12 +1,14 @@
-# 最后修改：2026-12-21 22:25
+# 最后修改：2026-12-21 22:28
 payload:
   - DOMAIN-SUFFIX,ab-ct.ru
   - DOMAIN-SUFFIX,adverty.com
   - DOMAIN-SUFFIX,calltouch.ru
   - DOMAIN-SUFFIX,doubleclick-cn.net
+  - DOMAIN-SUFFIX,doubleclick.net
   - DOMAIN-SUFFIX,doubleverify.com
   - DOMAIN-SUFFIX,dv.tech
   - DOMAIN-SUFFIX,gadsme.com
+  - DOMAIN-SUFFIX,googlesyndication.com
   - DOMAIN-SUFFIX,mxptint.net
   - DOMAIN-SUFFIX,openx.net
   - DOMAIN-SUFFIX,playblogs.ru
