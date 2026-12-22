@@ -1,4 +1,7 @@
 # 最后修改：2026-12-11 02:44
+# 名称：AI_Part
+# 简介：AI 服务
+# 分类：其他国家
 DOMAIN-SUFFIX,openai.com,PROXY
 DOMAIN-SUFFIX,openai.org,PROXY
 DOMAIN-SUFFIX,chatgpt.com,PROXY

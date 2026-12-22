@@ -1,4 +1,7 @@
 # 最后修改：2026-12-12 08:48
+# 名称：Spotify
+# 简介：Spotify
+# 分类：其他国家
 DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net,PROXY
 DOMAIN-SUFFIX,byspotify.com,PROXY
 DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net,PROXY

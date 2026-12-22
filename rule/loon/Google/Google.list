@@ -1,4 +1,7 @@
 # 最后修改：2026-11-27 18:47
+# 名称：Google
+# 简介：谷歌服务
+# 分类：其他国家
 DOMAIN-SUFFIX,google.com,PROXY
 DOMAIN-SUFFIX,googleapis.com,PROXY
 DOMAIN-SUFFIX,gstatic.com,PROXY

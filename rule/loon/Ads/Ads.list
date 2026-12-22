@@ -1,4 +1,7 @@
 # 最后修改：2026-12-21 22:28
+# 名称：Ads
+# 简介：广告域名，拒绝
+# 分类：去广告
 DOMAIN-SUFFIX,ab-ct.ru,REJECT
 DOMAIN-SUFFIX,adverty.com,REJECT
 DOMAIN-SUFFIX,calltouch.ru,REJECT

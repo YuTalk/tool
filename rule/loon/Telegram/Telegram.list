@@ -1,4 +1,7 @@
 # 最后修改：2026-12-11 02:44
+# 名称：Telegram
+# 简介：电报
+# 分类：其他国家
 DOMAIN-SUFFIX,cdn-telegram.org,PROXY
 DOMAIN-SUFFIX,comments.app,PROXY
 DOMAIN-SUFFIX,contest.com,PROXY

@@ -1,2 +1,5 @@
 # 最后修改：2026-12-15 12:05:16
+# 名称：GeoIP_CN_no-resolve
+# 简介：中国 IP 段不解析版
+# 分类：中国
 GEOIP,CN,DIRECT,no-resolve

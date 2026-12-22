@@ -1,4 +1,7 @@
 # 最后修改：2026-12-22 02:39
+# 名称：Apple
+# 简介：苹果服务
+# 分类：其他国家
 DOMAIN-SUFFIX,apple.com,DIRECT
 DOMAIN-SUFFIX,icloud.com,DIRECT
 DOMAIN-SUFFIX,mzstatic.com,DIRECT
