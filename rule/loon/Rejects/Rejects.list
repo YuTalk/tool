@@ -1,0 +1,22 @@
+# 最后修改：2026-12-22 12:31
+# 名称：Rejects
+# 简介：拒绝域名
+# 分类：拒绝
+DOMAIN-SUFFIX,ab-ct.ru,REJECT
+DOMAIN-SUFFIX,adverty.com,REJECT
+DOMAIN-SUFFIX,calltouch.ru,REJECT
+DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,doubleverify.com,REJECT
+DOMAIN-SUFFIX,dv.tech,REJECT
+DOMAIN-SUFFIX,gadsme.com,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN,mon.zijieapi.com,REJECT
+DOMAIN-SUFFIX,mxptint.net,REJECT
+DOMAIN-SUFFIX,openx.net,REJECT
+DOMAIN-SUFFIX,playblogs.ru,REJECT
+DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
+DOMAIN-SUFFIX,servedbyopenx.org,REJECT
+DOMAIN-SUFFIX,xinqiucc.com,REJECT
+DOMAIN-SUFFIX,yandex.com,REJECT
+DOMAIN-SUFFIX,yandex.ru,REJECT
