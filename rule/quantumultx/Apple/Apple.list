@@ -22,5 +22,6 @@ host-suffix, appsto.re, direct
 host-suffix, qtlcdn.com, direct
 host-suffix, itunes-apple.com.akadns.net, direct
 host-suffix, edge-itunes-apple.com.akadns.net, direct
+host-suffix, mesu-china.apple.com.akadns.net, direct
 host-suffix, lb-apple.com.akadns.net, direct
 DOMAIN-SUFFIX,alikunlun.net,DIRECT
