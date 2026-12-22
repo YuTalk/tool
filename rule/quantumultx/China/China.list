@@ -1,4 +1,4 @@
-# 最后修改：2026-12-21 11:02
+# 最后修改：2026-12-22 08:08
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -674,7 +674,6 @@ host-suffix, iq.com, direct
 host-suffix, iqiyipic.com, direct
 host-suffix, jcloudcs.com, direct
 host-suffix, jdcloud.com, direct
-host-suffix, jddebug.com, direct
 host-suffix, jianshuapi.com, direct
 host-suffix, jmstatic.com, direct
 host-suffix, kanimg.com, direct
