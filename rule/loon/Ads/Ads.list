@@ -1,4 +1,4 @@
-# 最后修改：2026-12-21 22:28
+# 最后修改：2026-12-22 12:31
 # 名称：Ads
 # 简介：广告域名，拒绝
 # 分类：去广告
@@ -11,6 +11,7 @@ DOMAIN-SUFFIX,doubleverify.com,REJECT
 DOMAIN-SUFFIX,dv.tech,REJECT
 DOMAIN-SUFFIX,gadsme.com,REJECT
 DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN,mon.zijieapi.com,REJECT
 DOMAIN-SUFFIX,mxptint.net,REJECT
 DOMAIN-SUFFIX,openx.net,REJECT
 DOMAIN-SUFFIX,playblogs.ru,REJECT
