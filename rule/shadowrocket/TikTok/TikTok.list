@@ -1,0 +1,54 @@
+# 最后修改：2026-12-22 12:31
+# 名称：TikTok
+# 简介：TikTok
+# 分类：其他国家
+DOMAIN-SUFFIX,bytedapm.com,PROXY
+DOMAIN-SUFFIX,bytegecko-i18n.com,PROXY
+DOMAIN-SUFFIX,byteintlapi.com,PROXY
+DOMAIN-SUFFIX,byteoversea.com,PROXY
+DOMAIN-SUFFIX,capcut.com,PROXY
+DOMAIN-SUFFIX,capcutapi.com,PROXY
+DOMAIN-SUFFIX,capcutapi.us,PROXY
+DOMAIN-SUFFIX,capcutcdn-us.com,PROXY
+DOMAIN-SUFFIX,capcutstatic.com,PROXY
+DOMAIN-SUFFIX,ibytedtos.com,PROXY
+DOMAIN-SUFFIX,ibyteimg.com,PROXY
+DOMAIN-SUFFIX,ipstatp.com,PROXY
+DOMAIN-SUFFIX,isnssdk.com,PROXY
+DOMAIN-SUFFIX,muscdn.com,PROXY
+DOMAIN-SUFFIX,musical.ly,PROXY
+DOMAIN-SUFFIX,sgpstatp.com,PROXY
+DOMAIN-SUFFIX,sgsnssdk.com,PROXY
+DOMAIN-SUFFIX,tik-tokapi.com,PROXY
+DOMAIN-SUFFIX,tiktok-row.net,PROXY
+DOMAIN-SUFFIX,tiktok.com,PROXY
+DOMAIN,lf16-effectcdn.byteeffecttos-g.com,PROXY
+DOMAIN,lf16-pkgcdn.pitaya-clientai.com,PROXY
+DOMAIN,p16-tiktokcdn-com.akamaized.net,PROXY
+DOMAIN-KEYWORD,tiktok,PROXY
+DOMAIN-KEYWORD,tiktokcdn,PROXY
+USER-AGENT,TikTok*,PROXY
+PROCESS-NAME,com.zhiliaoapp.musically,PROXY
+DOMAIN-SUFFIX,tiktokapis.com,PROXY
+DOMAIN-SUFFIX,tiktokcdn-eu.com,PROXY
+DOMAIN-SUFFIX,tiktokcdn-us.com,PROXY
+DOMAIN-SUFFIX,tiktokcdn.com,PROXY
+DOMAIN-SUFFIX,tiktokd.net,PROXY
+DOMAIN-SUFFIX,tiktokd.org,PROXY
+DOMAIN-SUFFIX,tiktokeu-cdn.com,PROXY
+DOMAIN-SUFFIX,tiktokmusic.app,PROXY
+DOMAIN-SUFFIX,tiktokrow-cdn.com,PROXY
+DOMAIN-SUFFIX,tiktokshop.com,PROXY
+DOMAIN-SUFFIX,tiktokstaticb.com,PROXY
+DOMAIN-SUFFIX,tiktokv.com,PROXY
+DOMAIN-SUFFIX,tiktokv.eu,PROXY
+DOMAIN-SUFFIX,tiktokv.us,PROXY
+DOMAIN-SUFFIX,tiktokvapp.com,PROXY
+DOMAIN-SUFFIX,tiktokvideo.com,PROXY
+DOMAIN-SUFFIX,tiktokw.eu,PROXY
+DOMAIN-SUFFIX,tiktokw.us,PROXY
+DOMAIN-SUFFIX,ttcdn-us.com,PROXY
+DOMAIN-SUFFIX,ttlivecdn.com,PROXY
+DOMAIN-SUFFIX,ttoverseaus.net,PROXY
+DOMAIN-SUFFIX,ttwebview.com,PROXY
+DOMAIN-SUFFIX,ttwstatic.com,PROXY
