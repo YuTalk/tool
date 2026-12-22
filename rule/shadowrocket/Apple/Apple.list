@@ -24,4 +24,6 @@ DOMAIN-SUFFIX,me.com,DIRECT
 DOMAIN-SUFFIX,appsto.re,DIRECT
 DOMAIN-SUFFIX,qtlcdn.com,DIRECT
 DOMAIN-SUFFIX,itunes-apple.com.akadns.net,DIRECT
+DOMAIN-SUFFIX,edge-itunes-apple.com.akadns.net,DIRECT
 DOMAIN-SUFFIX,lb-apple.com.akadns.net,DIRECT
+DOMAIN-SUFFIX,alikunlun.net,DIRECT
