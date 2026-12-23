@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 17:27
+# 最后修改：2026-12-23 20:33
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -429,6 +429,7 @@ payload:
   - DOMAIN-SUFFIX,ksyun.com
   - DOMAIN-SUFFIX,ksyuncdn.com
   - DOMAIN-SUFFIX,ksyungslb.com
+  - DOMAIN-SUFFIX,ksyunv5.com
   - DOMAIN-SUFFIX,kuaidi100.com
   - DOMAIN-SUFFIX,kuaishou.com
   - DOMAIN-SUFFIX,kuaishougif.com

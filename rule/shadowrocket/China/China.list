@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 17:27
+# 最后修改：2026-12-23 20:33
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -339,6 +339,7 @@ DOMAIN-SUFFIX,kspkg.com
 DOMAIN-SUFFIX,ksyun.com
 DOMAIN-SUFFIX,ksyuncdn.com
 DOMAIN-SUFFIX,ksyungslb.com
+DOMAIN-SUFFIX,ksyunv5.com
 DOMAIN-SUFFIX,kuaidi100.com
 DOMAIN-SUFFIX,kuaishou.com
 DOMAIN-SUFFIX,kugou.com
