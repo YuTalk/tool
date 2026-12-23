@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 16:37
+# 最后修改：2026-12-23 17:52
 # 名称：Rejects
 # 简介：拒绝域名
 # 分类：拒绝
@@ -30,3 +30,6 @@ DOMAIN-SUFFIX,servedbyopenx.org,REJECT
 DOMAIN-SUFFIX,xinqiucc.com,REJECT
 DOMAIN-SUFFIX,yandex.com,REJECT
 DOMAIN-SUFFIX,yandex.ru,REJECT
+DOMAIN-SUFFIX,ads-twitter.com,REJECT
+DOMAIN,bat.bing.com,REJECT
+DOMAIN,bat.bing.net,REJECT

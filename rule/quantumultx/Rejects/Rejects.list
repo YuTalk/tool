@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 16:37
+# 最后修改：2026-12-23 17:52
 host-suffix, ab-ct.ru, reject
 host-suffix, adverty.com, reject
 host, analytics.google.com, reject
@@ -27,3 +27,6 @@ host-suffix, servedbyopenx.org, reject
 host-suffix, xinqiucc.com, reject
 host-suffix, yandex.com, reject
 host-suffix, yandex.ru, reject
+host-suffix, ads-twitter.com, reject
+host, bat.bing.com, reject
+host, bat.bing.net, reject
