@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 13:09
+# 最后修改：2026-12-23 15:50
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -92,6 +92,7 @@ payload:
   - DOMAIN-SUFFIX,baike.com
   - DOMAIN-SUFFIX,baixing.com
   - DOMAIN-SUFFIX,bankcomm.com
+  - DOMAIN-SUFFIX,bankofchina.com
   - DOMAIN-SUFFIX,baomitu.com
   - DOMAIN-SUFFIX,bcebos.com
   - DOMAIN-SUFFIX,bdimg.com

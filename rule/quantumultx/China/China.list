@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 13:09
+# 最后修改：2026-12-23 15:50
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -66,6 +66,7 @@ host-suffix, baiduapp.com, direct
 host-suffix, baidubce.com, direct
 host-suffix, baidupcs.com, direct
 host-suffix, bankcomm.com, direct
+host-suffix, bankofchina.com, direct
 host-suffix, baomitu.com, direct
 host-suffix, bdurl.net, direct
 host-suffix, bdxiguaimg.com, direct
