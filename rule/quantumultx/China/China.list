@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 09:18
+# 最后修改：2026-12-23 13:09
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -296,6 +296,7 @@ host-suffix, ixgvideo.com, direct
 host-suffix, ixigua.com, direct
 host-suffix, ixiguavideo.com, direct
 host-suffix, jd.com, direct
+host-suffix, jddebug.com, direct
 host-suffix, jd.hk, direct
 host-suffix, jdcdn.com, direct
 host-suffix, jdcloud-oss.com, direct

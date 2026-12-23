@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 09:18
+# 最后修改：2026-12-23 13:09
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -299,6 +299,7 @@ DOMAIN-SUFFIX,ixgvideo.com
 DOMAIN-SUFFIX,ixigua.com
 DOMAIN-SUFFIX,ixiguavideo.com
 DOMAIN-SUFFIX,jd.com
+DOMAIN-SUFFIX,jddebug.com
 DOMAIN-SUFFIX,jd.hk
 DOMAIN-SUFFIX,jdcdn.com
 DOMAIN-SUFFIX,jdcloud-oss.com
