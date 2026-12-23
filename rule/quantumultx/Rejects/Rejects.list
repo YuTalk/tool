@@ -18,7 +18,6 @@ host-suffix, hrzn-nxt.com, reject
 host, mon.zijieapi.com, reject
 host-suffix, mxptint.net, reject
 host, ogads-pa.clients6.google.com, reject
-host, ogads-pa.googleapis.com, reject
 host-suffix, openx.net, reject
 host-suffix, pdscrb.com, reject
 host-suffix, playblogs.ru, reject
