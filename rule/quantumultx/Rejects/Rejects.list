@@ -1,7 +1,8 @@
-# 最后修改：2026-12-23 15:59
+# 最后修改：2026-12-23 16:09
 host-suffix, ab-ct.ru, reject
 host-suffix, app-ads-services.com, reject
 host-suffix, adverty.com, reject
+host, ca.iadsdk.apple.com.akadns.net, reject
 host-suffix, calltouch.ru, reject
 host-suffix, doubleclick-cn.net, reject
 host-suffix, doubleclick.net, reject

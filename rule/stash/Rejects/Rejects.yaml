@@ -1,8 +1,9 @@
-# 最后修改：2026-12-23 15:59
+# 最后修改：2026-12-23 16:09
 payload:
   - DOMAIN-SUFFIX,ab-ct.ru
   - DOMAIN-SUFFIX,app-ads-services.com
   - DOMAIN-SUFFIX,adverty.com
+  - DOMAIN,ca.iadsdk.apple.com.akadns.net
   - DOMAIN-SUFFIX,calltouch.ru
   - DOMAIN-SUFFIX,doubleclick-cn.net
   - DOMAIN-SUFFIX,doubleclick.net
