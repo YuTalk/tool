@@ -1,19 +1,26 @@
-# 最后修改：2026-12-22 12:31
-host-suffix, ab-ct.ru, reject
-host-suffix, adverty.com, reject
-host-suffix, calltouch.ru, reject
-host-suffix, doubleclick-cn.net, reject
-host-suffix, doubleclick.net, reject
-host-suffix, doubleverify.com, reject
-host-suffix, dv.tech, reject
-host-suffix, gadsme.com, reject
-host-suffix, googlesyndication.com, reject
-host, mon.zijieapi.com, reject
-host-suffix, mxptint.net, reject
-host-suffix, openx.net, reject
-host-suffix, playblogs.ru, reject
-host-suffix, qrstuvwxyzab.com, reject
-host-suffix, servedbyopenx.org, reject
-host-suffix, xinqiucc.com, reject
-host-suffix, yandex.com, reject
-host-suffix, yandex.ru, reject
+# 最后修改：2026-12-23 12:13
+host-suffix, ab-ct.ru, reject,REJECT
+host-suffix, adverty.com, reject,REJECT
+host-suffix, calltouch.ru, reject,REJECT
+host-suffix, doubleclick-cn.net, reject,REJECT
+host-suffix, doubleclick.net, reject,REJECT
+host-suffix, doubleverify.com, reject,REJECT
+host-suffix, dv.tech, reject,REJECT
+host-suffix, gadsme.com, reject,REJECT
+host-suffix, googlesyndication.com, reject,REJECT
+host, mon.zijieapi.com, reject,REJECT
+host-suffix, mxptint.net, reject,REJECT
+host-suffix, openx.net, reject,REJECT
+host-suffix, playblogs.ru, reject,REJECT
+host-suffix, qrstuvwxyzab.com, reject,REJECT
+host-suffix, servedbyopenx.org, reject,REJECT
+host-suffix, xinqiucc.com, reject,REJECT
+host-suffix, yandex.com, reject,REJECT
+host-suffix, yandex.ru, reject,REJECT
+DOMAIN-SUFFIX,ads-twitter.com,REJECT
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+DOMAIN,bat.bing.com,REJECT
+DOMAIN,bat.bing.net,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+DOMAIN,ogads-pa.googleapis.com,REJECT
+DOMAIN-SUFFIX,rubiconproject.com,REJECT

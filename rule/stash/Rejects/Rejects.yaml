@@ -1,19 +1,26 @@
-# 最后修改：2026-12-22 12:31
+# 最后修改：2026-12-23 12:13
 payload:
   - DOMAIN-SUFFIX,ab-ct.ru
+  - DOMAIN-SUFFIX,ads-twitter.com
   - DOMAIN-SUFFIX,adverty.com
+  - DOMAIN-SUFFIX,amazon-adsystem.com
+  - DOMAIN,bat.bing.com
+  - DOMAIN,bat.bing.net
   - DOMAIN-SUFFIX,calltouch.ru
   - DOMAIN-SUFFIX,doubleclick-cn.net
   - DOMAIN-SUFFIX,doubleclick.net
   - DOMAIN-SUFFIX,doubleverify.com
   - DOMAIN-SUFFIX,dv.tech
   - DOMAIN-SUFFIX,gadsme.com
+  - DOMAIN-SUFFIX,googleadservices.com
   - DOMAIN-SUFFIX,googlesyndication.com
   - DOMAIN,mon.zijieapi.com
   - DOMAIN-SUFFIX,mxptint.net
+  - DOMAIN,ogads-pa.googleapis.com
   - DOMAIN-SUFFIX,openx.net
   - DOMAIN-SUFFIX,playblogs.ru
   - DOMAIN-SUFFIX,qrstuvwxyzab.com
+  - DOMAIN-SUFFIX,rubiconproject.com
   - DOMAIN-SUFFIX,servedbyopenx.org
   - DOMAIN-SUFFIX,xinqiucc.com
   - DOMAIN-SUFFIX,yandex.com
