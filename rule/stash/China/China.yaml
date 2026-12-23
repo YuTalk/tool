@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 15:50
+# 最后修改：2026-12-23 16:48
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -149,6 +149,7 @@ payload:
   - DOMAIN-SUFFIX,cctvpic.com
   - DOMAIN-SUFFIX,cdngslb.com
   - DOMAIN-SUFFIX,cdnmama.com
+  - DOMAIN-SUFFIX,cdntips.net
   - DOMAIN-SUFFIX,ceair.com
   - DOMAIN-SUFFIX,cebbank.com
   - DOMAIN-SUFFIX,ch.com

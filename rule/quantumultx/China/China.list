@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 15:50
+# 最后修改：2026-12-23 16:48
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -104,6 +104,7 @@ host-suffix, caiyunapp.com, direct
 host-suffix, calorietech.com, direct
 host-suffix, ccb.com, direct
 host-suffix, cctv.com, direct
+host-suffix, cdntips.net, direct
 host-suffix, ceair.com, direct
 host-suffix, cebbank.com, direct
 host-suffix, ch.com, direct
