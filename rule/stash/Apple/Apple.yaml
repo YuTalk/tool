@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 15:46
+# 最后修改：2026-12-23 21:17
 payload:
   - DOMAIN-SUFFIX,apple.com
   - DOMAIN-SUFFIX,icloud.com
@@ -27,3 +27,4 @@ payload:
   - DOMAIN-SUFFIX,mesu-cdn.apple.com.akadns.net
   - DOMAIN-SUFFIX,lb-apple.com.akadns.net
   - DOMAIN-SUFFIX,alikunlun.net
+  - DOMAIN-SUFFIX,kunluncan.com
