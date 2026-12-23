@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 16:10
+# 最后修改：2026-12-23 16:16
 host-suffix, ab-ct.ru, reject
 host-suffix, app-ads-services.com, reject
 host-suffix, adverty.com, reject
@@ -8,6 +8,9 @@ host-suffix, doubleclick.net, reject
 host-suffix, doubleverify.com, reject
 host-suffix, dv.tech, reject
 host-suffix, gadsme.com, reject
+host-suffix, google-analytics.com, reject
+host, analytics.google.com, reject
+host-suffix, googletagmanager.com, reject
 host-suffix, googleadservices.com, reject
 host-suffix, googlesyndication.com, reject
 host, ogads-pa.clients6.google.com, reject
