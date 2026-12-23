@@ -1,4 +1,4 @@
-# 最后修改：2026-12-22 08:08
+# 最后修改：2026-12-23 09:18
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -233,6 +233,7 @@ host-suffix, haibian.com, direct
 host-suffix, haidilao.com, direct
 host-suffix, hao123.com, direct
 host-suffix, hao123.net, direct
+host-suffix, haowallpaper.com, direct
 host-suffix, hello-inc.com, direct
 host-suffix, hellobike.com, direct
 host-suffix, hellolocallife.com, direct

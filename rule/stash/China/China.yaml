@@ -1,4 +1,4 @@
-# 最后修改：2026-12-22 08:08
+# 最后修改：2026-12-23 09:18
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -308,6 +308,7 @@ payload:
   - DOMAIN-SUFFIX,haidilao.com
   - DOMAIN-SUFFIX,hao123.com
   - DOMAIN-SUFFIX,hao123.net
+  - DOMAIN-SUFFIX,haowallpaper.com
   - DOMAIN-SUFFIX,hc-cdn.com
   - DOMAIN-SUFFIX,hdslb.com
   - DOMAIN-SUFFIX,hello-inc.com
