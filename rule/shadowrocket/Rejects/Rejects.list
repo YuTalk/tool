@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 20:45
+# 最后修改：2026-12-23 22:05
 # 名称：Rejects
 # 简介：拒绝域名
 # 分类：拒绝
@@ -39,3 +39,5 @@ DOMAIN-SUFFIX,ugdtimg.com,REJECT
 DOMAIN,sdk.e.qq.com,REJECT
 DOMAIN,sdkreport.e.qq.com,REJECT
 DOMAIN,tangram.e.qq.com,REJECT
+DOMAIN-SUFFIX,rubiconproject.com,REJECT
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT

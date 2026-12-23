@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 20:45
+# 最后修改：2026-12-23 22:05
 payload:
   - DOMAIN-SUFFIX,ab-ct.ru
   - DOMAIN-SUFFIX,adverty.com
@@ -37,3 +37,5 @@ payload:
   - DOMAIN,sdk.e.qq.com
   - DOMAIN,sdkreport.e.qq.com
   - DOMAIN,tangram.e.qq.com
+  - DOMAIN-SUFFIX,rubiconproject.com
+  - DOMAIN-SUFFIX,amazon-adsystem.com
