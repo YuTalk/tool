@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:50
+# 最后修改：2026-12-23 22:53
 payload:
   - DOMAIN-SUFFIX,ab-ct.ru
   - DOMAIN-SUFFIX,adverty.com
@@ -44,3 +44,9 @@ payload:
   - DOMAIN,ad-api.adn-plus.com.cn
   - DOMAIN,sdkquic.e.qq.com
   - DOMAIN-SUFFIX,umeng.com
+  - DOMAIN-SUFFIX,teads.tv
+  - DOMAIN-SUFFIX,adsrvr.org
+  - DOMAIN-SUFFIX,casalemedia.com
+  - DOMAIN-SUFFIX,impactcdn.com
+  - DOMAIN-SUFFIX,impct.site
+  - DOMAIN-SUFFIX,pointmediatracker.com

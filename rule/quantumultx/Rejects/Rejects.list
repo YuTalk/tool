@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:50
+# 最后修改：2026-12-23 22:53
 host-suffix, ab-ct.ru, reject
 host-suffix, adverty.com, reject
 host, analytics.google.com, reject
@@ -43,3 +43,9 @@ host-suffix, beizi.biz, reject
 host, ad-api.adn-plus.com.cn, reject
 host, sdkquic.e.qq.com, reject
 host-suffix, umeng.com, reject
+host-suffix, teads.tv, reject
+host-suffix, adsrvr.org, reject
+host-suffix, casalemedia.com, reject
+host-suffix, impactcdn.com, reject
+host-suffix, impct.site, reject
+host-suffix, pointmediatracker.com, reject

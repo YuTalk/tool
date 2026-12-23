@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:50
+# 最后修改：2026-12-23 22:53
 # 名称：Rejects
 # 简介：拒绝域名
 # 分类：拒绝
@@ -46,3 +46,9 @@ DOMAIN-SUFFIX,beizi.biz,REJECT
 DOMAIN,ad-api.adn-plus.com.cn,REJECT
 DOMAIN,sdkquic.e.qq.com,REJECT
 DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN-SUFFIX,teads.tv,REJECT
+DOMAIN-SUFFIX,adsrvr.org,REJECT
+DOMAIN-SUFFIX,casalemedia.com,REJECT
+DOMAIN-SUFFIX,impactcdn.com,REJECT
+DOMAIN-SUFFIX,impct.site,REJECT
+DOMAIN-SUFFIX,pointmediatracker.com,REJECT
