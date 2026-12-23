@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 20:33
+# 最后修改：2026-12-23 22:50
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -764,3 +764,5 @@ host-suffix, zhimg.com, direct
 host-suffix, zijieimg.com, direct
 host-suffix, zjcdn.com, direct
 host-suffix, cloudflare-cn.com, direct
+host-suffix, fanruan.com, direct
+host-suffix, cibntv.net, direct
