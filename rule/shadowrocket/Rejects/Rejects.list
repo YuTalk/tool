@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 15:46
+# 最后修改：2026-12-23 15:59
 # 名称：Rejects
 # 简介：拒绝域名
 # 分类：拒绝
@@ -11,6 +11,7 @@ DOMAIN-SUFFIX,doubleclick.net,REJECT
 DOMAIN-SUFFIX,doubleverify.com,REJECT
 DOMAIN-SUFFIX,dv.tech,REJECT
 DOMAIN-SUFFIX,gadsme.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
 DOMAIN-SUFFIX,googlesyndication.com,REJECT
 DOMAIN,ogads-pa.clients6.google.com,REJECT
 DOMAIN,ogads-pa.googleapis.com,REJECT
