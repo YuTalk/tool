@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:53
+# 最后修改：2026-12-23 23:10
 # 名称：Rejects
 # 简介：拒绝域名
 # 分类：拒绝
@@ -50,3 +50,6 @@ DOMAIN-SUFFIX,casalemedia.com,REJECT
 DOMAIN-SUFFIX,impactcdn.com,REJECT
 DOMAIN-SUFFIX,impct.site,REJECT
 DOMAIN-SUFFIX,pointmediatracker.com,REJECT
+DOMAIN,ogads-pa.googleapis.com,REJECT
+DOMAIN,appsgrowthpromo-pa.googleapis.com,REJECT
+DOMAIN,ogads-pa.clients6.google.com,REJECT

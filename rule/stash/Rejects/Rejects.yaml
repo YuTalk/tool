@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:53
+# 最后修改：2026-12-23 23:10
 payload:
   - DOMAIN-SUFFIX,ab-ct.ru
   - DOMAIN-SUFFIX,adverty.com
@@ -48,3 +48,6 @@ payload:
   - DOMAIN-SUFFIX,impactcdn.com
   - DOMAIN-SUFFIX,impct.site
   - DOMAIN-SUFFIX,pointmediatracker.com
+  - DOMAIN,ogads-pa.googleapis.com
+  - DOMAIN,appsgrowthpromo-pa.googleapis.com
+  - DOMAIN,ogads-pa.clients6.google.com

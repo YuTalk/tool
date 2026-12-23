@@ -1,7 +1,7 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
 #!name = YouTube
-#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），后台播放默认开（多后台保活：切歌续播也补后台标记）、字幕翻译与歌词翻译默认开、隐藏 Shorts 与底部按钮；播放请求与播放页响应为瘦身专用脚本，清晰度秒加载；更新时间：2026-12-23 23:07:00
+#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），后台播放默认开（多后台保活：切歌续播也补后台标记）、字幕翻译与歌词翻译默认开、隐藏 Shorts 与底部按钮；播放请求与播放页响应为瘦身专用脚本，清晰度秒加载；更新时间：2026-12-23 23:10:00
 #!openUrl = https://github.com/devchristian1337/loon-plugins
 #!author = devchristian1337【原版】 YuTalk【魔改】
 #!tag = YouTube, AdBlock
@@ -30,9 +30,6 @@ AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-DOMAIN,ogads-pa.googleapis.com,REJECT
-DOMAIN,appsgrowthpromo-pa.googleapis.com,REJECT
-DOMAIN,ogads-pa.clients6.google.com,REJECT
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube(?:music)?\//i then reject_video(200)

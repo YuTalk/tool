@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:53
+# 最后修改：2026-12-23 23:10
 host-suffix, ab-ct.ru, reject
 host-suffix, adverty.com, reject
 host, analytics.google.com, reject
@@ -47,3 +47,6 @@ host-suffix, casalemedia.com, reject
 host-suffix, impactcdn.com, reject
 host-suffix, impct.site, reject
 host-suffix, pointmediatracker.com, reject
+host, ogads-pa.googleapis.com, reject
+host, appsgrowthpromo-pa.googleapis.com, reject
+host, ogads-pa.clients6.google.com, reject
