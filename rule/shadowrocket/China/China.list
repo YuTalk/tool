@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 16:48
+# 最后修改：2026-12-23 17:27
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -765,3 +765,4 @@ DOMAIN-SUFFIX,yystatic.com
 DOMAIN-SUFFIX,zhimg.com
 DOMAIN-SUFFIX,zijieimg.com
 DOMAIN-SUFFIX,zjcdn.com
+DOMAIN-SUFFIX,cloudflare-cn.com

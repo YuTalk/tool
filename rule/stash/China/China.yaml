@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 16:48
+# 最后修改：2026-12-23 17:27
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -762,3 +762,4 @@ payload:
   - DOMAIN-SUFFIX,zuoyebang.com
   - DOMAIN-SUFFIX,zybang.com
   - DOMAIN-SUFFIX,zijieapi.com
+  - DOMAIN-SUFFIX,cloudflare-cn.com
