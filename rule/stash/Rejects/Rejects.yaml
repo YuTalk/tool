@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 14:07
+# 最后修改：2026-12-23 15:46
 payload:
   - DOMAIN-SUFFIX,ab-ct.ru
   - DOMAIN-SUFFIX,app-ads-services.com
@@ -10,6 +10,8 @@ payload:
   - DOMAIN-SUFFIX,dv.tech
   - DOMAIN-SUFFIX,gadsme.com
   - DOMAIN-SUFFIX,googlesyndication.com
+  - DOMAIN,ogads-pa.clients6.google.com
+  - DOMAIN,ogads-pa.googleapis.com
   - DOMAIN,mon.zijieapi.com
   - DOMAIN-SUFFIX,mxptint.net
   - DOMAIN-SUFFIX,openx.net

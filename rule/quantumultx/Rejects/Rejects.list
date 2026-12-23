@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 14:07
+# 最后修改：2026-12-23 15:46
 host-suffix, ab-ct.ru, reject
 host-suffix, app-ads-services.com, reject
 host-suffix, adverty.com, reject
@@ -9,6 +9,8 @@ host-suffix, doubleverify.com, reject
 host-suffix, dv.tech, reject
 host-suffix, gadsme.com, reject
 host-suffix, googlesyndication.com, reject
+host, ogads-pa.clients6.google.com, reject
+host, ogads-pa.googleapis.com, reject
 host, mon.zijieapi.com, reject
 host-suffix, mxptint.net, reject
 host-suffix, openx.net, reject
