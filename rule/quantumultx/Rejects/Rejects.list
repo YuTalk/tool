@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 01:34
+# 最后修改：2026-12-24 03:48
 
 host-suffix, ab-ct.ru, reject
 
@@ -107,3 +107,7 @@ host-suffix, app-analytics-services.com, reject
 host, cnlogs.umengcloud.com, reject
 
 host, umeng.cdn.bcebos.com, reject
+
+DOMAIN,ads-api.x.com,REJECT
+
+DOMAIN,analytics.twitter.com,REJECT

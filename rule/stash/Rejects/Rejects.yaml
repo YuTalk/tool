@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 01:34
+# 最后修改：2026-12-24 03:48
 
 payload:
 
@@ -109,3 +109,7 @@ payload:
   - DOMAIN,cnlogs.umengcloud.com
 
   - DOMAIN,umeng.cdn.bcebos.com
+
+  - DOMAIN,ads-api.x.com
+
+  - DOMAIN,analytics.twitter.com

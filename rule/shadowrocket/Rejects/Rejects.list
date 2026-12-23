@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 01:34
+# 最后修改：2026-12-24 03:48
 
 # 名称：Rejects
 
@@ -113,3 +113,7 @@ DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 DOMAIN,cnlogs.umengcloud.com,REJECT
 
 DOMAIN,umeng.cdn.bcebos.com,REJECT
+
+DOMAIN,ads-api.x.com,REJECT
+
+DOMAIN,analytics.twitter.com,REJECT
