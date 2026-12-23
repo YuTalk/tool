@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 20:17
+# 最后修改：2026-12-23 20:45
 host-suffix, ab-ct.ru, reject
 host-suffix, adverty.com, reject
 host, analytics.google.com, reject
@@ -31,3 +31,8 @@ host-suffix, ads-twitter.com, reject
 host, bat.bing.com, reject
 host, bat.bing.net, reject
 host-suffix, tiqcdn.com, reject
+host-suffix, gdt.qq.com, reject
+host-suffix, ugdtimg.com, reject
+host, sdk.e.qq.com, reject
+host, sdkreport.e.qq.com, reject
+host, tangram.e.qq.com, reject
