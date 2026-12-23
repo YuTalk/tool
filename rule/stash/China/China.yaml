@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:50
+# 最后修改：2026-12-24 03:49
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -92,7 +92,6 @@ payload:
   - DOMAIN-SUFFIX,baike.com
   - DOMAIN-SUFFIX,baixing.com
   - DOMAIN-SUFFIX,bankcomm.com
-  - DOMAIN-SUFFIX,bankofchina.com
   - DOMAIN-SUFFIX,baomitu.com
   - DOMAIN-SUFFIX,bcebos.com
   - DOMAIN-SUFFIX,bdimg.com
@@ -149,7 +148,6 @@ payload:
   - DOMAIN-SUFFIX,cctvpic.com
   - DOMAIN-SUFFIX,cdngslb.com
   - DOMAIN-SUFFIX,cdnmama.com
-  - DOMAIN-SUFFIX,cdntips.net
   - DOMAIN-SUFFIX,ceair.com
   - DOMAIN-SUFFIX,cebbank.com
   - DOMAIN-SUFFIX,ch.com
@@ -229,6 +227,7 @@ payload:
   - DOMAIN-SUFFIX,douban.com
   - DOMAIN-SUFFIX,doubanio.com
   - DOMAIN-SUFFIX,doubao.com
+  - DOMAIN-SUFFIX,doukantv.com
   - DOMAIN-SUFFIX,doupay.com
   - DOMAIN-SUFFIX,douyin.com
   - DOMAIN-SUFFIX,douyinact.com
@@ -429,7 +428,6 @@ payload:
   - DOMAIN-SUFFIX,ksyun.com
   - DOMAIN-SUFFIX,ksyuncdn.com
   - DOMAIN-SUFFIX,ksyungslb.com
-  - DOMAIN-SUFFIX,ksyunv5.com
   - DOMAIN-SUFFIX,kuaidi100.com
   - DOMAIN-SUFFIX,kuaishou.com
   - DOMAIN-SUFFIX,kuaishougif.com
@@ -763,6 +761,3 @@ payload:
   - DOMAIN-SUFFIX,zuoyebang.com
   - DOMAIN-SUFFIX,zybang.com
   - DOMAIN-SUFFIX,zijieapi.com
-  - DOMAIN-SUFFIX,cloudflare-cn.com
-  - DOMAIN-SUFFIX,fanruan.com
-  - DOMAIN-SUFFIX,cibntv.net

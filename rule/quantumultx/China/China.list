@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:50
+# 最后修改：2026-12-24 03:49
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -66,7 +66,6 @@ host-suffix, baiduapp.com, direct
 host-suffix, baidubce.com, direct
 host-suffix, baidupcs.com, direct
 host-suffix, bankcomm.com, direct
-host-suffix, bankofchina.com, direct
 host-suffix, baomitu.com, direct
 host-suffix, bdurl.net, direct
 host-suffix, bdxiguaimg.com, direct
@@ -104,7 +103,6 @@ host-suffix, caiyunapp.com, direct
 host-suffix, calorietech.com, direct
 host-suffix, ccb.com, direct
 host-suffix, cctv.com, direct
-host-suffix, cdntips.net, direct
 host-suffix, ceair.com, direct
 host-suffix, cebbank.com, direct
 host-suffix, ch.com, direct
@@ -169,6 +167,7 @@ host-suffix, dou.top, direct
 host-suffix, douban.com, direct
 host-suffix, doubanio.com, direct
 host-suffix, doubao.com, direct
+host-suffix, doukantv.com, direct
 host-suffix, doupay.com, direct
 host-suffix, douyin.com, direct
 host-suffix, douyinact.com, direct
@@ -336,7 +335,6 @@ host-suffix, kspkg.com, direct
 host-suffix, ksyun.com, direct
 host-suffix, ksyuncdn.com, direct
 host-suffix, ksyungslb.com, direct
-host-suffix, ksyunv5.com, direct
 host-suffix, kuaidi100.com, direct
 host-suffix, kuaishou.com, direct
 host-suffix, kugou.com, direct
@@ -763,6 +761,3 @@ host-suffix, yystatic.com, direct
 host-suffix, zhimg.com, direct
 host-suffix, zijieimg.com, direct
 host-suffix, zjcdn.com, direct
-host-suffix, cloudflare-cn.com, direct
-host-suffix, fanruan.com, direct
-host-suffix, cibntv.net, direct

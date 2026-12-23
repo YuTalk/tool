@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 03:48
+# 最后修改：2026-12-24 03:49
 
 payload:
 
@@ -113,3 +113,9 @@ payload:
   - DOMAIN,ads-api.x.com
 
   - DOMAIN,analytics.twitter.com
+
+  - DOMAIN,dc.sigmob.cn
+
+  - DOMAIN,tm.sigmob.cn
+
+  - DOMAIN,sdktmp.hubcloud.com.cn

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 22:50
+# 最后修改：2026-12-24 03:49
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -69,7 +69,6 @@ DOMAIN-SUFFIX,baiduapp.com
 DOMAIN-SUFFIX,baidubce.com
 DOMAIN-SUFFIX,baidupcs.com
 DOMAIN-SUFFIX,bankcomm.com
-DOMAIN-SUFFIX,bankofchina.com
 DOMAIN-SUFFIX,baomitu.com
 DOMAIN-SUFFIX,bdurl.net
 DOMAIN-SUFFIX,bdxiguaimg.com
@@ -107,7 +106,6 @@ DOMAIN-SUFFIX,caiyunapp.com
 DOMAIN-SUFFIX,calorietech.com
 DOMAIN-SUFFIX,ccb.com
 DOMAIN-SUFFIX,cctv.com
-DOMAIN-SUFFIX,cdntips.net
 DOMAIN-SUFFIX,ceair.com
 DOMAIN-SUFFIX,cebbank.com
 DOMAIN-SUFFIX,ch.com
@@ -172,6 +170,7 @@ DOMAIN-SUFFIX,dou.top
 DOMAIN-SUFFIX,douban.com
 DOMAIN-SUFFIX,doubanio.com
 DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,doukantv.com
 DOMAIN-SUFFIX,doupay.com
 DOMAIN-SUFFIX,douyin.com
 DOMAIN-SUFFIX,douyinact.com
@@ -339,7 +338,6 @@ DOMAIN-SUFFIX,kspkg.com
 DOMAIN-SUFFIX,ksyun.com
 DOMAIN-SUFFIX,ksyuncdn.com
 DOMAIN-SUFFIX,ksyungslb.com
-DOMAIN-SUFFIX,ksyunv5.com
 DOMAIN-SUFFIX,kuaidi100.com
 DOMAIN-SUFFIX,kuaishou.com
 DOMAIN-SUFFIX,kugou.com
@@ -766,6 +764,3 @@ DOMAIN-SUFFIX,yystatic.com
 DOMAIN-SUFFIX,zhimg.com
 DOMAIN-SUFFIX,zijieimg.com
 DOMAIN-SUFFIX,zjcdn.com
-DOMAIN-SUFFIX,cloudflare-cn.com
-DOMAIN-SUFFIX,fanruan.com
-DOMAIN-SUFFIX,cibntv.net
