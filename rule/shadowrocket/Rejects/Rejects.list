@@ -1,11 +1,10 @@
-# 最后修改：2026-12-23 16:09
+# 最后修改：2026-12-23 16:10
 # 名称：Rejects
 # 简介：拒绝域名
 # 分类：拒绝
 DOMAIN-SUFFIX,ab-ct.ru,REJECT
 DOMAIN-SUFFIX,app-ads-services.com,REJECT
 DOMAIN-SUFFIX,adverty.com,REJECT
-DOMAIN,ca.iadsdk.apple.com.akadns.net,REJECT
 DOMAIN-SUFFIX,calltouch.ru,REJECT
 DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
 DOMAIN-SUFFIX,doubleclick.net,REJECT
