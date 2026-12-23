@@ -1,52 +1,109 @@
-# 最后修改：2026-12-23 23:10
+# 最后修改：2026-12-24 01:34
+
 host-suffix, ab-ct.ru, reject
+
 host-suffix, adverty.com, reject
+
 host, analytics.google.com, reject
+
 host-suffix, app-ads-services.com, reject
+
 host-suffix, calltouch.ru, reject
+
 host, d34r8q7sht0t9k.cloudfront.net, reject
+
 host-suffix, doubleclick-cn.net, reject
+
 host-suffix, doubleclick.net, reject
+
 host-suffix, doubleverify.com, reject
+
 host-suffix, dv.tech, reject
+
 host-suffix, gadsme.com, reject
+
 host-suffix, google-analytics.com, reject
+
 host-suffix, googleadservices.com, reject
+
 host-suffix, googlesyndication.com, reject
+
 host-suffix, googletagmanager.com, reject
+
 host-suffix, hrzn-nxt.com, reject
+
 host, mon.zijieapi.com, reject
+
 host-suffix, mxptint.net, reject
+
 host-suffix, openx.net, reject
+
 host-suffix, pdscrb.com, reject
+
 host-suffix, playblogs.ru, reject
+
 host-suffix, qrstuvwxyzab.com, reject
+
 host-suffix, servedbyopenx.org, reject
+
 host-suffix, xinqiucc.com, reject
+
 host-suffix, yandex.com, reject
+
 host-suffix, yandex.ru, reject
+
 host-suffix, ads-twitter.com, reject
+
 host, bat.bing.com, reject
+
 host, bat.bing.net, reject
+
 host-suffix, tiqcdn.com, reject
+
 host-suffix, gdt.qq.com, reject
+
 host-suffix, ugdtimg.com, reject
+
 host, sdk.e.qq.com, reject
+
 host, sdkreport.e.qq.com, reject
+
 host, tangram.e.qq.com, reject
+
 host-suffix, rubiconproject.com, reject
+
 host-suffix, amazon-adsystem.com, reject
+
 host-suffix, gdtimg.com, reject
+
 host-suffix, beizi.biz, reject
+
 host, ad-api.adn-plus.com.cn, reject
+
 host, sdkquic.e.qq.com, reject
+
 host-suffix, umeng.com, reject
+
 host-suffix, teads.tv, reject
+
 host-suffix, adsrvr.org, reject
+
 host-suffix, casalemedia.com, reject
+
 host-suffix, impactcdn.com, reject
+
 host-suffix, impct.site, reject
+
 host-suffix, pointmediatracker.com, reject
+
 host, ogads-pa.googleapis.com, reject
+
 host, appsgrowthpromo-pa.googleapis.com, reject
+
 host, ogads-pa.clients6.google.com, reject
+
+host-suffix, app-analytics-services.com, reject
+
+host, cnlogs.umengcloud.com, reject
+
+host, umeng.cdn.bcebos.com, reject
