@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 17:52
+# 最后修改：2026-12-23 20:17
 # 名称：Rejects
 # 简介：拒绝域名
 # 分类：拒绝
@@ -33,3 +33,4 @@ DOMAIN-SUFFIX,yandex.ru,REJECT
 DOMAIN-SUFFIX,ads-twitter.com,REJECT
 DOMAIN,bat.bing.com,REJECT
 DOMAIN,bat.bing.net,REJECT
+DOMAIN-SUFFIX,tiqcdn.com,REJECT

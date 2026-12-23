@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 17:52
+# 最后修改：2026-12-23 20:17
 payload:
   - DOMAIN-SUFFIX,ab-ct.ru
   - DOMAIN-SUFFIX,adverty.com
@@ -31,3 +31,4 @@ payload:
   - DOMAIN-SUFFIX,ads-twitter.com
   - DOMAIN,bat.bing.com
   - DOMAIN,bat.bing.net
+  - DOMAIN-SUFFIX,tiqcdn.com
