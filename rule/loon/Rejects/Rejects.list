@@ -20,7 +20,6 @@ DOMAIN-SUFFIX,googletagmanager.com,REJECT
 DOMAIN-SUFFIX,hrzn-nxt.com,REJECT
 DOMAIN,mon.zijieapi.com,REJECT
 DOMAIN-SUFFIX,mxptint.net,REJECT
-DOMAIN,ogads-pa.clients6.google.com,REJECT
 DOMAIN-SUFFIX,openx.net,REJECT
 DOMAIN-SUFFIX,pdscrb.com,REJECT
 DOMAIN-SUFFIX,playblogs.ru,REJECT
