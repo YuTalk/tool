@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 23:37:15
+# 最后修改：2026-12-25 02:33:47
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -71,6 +71,7 @@ DOMAIN-SUFFIX,baidubce.com
 DOMAIN-SUFFIX,baidupcs.com
 DOMAIN-SUFFIX,bankcomm.com
 DOMAIN-SUFFIX,baomitu.com
+DOMAIN-SUFFIX,bdcgslb.com
 DOMAIN-SUFFIX,bdurl.net
 DOMAIN-SUFFIX,bdxiguaimg.com
 DOMAIN-SUFFIX,bdxiguastatic.com
