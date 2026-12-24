@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 20:45:36
+# 最后修改：2026-12-25 03:02:00
 
 host-suffix, ab-ct.ru, reject
 
@@ -133,3 +133,6 @@ host, hm.baidu.com, reject
 
 host-suffix, ut.taobao.com, reject
 host-suffix, adtrafficquality.google, reject
+host-suffix, oceanengine.com, reject
+host-suffix, miaozhen.com, reject
+host-suffix, adjust.cn, reject

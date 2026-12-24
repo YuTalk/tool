@@ -1,4 +1,4 @@
-# 最后修改：2026-12-25 02:33:47
+# 最后修改：2026-12-25 03:02:00
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -534,6 +534,7 @@ host-suffix, weixinbridge.com, direct
 host-suffix, weixinsxy.com, direct
 host-suffix, weiyun.com, direct
 host-suffix, wmsjsteam.com, direct
+host-suffix, wmzfylgdsz.com, direct
 host-suffix, womai.com, direct
 host-suffix, wps.com, direct
 host-suffix, wpscdn.com, direct

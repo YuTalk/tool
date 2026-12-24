@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 20:45:36
+# 最后修改：2026-12-25 03:02:00
 
 payload:
 
@@ -137,3 +137,9 @@ payload:
   - DOMAIN-SUFFIX,ut.taobao.com
 
   - DOMAIN-SUFFIX,adtrafficquality.google
+
+  - DOMAIN-SUFFIX,oceanengine.com
+
+  - DOMAIN-SUFFIX,miaozhen.com
+
+  - DOMAIN-SUFFIX,adjust.cn

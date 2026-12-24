@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 20:45:36
+# 最后修改：2026-12-25 03:02:00
 
 # 名称：Rejects
 
@@ -141,3 +141,9 @@ DOMAIN,hm.baidu.com,REJECT
 DOMAIN-SUFFIX,ut.taobao.com,REJECT
 
 DOMAIN-SUFFIX,adtrafficquality.google,REJECT
+
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+
+DOMAIN-SUFFIX,miaozhen.com,REJECT
+
+DOMAIN-SUFFIX,adjust.cn,REJECT
