@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 20:29:32
+# 最后修改：2026-12-24 20:45:36
 
 # 名称：Rejects
 
@@ -139,3 +139,5 @@ DOMAIN-SUFFIX,tanx.com,REJECT
 DOMAIN,hm.baidu.com,REJECT
 
 DOMAIN-SUFFIX,ut.taobao.com,REJECT
+
+DOMAIN-SUFFIX,adtrafficquality.google,REJECT

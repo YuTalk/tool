@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 20:29:32
+# 最后修改：2026-12-24 20:45:36
 
 host-suffix, ab-ct.ru, reject
 
@@ -132,3 +132,4 @@ host-suffix, tanx.com, reject
 host, hm.baidu.com, reject
 
 host-suffix, ut.taobao.com, reject
+host-suffix, adtrafficquality.google, reject
