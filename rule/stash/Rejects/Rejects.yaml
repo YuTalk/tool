@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 20:02:59
+# 最后修改：2026-12-24 20:06:23
 
 payload:
 
@@ -39,6 +39,8 @@ payload:
   - DOMAIN-SUFFIX,hrzn-nxt.com
 
   - DOMAIN-SUFFIX,iadsdk.apple.com.akadns.net
+
+  - DOMAIN-KEYWORD,iadsdk
 
   - DOMAIN,mon.zijieapi.com
 

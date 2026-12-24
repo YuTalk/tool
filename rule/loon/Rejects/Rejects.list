@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 20:02:59
+# 最后修改：2026-12-24 20:06:23
 
 # 名称：Rejects
 
@@ -43,6 +43,8 @@ DOMAIN-SUFFIX,googletagmanager.com,REJECT
 DOMAIN-SUFFIX,hrzn-nxt.com,REJECT
 
 DOMAIN-SUFFIX,iadsdk.apple.com.akadns.net,REJECT
+
+DOMAIN-KEYWORD,iadsdk,REJECT
 
 DOMAIN,mon.zijieapi.com,REJECT
 
