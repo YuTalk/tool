@@ -1,4 +1,4 @@
-// Beta（老大 2026-12-24 反馈顶部不显示当前清晰度）：保留字段7（playerConfig，疑含清晰度显示信息）与 playerConfig 全部内容，只删广告字段68与 JSON 广告键；其余同正式版瘦身脚本，不带回清晰度延迟
+// Beta（老大 2026-12-24 反馈顶部不显示当前清晰度）：保留字段7（playerConfig，疑含清晰度显示信息）与 playerConfig 全部内容，只删广告字段68与 JSON 广告键，backgroundPlayerRender 合并保留不覆盖；其余同正式版瘦身脚本，不带回清晰度延迟
 (function () {
   "use strict";
   function done(o) { $done(o || {}); }
@@ -43,7 +43,10 @@
           }
           var bpr = p.playabilityStatus.backgroundPlayerRender;
           if (!(bpr && bpr.backgroundAbility && bpr.backgroundAbility.active === true)) {
-            p.playabilityStatus.backgroundPlayerRender = { backgroundAbility: { active: true } };
+            // 合并保留原 backgroundPlayerRender 全部字段，只补 backgroundAbility，不整对象覆盖
+            var nb = (bpr && typeof bpr === "object") ? bpr : {};
+            nb.backgroundAbility = Object.assign({}, nb.backgroundAbility || {}, { active: true });
+            p.playabilityStatus.backgroundPlayerRender = nb;
             changed = true;
           }
         }
