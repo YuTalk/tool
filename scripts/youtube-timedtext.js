@@ -295,10 +295,48 @@
               applyLines(idxs, arr.map(function (x) { return x.dst || ""; })); return;
             }
             if (arr.length) {
-              var bySrc = {};
-              arr.forEach(function (x) { if (x.src) bySrc[String(x.src).trim()] = x.dst; });
-              var lines = idxs.map(function (i) { return bySrc[texts[i].trim()] || ""; });
-              if (lines.some(function (x) { return x; })) { applyLines(idxs, lines); return; }
+              // 百度按自己的分句返回，条数常与字幕行数不一致：原文去空格标点后顺序对齐，
+              // 兼容百度合并多行、或把一行拆成多条；能对几行用几行，未对上的单独回退谷歌
+              var norm = function (x) { return String(x || "").toLowerCase().replace(/[\s\u3000，。！？、；：「」『』（）【】《》〈〉·…—\-_,.!?;:'"()\[\]{}<>|\\/@#$%^&*+=~`]+/g, ""); };
+              var lines = idxs.map(function () { return ""; });
+              var matched = idxs.map(function () { return false; });
+              var oi = 0, ai = 0;
+              while (oi < idxs.length && ai < arr.length) {
+                var oNorm = norm(texts[idxs[oi]]), aNorm = norm(arr[ai].src);
+                if (!oNorm) { oi++; continue; }
+                if (!aNorm) { ai++; continue; }
+                if (oNorm === aNorm) { lines[oi] = arr[ai].dst || ""; matched[oi] = true; oi++; ai++; continue; }
+                if (aNorm.indexOf(oNorm) === 0) { // 百度合并了多行：继续累积原文直到与返回原文相等
+                  var acc = oNorm, k = oi + 1, hit = false;
+                  while (k < idxs.length && acc.length < aNorm.length) {
+                    acc += norm(texts[idxs[k]]);
+                    if (acc === aNorm) { hit = true; break; }
+                    if (aNorm.indexOf(acc) !== 0) break;
+                    k++;
+                  }
+                  if (hit) { lines[oi] = arr[ai].dst || ""; for (var m = oi; m <= k; m++) { matched[m] = true; if (m > oi) lines[m] = " "; } oi = k + 1; ai++; continue; }
+                }
+                if (oNorm.indexOf(aNorm) === 0) { // 百度把一行拆成多条：累积返回原文与译文
+                  var accA = aNorm, dsts = [arr[ai].dst || ""], k2 = ai + 1, hit2 = false;
+                  while (k2 < arr.length && accA.length < oNorm.length) {
+                    accA += norm(arr[k2].src); dsts.push(arr[k2].dst || "");
+                    if (accA === oNorm) { hit2 = true; break; }
+                    if (oNorm.indexOf(accA) !== 0) break;
+                    k2++;
+                  }
+                  if (hit2) { lines[oi] = dsts.join(""); matched[oi] = true; oi++; ai = k2 + 1; continue; }
+                }
+                break; // 顺序对不下去，剩下未对上的回退谷歌，不整块丢弃已对上的
+              }
+              if (matched.some(function (x) { return x; })) {
+                var rest = idxs.filter(function (_, j) { return !matched[j]; });
+                if (!rest.length) { idxs.forEach(function (idx, j) { if (lines[j]) results[idx] = String(lines[j]).trim() || " "; }); chunkDone(); return; }
+                logMsg("INFO", "百度返回行数对不齐（原 " + idxs.length + " 行、返回 " + arr.length + " 条），已对齐 " + (idxs.length - rest.length) + " 行，未对上 " + rest.length + " 行回退谷歌");
+                idxs.forEach(function (idx, j) { if (matched[j] && lines[j]) results[idx] = String(lines[j]).trim() || " "; });
+                fallback(rest, rest.map(function (i) { return texts[i]; }).join("\n")); return;
+              }
+              notifyOnce("baidu-align", "百度翻译返回行数对不齐（原 " + idxs.length + " 行、返回 " + arr.length + " 条），已回退谷歌");
+              fallback(idxs, query); return;
             }
             notifyOnce("baidu-http", "百度翻译无响应（HTTP " + status + "），已回退谷歌");
             fallback(idxs, query);
