@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 08:06
+# 最后修改：2026-12-24 17:24:18
 
 host-suffix, ab-ct.ru, reject
 
@@ -9,6 +9,8 @@ host, analytics.google.com, reject
 host-suffix, app-ads-services.com, reject
 
 host-suffix, calltouch.ru, reject
+
+host-suffix, cmicapm.com, reject
 
 host, d34r8q7sht0t9k.cloudfront.net, reject
 

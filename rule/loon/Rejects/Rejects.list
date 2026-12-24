@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 03:49
+# 最后修改：2026-12-24 17:24:18
 
 # 名称：Rejects
 
@@ -15,6 +15,8 @@ DOMAIN,analytics.google.com,REJECT
 DOMAIN-SUFFIX,app-ads-services.com,REJECT
 
 DOMAIN-SUFFIX,calltouch.ru,REJECT
+
+DOMAIN-SUFFIX,cmicapm.com,REJECT
 
 DOMAIN,d34r8q7sht0t9k.cloudfront.net,REJECT
 

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 03:49
+# 最后修改：2026-12-24 17:24:18
 
 payload:
 
@@ -11,6 +11,8 @@ payload:
   - DOMAIN-SUFFIX,app-ads-services.com
 
   - DOMAIN-SUFFIX,calltouch.ru
+
+  - DOMAIN-SUFFIX,cmicapm.com
 
   - DOMAIN,d34r8q7sht0t9k.cloudfront.net
 
