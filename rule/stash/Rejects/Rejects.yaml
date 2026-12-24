@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 17:24:18
+# 最后修改：2026-12-24 19:13:07
 
 payload:
 
@@ -35,6 +35,8 @@ payload:
   - DOMAIN-SUFFIX,googletagmanager.com
 
   - DOMAIN-SUFFIX,hrzn-nxt.com
+
+  - DOMAIN-SUFFIX,iadsdk.apple.com.akadns.net
 
   - DOMAIN,mon.zijieapi.com
 

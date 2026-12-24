@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 17:24:18
+# 最后修改：2026-12-24 19:13:07
 
 host-suffix, ab-ct.ru, reject
 
@@ -33,6 +33,8 @@ host-suffix, googlesyndication.com, reject
 host-suffix, googletagmanager.com, reject
 
 host-suffix, hrzn-nxt.com, reject
+
+host-suffix, iadsdk.apple.com.akadns.net, reject
 
 host, mon.zijieapi.com, reject
 
