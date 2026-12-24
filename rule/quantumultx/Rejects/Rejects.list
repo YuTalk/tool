@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:23:50
+# 最后修改：2026-12-24 19:59:36
 
 host-suffix, ab-ct.ru, reject
 
@@ -21,6 +21,8 @@ host-suffix, doubleclick.net, reject
 host-suffix, doubleverify.com, reject
 
 host-suffix, dv.tech, reject
+
+host-suffix, effirst.com, reject
 
 host-suffix, gadsme.com, reject
 

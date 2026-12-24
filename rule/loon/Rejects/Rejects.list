@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:23:50
+# 最后修改：2026-12-24 19:59:36
 
 # 名称：Rejects
 
@@ -27,6 +27,8 @@ DOMAIN-SUFFIX,doubleclick.net,REJECT
 DOMAIN-SUFFIX,doubleverify.com,REJECT
 
 DOMAIN-SUFFIX,dv.tech,REJECT
+
+DOMAIN-SUFFIX,effirst.com,REJECT
 
 DOMAIN-SUFFIX,gadsme.com,REJECT
 

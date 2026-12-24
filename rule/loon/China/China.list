@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 17:59:34
+# 最后修改：2026-12-24 19:59:36
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -38,6 +38,7 @@ DOMAIN-SUFFIX,aifcdn.com
 DOMAIN-SUFFIX,aihuishou.com
 DOMAIN-SUFFIX,algocasts.io
 DOMAIN-SUFFIX,aliapp.org
+DOMAIN-SUFFIX,alibaba-inc.com
 DOMAIN-SUFFIX,alibaba.com
 DOMAIN-SUFFIX,alibabachengdun.com
 DOMAIN-SUFFIX,alibabausercontent.com

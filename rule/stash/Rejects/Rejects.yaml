@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:23:50
+# 最后修改：2026-12-24 19:59:36
 
 payload:
 
@@ -23,6 +23,8 @@ payload:
   - DOMAIN-SUFFIX,doubleverify.com
 
   - DOMAIN-SUFFIX,dv.tech
+
+  - DOMAIN-SUFFIX,effirst.com
 
   - DOMAIN-SUFFIX,gadsme.com
 

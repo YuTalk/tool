@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 17:59:34
+# 最后修改：2026-12-24 19:59:36
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -35,6 +35,7 @@ host-suffix, aifcdn.com, direct
 host-suffix, aihuishou.com, direct
 host-suffix, algocasts.io, direct
 host-suffix, aliapp.org, direct
+host-suffix, alibaba-inc.com, direct
 host-suffix, alibaba.com, direct
 host-suffix, alibabachengdun.com, direct
 host-suffix, alibabausercontent.com, direct
