@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 21:17
+# 最后修改：2026-12-24 15:53:21
 payload:
   - DOMAIN-SUFFIX,apple.com
   - DOMAIN-SUFFIX,icloud.com
@@ -21,6 +21,7 @@ payload:
   - DOMAIN-SUFFIX,me.com
   - DOMAIN-SUFFIX,appsto.re
   - DOMAIN-SUFFIX,qtlcdn.com
+  - DOMAIN-SUFFIX,apple-support.akadns.net
   - DOMAIN-SUFFIX,itunes-apple.com.akadns.net
   - DOMAIN-SUFFIX,edge-itunes-apple.com.akadns.net
   - DOMAIN-SUFFIX,mesu-china.apple.com.akadns.net

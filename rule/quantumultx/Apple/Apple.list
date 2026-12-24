@@ -1,4 +1,4 @@
-# 最后修改：2026-12-23 21:17
+# 最后修改：2026-12-24 15:53:21
 host-suffix, apple.com, direct
 host-suffix, icloud.com, direct
 host-suffix, mzstatic.com, direct
@@ -20,6 +20,7 @@ host-suffix, apple-mapkit.com, direct
 host-suffix, me.com, direct
 host-suffix, appsto.re, direct
 host-suffix, qtlcdn.com, direct
+host-suffix, apple-support.akadns.net, direct
 host-suffix, itunes-apple.com.akadns.net, direct
 host-suffix, edge-itunes-apple.com.akadns.net, direct
 host-suffix, mesu-china.apple.com.akadns.net, direct
