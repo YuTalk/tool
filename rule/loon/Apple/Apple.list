@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 15:53:21
+# 最后修改：2026-12-24 21:58:32
 # 名称：Apple
 # 简介：苹果服务
 # 分类：其他国家
@@ -31,3 +31,4 @@ DOMAIN-SUFFIX,mesu-cdn.apple.com.akadns.net,DIRECT
 DOMAIN-SUFFIX,lb-apple.com.akadns.net,DIRECT
 DOMAIN-SUFFIX,alikunlun.net,DIRECT
 DOMAIN-SUFFIX,kunluncan.com,DIRECT
+DOMAIN-SUFFIX,idms-apple.com.akadns.net,DIRECT

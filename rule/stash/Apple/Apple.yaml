@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 15:53:21
+# 最后修改：2026-12-24 21:58:32
 payload:
   - DOMAIN-SUFFIX,apple.com
   - DOMAIN-SUFFIX,icloud.com
@@ -29,3 +29,4 @@ payload:
   - DOMAIN-SUFFIX,lb-apple.com.akadns.net
   - DOMAIN-SUFFIX,alikunlun.net
   - DOMAIN-SUFFIX,kunluncan.com
+  - DOMAIN-SUFFIX,idms-apple.com.akadns.net
