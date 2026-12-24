@@ -191,8 +191,10 @@
     if (--remaining <= 0) { finishAll(); return; }
     if (ci < chunks.length) nextChunk();
   }
+  function isTrad(q) { return /[這個們麼裡還過時會說對來國萬與東兩嚴喪豐臨為麗舉義烏樂喬習鄉書買亂爭於虧雲亞產親褻這裡麼麼]/.test(q); }
   function googleChunk(idxs, query, done) {
-    getText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=" + target + "&q=" + encodeURIComponent(query), function (resp) {
+    var sl = (target === "zh-CN" && isTrad(query)) ? "zh-TW" : "auto";
+    getText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=" + sl + "&tl=" + target + "&q=" + encodeURIComponent(query), function (resp) {
       var lines = null;
       try {
         var result = JSON.parse(resp);
@@ -200,12 +202,27 @@
         if (translated) lines = String(translated).split("\n");
       } catch (e) {}
       if (lines && lines.length === idxs.length) { done(lines); return; }
-      getText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + target + "&dt=t&q=" + encodeURIComponent(query), function (resp2) {
+      getText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + sl + "&tl=" + target + "&dt=t&q=" + encodeURIComponent(query), function (resp2) {
         try {
           var segs = JSON.parse(resp2)[0];
           var lines2 = segs.map(function (x) { return x[0]; }).join("").split("\n");
-          done(lines2.length === idxs.length ? lines2 : null);
-        } catch (e) { done(null); }
+          if (lines2.length === idxs.length) { done(lines2); return; }
+          if (idxs.length > 1) { // 行数对不齐（中文常被合并）：逐行翻保对齐
+            var out = new Array(idxs.length), left = idxs.length;
+            idxs.forEach(function (ix, j) {
+              googleChunk([ix], texts[ix], function (one) { out[j] = one && one[0] ? one[0] : texts[ix]; if (--left <= 0) done(out); });
+            });
+            return;
+          }
+          done(null);
+        } catch (e) {
+          if (idxs.length > 1) {
+            var out = new Array(idxs.length), left = idxs.length;
+            idxs.forEach(function (ix, j) {
+              googleChunk([ix], texts[ix], function (one) { out[j] = one && one[0] ? one[0] : texts[ix]; if (--left <= 0) done(out); });
+            });
+          } else done(null);
+        }
       });
     });
   }
@@ -253,7 +270,7 @@
         lastBaiduAt = Date.now();
         var salt = Date.now() + ci;
         var sign = md5(baiduAppid + query + salt + baiduKey);
-        var form = "q=" + encodeURIComponent(query) + "&from=auto&to=" + (target === "zh-CN" ? "zh" : "en") +
+        var form = "q=" + encodeURIComponent(query) + "&from=" + ((target === "zh-CN" && isTrad(query)) ? "cht" : "auto") + "&to=" + (target === "zh-CN" ? "zh" : "en") +
           "&appid=" + encodeURIComponent(baiduAppid) + "&salt=" + salt + "&sign=" + sign;
         postText("https://fanyi-api.baidu.com/api/trans/vip/translate", form,
           { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
