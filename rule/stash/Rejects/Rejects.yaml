@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:59:36
+# 最后修改：2026-12-24 20:02:59
 
 payload:
 
@@ -127,3 +127,5 @@ payload:
   - DOMAIN,sdktmp.hubcloud.com.cn
 
   - DOMAIN-SUFFIX,advertising.a2z.com
+
+  - DOMAIN-SUFFIX,tanx.com

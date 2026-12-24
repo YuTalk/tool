@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:59:36
+# 最后修改：2026-12-24 20:02:59
 
 # 名称：Rejects
 
@@ -131,3 +131,5 @@ DOMAIN,tm.sigmob.cn,REJECT
 DOMAIN,sdktmp.hubcloud.com.cn,REJECT
 
 DOMAIN-SUFFIX,advertising.a2z.com,REJECT
+
+DOMAIN-SUFFIX,tanx.com,REJECT
