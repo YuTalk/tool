@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 14:56:08
+# 最后修改：2026-12-24 17:59:34
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -224,6 +224,9 @@ DOMAIN-SUFFIX,ganji.com
 DOMAIN-SUFFIX,gaode.com
 DOMAIN-SUFFIX,geetest.com
 DOMAIN-SUFFIX,geevisit.com
+DOMAIN-SUFFIX,gepush.com
+DOMAIN-SUFFIX,getui.com
+DOMAIN-SUFFIX,getui.net
 DOMAIN-SUFFIX,gifshow.com
 DOMAIN-SUFFIX,gitee.com
 DOMAIN-SUFFIX,go2map.com

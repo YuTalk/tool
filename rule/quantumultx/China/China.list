@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 14:56:08
+# 最后修改：2026-12-24 17:59:34
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -221,6 +221,9 @@ host-suffix, ganji.com, direct
 host-suffix, gaode.com, direct
 host-suffix, geetest.com, direct
 host-suffix, geevisit.com, direct
+host-suffix, gepush.com, direct
+host-suffix, getui.com, direct
+host-suffix, getui.net, direct
 host-suffix, gifshow.com, direct
 host-suffix, gitee.com, direct
 host-suffix, go2map.com, direct
