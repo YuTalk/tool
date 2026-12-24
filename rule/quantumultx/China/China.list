@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:59:36
+# 最后修改：2026-12-24 23:37:15
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -261,6 +261,7 @@ host-suffix, hoopchina.com, direct
 host-suffix, hrtsea.com, direct
 host-suffix, huajiao.com, direct
 host-suffix, huanqiu.com, direct
+host-suffix, huatongcloud.com, direct
 host-suffix, huawei.com, direct
 host-suffix, huaweicloud.com, direct
 host-suffix, hunantv.com, direct
@@ -569,6 +570,7 @@ host-suffix, yeepay.com, direct
 host-suffix, yhd.com, direct
 host-suffix, yinxiang.com, direct
 host-suffix, yinyuetai.com, direct
+host-suffix, yirujs.com, direct
 host-suffix, yixia.com, direct
 host-suffix, youdao.com, direct
 host-suffix, youku.com, direct

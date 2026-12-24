@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:59:36
+# 最后修改：2026-12-24 23:37:15
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -264,6 +264,7 @@ DOMAIN-SUFFIX,hoopchina.com
 DOMAIN-SUFFIX,hrtsea.com
 DOMAIN-SUFFIX,huajiao.com
 DOMAIN-SUFFIX,huanqiu.com
+DOMAIN-SUFFIX,huatongcloud.com
 DOMAIN-SUFFIX,huawei.com
 DOMAIN-SUFFIX,huaweicloud.com
 DOMAIN-SUFFIX,hunantv.com
@@ -572,6 +573,7 @@ DOMAIN-SUFFIX,yeepay.com
 DOMAIN-SUFFIX,yhd.com
 DOMAIN-SUFFIX,yinxiang.com
 DOMAIN-SUFFIX,yinyuetai.com
+DOMAIN-SUFFIX,yirujs.com
 DOMAIN-SUFFIX,yixia.com
 DOMAIN-SUFFIX,youdao.com
 DOMAIN-SUFFIX,youku.com

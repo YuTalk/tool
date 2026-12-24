@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:59:36
+# 最后修改：2026-12-24 23:37:15
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -338,6 +338,7 @@ payload:
   - DOMAIN-SUFFIX,hrtsea.com
   - DOMAIN-SUFFIX,huajiao.com
   - DOMAIN-SUFFIX,huanqiu.com
+  - DOMAIN-SUFFIX,huatongcloud.com
   - DOMAIN-SUFFIX,huawei.com
   - DOMAIN-SUFFIX,huaweicloud.com
   - DOMAIN-SUFFIX,hunantv.com
@@ -731,6 +732,7 @@ payload:
   - DOMAIN-SUFFIX,yihaodianimg.com
   - DOMAIN-SUFFIX,yinxiang.com
   - DOMAIN-SUFFIX,yinyuetai.com
+  - DOMAIN-SUFFIX,yirujs.com
   - DOMAIN-SUFFIX,yixia.com
   - DOMAIN-SUFFIX,ykimg.com
   - DOMAIN-SUFFIX,youdao.com
