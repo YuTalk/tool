@@ -1,4 +1,4 @@
-# 最后修改：2026-12-25 03:02:00
+# 最后修改：2026-12-25 06:32:09
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -401,6 +401,7 @@ host-suffix, netease.com, direct
 host-suffix, nuomi.com, direct
 host-suffix, onedns.net, direct
 host-suffix, oneplus.com, direct
+host-suffix, open-douyin.com, direct
 host-suffix, oppo.com, direct
 host-suffix, oppomobile.com, direct
 host-suffix, oschina.net, direct
@@ -437,6 +438,7 @@ host-suffix, qunarzz.com, direct
 host-suffix, qweather.com, direct
 host-suffix, qwen.ai, direct
 host-suffix, qy.net, direct
+host-suffix, qznovelvod.com, direct
 host-suffix, realme.com, direct
 host-suffix, repaik.com, direct
 host-suffix, retouchpics.com, direct

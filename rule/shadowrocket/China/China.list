@@ -1,4 +1,4 @@
-# 最后修改：2026-12-25 03:02:00
+# 最后修改：2026-12-25 06:32:09
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -404,6 +404,7 @@ DOMAIN-SUFFIX,netease.com
 DOMAIN-SUFFIX,nuomi.com
 DOMAIN-SUFFIX,onedns.net
 DOMAIN-SUFFIX,oneplus.com
+DOMAIN-SUFFIX,open-douyin.com
 DOMAIN-SUFFIX,oppo.com
 DOMAIN-SUFFIX,oppomobile.com
 DOMAIN-SUFFIX,oschina.net
@@ -440,6 +441,7 @@ DOMAIN-SUFFIX,qunarzz.com
 DOMAIN-SUFFIX,qweather.com
 DOMAIN-SUFFIX,qwen.ai
 DOMAIN-SUFFIX,qy.net
+DOMAIN-SUFFIX,qznovelvod.com
 DOMAIN-SUFFIX,realme.com
 DOMAIN-SUFFIX,repaik.com
 DOMAIN-SUFFIX,retouchpics.com
