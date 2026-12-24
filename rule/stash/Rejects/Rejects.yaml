@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 19:13:07
+# 最后修改：2026-12-24 19:23:50
 
 payload:
 
@@ -123,3 +123,5 @@ payload:
   - DOMAIN,tm.sigmob.cn
 
   - DOMAIN,sdktmp.hubcloud.com.cn
+
+  - DOMAIN-SUFFIX,advertising.a2z.com
