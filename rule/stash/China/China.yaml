@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 13:53
+# 最后修改：2026-12-24 14:00
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -386,6 +386,7 @@ payload:
   - DOMAIN-SUFFIX,jdcdn.com
   - DOMAIN-SUFFIX,jdcloud-oss.com
   - DOMAIN-SUFFIX,jdcloud.com
+  - DOMAIN-SUFFIX,jddebug.com
   - DOMAIN-SUFFIX,jddj.com
   - DOMAIN-SUFFIX,jdl.com
   - DOMAIN-SUFFIX,jdpay.com
