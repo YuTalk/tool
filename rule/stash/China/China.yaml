@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 14:00
+# 最后修改：2026-12-24 14:56:08
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -291,6 +291,7 @@ payload:
   - DOMAIN-SUFFIX,ganjistatic1.com
   - DOMAIN-SUFFIX,gaode.com
   - DOMAIN-SUFFIX,geetest.com
+  - DOMAIN-SUFFIX,geevisit.com
   - DOMAIN-SUFFIX,geilicdn.com
   - DOMAIN-SUFFIX,gifshow.com
   - DOMAIN-SUFFIX,gitcode.com
@@ -640,6 +641,7 @@ payload:
   - DOMAIN-SUFFIX,toutiaovod.com
   - DOMAIN-SUFFIX,tudou.com
   - DOMAIN-SUFFIX,tuniu.com
+  - DOMAIN-SUFFIX,turingfraud.net
   - DOMAIN-SUFFIX,tuniucdn.com
   - DOMAIN-SUFFIX,ucweb.com
   - DOMAIN-SUFFIX,udache.com
