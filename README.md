@@ -8,7 +8,7 @@
 https://raw.githubusercontent.com/YuTalk/tool/main/GeoIpCN.mmdb
 ```
 
-GeoIP_CN_no-resolve 规则集（QX/Loon/Stash 三端）：rule/quantumultx/GeoIP_CN_no-resolve/、rule/loon/GeoIP_CN_no-resolve/、rule/stash/GeoIP_CN_no-resolve/
+GeoIP_CN_no-resolve 规则集（Loon/Stash/小火箭三端，QX 不支持 no-resolve 已删）：rule/loon/GeoIP_CN_no-resolve/、rule/stash/GeoIP_CN_no-resolve/、rule/shadowrocket/GeoIP_CN_no-resolve/
 
 ## 图标
 
@@ -16,4 +16,4 @@ GeoIP_CN_no-resolve 规则集（QX/Loon/Stash 三端）：rule/quantumultx/GeoIP
 https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor.json
 ```
 
-最后修改：2026-12-15 12:05:16
+最后修改：2026-12-24 08:06

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 03:49
+# 最后修改：2026-12-24 08:06
 
 host-suffix, ab-ct.ru, reject
 
@@ -108,12 +108,12 @@ host, cnlogs.umengcloud.com, reject
 
 host, umeng.cdn.bcebos.com, reject
 
-DOMAIN,ads-api.x.com,REJECT
+host, ads-api.x.com, reject
 
-DOMAIN,analytics.twitter.com,REJECT
+host, analytics.twitter.com, reject
 
-DOMAIN,dc.sigmob.cn,REJECT
+host, dc.sigmob.cn, reject
 
-DOMAIN,tm.sigmob.cn,REJECT
+host, tm.sigmob.cn, reject
 
-DOMAIN,sdktmp.hubcloud.com.cn,REJECT
+host, sdktmp.hubcloud.com.cn, reject
