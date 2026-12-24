@@ -3,7 +3,7 @@
 // 微软/百度翻译：请求不加 tlang，响应阶段把字幕文本逐行翻译后替换；百度标准版限频（每秒1次、单次1000字）故小块串行间隔发送，微软逐行数组发送保对齐；失败回退谷歌、部分成功先显示、错误弹通知
 // App 内切换字幕翻译语言会给 timedtext 加 tlang，抓包实测服务器返回 429 致「加载字幕时出错」；请求阶段去掉 tlang 拿原字幕，响应阶段由插件翻译
 // 日志等级和 Spotify 一样：只弹报错（默认）/报错加来源/全部，方便排查字幕翻译
-// 绝不卡加载：原字幕语言已是目标语言直接放行；总截止6.5秒（旧版百度17秒/谷歌微软12秒超过App等待时间，中文长视频仍报加载出错），到时原样/部分放行；百度长字幕串行必超时改谷歌并行
+// 字幕全翻（老大 2026-12-24 下令）：全部翻译，不管原字幕是简体、繁体还是其他语言，都翻一遍到目标语言，不再按语言跳过；绝不卡加载：总截止6.5秒（旧版百度17秒/谷歌微软12秒超过App等待时间，中文长视频仍报加载出错），到时原样/部分放行；百度长字幕串行必超时改谷歌并行；谷歌按网址编码长度切块约9000字符以内，逐行回退立即写入
 (function () {
   var opts = {};
   try {
@@ -78,8 +78,7 @@
   if (respStatus >= 400) { logMsg("DEBUG", "字幕响应 HTTP " + respStatus + "，错误页不翻译"); $done({}); return; } // 错误页不翻译，避免把 429 页面当字幕处理
   var body = typeof $response.body === "string" ? $response.body : "";
   if (!body) { $done({}); return; }
-  var reqLang = String(param(String((typeof $request !== "undefined" && $request && $request.url) || ""), "lang") || "").toLowerCase();
-  if ((target === "zh-CN" && /^zh/.test(reqLang)) || (target === "en-US" && /^en/.test(reqLang))) { logMsg("DEBUG", "原字幕已是目标语言（" + reqLang + "），不翻译"); $done({}); return; }
+  // Beta：不再按 lang 参数跳过，全部翻译
   function notifyMissing(text) {
     // 缺密钥通知节流：1 小时内只弹一次（持久化时间戳，QX 用 $prefs、Loon/Stash 用 $persistentStore），免得每条字幕都弹
     try {
@@ -132,12 +131,7 @@
     var xmlSegments = segments;
   }
   if (!texts.length) { logMsg("DEBUG", "没解析到字幕文本，不翻译"); $done({}); return; }
-  // 已是目标语言就不翻：中文视频翻中文纯属白等，长视频整段翻译还会超时致「加载字幕时出错」
-  var sample = texts.join("").slice(0, 4000);
-  var han = (sample.match(/[\u4e00-\u9fff]/g) || []).length;
-  var latin = (sample.match(/[A-Za-z]/g) || []).length;
-  if (target === "zh-CN" && han > 10 && han / Math.max(1, han + latin) > 0.15) { logMsg("DEBUG", "字幕文本已是中文，不翻译"); $done({}); return; }
-  if (target === "en-US" && latin > 50 && han / Math.max(1, han + latin) < 0.05) { logMsg("DEBUG", "字幕文本已是英文，不翻译"); $done({}); return; }
+  // Beta：不再按字幕文本语言跳过，全部翻译（繁体转简体、简体也翻一遍）
 
   function postText(url, data, headers, cb) {
     if (isQX) {
@@ -161,19 +155,24 @@
 
   // 分块翻译，逐行对齐。百度标准版：单次最多1000字、每秒1个请求，必须小块串行间隔；
   // 微软逐行数组发送保对齐；任一块失败回退谷歌，再失败保留原文该块，部分成功先显示，不再整段放弃。
-  var chunkLimit = isBaidu ? 900 : (isMS ? 9000 : 3500);
+  // 谷歌用 GET 拼网址：中文每字编码后约 9 字符，按字符数切 3500 字一块网址约 3.1 万字符必失败（2026-12-24 实证繁体轨整段不翻）。
+  // 谷歌改按网址编码后长度切块，控制在约 9000 字符以内（约合 1000 汉字一块）；微软/百度走 POST 按字符数切。
+  function lineCost(t) { return (isMS || isBaidu) ? t.length + 1 : encodeURIComponent(t).length + 3; }
+  var chunkLimit = isBaidu ? 900 : (isMS ? 9000 : 8500);
   var maxLines = isMS ? 100 : 100000;
   var chunks = [], cur = [], curLen = 0;
   texts.forEach(function (t, i) {
-    if ((curLen + t.length > chunkLimit || cur.length >= maxLines) && cur.length) { chunks.push(cur); cur = []; curLen = 0; }
-    cur.push(i); curLen += t.length + 1;
+    var cost = lineCost(t);
+    if ((curLen + cost > chunkLimit || cur.length >= maxLines) && cur.length) { chunks.push(cur); cur = []; curLen = 0; }
+    cur.push(i); curLen += cost;
   });
   if (cur.length) chunks.push(cur);
   if (isBaidu && chunks.length > 4) { // 百度串行每块至少1.1秒，长字幕必超App等待时间：改谷歌并行，绝不卡加载
     isBaidu = false; chunks = []; cur = []; curLen = 0;
     texts.forEach(function (t, i) {
-      if (curLen + t.length > 3500 && cur.length) { chunks.push(cur); cur = []; curLen = 0; }
-      cur.push(i); curLen += t.length + 1;
+      var cost = encodeURIComponent(t).length + 3;
+      if (curLen + cost > 8500 && cur.length) { chunks.push(cur); cur = []; curLen = 0; }
+      cur.push(i); curLen += cost;
     });
     if (cur.length) chunks.push(cur);
   }
@@ -197,8 +196,10 @@
     if (--remaining <= 0) { finishAll(); return; }
     if (ci < chunks.length) nextChunk();
   }
+  function isTrad(q) { return /[這個們麼裡還過時會說對來國萬與東兩嚴喪豐臨為麗舉義烏樂喬習鄉書買亂爭於虧雲亞產親褻這裡麼麼]/.test(q); }
   function googleChunk(idxs, query, done) {
-    getText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=" + target + "&q=" + encodeURIComponent(query), function (resp) {
+    var sl = (target === "zh-CN" && isTrad(query)) ? "zh-TW" : "auto";
+    getText("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=" + sl + "&tl=" + target + "&q=" + encodeURIComponent(query), function (resp) {
       var lines = null;
       try {
         var result = JSON.parse(resp);
@@ -206,12 +207,27 @@
         if (translated) lines = String(translated).split("\n");
       } catch (e) {}
       if (lines && lines.length === idxs.length) { done(lines); return; }
-      getText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + target + "&dt=t&q=" + encodeURIComponent(query), function (resp2) {
+      getText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + sl + "&tl=" + target + "&dt=t&q=" + encodeURIComponent(query), function (resp2) {
         try {
           var segs = JSON.parse(resp2)[0];
           var lines2 = segs.map(function (x) { return x[0]; }).join("").split("\n");
-          done(lines2.length === idxs.length ? lines2 : null);
-        } catch (e) { done(null); }
+          if (lines2.length === idxs.length) { done(lines2); return; }
+          if (idxs.length > 1) { // 行数对不齐（中文常被合并）：逐行翻保对齐
+            var out = new Array(idxs.length), left = idxs.length;
+            idxs.forEach(function (ix, j) {
+              googleChunk([ix], texts[ix], function (one) { out[j] = one && one[0] ? one[0] : texts[ix]; if (one && one[0] && String(one[0]).trim()) results[ix] = String(one[0]).trim(); if (--left <= 0) done(out); }); // 逐行立即写入：到 6.5 秒截止已翻部分保留，不等整块完成
+            });
+            return;
+          }
+          done(null);
+        } catch (e) {
+          if (idxs.length > 1) {
+            var out = new Array(idxs.length), left = idxs.length;
+            idxs.forEach(function (ix, j) {
+              googleChunk([ix], texts[ix], function (one) { out[j] = one && one[0] ? one[0] : texts[ix]; if (one && one[0] && String(one[0]).trim()) results[ix] = String(one[0]).trim(); if (--left <= 0) done(out); }); // 逐行立即写入：到 6.5 秒截止已翻部分保留，不等整块完成
+            });
+          } else done(null);
+        }
       });
     });
   }
@@ -259,7 +275,7 @@
         lastBaiduAt = Date.now();
         var salt = Date.now() + ci;
         var sign = md5(baiduAppid + query + salt + baiduKey);
-        var form = "q=" + encodeURIComponent(query) + "&from=auto&to=" + (target === "zh-CN" ? "zh" : "en") +
+        var form = "q=" + encodeURIComponent(query) + "&from=" + ((target === "zh-CN" && isTrad(query)) ? "cht" : "auto") + "&to=" + (target === "zh-CN" ? "zh" : "en") +
           "&appid=" + encodeURIComponent(baiduAppid) + "&salt=" + salt + "&sign=" + sign;
         postText("https://fanyi-api.baidu.com/api/trans/vip/translate", form,
           { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
@@ -291,6 +307,6 @@
     }, wait);
   }
   logMsg("DEBUG", "开始翻译字幕：来源 " + (isBaidu ? "百度翻译" : (isMS ? "微软翻译" : "谷歌翻译")) + "，目标 " + target + "，共 " + texts.length + " 行/" + chunks.length + " 块");
-  var workers = isBaidu ? 1 : (isMS ? 2 : 6);
+  var workers = isBaidu ? 1 : (isMS ? 2 : 12); // 谷歌小块并行12，400行繁体6.5秒内尽量翻完
   for (var w = 0; w < Math.min(workers, chunks.length); w++) nextChunk();
 })();
