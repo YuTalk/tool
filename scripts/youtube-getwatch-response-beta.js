@@ -1,4 +1,4 @@
-// Beta（老大 2026-12-24 反馈顶部不显示当前清晰度）：保留字段7（playerConfig，疑含清晰度显示信息）与 playerConfig 全部内容，只删广告字段68与 JSON 广告键，backgroundPlayerRender 合并保留不覆盖；其余同正式版瘦身脚本，不带回清晰度延迟
+// 基于 devchristian1337 上游 YouTubePlayback 响应逻辑瘦身：只处理 player/get_watch 去广告与后台标记，无日志系统
 (function () {
   "use strict";
   function done(o) { $done(o || {}); }
@@ -37,16 +37,18 @@
         if (p.playbackTracking && typeof p.playbackTracking === "object" && "pageadViewthroughconversion" in p.playbackTracking) {
           delete p.playbackTracking.pageadViewthroughconversion; changed = true;
         }
+        if (p.playerConfig && typeof p.playerConfig === "object") {
+          ["adPlacementConfig", "adSignalsConfig"].forEach(function (k) {
+            if (k in p.playerConfig) { delete p.playerConfig[k]; changed = true; }
+          });
+        }
         if (background && p.playabilityStatus && typeof p.playabilityStatus === "object") {
           if (p.playabilityStatus.playableInBackground !== true) {
             p.playabilityStatus.playableInBackground = true; changed = true;
           }
           var bpr = p.playabilityStatus.backgroundPlayerRender;
           if (!(bpr && bpr.backgroundAbility && bpr.backgroundAbility.active === true)) {
-            // 合并保留原 backgroundPlayerRender 全部字段，只补 backgroundAbility，不整对象覆盖
-            var nb = (bpr && typeof bpr === "object") ? bpr : {};
-            nb.backgroundAbility = Object.assign({}, nb.backgroundAbility || {}, { active: true });
-            p.playabilityStatus.backgroundPlayerRender = nb;
+            p.playabilityStatus.backgroundPlayerRender = { backgroundAbility: { active: true } };
             changed = true;
           }
         }
@@ -153,11 +155,11 @@
       if (!has11) { parts.push(wrap(11, wrap(64657230, new Uint8Array([0x08, 0x01])))); changed = true; }
       return { body: changed ? concat(parts) : buf, changed: changed };
     }
-    // playerResponse：只删字段68（广告），保留字段7，字段2 playabilityStatus 置后台标记
+    // playerResponse Beta：只删字段68（保留字段7验证清晰度显示），字段2 playabilityStatus 置后台标记
     function procPlayer(buf) {
       var fs = fields(buf), parts = [], changed = false, hasStatus = false;
       fs.forEach(function (f) {
-        if (f.no === 68 && f.wire === 2) changed = true;
+        if (f.no === 68 && f.wire === 2) changed = true; // Beta 清晰度验证：保留字段7，只删广告字段68
         else if (background && f.no === 2 && f.wire === 2) {
           hasStatus = true;
           var r = procStatus(buf.subarray(f.dataStart, f.end));

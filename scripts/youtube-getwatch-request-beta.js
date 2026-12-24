@@ -1,4 +1,4 @@
-// Beta（老大 2026-12-24 A/B 实证关插件清晰度正常）：同正式版请求瘦身，但不置 isInlinePlaybackNoAd（字段50）——内联播放标记疑致画质菜单不显示当前清晰度；只删 adSignalsInfo/adParams/forceAdParameters 去广告
+// 基于 devchristian1337 上游 YouTubePlayback 请求逻辑瘦身：只处理 player/get_watch 去广告字段，无日志系统
 (function () {
   "use strict";
   function done(o) { $done(o || {}); }
@@ -33,7 +33,7 @@
           ["adParams", "forceAdParameters"].forEach(function (k) {
             if (k in cpc) { delete cpc[k]; changed = true; }
           });
-          // Beta：不置 isInlinePlaybackNoAd，保留原值
+          // Beta 清晰度验证：不置 isInlinePlaybackNoAd
         }
       }
       if (endpoint === "get_watch") { ctx(data.context); playerReq(data.playerRequest); }
@@ -100,7 +100,7 @@
       });
       return { body: changed ? concat(parts) : buf, changed: changed };
     }
-    // contentPlaybackContext：只删 12/25；Beta 不置字段50（isInlinePlaybackNoAd），原样保留
+    // contentPlaybackContext Beta：删 12/25，不置字段50（isInlinePlaybackNoAd）验证清晰度显示
     function procCpc(buf) {
       var fs = fields(buf), parts = [], changed = false;
       fs.forEach(function (f) {
