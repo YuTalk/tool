@@ -1,4 +1,4 @@
-# 最后修改：2026-12-24 08:06
+# 最后修改：2026-12-24 13:53
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -334,6 +334,7 @@ host-suffix, kspkg.com, direct
 host-suffix, ksyun.com, direct
 host-suffix, ksyuncdn.com, direct
 host-suffix, ksyungslb.com, direct
+host-suffix, ksyunv5.com, direct
 host-suffix, kuaidi100.com, direct
 host-suffix, kuaishou.com, direct
 host-suffix, kugou.com, direct
