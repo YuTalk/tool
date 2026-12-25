@@ -1,4 +1,4 @@
-# 最后修改：2026-12-25 06:32:09
+# 最后修改：2026-12-25 00:09:44
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -307,7 +307,6 @@ host-suffix, jd.com, direct
 host-suffix, jd.hk, direct
 host-suffix, jdcdn.com, direct
 host-suffix, jdcloud-oss.com, direct
-host-suffix, jddebug.com, direct
 host-suffix, jddj.com, direct
 host-suffix, jdl.com, direct
 host-suffix, jdpay.com, direct

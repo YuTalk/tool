@@ -1,4 +1,4 @@
-# 最后修改：2026-12-25 06:32:09
+# 最后修改：2026-12-25 00:09:44
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -310,7 +310,6 @@ DOMAIN-SUFFIX,jd.com
 DOMAIN-SUFFIX,jd.hk
 DOMAIN-SUFFIX,jdcdn.com
 DOMAIN-SUFFIX,jdcloud-oss.com
-DOMAIN-SUFFIX,jddebug.com
 DOMAIN-SUFFIX,jddj.com
 DOMAIN-SUFFIX,jdl.com
 DOMAIN-SUFFIX,jdpay.com
