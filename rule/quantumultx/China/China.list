@@ -1,4 +1,4 @@
-# 最后修改：2026-12-25 00:09:44
+# 最后修改：2026-12-26 03:07:17
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
 host-suffix, 115.com, direct
@@ -773,3 +773,6 @@ host-suffix, yystatic.com, direct
 host-suffix, zhimg.com, direct
 host-suffix, zijieimg.com, direct
 host-suffix, zjcdn.com, direct
+host-suffix, dsx.ac, direct
+host-suffix, qtaeixd.com, direct
+host-suffix, yingt.fun, direct
