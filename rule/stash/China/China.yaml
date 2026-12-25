@@ -1,4 +1,4 @@
-# 最后修改：2026-12-26 03:07:17
+# 最后修改：2026-12-25 19:09:26
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -776,3 +776,5 @@ payload:
   - DOMAIN-SUFFIX,dsx.ac
   - DOMAIN-SUFFIX,qtaeixd.com
   - DOMAIN-SUFFIX,yingt.fun
+  - DOMAIN-SUFFIX,ssscdn.com
+  - DOMAIN-SUFFIX,fanruan.com
