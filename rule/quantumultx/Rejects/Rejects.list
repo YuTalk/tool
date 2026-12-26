@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 03:34:54
+# 最后修改：2026-12-27 05:10:07
 
 host-suffix, ab-ct.ru, reject
 
@@ -6,9 +6,13 @@ host, ad-api.adn-plus.com.cn, reject
 
 host-suffix, adjust.cn, reject
 
+host-suffix, adjust.com, reject
+
 host, ads-api.x.com, reject
 
 host-suffix, ads-twitter.com, reject
+
+host-suffix, adsafeprotected.com, reject
 
 host-suffix, adsrvr.org, reject
 

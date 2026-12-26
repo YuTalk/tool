@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 03:34:54
+# 最后修改：2026-12-27 05:10:07
 
 # 名称：Rejects
 
@@ -12,9 +12,13 @@ DOMAIN,ad-api.adn-plus.com.cn,REJECT
 
 DOMAIN-SUFFIX,adjust.cn,REJECT
 
+DOMAIN-SUFFIX,adjust.com,REJECT
+
 DOMAIN,ads-api.x.com,REJECT
 
 DOMAIN-SUFFIX,ads-twitter.com,REJECT
+
+DOMAIN-SUFFIX,adsafeprotected.com,REJECT
 
 DOMAIN-SUFFIX,adsrvr.org,REJECT
 
