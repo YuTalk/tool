@@ -1,8 +1,9 @@
-# 最后修改：2026-12-11 02:44
+# 最后修改：2026-12-27 03:34:54
 # 名称：GitHub
 # 简介：GitHub
 # 分类：其他国家
 DOMAIN-SUFFIX,ghcr.io,PROXY
+DOMAIN-KEYWORD,github,PROXY
 DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com,PROXY
 DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com,PROXY
 DOMAIN-SUFFIX,github.blog,PROXY
@@ -23,4 +24,3 @@ DOMAIN-SUFFIX,myoctocat.com,PROXY
 DOMAIN-SUFFIX,opensource.guide,PROXY
 DOMAIN-SUFFIX,repo.new,PROXY
 DOMAIN-SUFFIX,thegithubshop.com,PROXY
-DOMAIN-KEYWORD,github,PROXY

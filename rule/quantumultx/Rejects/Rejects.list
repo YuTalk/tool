@@ -1,18 +1,50 @@
-# 最后修改：2026-12-26 08:08:42
+# 最后修改：2026-12-27 03:34:54
 
 host-suffix, ab-ct.ru, reject
 
+host, ad-api.adn-plus.com.cn, reject
+
+host-suffix, adjust.cn, reject
+
+host, ads-api.x.com, reject
+
+host-suffix, ads-twitter.com, reject
+
+host-suffix, adsrvr.org, reject
+
+host-suffix, adtrafficquality.google, reject
+
 host-suffix, adverty.com, reject
+
+host-suffix, amazon-adsystem.com, reject
 
 host, analytics.google.com, reject
 
+host, analytics.twitter.com, reject
+
 host-suffix, app-ads-services.com, reject
+
+host-suffix, app-analytics-services.com, reject
+
+host, appsgrowthpromo-pa.googleapis.com, reject
+
+host, bat.bing.com, reject
+
+host, bat.bing.net, reject
+
+host-suffix, beizi.biz, reject
 
 host-suffix, calltouch.ru, reject
 
+host-suffix, casalemedia.com, reject
+
 host-suffix, cmicapm.com, reject
 
+host, cnlogs.umengcloud.com, reject
+
 host, d34r8q7sht0t9k.cloudfront.net, reject
+
+host, dc.sigmob.cn, reject
 
 host-suffix, doubleclick-cn.net, reject
 
@@ -26,6 +58,10 @@ host-suffix, effirst.com, reject
 
 host-suffix, gadsme.com, reject
 
+host-suffix, gdt.qq.com, reject
+
+host-suffix, gdtimg.com, reject
+
 host-suffix, google-analytics.com, reject
 
 host-suffix, googleadservices.com, reject
@@ -34,15 +70,29 @@ host-suffix, googlesyndication.com, reject
 
 host-suffix, googletagmanager.com, reject
 
+host, hm.baidu.com, reject
+
 host-suffix, hrzn-nxt.com, reject
+
+host-keyword, iadsdk, reject
 
 host-suffix, iadsdk.apple.com.akadns.net, reject
 
-host-keyword, iadsdk, reject
+host-suffix, impactcdn.com, reject
+
+host-suffix, impct.site, reject
+
+host-suffix, miaozhen.com, reject
 
 host, mon.zijieapi.com, reject
 
 host-suffix, mxptint.net, reject
+
+host-suffix, oceanengine.com, reject
+
+host, ogads-pa.clients6.google.com, reject
+
+host, ogads-pa.googleapis.com, reject
 
 host-suffix, openx.net, reject
 
@@ -50,88 +100,42 @@ host-suffix, pdscrb.com, reject
 
 host-suffix, playblogs.ru, reject
 
+host-suffix, pointmediatracker.com, reject
+
 host-suffix, qrstuvwxyzab.com, reject
 
+host-suffix, rubiconproject.com, reject
+
+host, sdk.e.qq.com, reject
+
+host, sdkquic.e.qq.com, reject
+
+host, sdkreport.e.qq.com, reject
+
+host, sdktmp.hubcloud.com.cn, reject
+
 host-suffix, servedbyopenx.org, reject
+
+host, tangram.e.qq.com, reject
+
+host-suffix, tanx.com, reject
+
+host-suffix, teads.tv, reject
+
+host-suffix, tiqcdn.com, reject
+
+host, tm.sigmob.cn, reject
+
+host-suffix, ugdtimg.com, reject
+
+host, umeng.cdn.bcebos.com, reject
+
+host-suffix, umeng.com, reject
+
+host-suffix, ut.taobao.com, reject
 
 host-suffix, xinqiucc.com, reject
 
 host-suffix, yandex.com, reject
 
 host-suffix, yandex.ru, reject
-
-host-suffix, ads-twitter.com, reject
-
-host, bat.bing.com, reject
-
-host, bat.bing.net, reject
-
-host-suffix, tiqcdn.com, reject
-
-host-suffix, gdt.qq.com, reject
-
-host-suffix, ugdtimg.com, reject
-
-host, sdk.e.qq.com, reject
-
-host, sdkreport.e.qq.com, reject
-
-host, tangram.e.qq.com, reject
-
-host-suffix, rubiconproject.com, reject
-
-host-suffix, amazon-adsystem.com, reject
-
-host-suffix, gdtimg.com, reject
-
-host-suffix, beizi.biz, reject
-
-host, ad-api.adn-plus.com.cn, reject
-
-host, sdkquic.e.qq.com, reject
-
-host-suffix, umeng.com, reject
-
-host-suffix, teads.tv, reject
-
-host-suffix, adsrvr.org, reject
-
-host-suffix, casalemedia.com, reject
-
-host-suffix, impactcdn.com, reject
-
-host-suffix, impct.site, reject
-
-host-suffix, pointmediatracker.com, reject
-
-host, ogads-pa.googleapis.com, reject
-
-host, appsgrowthpromo-pa.googleapis.com, reject
-
-host, ogads-pa.clients6.google.com, reject
-
-host-suffix, app-analytics-services.com, reject
-
-host, cnlogs.umengcloud.com, reject
-
-host, umeng.cdn.bcebos.com, reject
-
-host, ads-api.x.com, reject
-
-host, analytics.twitter.com, reject
-
-host, dc.sigmob.cn, reject
-
-host, tm.sigmob.cn, reject
-
-host, sdktmp.hubcloud.com.cn, reject
-
-
-host-suffix, tanx.com, reject
-host, hm.baidu.com, reject
-
-host-suffix, ut.taobao.com, reject
-host-suffix, adtrafficquality.google, reject
-host-suffix, oceanengine.com, reject
-host-suffix, miaozhen.com, reject
-host-suffix, adjust.cn, reject

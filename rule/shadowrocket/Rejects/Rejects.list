@@ -1,4 +1,4 @@
-# 最后修改：2026-12-26 08:08:42
+# 最后修改：2026-12-27 03:34:54
 
 # 名称：Rejects
 
@@ -8,17 +8,49 @@
 
 DOMAIN-SUFFIX,ab-ct.ru,REJECT
 
+DOMAIN,ad-api.adn-plus.com.cn,REJECT
+
+DOMAIN-SUFFIX,adjust.cn,REJECT
+
+DOMAIN,ads-api.x.com,REJECT
+
+DOMAIN-SUFFIX,ads-twitter.com,REJECT
+
+DOMAIN-SUFFIX,adsrvr.org,REJECT
+
+DOMAIN-SUFFIX,adtrafficquality.google,REJECT
+
 DOMAIN-SUFFIX,adverty.com,REJECT
+
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
 
 DOMAIN,analytics.google.com,REJECT
 
+DOMAIN,analytics.twitter.com,REJECT
+
 DOMAIN-SUFFIX,app-ads-services.com,REJECT
+
+DOMAIN-SUFFIX,app-analytics-services.com,REJECT
+
+DOMAIN,appsgrowthpromo-pa.googleapis.com,REJECT
+
+DOMAIN,bat.bing.com,REJECT
+
+DOMAIN,bat.bing.net,REJECT
+
+DOMAIN-SUFFIX,beizi.biz,REJECT
 
 DOMAIN-SUFFIX,calltouch.ru,REJECT
 
+DOMAIN-SUFFIX,casalemedia.com,REJECT
+
 DOMAIN-SUFFIX,cmicapm.com,REJECT
 
+DOMAIN,cnlogs.umengcloud.com,REJECT
+
 DOMAIN,d34r8q7sht0t9k.cloudfront.net,REJECT
+
+DOMAIN,dc.sigmob.cn,REJECT
 
 DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
 
@@ -32,6 +64,10 @@ DOMAIN-SUFFIX,effirst.com,REJECT
 
 DOMAIN-SUFFIX,gadsme.com,REJECT
 
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+
 DOMAIN-SUFFIX,google-analytics.com,REJECT
 
 DOMAIN-SUFFIX,googleadservices.com,REJECT
@@ -40,15 +76,29 @@ DOMAIN-SUFFIX,googlesyndication.com,REJECT
 
 DOMAIN-SUFFIX,googletagmanager.com,REJECT
 
+DOMAIN,hm.baidu.com,REJECT
+
 DOMAIN-SUFFIX,hrzn-nxt.com,REJECT
+
+DOMAIN-KEYWORD,iadsdk,REJECT
 
 DOMAIN-SUFFIX,iadsdk.apple.com.akadns.net,REJECT
 
-DOMAIN-KEYWORD,iadsdk,REJECT
+DOMAIN-SUFFIX,impactcdn.com,REJECT
+
+DOMAIN-SUFFIX,impct.site,REJECT
+
+DOMAIN-SUFFIX,miaozhen.com,REJECT
 
 DOMAIN,mon.zijieapi.com,REJECT
 
 DOMAIN-SUFFIX,mxptint.net,REJECT
+
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+
+DOMAIN,ogads-pa.clients6.google.com,REJECT
+
+DOMAIN,ogads-pa.googleapis.com,REJECT
 
 DOMAIN-SUFFIX,openx.net,REJECT
 
@@ -56,93 +106,42 @@ DOMAIN-SUFFIX,pdscrb.com,REJECT
 
 DOMAIN-SUFFIX,playblogs.ru,REJECT
 
+DOMAIN-SUFFIX,pointmediatracker.com,REJECT
+
 DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
 
+DOMAIN-SUFFIX,rubiconproject.com,REJECT
+
+DOMAIN,sdk.e.qq.com,REJECT
+
+DOMAIN,sdkquic.e.qq.com,REJECT
+
+DOMAIN,sdkreport.e.qq.com,REJECT
+
+DOMAIN,sdktmp.hubcloud.com.cn,REJECT
+
 DOMAIN-SUFFIX,servedbyopenx.org,REJECT
+
+DOMAIN,tangram.e.qq.com,REJECT
+
+DOMAIN-SUFFIX,tanx.com,REJECT
+
+DOMAIN-SUFFIX,teads.tv,REJECT
+
+DOMAIN-SUFFIX,tiqcdn.com,REJECT
+
+DOMAIN,tm.sigmob.cn,REJECT
+
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+
+DOMAIN,umeng.cdn.bcebos.com,REJECT
+
+DOMAIN-SUFFIX,umeng.com,REJECT
+
+DOMAIN-SUFFIX,ut.taobao.com,REJECT
 
 DOMAIN-SUFFIX,xinqiucc.com,REJECT
 
 DOMAIN-SUFFIX,yandex.com,REJECT
 
 DOMAIN-SUFFIX,yandex.ru,REJECT
-
-DOMAIN-SUFFIX,ads-twitter.com,REJECT
-
-DOMAIN,bat.bing.com,REJECT
-
-DOMAIN,bat.bing.net,REJECT
-
-DOMAIN-SUFFIX,tiqcdn.com,REJECT
-
-DOMAIN-SUFFIX,gdt.qq.com,REJECT
-
-DOMAIN-SUFFIX,ugdtimg.com,REJECT
-
-DOMAIN,sdk.e.qq.com,REJECT
-
-DOMAIN,sdkreport.e.qq.com,REJECT
-
-DOMAIN,tangram.e.qq.com,REJECT
-
-DOMAIN-SUFFIX,rubiconproject.com,REJECT
-
-DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
-
-DOMAIN-SUFFIX,gdtimg.com,REJECT
-
-DOMAIN-SUFFIX,beizi.biz,REJECT
-
-DOMAIN,ad-api.adn-plus.com.cn,REJECT
-
-DOMAIN,sdkquic.e.qq.com,REJECT
-
-DOMAIN-SUFFIX,umeng.com,REJECT
-
-DOMAIN-SUFFIX,teads.tv,REJECT
-
-DOMAIN-SUFFIX,adsrvr.org,REJECT
-
-DOMAIN-SUFFIX,casalemedia.com,REJECT
-
-DOMAIN-SUFFIX,impactcdn.com,REJECT
-
-DOMAIN-SUFFIX,impct.site,REJECT
-
-DOMAIN-SUFFIX,pointmediatracker.com,REJECT
-
-DOMAIN,ogads-pa.googleapis.com,REJECT
-
-DOMAIN,appsgrowthpromo-pa.googleapis.com,REJECT
-
-DOMAIN,ogads-pa.clients6.google.com,REJECT
-
-DOMAIN-SUFFIX,app-analytics-services.com,REJECT
-
-DOMAIN,cnlogs.umengcloud.com,REJECT
-
-DOMAIN,umeng.cdn.bcebos.com,REJECT
-
-DOMAIN,ads-api.x.com,REJECT
-
-DOMAIN,analytics.twitter.com,REJECT
-
-DOMAIN,dc.sigmob.cn,REJECT
-
-DOMAIN,tm.sigmob.cn,REJECT
-
-DOMAIN,sdktmp.hubcloud.com.cn,REJECT
-
-
-DOMAIN-SUFFIX,tanx.com,REJECT
-
-DOMAIN,hm.baidu.com,REJECT
-
-DOMAIN-SUFFIX,ut.taobao.com,REJECT
-
-DOMAIN-SUFFIX,adtrafficquality.google,REJECT
-
-DOMAIN-SUFFIX,oceanengine.com,REJECT
-
-DOMAIN-SUFFIX,miaozhen.com,REJECT
-
-DOMAIN-SUFFIX,adjust.cn,REJECT

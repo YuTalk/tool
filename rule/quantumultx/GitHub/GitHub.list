@@ -1,5 +1,6 @@
-# 最后修改：2026-12-11 02:44
+# 最后修改：2026-12-27 03:34:54
 host-suffix, ghcr.io, GitHub
+host-keyword, github, GitHub
 host-suffix, github-avatars.oss-cn-hongkong.aliyuncs.com, GitHub
 host-suffix, github-cloud.s3.amazonaws.com, GitHub
 host-suffix, github.blog, GitHub
@@ -20,4 +21,3 @@ host-suffix, myoctocat.com, GitHub
 host-suffix, opensource.guide, GitHub
 host-suffix, repo.new, GitHub
 host-suffix, thegithubshop.com, GitHub
-host-keyword, github, GitHub

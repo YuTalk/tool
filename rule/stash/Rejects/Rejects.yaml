@@ -1,20 +1,52 @@
-# 最后修改：2026-12-26 08:08:42
+# 最后修改：2026-12-27 03:34:54
 
 payload:
 
   - DOMAIN-SUFFIX,ab-ct.ru
 
+  - DOMAIN,ad-api.adn-plus.com.cn
+
+  - DOMAIN-SUFFIX,adjust.cn
+
+  - DOMAIN,ads-api.x.com
+
+  - DOMAIN-SUFFIX,ads-twitter.com
+
+  - DOMAIN-SUFFIX,adsrvr.org
+
+  - DOMAIN-SUFFIX,adtrafficquality.google
+
   - DOMAIN-SUFFIX,adverty.com
+
+  - DOMAIN-SUFFIX,amazon-adsystem.com
 
   - DOMAIN,analytics.google.com
 
+  - DOMAIN,analytics.twitter.com
+
   - DOMAIN-SUFFIX,app-ads-services.com
+
+  - DOMAIN-SUFFIX,app-analytics-services.com
+
+  - DOMAIN,appsgrowthpromo-pa.googleapis.com
+
+  - DOMAIN,bat.bing.com
+
+  - DOMAIN,bat.bing.net
+
+  - DOMAIN-SUFFIX,beizi.biz
 
   - DOMAIN-SUFFIX,calltouch.ru
 
+  - DOMAIN-SUFFIX,casalemedia.com
+
   - DOMAIN-SUFFIX,cmicapm.com
 
+  - DOMAIN,cnlogs.umengcloud.com
+
   - DOMAIN,d34r8q7sht0t9k.cloudfront.net
+
+  - DOMAIN,dc.sigmob.cn
 
   - DOMAIN-SUFFIX,doubleclick-cn.net
 
@@ -28,6 +60,10 @@ payload:
 
   - DOMAIN-SUFFIX,gadsme.com
 
+  - DOMAIN-SUFFIX,gdt.qq.com
+
+  - DOMAIN-SUFFIX,gdtimg.com
+
   - DOMAIN-SUFFIX,google-analytics.com
 
   - DOMAIN-SUFFIX,googleadservices.com
@@ -36,15 +72,29 @@ payload:
 
   - DOMAIN-SUFFIX,googletagmanager.com
 
+  - DOMAIN,hm.baidu.com
+
   - DOMAIN-SUFFIX,hrzn-nxt.com
+
+  - DOMAIN-KEYWORD,iadsdk
 
   - DOMAIN-SUFFIX,iadsdk.apple.com.akadns.net
 
-  - DOMAIN-KEYWORD,iadsdk
+  - DOMAIN-SUFFIX,impactcdn.com
+
+  - DOMAIN-SUFFIX,impct.site
+
+  - DOMAIN-SUFFIX,miaozhen.com
 
   - DOMAIN,mon.zijieapi.com
 
   - DOMAIN-SUFFIX,mxptint.net
+
+  - DOMAIN-SUFFIX,oceanengine.com
+
+  - DOMAIN,ogads-pa.clients6.google.com
+
+  - DOMAIN,ogads-pa.googleapis.com
 
   - DOMAIN-SUFFIX,openx.net
 
@@ -52,93 +102,42 @@ payload:
 
   - DOMAIN-SUFFIX,playblogs.ru
 
+  - DOMAIN-SUFFIX,pointmediatracker.com
+
   - DOMAIN-SUFFIX,qrstuvwxyzab.com
 
+  - DOMAIN-SUFFIX,rubiconproject.com
+
+  - DOMAIN,sdk.e.qq.com
+
+  - DOMAIN,sdkquic.e.qq.com
+
+  - DOMAIN,sdkreport.e.qq.com
+
+  - DOMAIN,sdktmp.hubcloud.com.cn
+
   - DOMAIN-SUFFIX,servedbyopenx.org
+
+  - DOMAIN,tangram.e.qq.com
+
+  - DOMAIN-SUFFIX,tanx.com
+
+  - DOMAIN-SUFFIX,teads.tv
+
+  - DOMAIN-SUFFIX,tiqcdn.com
+
+  - DOMAIN,tm.sigmob.cn
+
+  - DOMAIN-SUFFIX,ugdtimg.com
+
+  - DOMAIN,umeng.cdn.bcebos.com
+
+  - DOMAIN-SUFFIX,umeng.com
+
+  - DOMAIN-SUFFIX,ut.taobao.com
 
   - DOMAIN-SUFFIX,xinqiucc.com
 
   - DOMAIN-SUFFIX,yandex.com
 
   - DOMAIN-SUFFIX,yandex.ru
-
-  - DOMAIN-SUFFIX,ads-twitter.com
-
-  - DOMAIN,bat.bing.com
-
-  - DOMAIN,bat.bing.net
-
-  - DOMAIN-SUFFIX,tiqcdn.com
-
-  - DOMAIN-SUFFIX,gdt.qq.com
-
-  - DOMAIN-SUFFIX,ugdtimg.com
-
-  - DOMAIN,sdk.e.qq.com
-
-  - DOMAIN,sdkreport.e.qq.com
-
-  - DOMAIN,tangram.e.qq.com
-
-  - DOMAIN-SUFFIX,rubiconproject.com
-
-  - DOMAIN-SUFFIX,amazon-adsystem.com
-
-  - DOMAIN-SUFFIX,gdtimg.com
-
-  - DOMAIN-SUFFIX,beizi.biz
-
-  - DOMAIN,ad-api.adn-plus.com.cn
-
-  - DOMAIN,sdkquic.e.qq.com
-
-  - DOMAIN-SUFFIX,umeng.com
-
-  - DOMAIN-SUFFIX,teads.tv
-
-  - DOMAIN-SUFFIX,adsrvr.org
-
-  - DOMAIN-SUFFIX,casalemedia.com
-
-  - DOMAIN-SUFFIX,impactcdn.com
-
-  - DOMAIN-SUFFIX,impct.site
-
-  - DOMAIN-SUFFIX,pointmediatracker.com
-
-  - DOMAIN,ogads-pa.googleapis.com
-
-  - DOMAIN,appsgrowthpromo-pa.googleapis.com
-
-  - DOMAIN,ogads-pa.clients6.google.com
-
-  - DOMAIN-SUFFIX,app-analytics-services.com
-
-  - DOMAIN,cnlogs.umengcloud.com
-
-  - DOMAIN,umeng.cdn.bcebos.com
-
-  - DOMAIN,ads-api.x.com
-
-  - DOMAIN,analytics.twitter.com
-
-  - DOMAIN,dc.sigmob.cn
-
-  - DOMAIN,tm.sigmob.cn
-
-  - DOMAIN,sdktmp.hubcloud.com.cn
-
-
-  - DOMAIN-SUFFIX,tanx.com
-
-  - DOMAIN,hm.baidu.com
-
-  - DOMAIN-SUFFIX,ut.taobao.com
-
-  - DOMAIN-SUFFIX,adtrafficquality.google
-
-  - DOMAIN-SUFFIX,oceanengine.com
-
-  - DOMAIN-SUFFIX,miaozhen.com
-
-  - DOMAIN-SUFFIX,adjust.cn
