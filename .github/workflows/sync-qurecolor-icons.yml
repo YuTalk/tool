@@ -1,0 +1,42 @@
+name: 同步QureColor图标
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    name: 解压替换并删除多余图标
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+      - name: 解压校验并同步164个图标
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/icons-new
+          mkdir -p /tmp/icons-new
+          unzip -o icon-import/icons-redo2-164-144.zip -d /tmp/icons-new
+          mapfile -d '' files < <(find /tmp/icons-new -type f -iname '*.png' -print0 | sort -z)
+          echo "压缩包内PNG数量: ${#files[@]}"
+          test "${#files[@]}" -eq 164
+          dup=$(printf '%s\n' "${files[@]}" | xargs -n1 basename | sort | uniq -d)
+          if [ -n "$dup" ]; then echo "存在重名文件: $dup"; exit 1; fi
+          printf '%s\n' "${files[@]}" | xargs -n1 basename | sort
+          before=$(find icon/QureColor -maxdepth 1 -type f | wc -l)
+          echo "同步前文件数量: $before"
+          rm -rf icon/QureColor
+          mkdir -p icon/QureColor
+          for f in "${files[@]}"; do cp "$f" "icon/QureColor/$(basename "$f")"; done
+          after=$(find icon/QureColor -maxdepth 1 -type f | wc -l)
+          echo "同步后文件数量: $after"
+          test "$after" -eq 164
+          rm -f icon-import/icons-redo2-164-144.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A icon/QureColor icon-import/icons-redo2-164-144.zip
+          git status --short
+          echo "删除文件数量: $(git diff --cached --name-only --diff-filter=D | wc -l)"
+          echo "新增或修改文件数量: $(git diff --cached --name-only --diff-filter=AM | wc -l)"
+          git commit -m "替换164个QureColor图标并删除多余旧图" -m "解压144尺寸图标包同步至 icon/QureColor，最终保留164个图标，删除不在新名单中的多余旧图，并移除临时压缩包。"
+          git push
