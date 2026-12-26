@@ -67,3 +67,15 @@ for name in sorted(local - set(remote)):
 print("同步完成，变更文件：" + (", ".join(changed) if changed else "无"))
 sys.exit(0)
 PYEOF
+
+# 图标入库解码（2026-12-27 老大批准 164 个新图标）：连接器推不了 PNG 二进制，
+# 图标以 base64 分片存 icon-import/，部署组装镜像前在此解码覆盖 icon/QureColor，
+# 旧图标先清掉只留新 164 个。仓库 icon/QureColor 里的 PNG 本体仍是旧版，
+# 以后手动替换本体后可删本段与 icon-import/ 分片。
+ICON_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+if ls "$ICON_ROOT"/icon-import/icons.zip.b64.part* >/dev/null 2>&1; then
+  cat "$ICON_ROOT"/icon-import/icons.zip.b64.part* | base64 -d > /tmp/icons-import.zip
+  rm -f "$ICON_ROOT"/icon/QureColor/*.png
+  python3 -c "import zipfile,sys; zipfile.ZipFile('/tmp/icons-import.zip').extractall(sys.argv[1])" "$ICON_ROOT/icon"
+  echo "图标解码完成：$(ls "$ICON_ROOT"/icon/QureColor/*.png | wc -l) 个"
+fi
