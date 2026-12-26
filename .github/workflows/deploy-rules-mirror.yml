@@ -1,0 +1,35 @@
+name: 自动部署规则镜像到 Cloudflare
+# 仓库 main 有推送时，组装镜像（规则/插件/脚本/图标 + 原作者 chronos 资源包），部署到 rules.ousyea.com
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-rules-mirror
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+      - name: 对接原作者 kokoryh 最新脚本与 chronos 资源包
+        run: bash scripts/upstream/sync-kokoryh.sh
+      - name: 组装镜像目录
+        run: |
+          mkdir -p dist
+          cp -r rule module scripts icon dist/
+          cp GeoIpCN.mmdb dist/
+          printf '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>rules</title></head><body>规则镜像</body></html>\n' > dist/index.html
+          printf '/*\n  Cache-Control: public, max-age=300\n' > dist/_headers
+          rm -f dist/scripts/upstream/sync-kokoryh.sh
+          echo "镜像文件数：$(find dist -type f | wc -l)"
+          ls dist/scripts/upstream/chronos/
+      - name: 部署到 Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=ousyea-rules --branch=main
