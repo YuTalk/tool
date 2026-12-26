@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 05:10:07
+# 最后修改：2026-12-27 05:21:31
 
 payload:
 
@@ -31,6 +31,8 @@ payload:
   - DOMAIN-SUFFIX,app-ads-services.com
 
   - DOMAIN-SUFFIX,app-analytics-services.com
+
+  - DOMAIN-SUFFIX,appsflyersdk.com
 
   - DOMAIN,appsgrowthpromo-pa.googleapis.com
 
