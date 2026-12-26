@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 05:21:31
+# 最后修改：2026-12-27 07:11:50
 
 payload:
 
@@ -9,6 +9,8 @@ payload:
   - DOMAIN-SUFFIX,adjust.cn
 
   - DOMAIN-SUFFIX,adjust.com
+
+  - DOMAIN-SUFFIX,adjust.io
 
   - DOMAIN,ads-api.x.com
 
