@@ -72,7 +72,7 @@ PYEOF
 # 图标以 base64 分片存 icon-import/，部署组装镜像前在此解码覆盖 icon/QureColor，
 # 旧图标先清掉只留新 164 个。仓库 icon/QureColor 里的 PNG 本体仍是旧版，
 # 以后手动替换本体后可删本段与 icon-import/ 分片。
-ICON_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+ICON_ROOT="$(cd ../.. && pwd)"
 if ls "$ICON_ROOT"/icon-import/icons.zip.b64.part* >/dev/null 2>&1; then
   cat "$ICON_ROOT"/icon-import/icons.zip.b64.part* | base64 -d > /tmp/icons-import.zip
   rm -f "$ICON_ROOT"/icon/QureColor/*.png
