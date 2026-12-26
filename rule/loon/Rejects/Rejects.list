@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 07:11:50
+# 最后修改：2026-12-27 07:58:50
 
 # 名称：Rejects
 
@@ -55,6 +55,8 @@ DOMAIN-SUFFIX,casalemedia.com,REJECT
 DOMAIN-SUFFIX,cmicapm.com,REJECT
 
 DOMAIN,cnlogs.umengcloud.com,REJECT
+
+DOMAIN-SUFFIX,crashlytics.com,REJECT
 
 DOMAIN,d34r8q7sht0t9k.cloudfront.net,REJECT
 

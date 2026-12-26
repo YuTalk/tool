@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 07:11:50
+# 最后修改：2026-12-27 07:58:50
 
 payload:
 
@@ -51,6 +51,8 @@ payload:
   - DOMAIN-SUFFIX,cmicapm.com
 
   - DOMAIN,cnlogs.umengcloud.com
+
+  - DOMAIN-SUFFIX,crashlytics.com
 
   - DOMAIN,d34r8q7sht0t9k.cloudfront.net
 
