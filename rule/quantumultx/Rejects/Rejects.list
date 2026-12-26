@@ -1,4 +1,4 @@
-# 最后修改：2026-12-25 03:02:00
+# 最后修改：2026-12-26 08:08:42
 
 host-suffix, ab-ct.ru, reject
 
@@ -126,7 +126,6 @@ host, tm.sigmob.cn, reject
 
 host, sdktmp.hubcloud.com.cn, reject
 
-host-suffix, advertising.a2z.com, reject
 
 host-suffix, tanx.com, reject
 host, hm.baidu.com, reject
