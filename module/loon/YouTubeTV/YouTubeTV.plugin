@@ -1,12 +1,11 @@
 #!name = YouTube TV
-#!desc = Apple TV YouTube 去广告（播放请求与播放页响应）；更新时间：2026-12-28 07:19:03
+#!desc = Apple TV YouTube 去广告（播放请求与播放页响应）；更新时间：2026-12-28 07:22:11
 #!author = YuTalk
 #!tag = YouTube, AdBlock, Apple TV
 #!system = tvOS
 #!icon = https://rules.ousyea.com/icon/QureColor/YouTube.png
 
 [Script]
-http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/youtube-getwatch-request.js,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTubeTV播放请求去广告
 http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/youtube-getwatch-response.js,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTubeTV播放页去广告
 
 [Mitm]
