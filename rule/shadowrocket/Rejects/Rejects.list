@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 10:26:39
+# 最后修改：2026-12-27 10:50:30
 
 # 名称：Rejects
 
@@ -103,6 +103,8 @@ DOMAIN-SUFFIX,iadsdk.apple.com.akadns.net,REJECT
 DOMAIN-SUFFIX,impactcdn.com,REJECT
 
 DOMAIN-SUFFIX,impct.site,REJECT
+
+DOMAIN-SUFFIX,jddebug.com,REJECT
 
 DOMAIN-SUFFIX,miaozhen.com,REJECT
 
