@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 05:43:30
+# 最后修改：2026-12-28 05:48:28
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -445,6 +445,7 @@ payload:
   - DOMAIN-SUFFIX,kuaishougif.com
   - DOMAIN-SUFFIX,kugou.com
   - DOMAIN-SUFFIX,kugou.net
+  - DOMAIN-SUFFIX,kuiniuca.com
   - DOMAIN-SUFFIX,kuwo.com
   - DOMAIN-SUFFIX,kwaicdn.com
   - DOMAIN-SUFFIX,kwimgs.com
@@ -545,6 +546,7 @@ payload:
   - DOMAIN-SUFFIX,qianqian.com
   - DOMAIN-SUFFIX,qianwen.com
   - DOMAIN-SUFFIX,qidian.com
+  - DOMAIN-SUFFIX,qiezibenpao.com
   - DOMAIN-SUFFIX,qimao.com
   - DOMAIN-SUFFIX,qin.io
   - DOMAIN-SUFFIX,qingting.fm
@@ -695,6 +697,7 @@ payload:
   - DOMAIN-SUFFIX,weixinbridge.com
   - DOMAIN-SUFFIX,weixinsxy.com
   - DOMAIN-SUFFIX,weiyun.com
+  - DOMAIN-SUFFIX,whinbrook.com
   - DOMAIN-SUFFIX,wmsjsteam.com
   - DOMAIN-SUFFIX,wmzfylgdsz.com
   - DOMAIN-SUFFIX,womai.com

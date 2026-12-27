@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 05:43:25
+# 最后修改：2026-12-28 05:48:28
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -444,6 +444,7 @@ host-suffix, kuaishou.com, direct
 host-suffix, kuaishougif.com, direct
 host-suffix, kugou.com, direct
 host-suffix, kugou.net, direct
+host-suffix, kuiniuca.com, direct
 host-suffix, kuwo.com, direct
 host-suffix, kwaicdn.com, direct
 host-suffix, kwimgs.com, direct
@@ -544,6 +545,7 @@ host-suffix, qdmm.com, direct
 host-suffix, qianqian.com, direct
 host-suffix, qianwen.com, direct
 host-suffix, qidian.com, direct
+host-suffix, qiezibenpao.com, direct
 host-suffix, qimao.com, direct
 host-suffix, qin.io, direct
 host-suffix, qingting.fm, direct
@@ -694,6 +696,7 @@ host-suffix, weixin.com, direct
 host-suffix, weixinbridge.com, direct
 host-suffix, weixinsxy.com, direct
 host-suffix, weiyun.com, direct
+host-suffix, whinbrook.com, direct
 host-suffix, wmsjsteam.com, direct
 host-suffix, wmzfylgdsz.com, direct
 host-suffix, womai.com, direct

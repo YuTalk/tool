@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 05:43:25
+# 最后修改：2026-12-28 05:48:28
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -447,6 +447,7 @@ DOMAIN-SUFFIX,kuaishou.com
 DOMAIN-SUFFIX,kuaishougif.com
 DOMAIN-SUFFIX,kugou.com
 DOMAIN-SUFFIX,kugou.net
+DOMAIN-SUFFIX,kuiniuca.com,DIRECT
 DOMAIN-SUFFIX,kuwo.com
 DOMAIN-SUFFIX,kwaicdn.com
 DOMAIN-SUFFIX,kwimgs.com
@@ -547,6 +548,7 @@ DOMAIN-SUFFIX,qdmm.com
 DOMAIN-SUFFIX,qianqian.com
 DOMAIN-SUFFIX,qianwen.com
 DOMAIN-SUFFIX,qidian.com
+DOMAIN-SUFFIX,qiezibenpao.com,DIRECT
 DOMAIN-SUFFIX,qimao.com
 DOMAIN-SUFFIX,qin.io
 DOMAIN-SUFFIX,qingting.fm
@@ -697,6 +699,7 @@ DOMAIN-SUFFIX,weixin.com
 DOMAIN-SUFFIX,weixinbridge.com
 DOMAIN-SUFFIX,weixinsxy.com
 DOMAIN-SUFFIX,weiyun.com
+DOMAIN-SUFFIX,whinbrook.com,DIRECT
 DOMAIN-SUFFIX,wmsjsteam.com
 DOMAIN-SUFFIX,wmzfylgdsz.com
 DOMAIN-SUFFIX,womai.com
