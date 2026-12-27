@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:01:19
+# 最后修改：2026-12-28 06:16:37
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -788,3 +788,4 @@ host-suffix, zjcdn.com, direct
 host-suffix, zto.com, direct
 host-suffix, zuoyebang.com, direct
 host-suffix, zybang.com, direct
+host-suffix, zztfly.com, direct

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:01:19
+# 最后修改：2026-12-28 06:16:37
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -791,3 +791,4 @@ DOMAIN-SUFFIX,zjcdn.com
 DOMAIN-SUFFIX,zto.com
 DOMAIN-SUFFIX,zuoyebang.com
 DOMAIN-SUFFIX,zybang.com
+DOMAIN-SUFFIX,zztfly.com,DIRECT
