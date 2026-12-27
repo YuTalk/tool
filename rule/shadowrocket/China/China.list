@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 04:53:07
+# 最后修改：2026-12-28 05:43:25
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -171,6 +171,7 @@ DOMAIN-SUFFIX,chuimg.com
 DOMAIN-SUFFIX,chunithm.wahlap.com
 DOMAIN-SUFFIX,chunyuyisheng.com
 DOMAIN-SUFFIX,citicbank.com
+DOMAIN-SUFFIX,cjjd14.com,DIRECT
 DOMAIN-SUFFIX,cloudxns.net
 DOMAIN-SUFFIX,cmbchina.com
 DOMAIN-SUFFIX,cmbimg.com

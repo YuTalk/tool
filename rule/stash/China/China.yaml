@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 04:53:07
+# 最后修改：2026-12-28 05:43:30
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -169,6 +169,7 @@ payload:
   - DOMAIN-SUFFIX,chunithm.wahlap.com
   - DOMAIN-SUFFIX,chunyuyisheng.com
   - DOMAIN-SUFFIX,citicbank.com
+  - DOMAIN-SUFFIX,cjjd14.com
   - DOMAIN-SUFFIX,cloudxns.net
   - DOMAIN-SUFFIX,cmbchina.com
   - DOMAIN-SUFFIX,cmbimg.com
