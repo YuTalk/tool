@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 03:34:54
+# 最后修改：2026-12-27 10:44:10
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -16,6 +16,7 @@ host-suffix, 13th.tech, direct
 host-suffix, 163.com, direct
 host-suffix, 163yun.com, direct
 host-suffix, 1688.com, direct
+ip-cidr, 175.153.81.72/32, direct
 host-suffix, 17u.net, direct
 host-suffix, 21cn.com, direct
 host-suffix, 300hu.com, direct
