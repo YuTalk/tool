@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:32:08
+# 最后修改：2026-12-28 06:35:45
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -513,6 +513,7 @@ payload:
   - DOMAIN-SUFFIX,ndcpp.com
   - DOMAIN-SUFFIX,netease.com
   - DOMAIN-SUFFIX,nuomi.com
+  - DOMAIN-SUFFIX,obriccloud.com
   - DOMAIN-SUFFIX,onedns.net
   - DOMAIN-SUFFIX,oneplus.com
   - DOMAIN-SUFFIX,open-douyin.com
