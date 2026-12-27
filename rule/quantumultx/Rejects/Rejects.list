@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 10:50:30
+# 最后修改：2026-12-28 06:29:06
 
 host-suffix, ab-ct.ru, reject
 
@@ -132,6 +132,7 @@ host, sdktmp.hubcloud.com.cn, reject
 
 host-suffix, servedbyopenx.org, reject
 
+host-suffix, singular.net, reject
 host, tangram.e.qq.com, reject
 
 host-suffix, tanx.com, reject

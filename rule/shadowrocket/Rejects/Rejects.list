@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 10:50:30
+# 最后修改：2026-12-28 06:29:06
 
 # 名称：Rejects
 
@@ -140,6 +140,7 @@ DOMAIN,sdktmp.hubcloud.com.cn,REJECT
 
 DOMAIN-SUFFIX,servedbyopenx.org,REJECT
 
+DOMAIN-SUFFIX,singular.net,REJECT
 DOMAIN,tangram.e.qq.com,REJECT
 
 DOMAIN-SUFFIX,tanx.com,REJECT

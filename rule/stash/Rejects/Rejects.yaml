@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 10:50:30
+# 最后修改：2026-12-28 06:29:06
 
 payload:
 
@@ -136,6 +136,7 @@ payload:
 
   - DOMAIN-SUFFIX,servedbyopenx.org
 
+  - DOMAIN-SUFFIX,singular.net
   - DOMAIN,tangram.e.qq.com
 
   - DOMAIN-SUFFIX,tanx.com
