@@ -1,0 +1,1 @@
+(function(){try{var b=$response.body;if(typeof b==="string"){var d=JSON.parse(b);["adPlacements","adSlots","playerAds"].forEach(function(k){delete d[k]});$done({body:JSON.stringify(d)});}else $done({});}catch(e){$done({});}})();
