@@ -1,9 +1,7 @@
-# 最后修改：2026-12-27 03:34:54
+# 最后修改：2026-12-27 10:47:20
 # 名称：Spotify
 # 简介：Spotify
 # 分类：其他国家
-IP-CIDR,104.154.127.126/32,PROXY,no-resolve
-IP-CIDR,35.186.224.47/32,PROXY,no-resolve
 DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net,PROXY
 DOMAIN,audio4-ak-spotify-com.akamaized.net,PROXY
 DOMAIN-SUFFIX,byspotify.com,PROXY
@@ -31,3 +29,5 @@ DOMAIN-SUFFIX,spotifyjobs.com,PROXY
 DOMAIN-SUFFIX,spotifynewsroom.jp,PROXY
 DOMAIN-SUFFIX,spotilocal.com,PROXY
 DOMAIN-SUFFIX,tospotify.com,PROXY
+IP-CIDR,104.154.127.126/32,PROXY,no-resolve
+IP-CIDR,35.186.224.47/32,PROXY,no-resolve
