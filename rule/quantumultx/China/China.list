@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 02:12:30
+# 最后修改：2026-12-28 02:14:30
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -539,6 +539,7 @@ host-suffix, qcloudcdn.com, direct
 host-suffix, qdaily.com, direct
 host-suffix, qdmm.com, direct
 host-suffix, qianqian.com, direct
+host-suffix, qianwen.com, direct
 host-suffix, qidian.com, direct
 host-suffix, qimao.com, direct
 host-suffix, qin.io, direct
