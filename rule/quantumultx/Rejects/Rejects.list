@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 07:58:50
+# 最后修改：2026-12-27 09:18:39
 
 host-suffix, ab-ct.ru, reject
 
@@ -31,6 +31,8 @@ host, analytics.twitter.com, reject
 host-suffix, app-ads-services.com, reject
 
 host-suffix, app-analytics-services.com, reject
+host-suffix, appsflyer.com, reject
+
 host-suffix, appsflyersdk.com, reject
 
 host, appsgrowthpromo-pa.googleapis.com, reject

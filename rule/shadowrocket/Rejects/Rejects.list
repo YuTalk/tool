@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 07:58:50
+# 最后修改：2026-12-27 09:18:39
 
 # 名称：Rejects
 
@@ -37,6 +37,8 @@ DOMAIN,analytics.twitter.com,REJECT
 DOMAIN-SUFFIX,app-ads-services.com,REJECT
 
 DOMAIN-SUFFIX,app-analytics-services.com,REJECT
+
+DOMAIN-SUFFIX,appsflyer.com,REJECT
 
 DOMAIN-SUFFIX,appsflyersdk.com,REJECT
 
