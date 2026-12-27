@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 03:34:54
+# 最后修改：2026-12-27 12:10:02
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -542,6 +542,7 @@ DOMAIN-SUFFIX,qcloudcdn.com
 DOMAIN-SUFFIX,qdaily.com
 DOMAIN-SUFFIX,qdmm.com
 DOMAIN-SUFFIX,qianqian.com
+DOMAIN-SUFFIX,qianwen.com
 DOMAIN-SUFFIX,qidian.com
 DOMAIN-SUFFIX,qimao.com
 DOMAIN-SUFFIX,qin.io
