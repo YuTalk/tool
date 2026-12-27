@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:16:37
+# 最后修改：2026-12-28 06:32:08
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -229,7 +229,9 @@ host-suffix, dongchediapp.com, direct
 host-suffix, dou.top, direct
 host-suffix, douban.com, direct
 host-suffix, doubanio.com, direct
+host-suffix, doubao-dev.com, direct
 host-suffix, doubao.com, direct
+host-suffix, doubaocdn.com, direct
 host-suffix, doukantv.com, direct
 host-suffix, doupay.com, direct
 host-suffix, douyin.com, direct

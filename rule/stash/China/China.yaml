@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:16:37
+# 最后修改：2026-12-28 06:32:08
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -230,7 +230,9 @@ payload:
   - DOMAIN-SUFFIX,dou.top
   - DOMAIN-SUFFIX,douban.com
   - DOMAIN-SUFFIX,doubanio.com
+  - DOMAIN-SUFFIX,doubao-dev.com
   - DOMAIN-SUFFIX,doubao.com
+  - DOMAIN-SUFFIX,doubaocdn.com
   - DOMAIN-SUFFIX,doukantv.com
   - DOMAIN-SUFFIX,doupay.com
   - DOMAIN-SUFFIX,douyin.com
