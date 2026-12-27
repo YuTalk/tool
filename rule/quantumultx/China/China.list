@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 02:14:30
+# 最后修改：2026-12-28 03:51:30
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -595,6 +595,7 @@ host-suffix, soku.com, direct
 host-suffix, soso.com, direct
 host-suffix, soufunimg.com, direct
 host-suffix, sspai.com, direct
+host-suffix, ssrcdn.com, direct
 host-suffix, ssscdn.com, direct
 host-suffix, st.dl.bscstorage.net, direct
 host-suffix, st.dl.eccdnx.com, direct

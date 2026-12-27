@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 02:14:30
+# 最后修改：2026-12-28 03:51:30
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -596,6 +596,7 @@ payload:
   - DOMAIN-SUFFIX,soso.com
   - DOMAIN-SUFFIX,soufunimg.com
   - DOMAIN-SUFFIX,sspai.com
+  - DOMAIN-SUFFIX,ssrcdn.com
   - DOMAIN-SUFFIX,ssscdn.com
   - DOMAIN-SUFFIX,st.dl.bscstorage.net
   - DOMAIN-SUFFIX,st.dl.eccdnx.com

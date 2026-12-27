@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 02:14:30
+# 最后修改：2026-12-28 03:51:30
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -598,6 +598,7 @@ DOMAIN-SUFFIX,soku.com
 DOMAIN-SUFFIX,soso.com
 DOMAIN-SUFFIX,soufunimg.com
 DOMAIN-SUFFIX,sspai.com
+DOMAIN-SUFFIX,ssrcdn.com
 DOMAIN-SUFFIX,ssscdn.com
 DOMAIN-SUFFIX,st.dl.bscstorage.net
 DOMAIN-SUFFIX,st.dl.eccdnx.com
