@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 05:48:28
+# 最后修改：2026-12-28 06:01:19
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -106,6 +106,7 @@ DOMAIN-SUFFIX,bdxiguastatic.com
 DOMAIN-SUFFIX,bdxiguavod.com
 DOMAIN-SUFFIX,beike.com
 DOMAIN-SUFFIX,bestpay.com
+DOMAIN-SUFFIX,beta456.com,DIRECT
 DOMAIN-SUFFIX,biji.com
 DOMAIN-SUFFIX,biliapi.com
 DOMAIN-SUFFIX,biliapi.net
@@ -530,6 +531,7 @@ DOMAIN-SUFFIX,pinduoduo.com
 DOMAIN-SUFFIX,pinduoduo.net
 DOMAIN-SUFFIX,pingan.com
 DOMAIN-SUFFIX,pipix.com
+DOMAIN-SUFFIX,plovercrest.com,DIRECT
 DOMAIN-SUFFIX,polyv.net
 DOMAIN-SUFFIX,pplive.com
 DOMAIN-SUFFIX,pps.tv

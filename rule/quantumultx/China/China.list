@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 05:48:28
+# 最后修改：2026-12-28 06:01:19
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -103,6 +103,7 @@ host-suffix, bdxiguastatic.com, direct
 host-suffix, bdxiguavod.com, direct
 host-suffix, beike.com, direct
 host-suffix, bestpay.com, direct
+host-suffix, beta456.com, direct
 host-suffix, biji.com, direct
 host-suffix, biliapi.com, direct
 host-suffix, biliapi.net, direct
@@ -527,6 +528,7 @@ host-suffix, pinduoduo.com, direct
 host-suffix, pinduoduo.net, direct
 host-suffix, pingan.com, direct
 host-suffix, pipix.com, direct
+host-suffix, plovercrest.com, direct
 host-suffix, polyv.net, direct
 host-suffix, pplive.com, direct
 host-suffix, pps.tv, direct

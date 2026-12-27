@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 05:48:28
+# 最后修改：2026-12-28 06:01:19
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -104,6 +104,7 @@ payload:
   - DOMAIN-SUFFIX,bdxiguavod.com
   - DOMAIN-SUFFIX,beike.com
   - DOMAIN-SUFFIX,bestpay.com
+  - DOMAIN-SUFFIX,beta456.com
   - DOMAIN-SUFFIX,biji.com
   - DOMAIN-SUFFIX,biliapi.com
   - DOMAIN-SUFFIX,biliapi.net
@@ -528,6 +529,7 @@ payload:
   - DOMAIN-SUFFIX,pinduoduo.net
   - DOMAIN-SUFFIX,pingan.com
   - DOMAIN-SUFFIX,pipix.com
+  - DOMAIN-SUFFIX,plovercrest.com
   - DOMAIN-SUFFIX,polyv.net
   - DOMAIN-SUFFIX,pplive.com
   - DOMAIN-SUFFIX,pps.tv
