@@ -1,8 +1,9 @@
-# 最后修改：2026-12-27 03:34:54
+# 最后修改：2026-12-28 00:24:17
 # 名称：Apple
 # 简介：苹果服务
 # 分类：其他国家
 DOMAIN-SUFFIX,aaplimg.com,DIRECT
+DOMAIN-SUFFIX,akadns.net,DIRECT
 DOMAIN-SUFFIX,alikunlun.net,DIRECT
 DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT
 DOMAIN-SUFFIX,apple-dns.net,DIRECT
