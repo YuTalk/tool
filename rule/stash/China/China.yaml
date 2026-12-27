@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 03:51:30
+# 最后修改：2026-12-28 04:53:07
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -374,6 +374,8 @@ payload:
   - DOMAIN-SUFFIX,iflytek.com
   - DOMAIN-SUFFIX,igamecj.com
   - DOMAIN-SUFFIX,igetget.com
+  - DOMAIN-SUFFIX,ihezu.com
+  - DOMAIN-SUFFIX,ihezu.video
   - DOMAIN-SUFFIX,ihuoshanimg.com
   - DOMAIN-SUFFIX,ihuoshanvod.com
   - DOMAIN-SUFFIX,im9.com

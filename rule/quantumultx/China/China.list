@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 03:51:30
+# 最后修改：2026-12-28 04:53:07
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -373,6 +373,8 @@ host-suffix, iflyrec.com, direct
 host-suffix, iflytek.com, direct
 host-suffix, igamecj.com, direct
 host-suffix, igetget.com, direct
+host-suffix, ihezu.com, direct
+host-suffix, ihezu.video, direct
 host-suffix, ihuoshanimg.com, direct
 host-suffix, ihuoshanvod.com, direct
 host-suffix, im9.com, direct
