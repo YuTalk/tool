@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 09:53:12
+# 最后修改：2026-12-27 10:26:39
 
 # 名称：Rejects
 
@@ -21,6 +21,8 @@ DOMAIN,ads-api.x.com,REJECT
 DOMAIN-SUFFIX,ads-twitter.com,REJECT
 
 DOMAIN-SUFFIX,adsafeprotected.com,REJECT
+
+DOMAIN-SUFFIX,adsmeasurement.com,REJECT
 
 DOMAIN-SUFFIX,adsrvr.org,REJECT
 

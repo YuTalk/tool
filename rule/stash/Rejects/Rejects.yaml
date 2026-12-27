@@ -1,4 +1,4 @@
-# 最后修改：2026-12-27 09:53:12
+# 最后修改：2026-12-27 10:26:39
 
 payload:
 
@@ -17,6 +17,8 @@ payload:
   - DOMAIN-SUFFIX,ads-twitter.com
 
   - DOMAIN-SUFFIX,adsafeprotected.com
+
+  - DOMAIN-SUFFIX,adsmeasurement.com
 
   - DOMAIN-SUFFIX,adsrvr.org
 
