@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:29:06
+# 最后修改：2026-12-28 12:44:12
 
 payload:
 
@@ -101,6 +101,7 @@ payload:
   - DOMAIN-SUFFIX,impct.site
 
   - DOMAIN-SUFFIX,jddebug.com
+  - DOMAIN-SUFFIX,lnk0.com
 
   - DOMAIN-SUFFIX,miaozhen.com
 

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:29:06
+# 最后修改：2026-12-28 12:44:12
 
 # 名称：Rejects
 
@@ -105,6 +105,7 @@ DOMAIN-SUFFIX,impactcdn.com,REJECT
 DOMAIN-SUFFIX,impct.site,REJECT
 
 DOMAIN-SUFFIX,jddebug.com,REJECT
+DOMAIN-SUFFIX,lnk0.com,REJECT
 
 DOMAIN-SUFFIX,miaozhen.com,REJECT
 

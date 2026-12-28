@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:29:06
+# 最后修改：2026-12-28 12:44:12
 
 host-suffix, ab-ct.ru, reject
 
@@ -98,6 +98,7 @@ host-suffix, impactcdn.com, reject
 host-suffix, impct.site, reject
 
 host-suffix, jddebug.com, reject
+host-suffix, lnk0.com, reject
 host-suffix, miaozhen.com, reject
 
 host, mon.zijieapi.com, reject
