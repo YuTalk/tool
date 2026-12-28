@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 08:08:49
+# 最后修改：2026-12-28 02:00:54
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -17,6 +17,7 @@ host-suffix, 163.com, direct
 host-suffix, 163yun.com, direct
 host-suffix, 1688.com, direct
 host-suffix, 17u.net, direct
+host-suffix, 17zuoye.com, direct
 host-suffix, 21cn.com, direct
 host-suffix, 300hu.com, direct
 host-suffix, 360.com, direct
@@ -27,9 +28,11 @@ host-suffix, 360safe.com, direct
 host-suffix, 360so.com, direct
 host-suffix, 36kr.com, direct
 host-suffix, 4399.com, direct
+host-suffix, 4paradigm.com, direct
 host-suffix, 5054399.com, direct
 host-suffix, 51cto.com, direct
 host-suffix, 51job.com, direct
+host-suffix, 51nod.com, direct
 host-suffix, 58.com, direct
 host-suffix, 71.am, direct
 host-suffix, 71edge.com, direct
@@ -342,6 +345,7 @@ host-suffix, hongxiu.com, direct
 host-suffix, honor.com, direct
 host-suffix, hoopchina.com, direct
 host-suffix, hrtsea.com, direct
+host-suffix, httpdns.pro, direct
 host-suffix, huajiao.com, direct
 host-suffix, huanqiu.com, direct
 host-suffix, huatongcloud.com, direct
