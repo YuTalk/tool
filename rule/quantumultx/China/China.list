@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:35:45
+# 最后修改：2026-12-28 08:08:49
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -717,8 +717,8 @@ host-suffix, xhslink.com, direct
 host-suffix, xiachufang.com, direct
 host-suffix, xiami.com, direct
 host-suffix, xiami.net, direct
-host-suffix, xiaodu.com, direct
 host-suffix, xiangyubizhi.com, direct
+host-suffix, xiaodu.com, direct
 host-suffix, xiaohongshu.com, direct
 host-suffix, xiaojukeji.com, direct
 host-suffix, xiaomi.com, direct

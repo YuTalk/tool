@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 00:24:17
+# 最后修改：2026-12-28 08:08:49
 # 名称：Apple
 # 简介：苹果服务
 # 分类：其他国家
@@ -8,7 +8,6 @@ DOMAIN-SUFFIX,alikunlun.net,DIRECT
 DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT
 DOMAIN-SUFFIX,apple-dns.net,DIRECT
 DOMAIN-SUFFIX,apple-mapkit.com,DIRECT
-DOMAIN-SUFFIX,apple-support.akadns.net,DIRECT
 DOMAIN-SUFFIX,apple.co,DIRECT
 DOMAIN-SUFFIX,apple.com,DIRECT
 DOMAIN-SUFFIX,apple.com.au,DIRECT
@@ -19,17 +18,11 @@ DOMAIN-SUFFIX,appsto.re,DIRECT
 DOMAIN-SUFFIX,appstore.com,DIRECT
 DOMAIN-SUFFIX,apzones.com,DIRECT
 DOMAIN-SUFFIX,cdn-apple.com,DIRECT
-DOMAIN-SUFFIX,edge-itunes-apple.com.akadns.net,DIRECT
 DOMAIN-SUFFIX,icloud-content.com,DIRECT
 DOMAIN-SUFFIX,icloud.com,DIRECT
 DOMAIN-SUFFIX,icloud.com.cn,DIRECT
-DOMAIN-SUFFIX,idms-apple.com.akadns.net,DIRECT
-DOMAIN-SUFFIX,itunes-apple.com.akadns.net,DIRECT
 DOMAIN-SUFFIX,itunes.com,DIRECT
 DOMAIN-SUFFIX,kunluncan.com,DIRECT
-DOMAIN-SUFFIX,lb-apple.com.akadns.net,DIRECT
 DOMAIN-SUFFIX,me.com,DIRECT
-DOMAIN-SUFFIX,mesu-cdn.apple.com.akadns.net,DIRECT
-DOMAIN-SUFFIX,mesu-china.apple.com.akadns.net,DIRECT
 DOMAIN-SUFFIX,mzstatic.com,DIRECT
 DOMAIN-SUFFIX,qtlcdn.com,DIRECT

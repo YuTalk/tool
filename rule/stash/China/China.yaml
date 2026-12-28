@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 06:35:45
+# 最后修改：2026-12-28 08:08:49
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -718,8 +718,8 @@ payload:
   - DOMAIN-SUFFIX,xiachufang.com
   - DOMAIN-SUFFIX,xiami.com
   - DOMAIN-SUFFIX,xiami.net
-  - DOMAIN-SUFFIX,xiaodu.com
   - DOMAIN-SUFFIX,xiangyubizhi.com
+  - DOMAIN-SUFFIX,xiaodu.com
   - DOMAIN-SUFFIX,xiaohongshu.com
   - DOMAIN-SUFFIX,xiaojukeji.com
   - DOMAIN-SUFFIX,xiaomi.com
