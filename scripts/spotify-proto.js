@@ -16671,7 +16671,7 @@ function modifyAttributes(attributes) {
   delete attributes["ad-use-adlogic"];
   delete attributes["ad-catalogues"];
 
-  delete attributes["shuffle"]; // 移除 shuffle 属性，由 shuffle-eligible 控制
+  // shuffle 保留，删了跳歌 2026-12-28
 
   delete attributes["payment-state"];
   delete attributes["last-premium-activation-date"];
