@@ -1,6 +1,8 @@
-# 最后修改：2026-12-28 12:44:12
+# 最后修改：2026-12-28 22:35:00
 
 payload:
+
+  - DOMAIN-KEYWORD,iadsdk
 
   - DOMAIN-SUFFIX,ab-ct.ru
 
@@ -92,8 +94,6 @@ payload:
 
   - DOMAIN-SUFFIX,hrzn-nxt.com
 
-  - DOMAIN-KEYWORD,iadsdk
-
   - DOMAIN-SUFFIX,iadsdk.apple.com.akadns.net
 
   - DOMAIN-SUFFIX,impactcdn.com
@@ -101,6 +101,7 @@ payload:
   - DOMAIN-SUFFIX,impct.site
 
   - DOMAIN-SUFFIX,jddebug.com
+
   - DOMAIN-SUFFIX,lnk0.com
 
   - DOMAIN-SUFFIX,miaozhen.com
@@ -138,6 +139,7 @@ payload:
   - DOMAIN-SUFFIX,servedbyopenx.org
 
   - DOMAIN-SUFFIX,singular.net
+
   - DOMAIN,tangram.e.qq.com
 
   - DOMAIN-SUFFIX,tanx.com
@@ -147,6 +149,8 @@ payload:
   - DOMAIN-SUFFIX,tiqcdn.com
 
   - DOMAIN,tm.sigmob.cn
+
+ - DOMAIN-SUFFIX,tvpixel.com
 
   - DOMAIN-SUFFIX,ugdtimg.com
 

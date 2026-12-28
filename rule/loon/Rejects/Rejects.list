@@ -1,10 +1,12 @@
-# 最后修改：2026-12-28 12:44:12
+# 最后修改：2026-12-28 22:35:00
 
 # 名称：Rejects
 
 # 简介：拒绝域名
 
 # 分类：拒绝
+
+DOMAIN-KEYWORD,iadsdk,REJECT
 
 DOMAIN-SUFFIX,ab-ct.ru,REJECT
 
@@ -96,8 +98,6 @@ DOMAIN,hm.baidu.com,REJECT
 
 DOMAIN-SUFFIX,hrzn-nxt.com,REJECT
 
-DOMAIN-KEYWORD,iadsdk,REJECT
-
 DOMAIN-SUFFIX,iadsdk.apple.com.akadns.net,REJECT
 
 DOMAIN-SUFFIX,impactcdn.com,REJECT
@@ -105,6 +105,7 @@ DOMAIN-SUFFIX,impactcdn.com,REJECT
 DOMAIN-SUFFIX,impct.site,REJECT
 
 DOMAIN-SUFFIX,jddebug.com,REJECT
+
 DOMAIN-SUFFIX,lnk0.com,REJECT
 
 DOMAIN-SUFFIX,miaozhen.com,REJECT
@@ -142,6 +143,7 @@ DOMAIN,sdktmp.hubcloud.com.cn,REJECT
 DOMAIN-SUFFIX,servedbyopenx.org,REJECT
 
 DOMAIN-SUFFIX,singular.net,REJECT
+
 DOMAIN,tangram.e.qq.com,REJECT
 
 DOMAIN-SUFFIX,tanx.com,REJECT
@@ -151,6 +153,8 @@ DOMAIN-SUFFIX,teads.tv,REJECT
 DOMAIN-SUFFIX,tiqcdn.com,REJECT
 
 DOMAIN,tm.sigmob.cn,REJECT
+
+DOMAIN-SUFFIX,tvpixel.com,REJECT
 
 DOMAIN-SUFFIX,ugdtimg.com,REJECT
 
