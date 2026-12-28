@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 22:43:30
+# 最后修改：2026-12-29 00:54:18
 
 payload:
 
@@ -171,3 +171,5 @@ payload:
   - DOMAIN-SUFFIX,yandex.com
 
   - DOMAIN-SUFFIX,yandex.ru
+
+  - DOMAIN-SUFFIX,zefrdata.com
