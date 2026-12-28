@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 13:07:21
+# 最后修改：2026-12-28 13:10:08
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -18,6 +18,7 @@ host-suffix, 163yun.com, direct
 host-suffix, 1688.com, direct
 host-suffix, 17u.net, direct
 host-suffix, 17zuoye.com, direct
+host-suffix, 189cube.com, direct
 host-suffix, 189smarthome.com, direct
 host-suffix, 21cn.com, direct
 host-suffix, 300hu.com, direct
@@ -367,6 +368,7 @@ host-suffix, hupu.com, direct
 host-suffix, huxiu.com, direct
 host-suffix, huxiucdn.com, direct
 host-suffix, huya.com, direct
+host-suffix, hzchengdun.com, direct
 host-suffix, ibytedapm.com, direct
 host-suffix, iciba.com, direct
 host-suffix, id6.me, direct

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 13:07:21
+# 最后修改：2026-12-28 13:10:08
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -19,6 +19,7 @@ payload:
   - DOMAIN-SUFFIX,1688.com
   - DOMAIN-SUFFIX,17u.net
   - DOMAIN-SUFFIX,17zuoye.com
+  - DOMAIN-SUFFIX,189cube.com
   - DOMAIN-SUFFIX,189smarthome.com
   - DOMAIN-SUFFIX,21cn.com
   - DOMAIN-SUFFIX,300hu.com
@@ -368,6 +369,7 @@ payload:
   - DOMAIN-SUFFIX,huxiu.com
   - DOMAIN-SUFFIX,huxiucdn.com
   - DOMAIN-SUFFIX,huya.com
+  - DOMAIN-SUFFIX,hzchengdun.com
   - DOMAIN-SUFFIX,ibytedapm.com
   - DOMAIN-SUFFIX,iciba.com
   - DOMAIN-SUFFIX,id6.me
