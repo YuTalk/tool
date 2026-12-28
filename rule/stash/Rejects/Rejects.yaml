@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 22:37:00
+# 最后修改：2026-12-28 22:43:30
 
 payload:
 
@@ -129,6 +129,8 @@ payload:
   - DOMAIN-SUFFIX,qrstuvwxyzab.com
 
   - DOMAIN-SUFFIX,rubiconproject.com
+
+ - DOMAIN-SUFFIX,samplicio.us
 
  - DOMAIN-SUFFIX,scorecardresearch.com
 
