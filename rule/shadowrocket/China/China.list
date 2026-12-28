@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 23:36:00
+# 最后修改：2026-12-28 23:52:30
 
 # 名称：China
 
@@ -655,6 +655,8 @@ DOMAIN-SUFFIX,guazi.com
 DOMAIN-SUFFIX,guoguo-app.com
 
 DOMAIN-SUFFIX,gwdang.com
+
+DOMAIN-SUFFIX,gxcould.com,DIRECT
 
 DOMAIN-SUFFIX,gzlzfm.com
 

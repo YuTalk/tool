@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 23:36:00
+# 最后修改：2026-12-28 23:52:30
 
 host-suffix, cn, direct
 
@@ -649,6 +649,8 @@ host-suffix, guazi.com, direct
 host-suffix, guoguo-app.com, direct
 
 host-suffix, gwdang.com, direct
+
+host-suffix, gxcould.com, direct
 
 host-suffix, gzlzfm.com, direct
 
