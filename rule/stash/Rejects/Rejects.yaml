@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 22:35:00
+# 最后修改：2026-12-28 22:37:00
 
 payload:
 
@@ -37,6 +37,8 @@ payload:
   - DOMAIN-SUFFIX,app-ads-services.com
 
   - DOMAIN-SUFFIX,app-analytics-services.com
+
+ - DOMAIN-SUFFIX,app-measurement.com
 
   - DOMAIN-SUFFIX,appmetrica.yandex.net
 
@@ -127,6 +129,8 @@ payload:
   - DOMAIN-SUFFIX,qrstuvwxyzab.com
 
   - DOMAIN-SUFFIX,rubiconproject.com
+
+ - DOMAIN-SUFFIX,scorecardresearch.com
 
   - DOMAIN,sdk.e.qq.com
 

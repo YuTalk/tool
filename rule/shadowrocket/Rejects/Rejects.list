@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 22:35:00
+# 最后修改：2026-12-28 22:37:00
 
 # 名称：Rejects
 
@@ -41,6 +41,8 @@ DOMAIN,analytics.twitter.com,REJECT
 DOMAIN-SUFFIX,app-ads-services.com,REJECT
 
 DOMAIN-SUFFIX,app-analytics-services.com,REJECT
+
+DOMAIN-SUFFIX,app-measurement.com,REJECT
 
 DOMAIN-SUFFIX,appmetrica.yandex.net,REJECT
 
@@ -131,6 +133,8 @@ DOMAIN-SUFFIX,pointmediatracker.com,REJECT
 DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
 
 DOMAIN-SUFFIX,rubiconproject.com,REJECT
+
+DOMAIN-SUFFIX,scorecardresearch.com,REJECT
 
 DOMAIN,sdk.e.qq.com,REJECT
 
