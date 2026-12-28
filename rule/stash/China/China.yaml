@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 10:02:12
+# 最后修改：2026-12-28 13:07:21
 payload:
   - DOMAIN-SUFFIX,00cdn.com
   - DOMAIN-SUFFIX,10010.com
@@ -19,6 +19,7 @@ payload:
   - DOMAIN-SUFFIX,1688.com
   - DOMAIN-SUFFIX,17u.net
   - DOMAIN-SUFFIX,17zuoye.com
+  - DOMAIN-SUFFIX,189smarthome.com
   - DOMAIN-SUFFIX,21cn.com
   - DOMAIN-SUFFIX,300hu.com
   - DOMAIN-SUFFIX,360.com
@@ -198,6 +199,7 @@ payload:
   - DOMAIN-SUFFIX,ctrip.com
   - DOMAIN-SUFFIX,ctrip.net
   - DOMAIN-SUFFIX,ctripbiz.com
+  - DOMAIN-SUFFIX,cuopen.net
   - DOMAIN-SUFFIX,dailygn.com
   - DOMAIN-SUFFIX,dangdang.com
   - DOMAIN-SUFFIX,dcarapi.com
@@ -524,6 +526,7 @@ payload:
   - DOMAIN-SUFFIX,oppo.com
   - DOMAIN-SUFFIX,oppomobile.com
   - DOMAIN-SUFFIX,oschina.net
+  - DOMAIN-SUFFIX,ott4china.com
   - DOMAIN-SUFFIX,ourdvs.com
   - DOMAIN-SUFFIX,p2cdn.com
   - DOMAIN-SUFFIX,paipai.com
@@ -578,6 +581,7 @@ payload:
   - DOMAIN-SUFFIX,realme.com
   - DOMAIN-SUFFIX,repaik.com
   - DOMAIN-SUFFIX,retouchpics.com
+  - DOMAIN-SUFFIX,rokid.com
   - DOMAIN-SUFFIX,ruguoapp.com
   - DOMAIN-SUFFIX,rumt-zh.com
   - DOMAIN-SUFFIX,runoob.com

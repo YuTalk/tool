@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 10:02:12
+# 最后修改：2026-12-28 13:07:21
 host-suffix, 00cdn.com, direct
 host-suffix, 10010.com, direct
 host-suffix, 10086.com, direct
@@ -18,6 +18,7 @@ host-suffix, 163yun.com, direct
 host-suffix, 1688.com, direct
 host-suffix, 17u.net, direct
 host-suffix, 17zuoye.com, direct
+host-suffix, 189smarthome.com, direct
 host-suffix, 21cn.com, direct
 host-suffix, 300hu.com, direct
 host-suffix, 360.com, direct
@@ -197,6 +198,7 @@ host-suffix, ctobsnssdk.com, direct
 host-suffix, ctrip.com, direct
 host-suffix, ctrip.net, direct
 host-suffix, ctripbiz.com, direct
+host-suffix, cuopen.net, direct
 host-suffix, dailygn.com, direct
 host-suffix, dangdang.com, direct
 host-suffix, dcarapi.com, direct
@@ -523,6 +525,7 @@ host-suffix, open-douyin.com, direct
 host-suffix, oppo.com, direct
 host-suffix, oppomobile.com, direct
 host-suffix, oschina.net, direct
+host-suffix, ott4china.com, direct
 host-suffix, ourdvs.com, direct
 host-suffix, p2cdn.com, direct
 host-suffix, paipai.com, direct
@@ -577,6 +580,7 @@ host-suffix, qznovelvod.com, direct
 host-suffix, realme.com, direct
 host-suffix, repaik.com, direct
 host-suffix, retouchpics.com, direct
+host-suffix, rokid.com, direct
 host-suffix, ruguoapp.com, direct
 host-suffix, rumt-zh.com, direct
 host-suffix, runoob.com, direct

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-28 10:02:12
+# 最后修改：2026-12-28 13:07:21
 # 名称：China
 # 简介：中国常用域名，直连
 # 分类：中国
@@ -21,6 +21,7 @@ DOMAIN-SUFFIX,163yun.com
 DOMAIN-SUFFIX,1688.com
 DOMAIN-SUFFIX,17u.net
 DOMAIN-SUFFIX,17zuoye.com
+DOMAIN-SUFFIX,189smarthome.com,DIRECT
 DOMAIN-SUFFIX,21cn.com
 DOMAIN-SUFFIX,300hu.com
 DOMAIN-SUFFIX,360.com
@@ -200,6 +201,7 @@ DOMAIN-SUFFIX,ctobsnssdk.com
 DOMAIN-SUFFIX,ctrip.com
 DOMAIN-SUFFIX,ctrip.net
 DOMAIN-SUFFIX,ctripbiz.com
+DOMAIN-SUFFIX,cuopen.net,DIRECT
 DOMAIN-SUFFIX,dailygn.com
 DOMAIN-SUFFIX,dangdang.com
 DOMAIN-SUFFIX,dcarapi.com
@@ -526,6 +528,7 @@ DOMAIN-SUFFIX,open-douyin.com
 DOMAIN-SUFFIX,oppo.com
 DOMAIN-SUFFIX,oppomobile.com
 DOMAIN-SUFFIX,oschina.net
+DOMAIN-SUFFIX,ott4china.com,DIRECT
 DOMAIN-SUFFIX,ourdvs.com
 DOMAIN-SUFFIX,p2cdn.com
 DOMAIN-SUFFIX,paipai.com
@@ -580,6 +583,7 @@ DOMAIN-SUFFIX,qznovelvod.com
 DOMAIN-SUFFIX,realme.com
 DOMAIN-SUFFIX,repaik.com
 DOMAIN-SUFFIX,retouchpics.com
+DOMAIN-SUFFIX,rokid.com,DIRECT
 DOMAIN-SUFFIX,ruguoapp.com
 DOMAIN-SUFFIX,rumt-zh.com
 DOMAIN-SUFFIX,runoob.com
