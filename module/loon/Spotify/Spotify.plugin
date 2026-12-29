@@ -1,5 +1,5 @@
 #!name=Spotify Premium
-#!desc=会员配置、首页与播放页去广告、歌词翻译；更新时间：2026-12-30 07:39:43
+#!desc=会员配置、首页与播放页去广告、歌词翻译；更新时间：2026-12-30 07:42:45
 #!icon=https://rules.ousyea.com/icon/QureColor/Spotify.png
 #!tag=Spotify
 #!author=devchristian1337【会员去广告】 app2smile【歌词翻译原版】 YuTalk【魔改】
@@ -43,8 +43,8 @@ request if ${url} ~= /37i9dQZF1EYkqdzj48dyYq/ then reject_dict(200)
 response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$/i then script("https://rules.ousyea.com/scripts/spotify-home-hide.js?v=20261216203054") with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify首页去广告"
 http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse script-path=https://rules.ousyea.com/scripts/upstream/spot-NoSearchAd.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-search
 http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/hubview-mobile-v1\/browse script-path=https://rules.ousyea.com/scripts/spotify-hubview-ad.js, requires-body=true, timeout=10, tag=spotify-search-hub
-# 排查中暂时注释（2026-12-30 搜索空白排查第一轮）: http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)\/?(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/spot-proto-ev3.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
-# 排查中暂时注释（2026-12-30 搜索空白排查第一轮）: http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/spot-proto-ev3.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
+http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)\/?(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/spot-proto-ev3.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
+# 排查中暂时注释（2026-12-30 搜索空白排查第二轮）: http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/spot-proto-ev3.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
 
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22} script-path=https://rules.ousyea.com/scripts/spotify-scroll-ad.js?v=20261216203054, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify播放页去广告
 
