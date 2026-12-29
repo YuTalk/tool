@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 12:43:38
+# 最后修改：2026-12-29 13:24:32
 
 payload:
 
@@ -1153,6 +1153,8 @@ payload:
   - DOMAIN-SUFFIX,qiyi.com
 
   - DOMAIN-SUFFIX,qiyipic.com
+
+  - DOMAIN-SUFFIX,qnqcdn.net
 
   - DOMAIN-SUFFIX,qq.com
 
