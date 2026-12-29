@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 16:47:50
+# 最后修改：2026-12-29 16:52:31
 
 host-suffix, cn, direct
 
@@ -177,6 +177,8 @@ host-suffix, anjuke.com, direct
 host-suffix, anjukestatic.com, direct
 
 host-suffix, ankltoken.com, direct
+
+host-suffix, anticheatexpert.com, direct
 
 host-suffix, appsimg.com, direct
 
@@ -1050,6 +1052,8 @@ host-suffix, mxbc.com, direct
 
 host-suffix, mxhichina.com, direct
 
+host-suffix, my-imcloud.com, direct
+
 host-suffix, myapp.com, direct
 
 host-suffix, mybank.com, direct
@@ -1204,6 +1208,8 @@ host-suffix, sandai.net, direct
 
 host-suffix, sankuai.com, direct
 
+host-suffix, sausageman.com, direct
+
 host-suffix, searchpstatp.com, direct
 
 host-suffix, segmentfault.com, direct
@@ -1280,6 +1286,20 @@ host-suffix, taobaocdn.com, direct
 
 host-suffix, taopiaopiao.com, direct
 
+host-suffix, tap.io, direct
+
+host-suffix, tapdb.net, direct
+
+host-suffix, tapimg.com, direct
+
+host-suffix, tapsvc.com, direct
+
+host-suffix, taptap-api.com, direct
+
+host-suffix, taptap.com, direct
+
+host-suffix, taptapdada.com, direct
+
 host-suffix, tbcache.com, direct
 
 host-suffix, tbcdn.com, direct
@@ -1325,6 +1345,8 @@ host-suffix, tiebaimg.com, direct
 host-suffix, tietuku.com, direct
 
 host-suffix, tiexue.net, direct
+
+host-suffix, tlivesdk.com, direct
 
 host-suffix, tmall.com, direct
 
@@ -1472,6 +1494,8 @@ host-suffix, wukong.com, direct
 
 host-suffix, wxgateway.com, direct
 
+host-suffix, xd.com, direct
+
 host-suffix, xdrig.com, direct
 
 host-suffix, xhscdn.com, direct
@@ -1503,6 +1527,8 @@ host-suffix, xiaomiyoupin.com, direct
 host-suffix, xiecheng.com, direct
 
 host-suffix, ximalaya.com, direct
+
+host-suffix, xindong.com, direct
 
 host-suffix, xinhuanet.com, direct
 

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 16:47:50
+# 最后修改：2026-12-29 16:52:31
 
 payload:
 
@@ -179,6 +179,8 @@ payload:
   - DOMAIN-SUFFIX,anjukestatic.com
 
   - DOMAIN-SUFFIX,ankltoken.com
+
+  - DOMAIN-SUFFIX,anticheatexpert.com
 
   - DOMAIN-SUFFIX,appsimg.com
 
@@ -1052,6 +1054,8 @@ payload:
 
   - DOMAIN-SUFFIX,mxhichina.com
 
+  - DOMAIN-SUFFIX,my-imcloud.com
+
   - DOMAIN-SUFFIX,myapp.com
 
   - DOMAIN-SUFFIX,mybank.com
@@ -1206,6 +1210,8 @@ payload:
 
   - DOMAIN-SUFFIX,sankuai.com
 
+  - DOMAIN-SUFFIX,sausageman.com
+
   - DOMAIN-SUFFIX,searchpstatp.com
 
   - DOMAIN-SUFFIX,segmentfault.com
@@ -1282,6 +1288,20 @@ payload:
 
   - DOMAIN-SUFFIX,taopiaopiao.com
 
+  - DOMAIN-SUFFIX,tap.io
+
+  - DOMAIN-SUFFIX,tapdb.net
+
+  - DOMAIN-SUFFIX,tapimg.com
+
+  - DOMAIN-SUFFIX,tapsvc.com
+
+  - DOMAIN-SUFFIX,taptap-api.com
+
+  - DOMAIN-SUFFIX,taptap.com
+
+  - DOMAIN-SUFFIX,taptapdada.com
+
   - DOMAIN-SUFFIX,tbcache.com
 
   - DOMAIN-SUFFIX,tbcdn.com
@@ -1327,6 +1347,8 @@ payload:
   - DOMAIN-SUFFIX,tietuku.com
 
   - DOMAIN-SUFFIX,tiexue.net
+
+  - DOMAIN-SUFFIX,tlivesdk.com
 
   - DOMAIN-SUFFIX,tmall.com
 
@@ -1474,6 +1496,8 @@ payload:
 
   - DOMAIN-SUFFIX,wxgateway.com
 
+  - DOMAIN-SUFFIX,xd.com
+
   - DOMAIN-SUFFIX,xdrig.com
 
   - DOMAIN-SUFFIX,xhscdn.com
@@ -1505,6 +1529,8 @@ payload:
   - DOMAIN-SUFFIX,xiecheng.com
 
   - DOMAIN-SUFFIX,ximalaya.com
+
+  - DOMAIN-SUFFIX,xindong.com
 
   - DOMAIN-SUFFIX,xinhuanet.com
 
