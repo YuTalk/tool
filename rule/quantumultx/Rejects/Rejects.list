@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 20:11:31
+# 最后修改：2026-12-29 20:46:20
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -18,8 +18,6 @@ host, cnlogs.umengcloud.com, reject
 
 host, d34r8q7sht0t9k.cloudfront.net, reject
 
-host, data-info.sausage.xd.com, reject
-
 host, dc.sigmob.cn, reject
 
 host, hm.baidu.com, reject
@@ -31,8 +29,6 @@ host, mon.zijieapi.com, reject
 host, ogads-pa.clients6.google.com, reject
 
 host, ogads-pa.googleapis.com, reject
-
-host, rank.sausage.xd.com, reject
 
 host, sdk.e.qq.com, reject
 
