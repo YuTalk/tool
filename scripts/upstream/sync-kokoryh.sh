@@ -5,7 +5,7 @@
 # 同步后需推送仓库，再跑 rules-mirror/sync.sh 重新打包部署镜像
 set -u
 cd "$(dirname "$0")" || exit 1
-python3 - <<'PYEOF'
+python3 - <<'PYEOF' || echo "警告：上游 kokoryh 拉取失败（可能限流），用仓库现有副本继续部署"
 import json, hashlib, urllib.request, os, sys
 
 AUTHOR = "// 原作者：kokoryh https://github.com/kokoryh/Sparkle\n"
@@ -20,7 +20,11 @@ FILES = {
 }
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "sync-kokoryh"})
+    headers = {"User-Agent": "sync-kokoryh"}
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token and "api.github.com" in url:
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
