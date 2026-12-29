@@ -20,13 +20,25 @@ FILES = {
 }
 
 def get(url):
-    headers = {"User-Agent": "sync-kokoryh"}
-    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if token and "api.github.com" in url:
-        headers["Authorization"] = "Bearer " + token
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+    # 重试 3 次；jsDelivr 失败时换 GitHub raw 直连互为备份
+    urls = [url]
+    if "cdn.jsdelivr.net/gh/" in url:
+        urls.append(url.replace("https://cdn.jsdelivr.net/gh/", "https://raw.githubusercontent.com/").replace("@", "/", 1))
+    last = None
+    for u in urls:
+        for attempt in range(3):
+            try:
+                headers = {"User-Agent": "sync-kokoryh"}
+                token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+                if token and "api.github.com" in u:
+                    headers["Authorization"] = "Bearer " + token
+                req = urllib.request.Request(u, headers=headers)
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    return r.read()
+            except Exception as e:
+                last = e
+                print(f"拉取失败（第 {attempt + 1} 次）：{u} {e}")
+    raise last
 
 changed = []
 # 1. Sparkle 脚本：先取 master 最新提交 SHA，按 SHA 拉取防 CDN 缓存
