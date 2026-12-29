@@ -16,7 +16,9 @@ jobs:
       - name: 拉取仓库
         uses: actions/checkout@v4
       - name: 对接原作者 kokoryh 最新脚本与 chronos 资源包
-        run: bash scripts/upstream/sync-kokoryh.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          run: bash scripts/upstream/sync-kokoryh.sh
       - name: 组装镜像目录
         run: |
           mkdir -p dist
