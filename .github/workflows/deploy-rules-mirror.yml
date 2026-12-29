@@ -19,7 +19,7 @@ jobs:
         run: |
           mkdir -p dist
           cp -r rule module scripts icon dist/
-          cp GeoIpCN.mmdb dist/
+          cat GeoIP/GeoIpCN.mmdb.b64.part* | base64 -d > dist/GeoIpCN.mmdb
           cat GeoIP/GeoIpCN-v4v6.mmdb.b64.part* | base64 -d > dist/GeoIpCN-v4v6.mmdb
           printf '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>rules</title></head><body>规则镜像</body></html>\n' > dist/index.html
           printf '/*\n  Cache-Control: public, max-age=300\n' > dist/_headers
