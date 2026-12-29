@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 11:51:52
+# 最后修改：2026-12-29 12:22:37
 
 host-suffix, cn, direct
 
@@ -929,6 +929,8 @@ host-suffix, kuwo.com, direct
 host-suffix, kwaicdn.com, direct
 
 host-suffix, kwimgs.com, direct
+
+host-suffix, kzgrbpzgr.com, direct
 
 host-suffix, lagou.com, direct
 
