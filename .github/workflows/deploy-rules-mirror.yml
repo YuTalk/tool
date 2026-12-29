@@ -18,7 +18,7 @@ jobs:
       - name: 对接原作者 kokoryh 最新脚本与 chronos 资源包
         env:
           GH_TOKEN: ${{ github.token }}
-          run: bash scripts/upstream/sync-kokoryh.sh
+        run: bash scripts/upstream/sync-kokoryh.sh
       - name: 组装镜像目录
         run: |
           mkdir -p dist
