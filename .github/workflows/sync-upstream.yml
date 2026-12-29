@@ -1,0 +1,32 @@
+name: 每日同步上游脚本
+# 每天凌晨 4 点（北京时间）拉 kokoryh 最新脚本与 chronos 资源包，有变化提交回仓库，提交会触发镜像部署
+on:
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: true
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+      - name: 同步上游脚本与资源包
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/upstream/sync-kokoryh.sh
+      - name: 有变化就提交回仓库
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/upstream icon
+          if git diff --cached --quiet; then
+            echo "上游无变化，不提交"
+          else
+            git commit -m "自动同步上游脚本与资源包"
+            git push
+          fi
