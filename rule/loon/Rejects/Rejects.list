@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 17:27:18
+# 最后修改：2026-12-29 20:11:31
 
 # 名称：Rejects
 
@@ -72,6 +72,8 @@ DOMAIN-SUFFIX,crashlytics.com,REJECT
 
 DOMAIN,d34r8q7sht0t9k.cloudfront.net,REJECT
 
+DOMAIN,data-info.sausage.xd.com,REJECT
+
 DOMAIN,dc.sigmob.cn,REJECT
 
 DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
@@ -143,6 +145,8 @@ DOMAIN-SUFFIX,playblogs.ru,REJECT
 DOMAIN-SUFFIX,pointmediatracker.com,REJECT
 
 DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
+
+DOMAIN,rank.sausage.xd.com,REJECT
 
 DOMAIN-SUFFIX,rubiconproject.com,REJECT
 
