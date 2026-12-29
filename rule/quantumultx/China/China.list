@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 16:52:31
+# 最后修改：2026-12-29 17:05:39
 
 host-suffix, cn, direct
 
@@ -1537,6 +1537,8 @@ host-suffix, xitek.com, direct
 host-suffix, xiumi.us, direct
 
 host-suffix, xmcdn.com, direct
+
+host-suffix, xmfunny.com, direct
 
 host-suffix, xslb.net, direct
 
