@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 20:46:20
+# 最后修改：2026-12-30 07:31:22
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -46,6 +46,8 @@ host, umeng.cdn.bcebos.com, reject
 
 host-suffix, ab-ct.ru, reject
 
+host-suffix, activemetering.com, reject
+
 host-suffix, adjust.cn, reject
 
 host-suffix, adjust.com, reject
@@ -79,6 +81,8 @@ host-suffix, appmetrica.yandex.net, reject
 host-suffix, appsflyer.com, reject
 
 host-suffix, appsflyersdk.com, reject
+
+host-suffix, arttrk.com, reject
 
 host-suffix, beizi.biz, reject
 

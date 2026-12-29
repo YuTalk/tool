@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 20:46:20
+# 最后修改：2026-12-30 07:31:22
 
 # 名称：Rejects
 
@@ -9,6 +9,8 @@
 DOMAIN-KEYWORD,iadsdk,REJECT
 
 DOMAIN-SUFFIX,ab-ct.ru,REJECT
+
+DOMAIN-SUFFIX,activemetering.com,REJECT
 
 DOMAIN,ad-api.adn-plus.com.cn,REJECT
 
@@ -51,6 +53,8 @@ DOMAIN-SUFFIX,appmetrica.yandex.net,REJECT
 DOMAIN-SUFFIX,appsflyer.com,REJECT
 
 DOMAIN-SUFFIX,appsflyersdk.com,REJECT
+
+DOMAIN-SUFFIX,arttrk.com,REJECT
 
 DOMAIN,appsgrowthpromo-pa.googleapis.com,REJECT
 
