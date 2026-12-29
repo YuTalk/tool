@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 05:04:52
+# 最后修改：2026-12-30 05:10:49
 
 payload:
 
@@ -873,6 +873,8 @@ payload:
   - DOMAIN-SUFFIX,jmstatic.com
 
   - DOMAIN-SUFFIX,jomodns.com
+
+  - DOMAIN-SUFFIX,jomoxc.com
 
   - DOMAIN-SUFFIX,joying.com
 
