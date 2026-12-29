@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 15:31:36
+# 最后修改：2026-12-29 17:09:23
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -136,7 +136,13 @@ host-suffix, oceanengine.com, reject
 
 host-suffix, openx.net, reject
 
+host-suffix, pangolin-sdk-toutiao.com, reject
+
+host-suffix, pangolin-sdk-toutiao1.com, reject
+
 host-suffix, pdscrb.com, reject
+
+host-suffix, pglstatp-toutiao.com, reject
 
 host-suffix, playblogs.ru, reject
 

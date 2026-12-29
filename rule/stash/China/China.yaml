@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 17:07:34
+# 最后修改：2026-12-29 17:09:23
 
 payload:
 
@@ -1292,6 +1292,8 @@ payload:
 
   - DOMAIN-SUFFIX,tap.io
 
+  - DOMAIN-SUFFIX,tapapis.com
+
   - DOMAIN-SUFFIX,tapdb.net
 
   - DOMAIN-SUFFIX,tapimg.com
@@ -1307,6 +1309,8 @@ payload:
   - DOMAIN-SUFFIX,tbcache.com
 
   - DOMAIN-SUFFIX,tbcdn.com
+
+  - DOMAIN-SUFFIX,tencent-cloud.com
 
   - DOMAIN-SUFFIX,tencent-cloud.net
 

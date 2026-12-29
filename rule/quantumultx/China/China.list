@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 17:07:34
+# 最后修改：2026-12-29 17:09:23
 
 host-suffix, cn, direct
 
@@ -1290,6 +1290,8 @@ host-suffix, taopiaopiao.com, direct
 
 host-suffix, tap.io, direct
 
+host-suffix, tapapis.com, direct
+
 host-suffix, tapdb.net, direct
 
 host-suffix, tapimg.com, direct
@@ -1305,6 +1307,8 @@ host-suffix, taptapdada.com, direct
 host-suffix, tbcache.com, direct
 
 host-suffix, tbcdn.com, direct
+
+host-suffix, tencent-cloud.com, direct
 
 host-suffix, tencent-cloud.net, direct
 
