@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 13:24:32
+# 最后修改：2026-12-29 14:17:04
 
 # 名称：China
 
@@ -7,6 +7,8 @@
 # 分类：中国
 
 DOMAIN-SUFFIX,cn
+
+DOMAIN-SUFFIX,vegslb.com
 
 DOMAIN-SUFFIX,xn--55qx5d
 
