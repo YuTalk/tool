@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 17:05:39
+# 最后修改：2026-12-29 17:07:34
 
 host-suffix, cn, direct
 
@@ -871,6 +871,8 @@ host-suffix, jinshan.com, direct
 host-suffix, jmstatic.com, direct
 
 host-suffix, jomodns.com, direct
+
+host-suffix, joying.com, direct
 
 host-suffix, jumei.com, direct
 
