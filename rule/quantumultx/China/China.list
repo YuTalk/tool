@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 14:17:04
+# 最后修改：2026-12-29 15:56:15
 
 host-suffix, cn, direct
 
@@ -905,6 +905,8 @@ host-suffix, koubei.com, direct
 host-suffix, ks-cdn.com, direct
 
 host-suffix, ksapisrv.com, direct
+
+host-suffix, ksc-test.com, direct
 
 host-suffix, ksosoft.com, direct
 

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 14:17:04
+# 最后修改：2026-12-29 15:56:15
 
 # 名称：China
 
@@ -911,6 +911,8 @@ DOMAIN-SUFFIX,koubei.com
 DOMAIN-SUFFIX,ks-cdn.com
 
 DOMAIN-SUFFIX,ksapisrv.com
+
+DOMAIN-SUFFIX,ksc-test.com
 
 DOMAIN-SUFFIX,ksosoft.com
 
