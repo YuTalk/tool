@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 00:54:18
+# 最后修改：2026-12-29 15:31:36
 
 # 名称：Rejects
 
@@ -17,6 +17,8 @@ DOMAIN-SUFFIX,adjust.cn,REJECT
 DOMAIN-SUFFIX,adjust.com,REJECT
 
 DOMAIN-SUFFIX,adjust.io,REJECT
+
+DOMAIN-SUFFIX,adnxs.com,REJECT
 
 DOMAIN,ads-api.x.com,REJECT
 
@@ -81,6 +83,8 @@ DOMAIN-SUFFIX,doubleverify.com,REJECT
 DOMAIN-SUFFIX,dv.tech,REJECT
 
 DOMAIN-SUFFIX,effirst.com,REJECT
+
+DOMAIN-SUFFIX,fbthirdpartypixel.com,REJECT
 
 DOMAIN-SUFFIX,gadsme.com,REJECT
 
@@ -153,6 +157,8 @@ DOMAIN-SUFFIX,singular.net,REJECT
 DOMAIN,tangram.e.qq.com,REJECT
 
 DOMAIN-SUFFIX,tanx.com,REJECT
+
+DOMAIN-SUFFIX,tapad.com,REJECT
 
 DOMAIN-SUFFIX,teads.tv,REJECT
 

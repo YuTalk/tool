@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 00:54:18
+# 最后修改：2026-12-29 15:31:36
 
 payload:
 
@@ -13,6 +13,8 @@ payload:
   - DOMAIN-SUFFIX,adjust.com
 
   - DOMAIN-SUFFIX,adjust.io
+
+  - DOMAIN-SUFFIX,adnxs.com
 
   - DOMAIN,ads-api.x.com
 
@@ -77,6 +79,8 @@ payload:
   - DOMAIN-SUFFIX,dv.tech
 
   - DOMAIN-SUFFIX,effirst.com
+
+  - DOMAIN-SUFFIX,fbthirdpartypixel.com
 
   - DOMAIN-SUFFIX,gadsme.com
 
@@ -149,6 +153,8 @@ payload:
   - DOMAIN,tangram.e.qq.com
 
   - DOMAIN-SUFFIX,tanx.com
+
+  - DOMAIN-SUFFIX,tapad.com
 
   - DOMAIN-SUFFIX,teads.tv
 

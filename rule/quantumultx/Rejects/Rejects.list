@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 00:54:18
+# 最后修改：2026-12-29 15:31:36
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -52,6 +52,8 @@ host-suffix, adjust.com, reject
 
 host-suffix, adjust.io, reject
 
+host-suffix, adnxs.com, reject
+
 host-suffix, ads-twitter.com, reject
 
 host-suffix, adsafeprotected.com, reject
@@ -97,6 +99,8 @@ host-suffix, doubleverify.com, reject
 host-suffix, dv.tech, reject
 
 host-suffix, effirst.com, reject
+
+host-suffix, fbthirdpartypixel.com, reject
 
 host-suffix, gadsme.com, reject
 
@@ -151,6 +155,8 @@ host-suffix, servedbyopenx.org, reject
 host-suffix, singular.net, reject
 
 host-suffix, tanx.com, reject
+
+host-suffix, tapad.com, reject
 
 host-suffix, teads.tv, reject
 
