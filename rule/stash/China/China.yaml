@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 17:09:23
+# 最后修改：2026-12-29 17:12:56
 
 payload:
 
@@ -1503,6 +1503,8 @@ payload:
   - DOMAIN-SUFFIX,wxgateway.com
 
   - DOMAIN-SUFFIX,xd.com
+
+  - DOMAIN-SUFFIX,xdcdn.net
 
   - DOMAIN-SUFFIX,xdrig.com
 
