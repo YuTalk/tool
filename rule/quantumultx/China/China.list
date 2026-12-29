@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 17:12:56
+# 最后修改：2026-12-29 17:27:18
 
 host-suffix, cn, direct
 
@@ -1499,6 +1499,8 @@ host-suffix, wuchuyun.com, direct
 host-suffix, wukong.com, direct
 
 host-suffix, wxgateway.com, direct
+
+host-suffix, whyrtc.com, direct
 
 host-suffix, xd.com, direct
 
