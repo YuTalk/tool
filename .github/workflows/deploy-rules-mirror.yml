@@ -15,15 +15,12 @@ jobs:
     steps:
       - name: 拉取仓库
         uses: actions/checkout@v4
-      - name: 对接原作者 kokoryh 最新脚本与 chronos 资源包
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/upstream/sync-kokoryh.sh
       - name: 组装镜像目录
         run: |
           mkdir -p dist
           cp -r rule module scripts icon dist/
           cp GeoIpCN.mmdb dist/
+          cat geoip-import/GeoIpCN-v4v6.mmdb.b64.part* | base64 -d > dist/GeoIpCN-v4v6.mmdb
           printf '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>rules</title></head><body>规则镜像</body></html>\n' > dist/index.html
           printf '/*\n  Cache-Control: public, max-age=300\n' > dist/_headers
           rm -f dist/scripts/upstream/sync-kokoryh.sh
