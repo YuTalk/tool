@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 15:56:15
+# 最后修改：2026-12-29 16:47:50
 
 payload:
 
@@ -257,6 +257,8 @@ payload:
   - DOMAIN-SUFFIX,bilivideo.com
 
   - DOMAIN-SUFFIX,bilivideo.net
+
+  - DOMAIN-SUFFIX,bjmxy.net
 
   - DOMAIN-SUFFIX,bootcss.com
 
@@ -1103,6 +1105,8 @@ payload:
   - DOMAIN-SUFFIX,pingan.com
 
   - DOMAIN-SUFFIX,pipix.com
+
+  - DOMAIN-SUFFIX,pkoplink.com
 
   - DOMAIN-SUFFIX,plovercrest.com
 
