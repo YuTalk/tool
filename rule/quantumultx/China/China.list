@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 03:20:19
+# 最后修改：2026-12-31 03:53:53
 
 host-suffix, cn, direct
 
@@ -1440,6 +1440,8 @@ host-suffix, vip.com, direct
 host-suffix, vipshop.com, direct
 
 host-suffix, vivo.com, direct
+
+host-suffix, vlabstatic.com, direct
 
 host-suffix, vmall.com, direct
 

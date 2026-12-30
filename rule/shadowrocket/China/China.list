@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 03:20:19
+# 最后修改：2026-12-31 03:53:53
 
 # 名称：China
 
@@ -1447,6 +1447,8 @@ DOMAIN-SUFFIX,vip.com
 DOMAIN-SUFFIX,vipshop.com
 
 DOMAIN-SUFFIX,vivo.com
+
+DOMAIN-SUFFIX,vlabstatic.com
 
 DOMAIN-SUFFIX,vmall.com
 
