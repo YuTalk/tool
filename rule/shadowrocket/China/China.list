@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 22:18:07
+# 最后修改：2026-12-31 00:58:30
 
 # 名称：China
 
@@ -421,6 +421,8 @@ DOMAIN-SUFFIX,ctrip.net
 DOMAIN-SUFFIX,ctripbiz.com
 
 DOMAIN-SUFFIX,cuopen.net,DIRECT
+
+DOMAIN-SUFFIX,czryz.ink
 
 DOMAIN-SUFFIX,dailygn.com
 
