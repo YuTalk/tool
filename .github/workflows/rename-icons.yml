@@ -1,0 +1,20 @@
+name: Rename icons
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name YuTalk
+          git config user.email yutalk000@gmail.com
+          mkdir -p icon/OfficialIcons
+          for f in icon/QureColor/*.png; do
+            n=$(basename "$f")
+            if [ "$n" != "Bahamut.png" ]; then git mv "$f" "icon/OfficialIcons/$n"; fi
+          done
+          git rm -q icon/QureColor/Bahamut.png
+          git commit -m "图标目录改名 OfficialIcons"
+          git push
