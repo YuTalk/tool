@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 00:58:30
+# 最后修改：2026-12-31 03:20:19
 
 # 名称：China
 
@@ -277,6 +277,8 @@ DOMAIN-SUFFIX,byted-ug.com
 DOMAIN-SUFFIX,bytedance.com
 
 DOMAIN-SUFFIX,bytedance.net
+
+DOMAIN-SUFFIX,bytedanceapi.com
 
 DOMAIN-SUFFIX,bytedns.net
 
