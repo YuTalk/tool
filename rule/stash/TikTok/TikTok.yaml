@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 00:54:18
+# 最后修改：2026-12-30 11:11:37
 payload:
   - DOMAIN-SUFFIX,bytedapm.com
   - DOMAIN-SUFFIX,byteeffecttos-g.com
@@ -20,6 +20,7 @@ payload:
   - DOMAIN,p16-tiktokcdn-com.akamaized.net
   - DOMAIN-SUFFIX,sgpstatp.com
   - DOMAIN-SUFFIX,sgsnssdk.com
+  - DOMAIN-SUFFIX,snssdk.com
   - DOMAIN-SUFFIX,tik-tokapi.com
   - DOMAIN-KEYWORD,tiktok
   - USER-AGENT,TikTok*

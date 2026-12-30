@@ -1,4 +1,4 @@
-# 最后修改：2026-12-29 00:54:18
+# 最后修改：2026-12-30 11:11:37
 # 名称：TikTok
 # 简介：TikTok
 # 分类：其他国家
@@ -23,6 +23,7 @@ DOMAIN-SUFFIX,musical.ly,PROXY
 DOMAIN,p16-tiktokcdn-com.akamaized.net,PROXY
 DOMAIN-SUFFIX,sgpstatp.com,PROXY
 DOMAIN-SUFFIX,sgsnssdk.com,PROXY
+DOMAIN-SUFFIX,snssdk.com,PROXY
 DOMAIN-SUFFIX,tik-tokapi.com,PROXY
 DOMAIN-KEYWORD,tiktok,PROXY
 USER-AGENT,TikTok*,PROXY
