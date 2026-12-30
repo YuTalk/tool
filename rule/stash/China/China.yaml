@@ -1444,7 +1444,7 @@ payload:
 
   - DOMAIN-SUFFIX,vivo.com
 
- - DOMAIN-SUFFIX,vlabstatic.com
+  - DOMAIN-SUFFIX,vlabstatic.com
 
   - DOMAIN-SUFFIX,vmall.com
 
