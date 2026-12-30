@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 08:10:27
+# 最后修改：2026-12-30 21:14:54
 
 host-suffix, cn, direct
 
@@ -813,6 +813,8 @@ host-suffix, iq.com, direct
 host-suffix, iqiyi.com, direct
 
 host-suffix, iqiyipic.com, direct
+
+host-suffix, isvjcloud.com, direct
 
 host-suffix, it168.com, direct
 

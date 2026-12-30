@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 08:10:27
+# 最后修改：2026-12-30 21:14:54
 
 payload:
 
@@ -815,6 +815,8 @@ payload:
   - DOMAIN-SUFFIX,iqiyi.com
 
   - DOMAIN-SUFFIX,iqiyipic.com
+
+  - DOMAIN-SUFFIX,isvjcloud.com
 
   - DOMAIN-SUFFIX,it168.com
 
