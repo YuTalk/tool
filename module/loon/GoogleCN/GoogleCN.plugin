@@ -1,7 +1,7 @@
 #!name=Google CN 域名跳转
 #!desc=将 Google 中国区域名（主站、地图与翻译）重定向至国际版对应服务，保留路径与参数，需 MitM；更新时间：2026-12-27 03:09:05
 #!openUrl=https://www.google.com
-#!icon=https://rules.ousyea.com/icon/QureColor/Google_Search.png
+#!icon=https://rules.ousyea.com/icon/QureColor/Google.png
 #!tag=功能增强
 #!date=2026-12-27
 
