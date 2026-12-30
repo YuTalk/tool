@@ -1,0 +1,662 @@
+{
+  "name": "老大图标集",
+  "description": "官方应用图标集",
+  "icons": [
+    {
+      "name": "AI.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/AI.png"
+    },
+    {
+      "name": "AbemaTV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/AbemaTV.png"
+    },
+    {
+      "name": "AdBlack.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/AdBlack.png"
+    },
+    {
+      "name": "AdWhite.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/AdWhite.png"
+    },
+    {
+      "name": "Advertising.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Advertising.png"
+    },
+    {
+      "name": "AfreecaTV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/AfreecaTV.png"
+    },
+    {
+      "name": "Airport.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Airport.png"
+    },
+    {
+      "name": "Alibaba.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Alibaba.png"
+    },
+    {
+      "name": "All4.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/All4.png"
+    },
+    {
+      "name": "App_Store.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/App_Store.png"
+    },
+    {
+      "name": "Apple.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Apple.png"
+    },
+    {
+      "name": "Apple_Fitness.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Apple_Fitness.png"
+    },
+    {
+      "name": "Apple_Music.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Apple_Music.png"
+    },
+    {
+      "name": "Apple_News.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Apple_News.png"
+    },
+    {
+      "name": "Apple_TV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Apple_TV.png"
+    },
+    {
+      "name": "Apple_Update.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Apple_Update.png"
+    },
+    {
+      "name": "Argentina.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Argentina.png"
+    },
+    {
+      "name": "Australia.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Australia.png"
+    },
+    {
+      "name": "Azure.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Azure.png"
+    },
+    {
+      "name": "BBC_iPlayer.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/BBC_iPlayer.png"
+    },
+    {
+      "name": "BGP.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/BGP.png"
+    },
+    {
+      "name": "Bahamut.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Bahamut.png"
+    },
+    {
+      "name": "Brazil.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Brazil.png"
+    },
+    {
+      "name": "Bypass.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Bypass.png"
+    },
+    {
+      "name": "Canada.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Canada.png"
+    },
+    {
+      "name": "Cellular.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Cellular.png"
+    },
+    {
+      "name": "ChatGPT.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/ChatGPT.png"
+    },
+    {
+      "name": "China.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/China.png"
+    },
+    {
+      "name": "Cloudflare.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Cloudflare.png"
+    },
+    {
+      "name": "Clubhouse.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Clubhouse.png"
+    },
+    {
+      "name": "Copilot.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Copilot.png"
+    },
+    {
+      "name": "Cryptocurrency.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Cryptocurrency.png"
+    },
+    {
+      "name": "Cydia.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Cydia.png"
+    },
+    {
+      "name": "DAZN.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/DAZN.png"
+    },
+    {
+      "name": "Direct.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Direct.png"
+    },
+    {
+      "name": "Discord.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Discord.png"
+    },
+    {
+      "name": "Disney+.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Disney+.png"
+    },
+    {
+      "name": "DomesticMedia.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/DomesticMedia.png"
+    },
+    {
+      "name": "Download.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Download.png"
+    },
+    {
+      "name": "ESPN+.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/ESPN+.png"
+    },
+    {
+      "name": "Egypt.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Egypt.png"
+    },
+    {
+      "name": "Emby.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Emby.png"
+    },
+    {
+      "name": "Epic_Games.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Epic_Games.png"
+    },
+    {
+      "name": "European_Union.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/European_Union.png"
+    },
+    {
+      "name": "FOX.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/FOX.png"
+    },
+    {
+      "name": "Facebook.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Facebook.png"
+    },
+    {
+      "name": "Final.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Final.png"
+    },
+    {
+      "name": "Find_My.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Find_My.png"
+    },
+    {
+      "name": "Finland.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Finland.png"
+    },
+    {
+      "name": "ForeignMedia.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/ForeignMedia.png"
+    },
+    {
+      "name": "France.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/France.png"
+    },
+    {
+      "name": "Game.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Game.png"
+    },
+    {
+      "name": "Germany.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Germany.png"
+    },
+    {
+      "name": "GitHub.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/GitHub.png"
+    },
+    {
+      "name": "Global.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Global.png"
+    },
+    {
+      "name": "Gmail.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Gmail.png"
+    },
+    {
+      "name": "Google.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Google.png"
+    },
+    {
+      "name": "Google_Drive.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Google_Drive.png"
+    },
+    {
+      "name": "Google_Opinion_Rewards.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Google_Opinion_Rewards.png"
+    },
+    {
+      "name": "HBO_Max.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/HBO_Max.png"
+    },
+    {
+      "name": "HKMTMedia.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/HKMTMedia.png"
+    },
+    {
+      "name": "Hijacking.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Hijacking.png"
+    },
+    {
+      "name": "Hong_Kong.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Hong_Kong.png"
+    },
+    {
+      "name": "Hulu.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Hulu.png"
+    },
+    {
+      "name": "IEPL.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/IEPL.png"
+    },
+    {
+      "name": "IPLC.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/IPLC.png"
+    },
+    {
+      "name": "ITV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/ITV.png"
+    },
+    {
+      "name": "India.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/India.png"
+    },
+    {
+      "name": "Infuse.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Infuse.png"
+    },
+    {
+      "name": "Ingress.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Ingress.png"
+    },
+    {
+      "name": "Instagram.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Instagram.png"
+    },
+    {
+      "name": "JOOX.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/JOOX.png"
+    },
+    {
+      "name": "Japan.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Japan.png"
+    },
+    {
+      "name": "KKBOX.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/KKBOX.png"
+    },
+    {
+      "name": "KKTV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/KKTV.png"
+    },
+    {
+      "name": "Kakao.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Kakao.png"
+    },
+    {
+      "name": "Korea.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Korea.png"
+    },
+    {
+      "name": "LOL.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/LOL.png"
+    },
+    {
+      "name": "LiTV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/LiTV.png"
+    },
+    {
+      "name": "Line.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Line.png"
+    },
+    {
+      "name": "LineTV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/LineTV.png"
+    },
+    {
+      "name": "Linkedin.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Linkedin.png"
+    },
+    {
+      "name": "Lock.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Lock.png"
+    },
+    {
+      "name": "Macao.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Macao.png"
+    },
+    {
+      "name": "Mail.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Mail.png"
+    },
+    {
+      "name": "Malaysia.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Malaysia.png"
+    },
+    {
+      "name": "Microsoft.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Microsoft.png"
+    },
+    {
+      "name": "My5.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/My5.png"
+    },
+    {
+      "name": "NBA.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/NBA.png"
+    },
+    {
+      "name": "NBC.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/NBC.png"
+    },
+    {
+      "name": "Netease_Music.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Netease_Music.png"
+    },
+    {
+      "name": "Netflix.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Netflix.png"
+    },
+    {
+      "name": "Nintendo.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Nintendo.png"
+    },
+    {
+      "name": "Notion.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Notion.png"
+    },
+    {
+      "name": "OneDrive.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/OneDrive.png"
+    },
+    {
+      "name": "PBS.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/PBS.png"
+    },
+    {
+      "name": "Pandora.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Pandora.png"
+    },
+    {
+      "name": "Paramount.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Paramount.png"
+    },
+    {
+      "name": "PayPal.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/PayPal.png"
+    },
+    {
+      "name": "Peacock.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Peacock.png"
+    },
+    {
+      "name": "Philippines.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Philippines.png"
+    },
+    {
+      "name": "PlayStation.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/PlayStation.png"
+    },
+    {
+      "name": "Prime_Video.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Prime_Video.png"
+    },
+    {
+      "name": "Proxy.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Proxy.png"
+    },
+    {
+      "name": "QQ.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/QQ.png"
+    },
+    {
+      "name": "Quantumult_X.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Quantumult_X.png"
+    },
+    {
+      "name": "Reject.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Reject.png"
+    },
+    {
+      "name": "Rocket.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Rocket.png"
+    },
+    {
+      "name": "Round_Robin.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Round_Robin.png"
+    },
+    {
+      "name": "Russia.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Russia.png"
+    },
+    {
+      "name": "SSID.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/SSID.png"
+    },
+    {
+      "name": "SSL.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/SSL.png"
+    },
+    {
+      "name": "STARZ.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/STARZ.png"
+    },
+    {
+      "name": "Server.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Server.png"
+    },
+    {
+      "name": "Singapore.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Singapore.png"
+    },
+    {
+      "name": "Siri.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Siri.png"
+    },
+    {
+      "name": "Sling_TV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Sling_TV.png"
+    },
+    {
+      "name": "Speedtest.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Speedtest.png"
+    },
+    {
+      "name": "Spotify.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Spotify.png"
+    },
+    {
+      "name": "Static.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Static.png"
+    },
+    {
+      "name": "Steam.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Steam.png"
+    },
+    {
+      "name": "Streaming.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Streaming.png"
+    },
+    {
+      "name": "TIDAL.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/TIDAL.png"
+    },
+    {
+      "name": "TVB.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/TVB.png"
+    },
+    {
+      "name": "Taiwan.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Taiwan.png"
+    },
+    {
+      "name": "Taobao.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Taobao.png"
+    },
+    {
+      "name": "Telegram.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Telegram.png"
+    },
+    {
+      "name": "TestFlight.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/TestFlight.png"
+    },
+    {
+      "name": "Thailand.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Thailand.png"
+    },
+    {
+      "name": "TikTok.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/TikTok.png"
+    },
+    {
+      "name": "Tubi.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Tubi.png"
+    },
+    {
+      "name": "Turkey.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Turkey.png"
+    },
+    {
+      "name": "Twitch.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Twitch.png"
+    },
+    {
+      "name": "Twitter.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Twitter.png"
+    },
+    {
+      "name": "Ukraine.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Ukraine.png"
+    },
+    {
+      "name": "United_Kingdom.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/United_Kingdom.png"
+    },
+    {
+      "name": "United_Nations.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/United_Nations.png"
+    },
+    {
+      "name": "United_States.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/United_States.png"
+    },
+    {
+      "name": "Unlock.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Unlock.png"
+    },
+    {
+      "name": "VIP.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/VIP.png"
+    },
+    {
+      "name": "Vimeo.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Vimeo.png"
+    },
+    {
+      "name": "Viu.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Viu.png"
+    },
+    {
+      "name": "ViuTV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/ViuTV.png"
+    },
+    {
+      "name": "WeChat.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/WeChat.png"
+    },
+    {
+      "name": "WeTV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/WeTV.png"
+    },
+    {
+      "name": "Weibo.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Weibo.png"
+    },
+    {
+      "name": "WiFi.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/WiFi.png"
+    },
+    {
+      "name": "Windows.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Windows.png"
+    },
+    {
+      "name": "X.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/X.png"
+    },
+    {
+      "name": "Xbox.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Xbox.png"
+    },
+    {
+      "name": "Yahoo.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/Yahoo.png"
+    },
+    {
+      "name": "YouTube.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/YouTube.png"
+    },
+    {
+      "name": "YouTube_Music.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/YouTube_Music.png"
+    },
+    {
+      "name": "bilibili.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/bilibili.png"
+    },
+    {
+      "name": "chinamobile.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/chinamobile.png"
+    },
+    {
+      "name": "deezer.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/deezer.png"
+    },
+    {
+      "name": "discovery+.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/discovery+.png"
+    },
+    {
+      "name": "friDay.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/friDay.png"
+    },
+    {
+      "name": "fuboTV.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/fuboTV.png"
+    },
+    {
+      "name": "iCloud.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/iCloud.png"
+    },
+    {
+      "name": "iQIYI.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/iQIYI.png"
+    },
+    {
+      "name": "myTV_SUPER.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/myTV_SUPER.png"
+    },
+    {
+      "name": "niconico.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/niconico.png"
+    },
+    {
+      "name": "nowe.png",
+      "url": "https://rules.ousyea.com/icon/OfficialIcons/nowe.png"
+    }
+  ]
+}

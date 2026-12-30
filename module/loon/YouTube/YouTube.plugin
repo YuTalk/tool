@@ -8,7 +8,7 @@
 #!system = iOS,iPadOS,macOS
 #!loon_version = 3.5.1(983)
 #!homepage = https://github.com/devchristian1337/loon-plugins
-#!icon = https://rules.ousyea.com/icon/QureColor/YouTube.png
+#!icon = https://rules.ousyea.com/icon/OfficialIcons/YouTube.png
 #!date=2026-12-27
 
 [Argument]
