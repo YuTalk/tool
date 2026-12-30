@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 21:14:54
+# 最后修改：2026-12-30 22:18:07
 
 payload:
 
@@ -469,6 +469,8 @@ payload:
   - DOMAIN-SUFFIX,dingtalk.net
 
   - DOMAIN-SUFFIX,dingtalkapps.com
+
+  - DOMAIN-SUFFIX,dizgslb.com
 
   - DOMAIN-SUFFIX,dl.steam.clngaa.com
 

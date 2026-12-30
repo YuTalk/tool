@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 21:14:54
+# 最后修改：2026-12-30 22:18:07
 
 host-suffix, cn, direct
 
@@ -467,6 +467,8 @@ host-suffix, dingtalk.com, direct
 host-suffix, dingtalk.net, direct
 
 host-suffix, dingtalkapps.com, direct
+
+host-suffix, dizgslb.com, direct
 
 host-suffix, dl.steam.clngaa.com, direct
 
