@@ -1,8 +1,6 @@
-# 最后修改：2026-12-30 05:10:49
+# 最后修改：2026-12-30 08:10:27
 
 host-suffix, cn, direct
-
-host-suffix, vegslb.com, direct
 
 host-suffix, xn--55qx5d, direct
 
@@ -652,9 +650,9 @@ host-suffix, goofish.com, direct
 
 host-suffix, gotokeep.com, direct
 
-host-suffix, gtimg.com, direct
-
 host-suffix, greennet-inc.com, direct
+
+host-suffix, gtimg.com, direct
 
 host-suffix, guazi.com, direct
 
@@ -1428,6 +1426,8 @@ host-suffix, uxengine.net, direct
 
 host-suffix, variflight.com, direct
 
+host-suffix, vegslb.com, direct
+
 host-suffix, vip.com, direct
 
 host-suffix, vipshop.com, direct
@@ -1484,6 +1484,8 @@ host-suffix, weiyun.com, direct
 
 host-suffix, whinbrook.com, direct
 
+host-suffix, whyrtc.com, direct
+
 host-suffix, wmsjsteam.com, direct
 
 host-suffix, wmzfylgdsz.com, direct
@@ -1503,8 +1505,6 @@ host-suffix, wuchuyun.com, direct
 host-suffix, wukong.com, direct
 
 host-suffix, wxgateway.com, direct
-
-host-suffix, whyrtc.com, direct
 
 host-suffix, xd.com, direct
 

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 07:31:22
+# 最后修改：2026-12-30 08:10:27
 
 # 名称：Rejects
 
@@ -54,9 +54,9 @@ DOMAIN-SUFFIX,appsflyer.com,REJECT
 
 DOMAIN-SUFFIX,appsflyersdk.com,REJECT
 
-DOMAIN-SUFFIX,arttrk.com,REJECT
-
 DOMAIN,appsgrowthpromo-pa.googleapis.com,REJECT
+
+DOMAIN-SUFFIX,arttrk.com,REJECT
 
 DOMAIN,bat.bing.com,REJECT
 

@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 07:31:22
+# 最后修改：2026-12-30 08:10:27
 
 payload:
 
@@ -50,9 +50,9 @@ payload:
 
   - DOMAIN-SUFFIX,appsflyersdk.com
 
-  - DOMAIN-SUFFIX,arttrk.com
-
   - DOMAIN,appsgrowthpromo-pa.googleapis.com
+
+  - DOMAIN-SUFFIX,arttrk.com
 
   - DOMAIN,bat.bing.com
 
