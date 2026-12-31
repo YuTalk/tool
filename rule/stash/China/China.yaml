@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 09:54:23
+# 最后修改：2026-12-31 12:06:01
 
 payload:
 
@@ -1317,6 +1317,8 @@ payload:
   - DOMAIN-SUFFIX,taptap.com
 
   - DOMAIN-SUFFIX,taptapdada.com
+
+  - DOMAIN-SUFFIX,tarowallpaper.com
 
   - DOMAIN-SUFFIX,tbcache.com
 
