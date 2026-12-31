@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 03:53:53
+# 最后修改：2026-12-31 09:54:23
 
 # 名称：China
 
@@ -1249,6 +1249,8 @@ DOMAIN-SUFFIX,sina.com
 DOMAIN-SUFFIX,sinaapp.com
 
 DOMAIN-SUFFIX,sinaimg.com
+
+DOMAIN-SUFFIX,sjxydc.com
 
 DOMAIN-SUFFIX,smtcdns.com
 

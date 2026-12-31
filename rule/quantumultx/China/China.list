@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 03:53:53
+# 最后修改：2026-12-31 09:54:23
 
 host-suffix, cn, direct
 
@@ -1242,6 +1242,8 @@ host-suffix, sina.com, direct
 host-suffix, sinaapp.com, direct
 
 host-suffix, sinaimg.com, direct
+
+host-suffix, sjxydc.com, direct
 
 host-suffix, smtcdns.com, direct
 
