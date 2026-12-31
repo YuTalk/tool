@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 12:06:01
+# 最后修改：2026-12-31 20:53:56
 
 host-suffix, cn, direct
 
@@ -329,6 +329,8 @@ host-suffix, cctvpic.com, direct
 host-suffix, cdngslb.com, direct
 
 host-suffix, cdnmama.com, direct
+
+host-suffix, cdntips.net, direct
 
 host-suffix, ceair.com, direct
 
