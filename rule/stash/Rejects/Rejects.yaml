@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 08:10:27
+# 最后修改：2026-12-31 20:38:22
 
 payload:
 
@@ -37,6 +37,8 @@ payload:
   - DOMAIN,analytics.google.com
 
   - DOMAIN,analytics.twitter.com
+
+  - DOMAIN,api.xsj.wasu.tv
 
   - DOMAIN-SUFFIX,app-ads-services.com
 

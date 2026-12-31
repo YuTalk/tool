@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 08:10:27
+# 最后修改：2026-12-31 20:38:22
 
 # 名称：Rejects
 
@@ -41,6 +41,8 @@ DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
 DOMAIN,analytics.google.com,REJECT
 
 DOMAIN,analytics.twitter.com,REJECT
+
+DOMAIN,api.xsj.wasu.tv,REJECT
 
 DOMAIN-SUFFIX,app-ads-services.com,REJECT
 

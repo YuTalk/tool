@@ -1,4 +1,4 @@
-# 最后修改：2026-12-30 07:31:22
+# 最后修改：2026-12-31 20:38:22
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -7,6 +7,8 @@ host, ads-api.x.com, reject
 host, analytics.google.com, reject
 
 host, analytics.twitter.com, reject
+
+host, api.xsj.wasu.tv, reject
 
 host, appsgrowthpromo-pa.googleapis.com, reject
 
