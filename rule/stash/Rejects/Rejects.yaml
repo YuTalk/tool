@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 23:53:41
+# 最后修改：2027-01-01 01:22:25
 
 payload:
 
@@ -113,6 +113,8 @@ payload:
   - DOMAIN-SUFFIX,impactcdn.com
 
   - DOMAIN-SUFFIX,impct.site
+
+  - DOMAIN,ingest.sentry.io
 
   - DOMAIN-SUFFIX,jddebug.com
 

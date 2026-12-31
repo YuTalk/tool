@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 23:53:41
+# 最后修改：2027-01-01 01:22:25
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -131,6 +131,8 @@ host-suffix, iadsdk.apple.com.akadns.net, reject
 host-suffix, impactcdn.com, reject
 
 host-suffix, impct.site, reject
+
+host, ingest.sentry.io, reject
 
 host-suffix, jddebug.com, reject
 
