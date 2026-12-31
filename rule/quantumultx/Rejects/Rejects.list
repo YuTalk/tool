@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 01:22:25
+# 最后修改：2027-01-01 07:40:17
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -69,6 +69,8 @@ host-suffix, adsrvr.org, reject
 host-suffix, adtrafficquality.google, reject
 
 host-suffix, adverty.com, reject
+
+host-suffix, aflink.com, reject
 
 host-suffix, amazon-adsystem.com, reject
 

@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 01:22:25
+# 最后修改：2027-01-01 07:40:17
 
 payload:
 
@@ -31,6 +31,8 @@ payload:
   - DOMAIN-SUFFIX,adtrafficquality.google
 
   - DOMAIN-SUFFIX,adverty.com
+
+  - DOMAIN-SUFFIX,aflink.com
 
   - DOMAIN-SUFFIX,amazon-adsystem.com
 
