@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 20:38:22
+# 最后修改：2026-12-31 23:53:41
 
 payload:
 
@@ -61,6 +61,8 @@ payload:
   - DOMAIN,bat.bing.net
 
   - DOMAIN-SUFFIX,beizi.biz
+
+  - DOMAIN-SUFFIX,bwhstats.com
 
   - DOMAIN-SUFFIX,calltouch.ru
 

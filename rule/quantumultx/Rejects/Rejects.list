@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 20:38:22
+# 最后修改：2026-12-31 23:53:41
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -87,6 +87,8 @@ host-suffix, appsflyersdk.com, reject
 host-suffix, arttrk.com, reject
 
 host-suffix, beizi.biz, reject
+
+host-suffix, bwhstats.com, reject
 
 host-suffix, calltouch.ru, reject
 
