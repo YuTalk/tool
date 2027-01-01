@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 05:15:15
+# 最后修改：2027-01-02 06:42:23
 
 host-suffix, cn, direct
 
@@ -23,6 +23,8 @@ host-suffix, 115cloud.com, direct
 host-suffix, 115img.com, direct
 
 host-suffix, 12306.com, direct
+
+host-suffix, 123clouddrive.net, direct
 
 host-suffix, 123pan.com, direct
 
