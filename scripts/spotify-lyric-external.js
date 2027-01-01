@@ -1,56 +1,20 @@
-// 最后修改：2026-12-08
+// 最后修改：2027-01-01
 /*
-Spotify 歌词翻译 + 无歌词时从外部补词
+Spotify 歌词翻译（只翻译官方歌词，不补词）
 
-功能：
-1. 有官方歌词：统一全部翻译成中文，双语显示——原文在上、中文译文在下，双语直接写进主歌词 lines，alternatives 同时保留译文，不设语言选项。
-2. 无官方歌词（Spotify 返回 404，或 200 但没有语言信息）：自动从外部补歌词：
-   先用 Spotify App 自己的登录 token 查曲目信息（歌名 + 第一歌手），再按补词来源（网易云/QQ 音乐）搜索并取歌词，先用选的那个，找不到再试另一个；
-   网易云给了翻译就直接用翻译，没有翻译就走翻译源翻译；最后把状态码改回 200 返回。
-   补词任何一步失败（搜不到、两家都没有歌词、网络超时等）都原样放行，不影响正常歌词显示。
-3. 歌词类型 Types：Translate 只翻译不补词，External 只补词不翻译，默认两者都做。
-4. 语言：不设语言选项，什么语言的歌词都统一全部翻译成中文。
-5. 日志等级 LogLevel：OFF 什么都不弹、ERROR 只弹报错、WARN 报错+警告（默认）、INFO 再多弹提示、DEBUG 全都弹、ALL 和 DEBUG 一样。
+功能：有官方歌词时统一全部翻译成中文，双语显示——原文在上、中文译文在下，
+双语直接写进主歌词 lines，alternatives 同时保留译文，不设语言选项。
+无官方歌词（404 或无可用歌词）原样放行，不查外部歌词源、不读登录 token。
+日志等级 LogLevel：OFF 什么都不弹、ERROR 只弹报错、WARN 报错+警告（默认）、INFO 再多弹提示、DEBUG 全都弹。
 
 需要的模块参数：
-- vendor：翻译源 Google（默认，免费免密钥）/ Microsoft（需 msKey + msRegion，两个都要填）/ Baidu（需 appid + securityKey，两个都要填）；选了微软/百度但没填对应密钥，会弹通知提醒，歌词不翻译（保存时不拦截）
+- lyricTranslate：歌词翻译开关，默认开，关掉不翻译
+- vendor：翻译源 Google（默认，免费免密钥）/ Microsoft（需 msKey + msRegion）/ Baidu（需 appid + securityKey）；
+  选了微软/百度但没填对应密钥，会弹通知提醒并回退谷歌翻译
 - appid / securityKey：百度翻译 APP ID 与密钥（选 Baidu 时必填）
 - msKey / msRegion：微软翻译密钥与地区（选 Microsoft 时必填）
-- types：歌词类型 Translate,External（默认两者都做）
-- lrcVendor：补词来源 NeteaseMusic 网易云（默认）/ QQMusic QQ 音乐
-- logLevel：日志等级 WARN（默认）
-
------------申请百度翻译(有标准版和高级版 建议申请高级版)api--------------
-标准版(很可能不够用):单次最长请求1000字符,免费调用量5万字符/月,QPS=1
-高级版:单次最长请求6000字符,免费调用量100万字符/月,QPS=10
-
-    注册百度翻译个人开发者: http://api.fanyi.baidu.com/register
-    注册后如果需要认证可自行选择是否实人认证(高级版需要验证)
-    开通(通用翻译)API服务: https://fanyi-api.baidu.com/choose
-    成功后即可看到自己的appid和密钥(不要泄露给任何人): http://api.fanyi.baidu.com/manage/developer
-
-------------用法（Egern，模块文本模式）--------------
-[MITM]
-hostname = %APPEND% spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
-[Script]
-Spotify歌词翻译 = type=http-response,pattern=^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/,requires-body=1,binary-body-mode=1,max-size=0,script-path=（本脚本地址）,argument=appid=你的appid&securityKey=你的密钥
-
-注意（需要在真机上实测）：
-- 脚本会读 $request.headers 里的 Authorization（Spotify App 自己的登录 token），只用来当场查一次曲目信息，
-  不保存、不发给百度翻译或网易云。Authorization 在 Egern 里是否可读，需实测。
-- Spotify 没有歌词时是否真的返回 404，需实测。
-- 补词成功后用 $done({status:200, body}) 把状态码改回 200，Egern 是否支持这种写法，需实测。
-  如果不支持，客户端收到 404 会丢弃 body，补词就不生效。
-- 每一步外部请求（查曲目、网易云搜索、网易云取歌词）都设了 5 秒超时，超时立刻原样放行。
-- 网易云搜索目前只取第一条结果，翻唱版可能补错，后面再加打分筛选。
-- Surge 和 Loon 需要 >= iOS 15。
+- logLevel：日志等级
 */
-// 注意: QX 版只用 Google，不用填密钥；选 Microsoft / Baidu 时才要填对应密钥，没填会弹通知提醒，歌词不翻译。
-// 翻译源 vendor：Google（默认，免费免密钥）、Microsoft（需 msKey + msRegion）、Baidu（需 appid + securityKey）
-// 歌词类型 types：Translate 翻译、External 补词，默认两者都做；只写 Translate 就不补词，只写 External 就不翻译
-// 语言：不设选项，统一全部翻译成中文，双语原文在上、译文在下
-// 补词来源 lrcVendor：NeteaseMusic 网易云（默认）、QQMusic QQ 音乐；先用选的那个，找不到再试另一个
-// 日志等级 logLevel：OFF 什么都不弹、ERROR 只弹报错、WARN 报错+警告（默认）、INFO 再多弹提示、DEBUG 全都弹、ALL 和 DEBUG 一样
 const options = {
     appid: '',
     securityKey: '',
@@ -58,10 +22,8 @@ const options = {
     msKey: '',
     msRegion: '',
     debug: 'false',
-    types: 'Translate,External',
     sourceLang: 'AUTO',
     lyricTranslate: true,
-    lrcVendor: 'NeteaseMusic',
     logLevel: 'WARN'
 };
 // 语言代码对照表
@@ -97,17 +59,6 @@ if (commonApi.isLoon()) {
 }
 
 // ============ 通用小工具 ============
-
-// 读请求头（不区分大小写）
-function getHeader(headers, name) {
-    if (!headers) return "";
-    if (headers[name]) return headers[name];
-    const lower = name.toLowerCase();
-    for (const k in headers) {
-        if (k.toLowerCase() === lower) return headers[k];
-    }
-    return "";
-}
 
 // 解析模块参数 appid / securityKey（与原版一致）
 // QX：参数在脚本 URL 的 # 后面，QX 放到 $environment.variables
@@ -172,7 +123,6 @@ function dbgMsg(title, body) { logMsg('DEBUG', title, body); }
 
 // 歌词类型：Types 参数含 Translate 就翻译，含 External 就补词；默认两者都做
 function doTranslate() { return switchOn('lyricTranslate'); }
-function doExternal() { return false; }
 
 // 源语言 / 目标语言（归一化成大写；写错了默认 AUTO / ZH）
 function sourceLang() {
@@ -247,7 +197,7 @@ function simplifyPronoun(s) {
 }
 
 // ============ 翻译（三源切换：Google 免费免密钥 / Microsoft / Baidu）============
-// 入参：已构造好的 ColorLyricsResponse 对象；targetStatus：补词流程传 200，正常流程不传
+// 入参：已构造好的 ColorLyricsResponse 对象；targetStatus 正常流程不传
 // 翻译源由模块参数 vendor 决定，默认 Google；各翻译源回调回一个 Map（原文行 -> 译文行），失败回 null
 function translateLyrics(colorLyricsResponseObj, targetStatus) {
     parseArguments();
@@ -456,332 +406,6 @@ function translateBaidu(query, cb, src, tgt) {
     });
 }
 
-// ============ 网易云补词 ============
-
-// 判断网易云返回的歌词是否等于没有（只有一行"暂无歌词"/"纯音乐"也算没有）
-function isEmptyLyric(lrcText) {
-    if (!lrcText) return true;
-    const text = lrcText.replace(/\[\d+:\d+(?:\.\d+)?\]/g, "").trim();
-    return text === "" || text === "暂无歌词" || text === "纯音乐";
-}
-
-// 制作信息行（只在歌词开头过滤）：作词、作曲这类带冒号的标注行
-const META_LINE_RE = /^\s*(作词|作曲|编曲|填词|谱曲|制作人|制作|演唱|原唱|翻唱|监制|混音|母带|录音|吉他|贝斯|鼓|键盘|和声|合声|OP|SP|出品|发行|词|曲)\s*[:：]/;
-
-// 解析 LRC 文本 -> [{startTimeMs, words, endTimeMs}]
-// 每行格式 [分:秒.毫秒]歌词；毫秒部分 1 位是十分秒(*100)，2 位是百分秒(*10)，3 位就是毫秒
-function parseLrc(lrcText) {
-    const timeRe = /\[(\d+):(\d+)\.(\d+)\]/;
-    const lines = [];
-    let seenRealLyric = false;
-    const rawLines = lrcText.split(/\r?\n/);
-    for (const raw of rawLines) {
-        const m = raw.match(timeRe);
-        if (!m) continue;
-        // 去掉行内所有时间标签，剩下的就是歌词文本
-        const text = raw.replace(/\[\d+:\d+(?:\.\d+)?\]/g, "").trim();
-        // 开头的制作信息行跳过
-        if (!seenRealLyric && META_LINE_RE.test(text)) continue;
-        if (text === "") continue;
-        seenRealLyric = true;
-        const min = parseInt(m[1], 10);
-        const sec = parseInt(m[2], 10);
-        const frac = m[3];
-        let ms;
-        if (frac.length === 1) ms = parseInt(frac, 10) * 100;
-        else if (frac.length === 2) ms = parseInt(frac, 10) * 10;
-        else ms = parseInt(frac.slice(0, 3), 10);
-        const startTimeMs = min * 60000 + sec * 1000 + ms;
-        lines.push({startTimeMs: String(startTimeMs), words: text, endTimeMs: "0"});
-    }
-    // endTimeMs = 下一行的 startTimeMs，最后一行 +3000
-    for (let i = 0; i < lines.length; i++) {
-        if (i + 1 < lines.length) lines[i].endTimeMs = lines[i + 1].startTimeMs;
-        else lines[i].endTimeMs = String(parseInt(lines[i].startTimeMs, 10) + 3000);
-    }
-    return lines;
-}
-
-// 按歌词内容猜语言：含假名 -> 日语，含谚文 -> 韩语，中文字符多 -> 中文(z1)，否则英语
-function detectLanguage(lines) {
-    const text = lines.map(l => l.words).join("");
-    const total = text.replace(/\s/g, "").length;
-    if (!total) return "en";
-    const kana = (text.match(/[\u3040-\u30ff]/g) || []).length;
-    if (kana / total > 0.05) return "ja";
-    const hangul = (text.match(/[\uac00-\ud7a3]/g) || []).length;
-    if (hangul / total > 0.05) return "ko";
-    const cjk = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
-    if (cjk / total > 0.3) return "z1";
-    return "en";
-}
-
-// 无官方歌词时从网易云补词；任何一步失败都调用 onFail() 原样放行
-// 免登录取歌名：请求 Spotify 播放页，从返回的 HTML 里提取歌名和第一歌手
-// 不用 Authorization，是读不到 token 时的备用方案
-function fetchTrackInfoViaEmbed(trackId, callback) {
-    commonApi.get({
-        url: "https://open.spotify.com/embed/track/" + trackId,
-        headers: {
-            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
-        },
-        timeout: NET_TIMEOUT,
-    }, (error, response, data) => {
-        if (error || !response || response.status !== 200 || !data) {
-            console.log(`补词：播放页请求失败`);
-            callback(null);
-            return;
-        }
-        const titleMatch = data.match(/"title":"([^"]+)"/);
-        const artistMatch = data.match(/"artists":\[\{"name":"([^"]+)"/);
-        if (!titleMatch || !artistMatch) {
-            console.log(`补词：播放页里没找到歌名或歌手`);
-            callback(null);
-            return;
-        }
-        // 反转义：歌名歌手里可能含 \" 或 \\
-        const unescape = s => s.replace(/\\"/g, '"').replace(/\\\\/g, '\\');
-        callback({ title: unescape(titleMatch[1]), artist: unescape(artistMatch[1]) });
-    });
-}
-
-// 无官方歌词时从网易云补词；任何一步失败都调用 onFail() 原样放行
-function fillLyricsFromNetEase(onFail) {
-    // 失败时先发一条调试通知，再原样放行
-    function failFill(reason) {
-        console.log(`补词失败：${reason}`);
-        errMsg("补词失败", reason);
-        onFail();
-    }
-    // 拿到歌名歌手后走网易云搜索 + 取词（两级取歌名方案共用）
-    function fillWithNetEase(title, artist, onFail) {
-        console.log(`补词：${title} - ${artist}`);
-        dbgMsg("补词：找到歌", `${title} - ${artist}`);
-        // c. 网易云搜索，只取第一条（可能补错翻唱版，后面再加打分筛选）
-        const q = encodeURIComponent(title + " " + artist);
-        commonApi.get({
-            url: "https://music.163.com/api/cloudsearch/pc?type=1&limit=1&offset=0&s=" + q,
-            headers: {
-                "Referer": "https://music.163.com",
-                "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
-            },
-            timeout: NET_TIMEOUT,
-        }, (error2, response2, data2) => {
-            if (error2 || !response2 || response2.status !== 200) {
-                onFail("网易云搜索失败");
-                return;
-            }
-            let searchResult;
-            try { searchResult = JSON.parse(data2); } catch (e) { onFail("网易云搜索结果解析失败"); return; }
-            const song = searchResult && searchResult.result && searchResult.result.songs && searchResult.result.songs[0];
-            if (!song || !song.id) {
-                onFail("网易云搜不到这首歌");
-                return;
-            }
-            // d. 取歌词：lrc 原文 + tlyric 翻译
-            commonApi.get({
-                url: "https://music.163.com/api/song/lyric?id=" + song.id + "&lv=-1&yv=-1&tv=-1",
-                headers: {
-                    "Referer": "https://music.163.com",
-                    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
-                },
-                timeout: NET_TIMEOUT,
-            }, (error3, response3, data3) => {
-                if (error3 || !response3 || response3.status !== 200) {
-                    onFail("网易云取歌词失败");
-                    return;
-                }
-                let lyricResult;
-                try { lyricResult = JSON.parse(data3); } catch (e) { onFail("网易云歌词解析失败"); return; }
-                const lrcText = lyricResult && lyricResult.lrc && lyricResult.lrc.lyric;
-                const tlyricText = lyricResult && lyricResult.tlyric && lyricResult.tlyric.lyric;
-                if (isEmptyLyric(lrcText)) {
-                    onFail("网易云没有这首歌的歌词");
-                    return;
-                }
-                // e. 解析 LRC
-                const lines = parseLrc(lrcText);
-                if (!lines.length) {
-                    onFail("歌词解析出来是空的");
-                    return;
-                }
-                // f. 构造 lyrics 对象
-                const lang = detectLanguage(lines);
-                const colorLyricsResponseObj = ColorLyricsResponse.create({
-                    lyrics: {
-                        lines: lines,
-                        language: lang,
-                        alternatives: []
-                    }
-                });
-                console.log(`补词成功：${lines.length} 行，语言 ${lang}`);
-                infoMsg("补词成功", `共 ${lines.length} 行，语言 ${lang}`);
-                // g. 有网易云翻译直接用；没有翻译且原文不是中文，走百度翻译
-                if (!isEmptyLyric(tlyricText)) {
-                    const tLines = parseLrc(tlyricText);
-                    const tMap = new Map(tLines.map(l => [l.startTimeMs, l.words]));
-                    // 双语直接写进主歌词：原文在上、译文在下；alternatives 同时保留译文
-                    const transWords = colorLyricsResponseObj.lyrics.lines.map(l => tMap.get(l.startTimeMs) || l.words || '');
-                    colorLyricsResponseObj.lyrics.lines = colorLyricsResponseObj.lyrics.lines.map((line, i) => {
-                        const orig = line.words || '';
-                        const trans = transWords[i] || '';
-                        const words = (orig && trans && trans !== orig) ? orig + '\n' + trans : (trans || orig);
-                        return Object.assign({}, line, { words });
-                    });
-                    colorLyricsResponseObj.lyrics.alternatives = [{ language: 'z1', lines: transWords }];
-                    colorLyricsResponseObj.lyrics.language = 'z1';
-                    // h. 编码返回，状态码改回 200
-                    const body = ColorLyricsResponse.toBinary(colorLyricsResponseObj);
-                    finishWithBody(body, 200);
-                } else {
-                    // 没有网易云翻译：不管中文还是外文都送翻译
-                    // （简体原样返回，繁体转简体；不再靠字库判断）
-                    translateLyrics(colorLyricsResponseObj, 200);
-                }
-            });
-        });
-    }
-
-    // ============ QQ 音乐补词（搜歌 + 取词，实测不用登录不用 Cookie）============
-    // base64 解码成 UTF-8 字符串（纯 JS，不依赖 atob；atob 返回 Latin-1 串，中文会乱码）
-    function b64ToUtf8(b64) {
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-        const bytes = [];
-        let buffer = 0, bits = 0;
-        for (let i = 0; i < b64.length; i++) {
-            const c = b64[i];
-            if (c === '=') break;
-            const v = chars.indexOf(c);
-            if (v < 0) continue;
-            buffer = (buffer << 6) | v;
-            bits += 6;
-            if (bits >= 8) {
-                bits -= 8;
-                bytes.push((buffer >> bits) & 0xff);
-            }
-        }
-        let out = '';
-        for (let i = 0; i < bytes.length;) {
-            const b = bytes[i];
-            if (b < 0x80) { out += String.fromCharCode(b); i++; }
-            else if ((b & 0xe0) === 0xc0) { out += String.fromCharCode(((b & 0x1f) << 6) | (bytes[i + 1] & 0x3f)); i += 2; }
-            else if ((b & 0xf0) === 0xe0) { out += String.fromCharCode(((b & 0x0f) << 12) | ((bytes[i + 1] & 0x3f) << 6) | (bytes[i + 2] & 0x3f)); i += 3; }
-            else { const cp = ((b & 0x07) << 18) | ((bytes[i + 1] & 0x3f) << 12) | ((bytes[i + 2] & 0x3f) << 6) | (bytes[i + 3] & 0x3f); const sq = cp - 0x10000; out += String.fromCharCode(0xd800 + (sq >> 10), 0xdc00 + (sq & 0x3ff)); i += 4; }
-        }
-        return out;
-    }
-    // QQ 音乐搜歌：返回第一条歌名+歌手都匹配的 songmid，没有返回 null（Referer 必需，否则返回空列表）
-    function searchQQMusic(title, artist, cb) {
-        const keyword = encodeURIComponent(title + ' ' + artist);
-        const url = 'https://c.y.qq.com/soso/fcgi-bin/search_for_qq_cp?p=1&n=5&w=' + keyword + '&format=json&inCharset=utf8&outCharset=utf-8&notice=0&platform=yqq.json&needNewCode=0';
-        commonApi.get({ url: url, headers: { 'Referer': 'https://y.qq.com/' }, timeout: NET_TIMEOUT }, (error, response, data) => {
-            if (error || !response || response.status !== 200) { cb(null); return; }
-            try {
-                const list = JSON.parse(data).data.song.list || [];
-                const norm = x => (x || '').replace(/\s+/g, '').toLowerCase();
-                for (const song of list) {
-                    if (norm(song.songname) !== norm(title)) continue;
-                    const singers = (song.singer || []).map(x => x.name);
-                    if (singers.some(n => norm(n) === norm(artist) || norm(artist).indexOf(norm(n)) >= 0 || norm(n).indexOf(norm(artist)) >= 0)) {
-                        cb(song.songmid); return;
-                    }
-                }
-                cb(null);
-            } catch (e) { cb(null); }
-        });
-    }
-    // QQ 音乐取词：返回解码后的 LRC 文本，没有返回 null（Referer 必需，否则 retcode -1310）
-    function fetchQQMusicLyric(songmid, cb) {
-        const url = 'https://c.y.qq.com/lyric/fcgi-bin/fcg_query_lyric_new.fcg?songmid=' + songmid + '&g_tk=5381&loginUin=0&hostUin=0&format=json&inCharset=utf8&outCharset=utf-8&notice=0&platform=yqq.json&needNewCode=0';
-        commonApi.get({ url: url, headers: { 'Referer': 'https://y.qq.com/' }, timeout: NET_TIMEOUT }, (error, response, data) => {
-            if (error || !response || response.status !== 200) { cb(null); return; }
-            try {
-                const body = JSON.parse(data);
-                if (body.retcode !== 0 || !body.lyric) { cb(null); return; }
-                cb(b64ToUtf8(body.lyric));
-            } catch (e) { cb(null); }
-        });
-    }
-    // QQ 音乐补词：搜歌 -> 取词 -> 解析 -> 构造歌词对象；失败走 onFail（由调度器决定是否试网易云）
-    function fillWithQQMusic(title, artist, onFail) {
-        console.log(`补词（QQ 音乐）：${title} - ${artist}`);
-        searchQQMusic(title, artist, (songmid) => {
-            if (!songmid) { onFail("QQ 音乐搜不到这首歌"); return; }
-            fetchQQMusicLyric(songmid, (lrcText) => {
-                if (isEmptyLyric(lrcText)) { onFail("QQ 音乐没有这首歌的歌词"); return; }
-                const lines = parseLrc(lrcText);
-                if (!lines.length) { onFail("QQ 音乐歌词解析出来是空的"); return; }
-                const lang = detectLanguage(lines);
-                const colorLyricsResponseObj = ColorLyricsResponse.create({
-                    lyrics: { lines: lines, language: lang, alternatives: [] }
-                });
-                console.log(`补词成功（QQ 音乐）：${lines.length} 行，语言 ${lang}`);
-                infoMsg("补词成功", `QQ 音乐，共 ${lines.length} 行，语言 ${lang}`);
-                // QQ 音乐一般没有翻译：不管中文还是外文都送翻译
-                translateLyrics(colorLyricsResponseObj, 200);
-            });
-        });
-    }
-    // 调度器：按 lrcVendor 选优先来源，失败自动试另一个；两个都失败才真正放弃
-    function fillWithTitleArtist(title, artist) {
-        const vendor = String(options.lrcVendor || 'NeteaseMusic').trim().toLowerCase();
-        if (vendor.indexOf('qq') >= 0) {
-            fillWithQQMusic(title, artist, () => fillWithNetEase(title, artist, () => failFill("网易云和 QQ 音乐都没有这首歌的歌词")));
-        } else {
-            fillWithNetEase(title, artist, () => fillWithQQMusic(title, artist, () => failFill("网易云和 QQ 音乐都没有这首歌的歌词")));
-        }
-    }
-
-    // a. 从请求 URL 取 track ID
-    const urlMatch = ($request.url || "").match(/\/track\/([^/?#]+)/);
-    const trackId = urlMatch ? urlMatch[1] : "";
-    if (!trackId) {
-        failFill("拿不到歌曲 ID");
-        return;
-    }
-    // b. 取歌名：两级备用
-    // 第一级：读得到 Authorization 就调 Spotify 接口查曲目信息
-    // （这个 token 是 Spotify App 自己的登录凭证，只用来当场查一次曲目信息，
-    // 不保存、不发给百度翻译或网易云）
-    // 第二级：读不到或调失败，就改调播放页（免登录）拿歌名歌手
-    const auth = getHeader($request.headers, "Authorization");
-    if (auth) {
-        dbgMsg("补词开始", "用 token 查歌名");
-        console.log(`补词开始：用 token 查歌名`);
-        commonApi.get({
-            url: "https://api.spotify.com/v1/tracks/" + trackId,
-            headers: { "Authorization": auth },
-            timeout: NET_TIMEOUT,
-        }, (error, response, data) => {
-            let title = "";
-            let artist = "";
-            if (!error && response && response.status === 200) {
-                try {
-                    const trackInfo = JSON.parse(data);
-                    title = trackInfo && trackInfo.name;
-                    artist = trackInfo && trackInfo.artists && trackInfo.artists[0] && trackInfo.artists[0].name;
-                } catch (e) { /* 解析失败就走第二级 */ }
-            }
-            if (title && artist) {
-                fillWithTitleArtist(title, artist);
-            } else {
-                console.log(`补词：token 查曲目失败，改用播放页`);
-                fetchTrackInfoViaEmbed(trackId, (info) => {
-                    if (info) fillWithTitleArtist(info.title, info.artist);
-                    else failFill("拿不到歌名（token 和播放页都失败）");
-                });
-            }
-        });
-    } else {
-        dbgMsg("补词开始", "读不到 token，改用播放页查歌名");
-        console.log(`补词开始：读不到 Authorization，改用播放页查歌名`);
-        fetchTrackInfoViaEmbed(trackId, (info) => {
-            if (info) fillWithTitleArtist(info.title, info.artist);
-            else failFill("拿不到歌名（读不到 token，播放页也失败）");
-        });
-    }
-}
-
 // ============ 主流程 ============
 
 parseArguments();
@@ -804,20 +428,18 @@ if (resStatus === 200) {
     const lineCount = lyricsObj && lyricsObj.lines ? lyricsObj.lines.length : 0;
     if (decodeFailed || !originLanguage || lineCount === 0) {
         // 200 但解析失败、没有语言信息，或者有语言但一行歌词都没有：当作无官方歌词
-        console.log(`200 但无可用歌词（解析失败:${decodeFailed}，语言:${originLanguage || '无'}，行数:${lineCount}），尝试从外部补词`);
-        if (doExternal()) fillLyricsFromNetEase(() => $done({}));
-        else $done({}); // Types 只开了 Translate，不补词
+        console.log(`200 但无可用歌词（解析失败:${decodeFailed}，语言:${originLanguage || '无'}，行数:${lineCount}），原样放行`);
+        $done({});
     } else {
         // 有官方歌词：按 Types 决定翻不翻译
         console.log(`歌词语言为:${originLanguage}`);
         if (doTranslate()) translateLyrics(colorLyricsResponseObj);
-        else $done({}); // Types 只开了 External，原样返回不翻译
+        else $done({}); // 歌词翻译开关关着，原样返回
     }
 } else if (resStatus === 404) {
     // Spotify 没有这首歌的歌词：按 Types 决定补不补词
-    console.log(`官方无歌词(404)，尝试从外部补词`);
-    if (doExternal()) fillLyricsFromNetEase(() => $done({}));
-    else $done({}); // Types 只开了 Translate，不补词
+    console.log(`官方无歌词(404)，原样放行`);
+    $done({});
 } else {
     console.log(`$response.status不为200:${resStatus}`);
     $done({});
