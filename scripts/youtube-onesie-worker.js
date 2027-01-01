@@ -166,13 +166,18 @@ async function gzip(data) {
   const buf = await new Response(new Blob([data]).stream().pipeThrough(cs)).arrayBuffer();
   return new Uint8Array(buf);
 }
-// Brotli 解压 Workers 不支持 DecompressionStream('br') 时抛错，调用方透传
+// compressionType: 0=无压缩 1=gzip 2=brotli。Workers 无 brotli 解压，
+// 上游请求已强制 accept-encoding: gzip 避免拿到 brotli；仍拿到就抛错透传并在响应头标明。
 async function decompress(data, compressionType) {
-  if (compressionType === 2) {
-    const ds = new DecompressionStream("deflate"); // 占位，实际会失败走透传
-    throw new Error("brotli unsupported");
-  }
-  try { return await gunzip(data); } catch (e) { return data; }
+  if (compressionType === 2) throw new Error("brotli unsupported");
+  const isGzip = data.length > 2 && data[0] === 0x1f && data[1] === 0x8b;
+  if (compressionType === 1 || isGzip) return { plain: await gunzip(data), wasGzip: true };
+  return { plain: data, wasGzip: false };
+}
+// 重新打包：与原压缩方式一致，返回 {payload, comp}，comp 写回 header 必须与实际一致
+async function repack(cleaned, wasGzip) {
+  if (!wasGzip) return { payload: cleaned, comp: 0 };
+  return { payload: await gzip(cleaned), comp: 1 };
 }
 
 // 处理一个 onesie 数据块：解密 -> 清理 -> 重新加密，返回 {headerData, data} 或 null 表示不改
@@ -192,24 +197,23 @@ async function processOnesie(headerData, data, clientKey) {
     if (!ivF) return null;
     const iv = fieldBytes(fieldBytes(headerData, cryptoF), ivF);
     const comp = compF ? Number(compF.varint) : 0;
-    let plain = await aesCtr(aesKey, iv, data);
-    plain = await decompress(plain, comp);
+    let decrypted = await aesCtr(aesKey, iv, data);
+    const { plain, wasGzip } = await decompress(decrypted, comp);
     // OnesieInnertubeResponse: body = field 4
     const cleaned = mapSubField(plain, 4, cleanBody);
-    if (cleaned === plain) return null;
-    let payload = cleaned;
-    if (comp !== 2) { try { payload = await gzip(cleaned); } catch (e) { payload = cleaned; } }
+    if (cleaned === plain) return { unchanged: true, comp };
+    const { payload, comp: outComp } = await repack(cleaned, wasGzip);
     const newIv = crypto.getRandomValues(new Uint8Array(16));
     const cipher = await aesCtr(aesKey, newIv, payload);
     const mac = await hmacSha256(hmacKey, [cipher, newIv]);
-    // 重写 header 的 cryptoParams: hmac=4, iv=5, compressionType 保持
+    // 重写 header 的 cryptoParams: hmac=4, iv=5, compressionType=6 与实际打包一致
     const newCrypto = concat([
       encodeBytesField(4, mac),
       encodeBytesField(5, newIv),
-      ...(compF ? [concat([writeVarint((6 << 3) | 0), writeVarint(comp)])] : []),
+      concat([writeVarint((6 << 3) | 0), writeVarint(outComp)]),
     ]);
     const newHeader = mapSubField(headerData, 4, () => newCrypto);
-    return { headerData: newHeader === headerData ? headerData : newHeader, data: cipher, forceHeader: newCrypto };
+    return { headerData: newHeader === headerData ? headerData : newHeader, data: cipher, comp };
   }
 
   // type 25: data 是 EncryptedInnertubeResponsePart {encryptedContent1, hmac2, iv3, compressionType4}
@@ -219,13 +223,12 @@ async function processOnesie(headerData, data, clientKey) {
   const compF = envFields.find(f => f.no === 4);
   if (!encF || !ivF) return null;
   const comp = compF ? Number(compF.varint) : 0;
-  let plain = await aesCtr(aesKey, fieldBytes(data, ivF), fieldBytes(data, encF));
-  plain = await decompress(plain, comp);
+  let decrypted = await aesCtr(aesKey, fieldBytes(data, ivF), fieldBytes(data, encF));
+  const { plain, wasGzip } = await decompress(decrypted, comp);
   // 明文是 Onesie Watch: contents(4) -> player(2)
   const cleaned = mapSubField(plain, 4, content => mapSubField(content, 2, cleanPlayer));
-  if (cleaned === plain) return null;
-  let payload = cleaned;
-  if (comp !== 2) { try { payload = await gzip(cleaned); } catch (e) { payload = cleaned; } }
+  if (cleaned === plain) return { unchanged: true, comp };
+  const { payload, comp: outComp } = await repack(cleaned, wasGzip);
   const newIv = crypto.getRandomValues(new Uint8Array(16));
   const cipher = await aesCtr(aesKey, newIv, payload);
   const mac = await hmacSha256(hmacKey, [cipher, newIv]);
@@ -233,9 +236,9 @@ async function processOnesie(headerData, data, clientKey) {
     encodeBytesField(1, cipher),
     encodeBytesField(2, mac),
     encodeBytesField(3, newIv),
-    ...(compF ? [concat([writeVarint((4 << 3) | 0), writeVarint(comp)])] : []),
+    concat([writeVarint((4 << 3) | 0), writeVarint(outComp)]),
   ]);
-  return { headerData, data: newData };
+  return { headerData, data: newData, comp };
 }
 
 export default {
@@ -259,6 +262,7 @@ export default {
       if (["host", "cf-connecting-ip", "cf-ipcountry", "cf-ray", "cf-visitor", "x-forwarded-for", "x-real-ip"].includes(lk)) continue;
       headers.set(k, v);
     }
+    headers.set("accept-encoding", "gzip");
     const upstream = await fetch(targetUrl.toString(), { method: "POST", headers, body });
     const respBuf = new Uint8Array(await upstream.arrayBuffer());
     const respHeaders = new Headers(upstream.headers);
@@ -270,12 +274,15 @@ export default {
       const parts = parseUmp(respBuf);
       const outParts = [];
       let changed = false;
+      const diag = [];
       for (let i = 0; i < parts.length; i++) {
         const part = parts[i];
         if (part.type === 10 && i + 1 < parts.length && parts[i + 1].type === 11) {
           try {
             const r = await processOnesie(part.data, parts[i + 1].data, clientKey);
-            if (r) {
+            if (r && r.unchanged) diag.push(`t${part.type}c${r.comp}:unchanged`);
+            else if (r) {
+              diag.push(`t${part.type}c${r.comp}:cleaned`);
               // header 需要替换 cryptoParams 时 r.headerData 已是新 header（mapSubField 结果）
               outParts.push(encodeUmpPart(10, r.headerData));
               outParts.push(encodeUmpPart(11, r.data));
@@ -283,14 +290,21 @@ export default {
               i++;
               continue;
             }
-          } catch (e) { /* 单块失败透传该块 */ }
+          } catch (e) { diag.push(`err:${String(e && e.message || e).slice(0, 40)}`); /* 单块失败透传该块 */ }
         }
         outParts.push(part.raw);
       }
+      respHeaders.set("x-yt-cleaned", changed ? "1" : "0");
+      respHeaders.set("x-yt-diag", diag.join(",").slice(0, 200) || "no-onesie");
+      console.log("yt-onesie", changed ? "cleaned" : "passthrough", diag.join(","));
       if (changed) {
         return new Response(concat(outParts), { status: upstream.status, headers: respHeaders });
       }
-    } catch (e) { /* 透传 */ }
+    } catch (e) {
+      respHeaders.set("x-yt-cleaned", "0");
+      respHeaders.set("x-yt-diag", `fatal:${String(e && e.message || e).slice(0, 60)}`);
+      console.log("yt-onesie passthrough fatal", String(e && e.message || e));
+    }
     return new Response(respBuf, { status: upstream.status, headers: respHeaders });
   },
 };
