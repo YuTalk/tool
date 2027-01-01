@@ -152,7 +152,8 @@ function cleanDeep(buf, depth) {
   let fields;
   try { fields = parseFields(buf); } catch (e) { return buf; }
   if (!fields.length || fields.some(f => f.no > 10000)) return buf;
-  const isPlayer = fields.some(f => f.no === 11 && f.wire === 2) && fields.some(f => f.no === 9 && f.wire === 2);
+  const has = n => fields.some(f => f.no === n && f.wire === 2);
+  const isPlayer = (has(11) && (has(9) || has(3) || has(7) || has(68))) || (has(9) && has(68));
   let changed = false;
   const parts = [];
   for (const f of fields) {
@@ -262,66 +263,97 @@ async function repack(cleaned, wasGzip) {
   return { payload: await gzip(cleaned), comp: 1 };
 }
 
-// 处理一个 onesie 数据块：解密 -> 清理 -> 重新加密，返回 {headerData, data} 或 null 表示不改
-async function processOnesie(headerData, data, clientKey) {
-  const aesKey = clientKey.slice(0, 16), hmacKey = clientKey.slice(16, 32);
-  const headerFields = parseFields(headerData);
-  const typeF = headerFields.find(f => f.no === 1);
-  const type = typeF ? Number(typeF.varint) : 0; lastInnerType = type;
-  if (type !== 0 && type !== 25) return null;
-
-  if (type === 0) {
-    const cryptoF = headerFields.find(f => f.no === 4);
-    if (!cryptoF) return null;
-    const cryptoFields = parseFields(fieldBytes(headerData, cryptoF));
-    const ivF = cryptoFields.find(f => f.no === 5);
-    const compF = cryptoFields.find(f => f.no === 6);
-    if (!ivF) return null;
-    const iv = fieldBytes(fieldBytes(headerData, cryptoF), ivF);
-    const comp = compF ? Number(compF.varint) : 0;
-    let decrypted = await aesCtr(aesKey, iv, data);
-    const { plain, wasGzip } = await decompress(decrypted, comp); lastPlainSize = plain.length;
-    // OnesieInnertubeResponse: body = field 4
-    const cleaned = mapSubField(plain, 4, cleanDeepRoot);
-    if (cleaned === plain) return { unchanged: true, comp };
-    const { payload, comp: outComp } = await repack(cleaned, wasGzip);
-    const newIv = crypto.getRandomValues(new Uint8Array(16));
-    const cipher = await aesCtr(aesKey, newIv, payload);
-    const mac = await hmacSha256(hmacKey, [cipher, newIv]);
-    // 重写 header 的 cryptoParams: hmac=4, iv=5, compressionType=6 与实际打包一致
-    const newCrypto = concat([
-      encodeBytesField(4, mac),
-      encodeBytesField(5, newIv),
-      concat([writeVarint((6 << 3) | 0), writeVarint(outComp)]),
-    ]);
-    const newHeader = mapSubField(headerData, 4, () => newCrypto);
-    return { headerData: newHeader === headerData ? headerData : newHeader, data: cipher, comp };
-  }
-
-  // type 25: data 是 EncryptedInnertubeResponsePart {encryptedContent1, hmac2, iv3, compressionType4}
-  const envFields = parseFields(data);
-  const encF = envFields.find(f => f.no === 1);
-  const ivF = envFields.find(f => f.no === 3);
-  const compF = envFields.find(f => f.no === 4);
-  if (!encF || !ivF) return null;
-  const comp = compF ? Number(compF.varint) : 0;
-  let decrypted = await aesCtr(aesKey, fieldBytes(data, ivF), fieldBytes(data, encF));
-  const { plain, wasGzip } = await decompress(decrypted, comp); lastPlainSize = plain.length;
-  // 明文是 Onesie Watch: contents(4) -> player(2)；Beta16 兜底再按 body 结构扫一遍
+// Beta19：14:04/14:05 两次 initplayback 日志实锤 passthrough unchanged、plain 仅约40KB、
+// 内层类型25 那块无广告字段；同响应还有多组 onesie 块被旧版因内层类型非0/25 静默跳过，
+// 片头广告在被跳过的块里。改：所有内层类型都试两种信封结构，以 HMAC 校验确认信封对不对，
+// 校验过才解密清理，清理有变化才重加密替换，无变化原样透传，不阻断播放。
+async function macOk(hmacKey, cipher, iv, mac) {
+  if (!mac || mac.length !== 32) return false;
+  const calc = await hmacSha256(hmacKey, [cipher, iv]);
+  let diff = 0;
+  for (let i = 0; i < 32; i++) diff |= calc[i] ^ mac[i];
+  return diff === 0;
+}
+async function cleanPlain(plain) {
+  adFieldsDeleted = 0; sponsoredDeleted = 0;
   let cleaned = mapSubField(plain, 4, cleanDeepRoot);
   if (cleaned === plain) { try { cleaned = cleanDeepRoot(plain); } catch (e) {} }
-  if (cleaned === plain) return { unchanged: true, comp };
+  return { cleaned, ad: adFieldsDeleted, sp: sponsoredDeleted };
+}
+// 信封B：data 是 EncryptedInnertubeResponsePart {encryptedContent1, hmac2, iv3, compressionType4}
+async function tryEnvelopeB(headerData, data, aesKey, hmacKey) {
+  let envFields;
+  try { envFields = parseFields(data); } catch (e) { return null; }
+  const encF = envFields.find(f => f.no === 1 && f.wire === 2);
+  const macF = envFields.find(f => f.no === 2 && f.wire === 2);
+  const ivF = envFields.find(f => f.no === 3 && f.wire === 2);
+  const compF = envFields.find(f => f.no === 4 && f.wire === 0);
+  if (!encF || !macF || !ivF) return null;
+  const cipher = fieldBytes(data, encF), iv = fieldBytes(data, ivF);
+  if (iv.length !== 16 || !(await macOk(hmacKey, cipher, iv, fieldBytes(data, macF)))) return null;
+  const comp = compF ? Number(compF.varint) : 0;
+  const decrypted = await aesCtr(aesKey, iv, cipher);
+  const { plain, wasGzip } = await decompress(decrypted, comp);
+  const { cleaned, ad, sp } = await cleanPlain(plain);
+  if (cleaned === plain) return { unchanged: true, comp, plainSize: plain.length, ad, sp };
   const { payload, comp: outComp } = await repack(cleaned, wasGzip);
   const newIv = crypto.getRandomValues(new Uint8Array(16));
-  const cipher = await aesCtr(aesKey, newIv, payload);
-  const mac = await hmacSha256(hmacKey, [cipher, newIv]);
+  const newCipher = await aesCtr(aesKey, newIv, payload);
+  const mac = await hmacSha256(hmacKey, [newCipher, newIv]);
   const newData = concat([
-    encodeBytesField(1, cipher),
+    encodeBytesField(1, newCipher),
     encodeBytesField(2, mac),
     encodeBytesField(3, newIv),
     concat([writeVarint((4 << 3) | 0), writeVarint(outComp)]),
   ]);
-  return { headerData, data: newData, comp };
+  return { headerData, data: newData, comp, plainSize: plain.length, ad, sp };
+}
+// 信封A：header field4 cryptoParams {hmac4, iv5, compressionType6}，data 是密文
+async function tryEnvelopeA(headerData, data, aesKey, hmacKey) {
+  let headerFields;
+  try { headerFields = parseFields(headerData); } catch (e) { return null; }
+  const cryptoF = headerFields.find(f => f.no === 4 && f.wire === 2);
+  if (!cryptoF) return null;
+  const cryptoBuf = fieldBytes(headerData, cryptoF);
+  let cryptoFields;
+  try { cryptoFields = parseFields(cryptoBuf); } catch (e) { return null; }
+  const macF = cryptoFields.find(f => f.no === 4 && f.wire === 2);
+  const ivF = cryptoFields.find(f => f.no === 5 && f.wire === 2);
+  const compF = cryptoFields.find(f => f.no === 6 && f.wire === 0);
+  if (!macF || !ivF) return null;
+  const iv = fieldBytes(cryptoBuf, ivF);
+  if (iv.length !== 16 || !(await macOk(hmacKey, data, iv, fieldBytes(cryptoBuf, macF)))) return null;
+  const comp = compF ? Number(compF.varint) : 0;
+  const decrypted = await aesCtr(aesKey, iv, data);
+  const { plain, wasGzip } = await decompress(decrypted, comp);
+  const { cleaned, ad, sp } = await cleanPlain(plain);
+  if (cleaned === plain) return { unchanged: true, comp, plainSize: plain.length, ad, sp };
+  const { payload, comp: outComp } = await repack(cleaned, wasGzip);
+  const newIv = crypto.getRandomValues(new Uint8Array(16));
+  const cipher = await aesCtr(aesKey, newIv, payload);
+  const mac = await hmacSha256(hmacKey, [cipher, newIv]);
+  const newCrypto = concat([
+    encodeBytesField(4, mac),
+    encodeBytesField(5, newIv),
+    concat([writeVarint((6 << 3) | 0), writeVarint(outComp)]),
+  ]);
+  const newHeader = mapSubField(headerData, 4, () => newCrypto);
+  return { headerData: newHeader === headerData ? headerData : newHeader, data: cipher, comp, plainSize: plain.length, ad, sp };
+}
+async function processOnesie(headerData, data, clientKey) {
+  const aesKey = clientKey.slice(0, 16), hmacKey = clientKey.slice(16, 32);
+  let type = -1;
+  try {
+    const typeF = parseFields(headerData).find(f => f.no === 1);
+    type = typeF ? Number(typeF.varint) : 0;
+  } catch (e) {}
+  lastInnerType = type;
+  const order = type === 0 ? [tryEnvelopeA, tryEnvelopeB] : [tryEnvelopeB, tryEnvelopeA];
+  for (const fn of order) {
+    const r = await fn(headerData, data, aesKey, hmacKey);
+    if (r) { r.innerType = type; return r; }
+  }
+  return { nomatch: true, innerType: type };
 }
 
 export default {
@@ -365,22 +397,22 @@ export default {
         if (part.type === 10 && i + 1 < parts.length && parts[i + 1].type === 11) {
           try {
             const r = await processOnesie(part.data, parts[i + 1].data, clientKey);
-            if (r && r.unchanged) diag.push(`t${part.type}i${lastInnerType}c${r.comp}:unchanged,plain${lastPlainSize}`);
+            if (r && r.nomatch) diag.push(`i${r.innerType}:nomatch`);
+            else if (r && r.unchanged) diag.push(`i${r.innerType}c${r.comp}:unchanged,plain${r.plainSize},ad${r.ad},sp${r.sp}`);
             else if (r) {
-              diag.push(`t${part.type}i${lastInnerType}c${r.comp}:cleaned,ad${adFieldsDeleted},sp${sponsoredDeleted},plain${lastPlainSize}`);
-              // header 需要替换 cryptoParams 时 r.headerData 已是新 header（mapSubField 结果）
+              diag.push(`i${r.innerType}c${r.comp}:cleaned,plain${r.plainSize},ad${r.ad},sp${r.sp}`);
               outParts.push(encodeUmpPart(10, r.headerData));
               outParts.push(encodeUmpPart(11, r.data));
               changed = true;
               i++;
               continue;
             }
-          } catch (e) { diag.push(`err:${String(e && e.message || e).slice(0, 40)}`); /* 单块失败透传该块 */ }
+          } catch (e) { diag.push(`err:${String(e && e.message || e).slice(0, 40)}`); }
         }
         outParts.push(part.raw);
       }
       respHeaders.set("x-yt-cleaned", changed ? "1" : "0");
-      respHeaders.set("x-yt-diag", (diag.join(",") + `,up${upstreamMs}ms,proc${Date.now() - t0 - upstreamMs}ms,in${respBuf.length}`).slice(0, 200));
+      respHeaders.set("x-yt-diag", (diag.join(",") + `,up${upstreamMs}ms,proc${Date.now() - t0 - upstreamMs}ms,in${respBuf.length}`).slice(0, 400));
       console.log("yt-onesie", changed ? "cleaned" : "passthrough", diag.join(","));
       if (changed) {
         return new Response(concat(outParts), { status: upstream.status, headers: respHeaders });
