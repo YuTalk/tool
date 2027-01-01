@@ -2,50 +2,24 @@
 // 匹配与 MITM 以配套模块为准（QX：module/quantumultx/GoogleSearch.qx.conf；Loon：module/loon/GoogleSearch.plugin；Stash：module/stash/GoogleSearch.stoverride）
 
 function runtimeCode() {
-    var runs = 0;
-    var timer = setInterval(() => {
-        if (++runs > 20) { clearInterval(timer); return; }
-        const queryList = [
-            "#bottomads", "#tads", // 赞助商广告（底部+顶部）
-        ]
-        queryList.forEach(query => {
-            let tag = document.querySelector(query)
-            if (tag) {
-                tag.remove()
-            }
-        })
-
-        // 图片块
+    var headings = { "相关问题": 3, "视频": 3, "短视频": 3, "用户还搜索了": 3, "图书": 5, "参演电视剧": 5 };
+    function clean() {
+        var t;
+        if ((t = document.querySelector("#tads"))) t.remove();
+        if ((t = document.querySelector("#bottomads"))) t.remove();
         Array.from(document.querySelectorAll("span")).forEach(e => {
-            if (e.textContent === '图片') {
-                e.parentElement?.parentElement?.parentElement?.parentElement?.parentElement?.parentElement?.parentElement?.remove()
-            }
-        })
-
-        Array.from(document.querySelectorAll("span[role='heading']")).forEach(e => {
-
-            if (e.textContent === '相关问题') {
-                e.parentElement?.parentElement?.parentElement?.remove()
-            }
-            if (e.textContent === '视频') {
-                e.parentElement?.parentElement?.parentElement?.remove()
-            }
-            if (e.textContent === '短视频') {
-                e.parentElement?.parentElement?.parentElement?.remove()
-            }
-            if (e.textContent === '用户还搜索了') {
-                e.parentElement?.parentElement?.parentElement?.remove()
-            }
-            if (e.textContent === '图书') {
-                e.parentElement?.parentElement?.parentElement?.parentElement?.parentElement?.remove()
-            }
-            if (e.textContent === '参演电视剧') {
-                e.parentElement?.parentElement?.parentElement?.parentElement?.parentElement?.remove()
-            }
-        })
-    }, 500)
-
-
+            var up = e.textContent === "图片" ? 7 : headings[e.textContent];
+            if (!up) return;
+            var n = e;
+            for (var i = 0; i < up && n; i++) n = n.parentElement;
+            if (n) n.remove();
+        });
+    }
+    clean();
+    // 用 MutationObserver 代替 500ms 轮询扫全页：页面有变化才扫，10 秒后停
+    var obs = new MutationObserver(clean);
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(() => obs.disconnect(), 10000);
 }
 
 // 把一段 <script> 插进 HTML：优先插到 </body> 前（原版是往 body 里 appendChild，最接近），

@@ -26,6 +26,7 @@
     if (ArrayBuffer.isView(body)) body = new TextDecoder().decode(body);
     else if (body instanceof ArrayBuffer) body = new TextDecoder().decode(new Uint8Array(body));
     if (typeof body !== "string" || !body) throw new Error("unsupported body");
+    if (body.indexOf("ad-display") === -1) return $done({}); // 无广告标记不解析整包
     const obj = JSON.parse(body);
     const removed = clean(obj && obj.body);
     if (removed) {

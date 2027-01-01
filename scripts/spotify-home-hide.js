@@ -89,6 +89,9 @@
     else if (typeof $task !== "undefined" && $response.bodyBytes) bytes = new Uint8Array($response.bodyBytes);
     else throw new Error("unsupported body");
     const podcast = hidePodcast();
+    // 无广告/播客标记直接放行，不解析整包 protobuf
+    const hasMark = (s) => { const pat = [...s].map(c => c.charCodeAt(0)); outer: for (let i = 0; i + pat.length <= bytes.length; i++) { for (let j = 0; j < pat.length; j++) if (bytes[i + j] !== pat[j]) continue outer; return true; } return false; };
+    if (!hasMark("|brand-ad") && !(podcast && hasMark("|podcast-recs"))) return $done({});
     let removed = 0;
     const parts = fields(bytes).map((field) => {
       const original = bytes.subarray(field.start, field.end);
