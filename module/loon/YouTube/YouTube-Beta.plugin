@@ -1,8 +1,8 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
-# Beta4 测试版（老大测过再转正）：后台开回默认开，撤插件内 QUIC 硬拒和清 Alt-Svc，改靠 Loon QUIC 回退保护，initplayback 只拦带 &ack 保留；单测插件内 QUIC 硬拒是否致画质菜单顶部清晰度空白。测时关正式版只开 Beta，看顶部清晰度、广告、卡顿。
+# Beta5 测试版（老大测过再转正）：Beta4 撤 QUIC 硬拒后清晰度显示但广告出现，QUIC 回退保护一直开；本版单变量收窄 MitM 照可莉，只留 *.googlevideo.com 与 youtubei.googleapis.com，另保留字幕 timedtext 必需的 www/m.youtube.com 与谷歌搜索必需的 www.google.com，删 youtube.com、music.youtube.com、youtubei-att.googleapis.com。initplayback 只拦带 &ack、后台默认开、QUIC 硬拒已撤全保留。测时关正式版只开 Beta，看顶部清晰度、广告、字幕、歌词、后台播放。
 #!name = YouTube Beta
-#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），后台播放默认开、字幕全部翻译与歌词翻译默认开、隐藏 Shorts 与底部按钮；含谷歌搜索去广告（2026-12-25 老大令合并，原 GoogleSearch 插件已删）；播放请求与播放页响应为上游原版脚本；百度字幕返回行数对不齐时顺序对齐、未对上回退谷歌；更新时间：2027-01-01 10:46:22
+#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），后台播放默认开、字幕全部翻译与歌词翻译默认开、隐藏 Shorts 与底部按钮；含谷歌搜索去广告（2026-12-25 老大令合并，原 GoogleSearch 插件已删）；播放请求与播放页响应为上游原版脚本；百度字幕返回行数对不齐时顺序对齐、未对上回退谷歌；更新时间：2027-01-01 10:50:41
 #!openUrl = https://github.com/devchristian1337/loon-plugins
 #!author = devchristian1337【原版】 YuTalk【魔改】
 #!tag = YouTube, AdBlock
@@ -46,4 +46,4 @@ http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|musi
 response if ${url} ~= /^https?:\/\/www\.google\.com\/search\?(?:[^#]*&)?q=.*$/ then script("https://rules.ousyea.com/scripts/google-search-rewrite.js?v=20261217162100") with requires_body=true, timeout=5, tag="google-search-rewrite"
 
 [Mitm]
-hostname = youtubei.googleapis.com, youtubei-att.googleapis.com, youtube.com, www.youtube.com, m.youtube.com, music.youtube.com, *.googlevideo.com, www.google.com
+hostname = youtubei.googleapis.com, www.youtube.com, m.youtube.com, *.googlevideo.com, www.google.com
