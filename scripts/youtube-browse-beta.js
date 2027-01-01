@@ -1,4 +1,4 @@
-// Beta9：next/browse/search 通用广告兜底删除加诊断通知，其余同正式版 browse 合并脚本
+// Beta10：next/browse/search 通用广告兜底删除，诊断通知已关，其余同正式版 browse 合并脚本
 // YouTube browse 合并脚本：去广告（原作者 devchristian1337，MIT）+ YouTube Music 歌词翻译（魔改新增）
 // 为什么合并：Loon/QX/Stash 同一响应只执行第一条匹配的 response 脚本，
 // browse 若分两条写，排后面的歌词翻译永远轮不到。所以 browse 只挂这一条：
@@ -402,7 +402,7 @@
   }
 
 
-  // Beta9 通用兜底：播放页下方推荐(next)与首页(browse/search)里，
+  // Beta10 通用兜底：播放页下方推荐(next)与首页(browse/search)里，
   // 条目子树含 pagead/googleadservices/yt-ads/赞助商广告标记一律删整条。
   // 只在 browse/next/search 响应上跑，get_panel 歌词与播放响应不动。
   var beta9Deleted = 0;
@@ -489,11 +489,6 @@
       beta9Deleted = 0;
       var out = beta9Prune(bytes, 0);
       var remain = beta9HasMarker(out);
-      try {
-        var msg = "Beta9推荐广告兜底删除" + beta9Deleted + "条" + (remain ? "，仍有广告标记残留" : "，标记已清");
-        if (typeof $notification !== "undefined") $notification.post("YouTube Beta9", "", msg);
-        else if (typeof $notify !== "undefined") $notify("YouTube Beta9", "", msg);
-      } catch (e) {}
       return out;
     } catch (e) { return bytes; }
   }
