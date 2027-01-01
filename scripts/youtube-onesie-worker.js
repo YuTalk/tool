@@ -1,0 +1,296 @@
+// YouTube onesie 去广告 Worker（老大自有 Cloudflare，照 Maasea/可莉协议自实现）
+// 手机脚本把带 &ack 的 initplayback 重定向到这里：?ck=<base64 clientKey>&target=<原URL>&t=<令牌>
+// Worker 转发到 googlevideo，解密 UMP 里的 onesie player 响应，删广告字段，重新加密回手机。
+// 任何一步失败原样透传上游响应，不阻断播放。不记录请求体和密钥。
+
+const enc = new TextEncoder();
+
+function b64decode(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+// ---------- protobuf 通用解析 ----------
+function readVarint(buf, pos) {
+  let result = 0n, shift = 0n;
+  while (pos < buf.length) {
+    const b = buf[pos++];
+    result |= BigInt(b & 0x7f) << shift;
+    if (!(b & 0x80)) break;
+    shift += 7n;
+  }
+  return [result, pos];
+}
+function writeVarint(n) {
+  const out = [];
+  let v = BigInt(n);
+  do {
+    let b = Number(v & 0x7fn);
+    v >>= 7n;
+    if (v) b |= 0x80;
+    out.push(b);
+  } while (v);
+  return new Uint8Array(out);
+}
+// 返回字段列表 {no, wire, start, end, valueStart, valueEnd, varint}
+function parseFields(buf) {
+  const fields = [];
+  let pos = 0;
+  while (pos < buf.length) {
+    const start = pos;
+    let tag;
+    [tag, pos] = readVarint(buf, pos);
+    const no = Number(tag >> 3n), wire = Number(tag & 7n);
+    const valueStart = pos;
+    let varint = null;
+    if (wire === 0) { [varint, pos] = readVarint(buf, pos); }
+    else if (wire === 2) { let len; [len, pos] = readVarint(buf, pos); pos += Number(len); }
+    else if (wire === 5) pos += 4;
+    else if (wire === 1) pos += 8;
+    else throw new Error("bad wire " + wire);
+    if (pos > buf.length) throw new Error("overflow");
+    fields.push({ no, wire, start, end: pos, valueStart, varint });
+  }
+  return fields;
+}
+function fieldBytes(buf, f) {
+  let len, pos;
+  [len, pos] = readVarint(buf, f.valueStart);
+  return buf.slice(pos, pos + Number(len));
+}
+function concat(parts) {
+  let total = 0;
+  for (const p of parts) total += p.length;
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const p of parts) { out.set(p, off); off += p.length; }
+  return out;
+}
+function encodeBytesField(no, bytes) {
+  return concat([writeVarint((no << 3) | 2), writeVarint(bytes.length), bytes]);
+}
+// 删指定字段号，返回新 buf（无变化返回原 buf）
+function stripFields(buf, nos) {
+  const fields = parseFields(buf);
+  if (!fields.some(f => nos.includes(f.no))) return buf;
+  return concat(fields.filter(f => !nos.includes(f.no)).map(f => buf.slice(f.start, f.end)));
+}
+// 对指定字段号的子消息做 transform，重新编码
+function mapSubField(buf, no, fn) {
+  const fields = parseFields(buf);
+  let changed = false;
+  const parts = fields.map(f => {
+    if (f.no === no && f.wire === 2) {
+      const sub = fieldBytes(buf, f);
+      const out = fn(sub);
+      if (out !== sub) { changed = true; return encodeBytesField(no, out); }
+    }
+    return buf.slice(f.start, f.end);
+  });
+  return changed ? concat(parts) : buf;
+}
+
+// Player 响应：删 7 adPlacements、68 adSlots
+function cleanPlayer(buf) { return stripFields(buf, [7, 68]); }
+// get_watch Watch：contents(1) -> player(2)
+function cleanWatch(buf) {
+  return mapSubField(buf, 1, content => mapSubField(content, 2, cleanPlayer));
+}
+function cleanBody(buf) {
+  // 先按 player 删；再按 watch 删。两者字段不冲突时无变化。
+  let out = cleanPlayer(buf);
+  try { out = cleanWatch(out); } catch (e) { /* 不是 watch 结构就跳过 */ }
+  return out;
+}
+
+// ---------- UMP ----------
+function umpVarintSize(b) { let n = 0; while (n < 4 && (b & (0x80 >> n))) n++; return n + 1; }
+function readUmpVarint(buf, pos) {
+  const size = umpVarintSize(buf[pos]);
+  if (size === 5) {
+    const v = buf[pos+1] | (buf[pos+2] << 8) | (buf[pos+3] << 16) | (buf[pos+4] << 24);
+    return [v >>> 0, pos + 5];
+  }
+  let shift = 8 - size;
+  let result = buf[pos] & ((1 << shift) - 1);
+  for (let i = 1; i < size; i++) { result |= buf[pos + i] << shift; shift += 8; }
+  return [result >>> 0, pos + size];
+}
+function writeUmpVarint(v) {
+  if (v < 128) return new Uint8Array([v]);
+  if (v < 16384) return new Uint8Array([0x80 | (v & 0x3f), (v >> 6) & 0xff]);
+  if (v < 2097152) return new Uint8Array([0xc0 | (v & 0x1f), (v >> 5) & 0xff, (v >> 13) & 0xff]);
+  if (v < 268435456) return new Uint8Array([0xe0 | (v & 0x0f), (v >> 4) & 0xff, (v >> 12) & 0xff, (v >> 20) & 0xff]);
+  return new Uint8Array([0xf0, v & 0xff, (v >> 8) & 0xff, (v >> 16) & 0xff, (v >> 24) & 0xff]);
+}
+function parseUmp(buf) {
+  const parts = [];
+  let pos = 0;
+  while (pos < buf.length) {
+    const start = pos;
+    let type, size;
+    [type, pos] = readUmpVarint(buf, pos);
+    [size, pos] = readUmpVarint(buf, pos);
+    if (pos + size > buf.length) throw new Error("ump overflow");
+    parts.push({ type, data: buf.slice(pos, pos + size), raw: buf.slice(start, pos + size) });
+    pos += size;
+  }
+  return parts;
+}
+function encodeUmpPart(type, data) {
+  return concat([writeUmpVarint(type), writeUmpVarint(data.length), data]);
+}
+
+// ---------- 加密 ----------
+async function aesCtr(keyBytes, iv, data) {
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-CTR" }, false, ["encrypt", "decrypt"]);
+  const out = await crypto.subtle.encrypt({ name: "AES-CTR", counter: iv, length: 128 }, key, data);
+  return new Uint8Array(out);
+}
+async function hmacSha256(keyBytes, parts) {
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, concat(parts));
+  return new Uint8Array(sig);
+}
+async function gunzip(data) {
+  const ds = new DecompressionStream("gzip");
+  const buf = await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+  return new Uint8Array(buf);
+}
+async function gzip(data) {
+  const cs = new CompressionStream("gzip");
+  const buf = await new Response(new Blob([data]).stream().pipeThrough(cs)).arrayBuffer();
+  return new Uint8Array(buf);
+}
+// Brotli 解压 Workers 不支持 DecompressionStream('br') 时抛错，调用方透传
+async function decompress(data, compressionType) {
+  if (compressionType === 2) {
+    const ds = new DecompressionStream("deflate"); // 占位，实际会失败走透传
+    throw new Error("brotli unsupported");
+  }
+  try { return await gunzip(data); } catch (e) { return data; }
+}
+
+// 处理一个 onesie 数据块：解密 -> 清理 -> 重新加密，返回 {headerData, data} 或 null 表示不改
+async function processOnesie(headerData, data, clientKey) {
+  const aesKey = clientKey.slice(0, 16), hmacKey = clientKey.slice(16, 32);
+  const headerFields = parseFields(headerData);
+  const typeF = headerFields.find(f => f.no === 1);
+  const type = typeF ? Number(typeF.varint) : 0;
+  if (type !== 0 && type !== 25) return null;
+
+  if (type === 0) {
+    const cryptoF = headerFields.find(f => f.no === 4);
+    if (!cryptoF) return null;
+    const cryptoFields = parseFields(fieldBytes(headerData, cryptoF));
+    const ivF = cryptoFields.find(f => f.no === 5);
+    const compF = cryptoFields.find(f => f.no === 6);
+    if (!ivF) return null;
+    const iv = fieldBytes(fieldBytes(headerData, cryptoF), ivF);
+    const comp = compF ? Number(compF.varint) : 0;
+    let plain = await aesCtr(aesKey, iv, data);
+    plain = await decompress(plain, comp);
+    // OnesieInnertubeResponse: body = field 4
+    const cleaned = mapSubField(plain, 4, cleanBody);
+    if (cleaned === plain) return null;
+    let payload = cleaned;
+    if (comp !== 2) { try { payload = await gzip(cleaned); } catch (e) { payload = cleaned; } }
+    const newIv = crypto.getRandomValues(new Uint8Array(16));
+    const cipher = await aesCtr(aesKey, newIv, payload);
+    const mac = await hmacSha256(hmacKey, [cipher, newIv]);
+    // 重写 header 的 cryptoParams: hmac=4, iv=5, compressionType 保持
+    const newCrypto = concat([
+      encodeBytesField(4, mac),
+      encodeBytesField(5, newIv),
+      ...(compF ? [concat([writeVarint((6 << 3) | 0), writeVarint(comp)])] : []),
+    ]);
+    const newHeader = mapSubField(headerData, 4, () => newCrypto);
+    return { headerData: newHeader === headerData ? headerData : newHeader, data: cipher, forceHeader: newCrypto };
+  }
+
+  // type 25: data 是 EncryptedInnertubeResponsePart {encryptedContent1, hmac2, iv3, compressionType4}
+  const envFields = parseFields(data);
+  const encF = envFields.find(f => f.no === 1);
+  const ivF = envFields.find(f => f.no === 3);
+  const compF = envFields.find(f => f.no === 4);
+  if (!encF || !ivF) return null;
+  const comp = compF ? Number(compF.varint) : 0;
+  let plain = await aesCtr(aesKey, fieldBytes(data, ivF), fieldBytes(data, encF));
+  plain = await decompress(plain, comp);
+  // 明文是 Onesie Watch: contents(4) -> player(2)
+  const cleaned = mapSubField(plain, 4, content => mapSubField(content, 2, cleanPlayer));
+  if (cleaned === plain) return null;
+  let payload = cleaned;
+  if (comp !== 2) { try { payload = await gzip(cleaned); } catch (e) { payload = cleaned; } }
+  const newIv = crypto.getRandomValues(new Uint8Array(16));
+  const cipher = await aesCtr(aesKey, newIv, payload);
+  const mac = await hmacSha256(hmacKey, [cipher, newIv]);
+  const newData = concat([
+    encodeBytesField(1, cipher),
+    encodeBytesField(2, mac),
+    encodeBytesField(3, newIv),
+    ...(compF ? [concat([writeVarint((4 << 3) | 0), writeVarint(comp)])] : []),
+  ]);
+  return { headerData, data: newData };
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/health") return new Response("ok");
+    const token = url.searchParams.get("t");
+    if (!env.TOKEN || token !== env.TOKEN) return new Response("forbidden", { status: 403 });
+    const target = url.searchParams.get("target");
+    const ck = url.searchParams.get("ck");
+    if (!target || !ck) return new Response("bad request", { status: 400 });
+    let targetUrl;
+    try { targetUrl = new URL(target); } catch (e) { return new Response("bad target", { status: 400 }); }
+    if (!/(^|\.)googlevideo\.com$/.test(targetUrl.hostname) || !targetUrl.pathname.endsWith("/initplayback")) {
+      return new Response("bad target", { status: 400 });
+    }
+    const body = await request.arrayBuffer();
+    const headers = new Headers();
+    for (const [k, v] of request.headers) {
+      const lk = k.toLowerCase();
+      if (["host", "cf-connecting-ip", "cf-ipcountry", "cf-ray", "cf-visitor", "x-forwarded-for", "x-real-ip"].includes(lk)) continue;
+      headers.set(k, v);
+    }
+    const upstream = await fetch(targetUrl.toString(), { method: "POST", headers, body });
+    const respBuf = new Uint8Array(await upstream.arrayBuffer());
+    const respHeaders = new Headers(upstream.headers);
+    respHeaders.delete("content-length");
+    respHeaders.delete("content-encoding");
+    try {
+      const clientKey = b64decode(ck);
+      if (clientKey.length !== 32) throw new Error("bad ck");
+      const parts = parseUmp(respBuf);
+      const outParts = [];
+      let changed = false;
+      for (let i = 0; i < parts.length; i++) {
+        const part = parts[i];
+        if (part.type === 10 && i + 1 < parts.length && parts[i + 1].type === 11) {
+          try {
+            const r = await processOnesie(part.data, parts[i + 1].data, clientKey);
+            if (r) {
+              // header 需要替换 cryptoParams 时 r.headerData 已是新 header（mapSubField 结果）
+              outParts.push(encodeUmpPart(10, r.headerData));
+              outParts.push(encodeUmpPart(11, r.data));
+              changed = true;
+              i++;
+              continue;
+            }
+          } catch (e) { /* 单块失败透传该块 */ }
+        }
+        outParts.push(part.raw);
+      }
+      if (changed) {
+        return new Response(concat(outParts), { status: upstream.status, headers: respHeaders });
+      }
+    } catch (e) { /* 透传 */ }
+    return new Response(respBuf, { status: upstream.status, headers: respHeaders });
+  },
+};

@@ -1,49 +1,29 @@
-# 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
-# 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
-# Beta5 测试版（老大测过再转正）：Beta4 撤 QUIC 硬拒后清晰度显示但广告出现，QUIC 回退保护一直开；本版单变量收窄 MitM 照可莉，只留 *.googlevideo.com 与 youtubei.googleapis.com，另保留字幕 timedtext 必需的 www/m.youtube.com 与谷歌搜索必需的 www.google.com，删 youtube.com、music.youtube.com、youtubei-att.googleapis.com。initplayback 只拦带 &ack、后台默认开、QUIC 硬拒已撤全保留。测时关正式版只开 Beta，看顶部清晰度、广告、字幕、歌词、后台播放。
+# Beta6 测试版：照可莉/Maasea 路线，initplayback 带 &ack 请求重定向到老大自有 Worker yt.ousyea.com 处理 onesie 去广告，不用第三方 Worker。手机只转发，解密删广告在云端，省电。需 MitM over HTTP/2 与 QUIC 回退保护开（老大一直开）。测顶部清晰度、广告、字幕、歌词、后台播放。正式版保留禁用。
+# 原作者 Maasea、VirgilClyne、Choler、DivineEngine、app2smile，署名保留；Worker 自实现源码在仓库 scripts/youtube-onesie-worker.js
 #!name = YouTube Beta
-#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），后台播放默认开、字幕全部翻译与歌词翻译默认开、隐藏 Shorts 与底部按钮；含谷歌搜索去广告（2026-12-25 老大令合并，原 GoogleSearch 插件已删）；播放请求与播放页响应为上游原版脚本；百度字幕返回行数对不齐时顺序对齐、未对上回退谷歌；更新时间：2027-01-01 10:50:41
-#!openUrl = https://github.com/devchristian1337/loon-plugins
-#!author = devchristian1337【原版】 YuTalk【魔改】
+#!desc = YouTube 与 YouTube Music 去广告，后台播放、画中画、字幕翻译、歌词翻译；onesie 去广告走老大自有 Worker；更新时间：2027-01-01 11:06:17
+#!openUrl = https://apps.apple.com/app/id544007664
+#!author = Maasea【原版】 YuTalk【魔改】
 #!tag = YouTube, AdBlock
 #!system = iOS,iPadOS,macOS
-#!loon_version = 3.5.1(983)
-#!homepage = https://github.com/devchristian1337/loon-plugins
+#!loon_version = 3.5.1(998)
+#!homepage = https://github.com/YuTalk/tool
 #!icon = https://rules.ousyea.com/icon/OfficialIcons/YouTube.png
 #!date=2027-01-01
 
 [Argument]
-background_playback = switch,true,type=boolean,tag=后台播放,desc=YouTube 与 YouTube Music 切到别的 App 或锁屏声音继续放；直播和受限内容仍由 YouTube 决定
-translation_vendor = select,"谷歌翻译","微软翻译","百度翻译",type=string,tag=翻译来源,desc=字幕和歌词共用；谷歌免费免密钥，微软/百度需在下方填密钥，缺了弹通知提醒并自动回退谷歌翻译
-lyric_translation = switch,true,type=boolean,tag=歌词翻译,desc=歌词翻译
-translation_enabled = switch,true,type=boolean,tag=字幕翻译,desc=把已有字幕翻成下面选的语言；关掉保持原字幕
-translation_target = select,"zh-CN","en-US",type=string,tag=目标语言,desc=字幕和歌词共用；zh-CN 简体中文，en-US 美式英语
-logLevel = select,"只弹报错","报错加来源","全部",type=string,tag=日志等级,desc=默认只弹报错
-hide_shorts_everywhere = switch,false,type=boolean,tag=隐藏 Shorts 按钮,desc=首页、搜索的 Shorts 栏和底部 Shorts 按钮都去掉
-hide_create_button = switch,false,type=boolean,tag=隐藏创建按钮,desc=去掉底部创建加号按钮；底部栏有约一小时缓存，重启 App 生效
-msKey = input,"",type=string,tag=微软翻译密钥,desc=选微软翻译时必填，缺了回退谷歌翻译
-msRegion = input,"",type=string,tag=微软翻译地区,desc=选微软翻译时必填，如 eastasia，缺了回退谷歌翻译
-appid = input,"",type=string,tag=百度翻译 appid,desc=选百度翻译时必填，缺了回退谷歌翻译
-securityKey = input,"",type=string,tag=百度翻译密钥,desc=选百度翻译时必填，缺了回退谷歌翻译
-
-[Rewrite]
-request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback.+&ack/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube(?:music)?\//i then reject_video(200)
-response if ${url} ~= /^https:\/\/www\.google\.com\/search(?:\?|$)/ then response.header.del("content-security-policy")
+blockUpload = switch,false,true,tag=隐藏上传按钮,desc=隐藏 YouTube 底栏上传按钮
+blockShorts = switch,false,true,tag=隐藏 Shorts 按钮,desc=隐藏 YouTube 底栏 Shorts 按钮
+blockImmersive = switch,false,true,tag=隐藏选段按钮,desc=隐藏 YouTube Music 底栏选段按钮
+captionLang = select,"zh-Hans","zh-Hant","ja","ko","en","off",tag=字幕翻译语言,desc=字幕翻译成哪种语言
+debug = switch,false,true,tag=启用调试模式,desc=插件调试模式
 
 [Script]
-http-request ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://rules.ousyea.com/scripts/youtube-timedtext.js?v=20261224220759,requires-body=false,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey},{logLevel}],tag=YouTube字幕翻译请求
-http-response ^https:\/\/(?:www\.|m\.)?youtube\.com\/api\/timedtext\?[^#]+$ script-path=https://rules.ousyea.com/scripts/youtube-timedtext.js?v=20261224220759,requires-body=true,timeout=10,enable={translation_enabled},argument=[{translation_enabled},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey},{logLevel}],tag=YouTube字幕翻译
-http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/youtube-request.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置请求
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/youtube-response.min.js?v=20261219182604,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube配置缓存
+response if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$/i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-worker-response.js", {${blockUpload}, ${blockShorts}, ${blockImmersive}, ${captionLang}, ${debug}}) with tag="YouTube去广告", requires_body=true, binary_body_mode=true
 
-http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/youtube-request.min.js?v=20261217130440,requires-body=true,binary-body-mode=true,timeout=10,tag=YouTube播放请求去广告
+request if ${url} ~= /^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*/i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-worker-request.js", {${captionLang}}) with tag="请求初始化", requires_body=true, binary_body_mode=true
 
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/guide(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/youtube-response.min.js?v=20261219182604,requires-body=true,binary-body-mode=true,timeout=10,argument=[{hide_shorts_everywhere},{hide_create_button}],tag=YouTube底部按钮
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(next|search)(\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/youtube-response.min.js?v=20261219182604,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube搜索去广告与后台保活
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:browse|get_panel)(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/youtube-browse.js?v=20261217162100,requires-body=true,binary-body-mode=true,timeout=30,argument=[{hide_shorts_everywhere},{lyric_translation},{translation_vendor},{translation_target},{msKey},{msRegion},{appid},{securityKey},{logLevel}],tag=YouTube首页去广告与Music歌词翻译get_panel
-http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://rules.ousyea.com/scripts/upstream/youtube-response.min.js?v=20261219182604,requires-body=true,binary-body-mode=true,timeout=10,argument=[{background_playback},{hide_shorts_everywhere}],tag=YouTube播放页去广告与后台播放
-
-response if ${url} ~= /^https?:\/\/www\.google\.com\/search\?(?:[^#]*&)?q=.*$/ then script("https://rules.ousyea.com/scripts/google-search-rewrite.js?v=20261217162100") with requires_body=true, timeout=5, tag="google-search-rewrite"
+request if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event/i then script("https://raw.githubusercontent.com/YuTalk/tool/main/scripts/youtube-worker-request.js", {${blockUpload}, ${blockShorts}, ${blockImmersive}, ${captionLang}, ${debug}}) with tag="请求日志事件", requires_body=true, binary_body_mode=true
 
 [Mitm]
-hostname = youtubei.googleapis.com, www.youtube.com, m.youtube.com, *.googlevideo.com, www.google.com
+hostname = *.googlevideo.com, youtubei.googleapis.com
