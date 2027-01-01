@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 02:44:31
+# 最后修改：2027-01-02 02:46:53
 
 # 名称：Rejects
 
@@ -70,6 +70,8 @@ DOMAIN,bat.bing.net,REJECT
 
 DOMAIN-SUFFIX,beizi.biz,REJECT
 
+DOMAIN-SUFFIX,bidmachine.io,REJECT
+
 DOMAIN-SUFFIX,bwhstats.com,REJECT
 
 DOMAIN-SUFFIX,calltouch.ru,REJECT
@@ -98,6 +100,8 @@ DOMAIN-SUFFIX,effirst.com,REJECT
 
 DOMAIN-SUFFIX,fbthirdpartypixel.com,REJECT
 
+DOMAIN-SUFFIX,fyber.com,REJECT
+
 DOMAIN-SUFFIX,gadsme.com,REJECT
 
 DOMAIN-SUFFIX,gdt.qq.com,REJECT
@@ -125,6 +129,8 @@ DOMAIN-SUFFIX,impct.site,REJECT
 DOMAIN,ingest.sentry.io,REJECT
 
 DOMAIN-SUFFIX,inmobi.com,REJECT
+
+DOMAIN-SUFFIX,inner-active.mobi,REJECT
 
 DOMAIN-SUFFIX,jddebug.com,REJECT
 

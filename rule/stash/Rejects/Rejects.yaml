@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 02:44:31
+# 最后修改：2027-01-02 02:46:53
 
 payload:
 
@@ -66,6 +66,8 @@ payload:
 
   - DOMAIN-SUFFIX,beizi.biz
 
+  - DOMAIN-SUFFIX,bidmachine.io
+
   - DOMAIN-SUFFIX,bwhstats.com
 
   - DOMAIN-SUFFIX,calltouch.ru
@@ -94,6 +96,8 @@ payload:
 
   - DOMAIN-SUFFIX,fbthirdpartypixel.com
 
+  - DOMAIN-SUFFIX,fyber.com
+
   - DOMAIN-SUFFIX,gadsme.com
 
   - DOMAIN-SUFFIX,gdt.qq.com
@@ -121,6 +125,8 @@ payload:
   - DOMAIN,ingest.sentry.io
 
   - DOMAIN-SUFFIX,inmobi.com
+
+  - DOMAIN-SUFFIX,inner-active.mobi
 
   - DOMAIN-SUFFIX,jddebug.com
 

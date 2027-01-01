@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 02:44:31
+# 最后修改：2027-01-02 02:46:53
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -96,6 +96,8 @@ host-suffix, arttrk.com, reject
 
 host-suffix, beizi.biz, reject
 
+host-suffix, bidmachine.io, reject
+
 host-suffix, bwhstats.com, reject
 
 host-suffix, calltouch.ru, reject
@@ -117,6 +119,8 @@ host-suffix, dv.tech, reject
 host-suffix, effirst.com, reject
 
 host-suffix, fbthirdpartypixel.com, reject
+
+host-suffix, fyber.com, reject
 
 host-suffix, gadsme.com, reject
 
@@ -141,6 +145,8 @@ host-suffix, impactcdn.com, reject
 host-suffix, impct.site, reject
 
 host-suffix, inmobi.com, reject
+
+host-suffix, inner-active.mobi, reject
 
 host-suffix, jddebug.com, reject
 
