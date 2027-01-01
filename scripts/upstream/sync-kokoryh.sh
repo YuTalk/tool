@@ -1,6 +1,6 @@
 #!/bin/bash
-# 对接原作者 kokoryh 更新：拉 Sparkle 最新脚本 + chronos 资源包覆盖本目录副本
-# 原作者：kokoryh https://github.com/kokoryh/Sparkle
+# 对接上游更新：拉 kokoryh Sparkle 最新脚本 + chronos 资源包、devchristian1337 YouTube 去广告脚本，覆盖本目录副本
+# 原作者：kokoryh https://github.com/kokoryh/Sparkle；devchristian1337 https://github.com/devchristian1337/loon-plugins
 # 用法：在仓库根目录或任意目录执行 bash scripts/upstream/sync-kokoryh.sh
 # 同步后需推送仓库，再跑 rules-mirror/sync.sh 重新打包部署镜像
 set -u
@@ -79,6 +79,60 @@ for name, size in sorted(remote.items()):
         print(f"已同步资源包：chronos/{name}")
 for name in sorted(local - set(remote)):
     print(f"注意：本地 chronos/{name} 原作者仓库已无此文件，未自动删除，请人工确认")
+
+# 3. YouTube 去广告脚本：拉 devchristian1337 最新版复制进本目录，正式版插件只走自有镜像本地运行；
+# 只换脚本副本，不动正式版插件选项与功能。两处本地补丁每次同步重打，补丁对不上只警告不硬改：
+# 后台播放默认开、隐藏 Shorts 按钮选项同时管底部按钮
+import re
+from datetime import datetime, timezone, timedelta
+YT_HEADER = ("/*\n * 原作者：devchristian1337（https://github.com/devchristian1337/loon-plugins）\n"
+             " * 许可证：MIT License，Copyright (c) 2025-2026 devchristian1337\n"
+             " * 本文件为原仓库脚本副本，保留原作者署名与 MIT 许可，同步更新时以原仓库为准。\n */\n")
+YT_FILES = {
+    "Scripts/YouTube/request.min.js": "youtube-request.min.js",
+    "Scripts/YouTube/response.min.js": "youtube-response.min.js",
+}
+YT_PATCHES = [
+    ('u=!0===i.background_playback||"true"===i.background_playback',
+     'u=!1!==i.background_playback&&"false"!==i.background_playback'),
+    ('i(o.hide_shorts_tab)&&s.push("pivot-shorts")',
+     'i(o.hide_shorts_tab||o.hide_shorts_everywhere)&&s.push("pivot-shorts")'),
+]
+yt_sha = json.loads(get("https://api.github.com/repos/devchristian1337/loon-plugins/commits/main"))["sha"]
+print(f"YouTube 上游最新提交：{yt_sha}")
+yt_changed = False
+for src, dst in YT_FILES.items():
+    data = get(f"https://cdn.jsdelivr.net/gh/devchristian1337/loon-plugins@{yt_sha}/{src}").decode("utf-8")
+    if dst == "youtube-response.min.js":
+        for old_patch, new_patch in YT_PATCHES:
+            if data.count(old_patch) == 1:
+                data = data.replace(old_patch, new_patch)
+            else:
+                print(f"警告：YouTube 本地补丁对不上（{old_patch[:40]}...），上游可能改了写法，请人工核对，未硬改")
+    new = YT_HEADER + data
+    old = open(dst, encoding="utf-8").read() if os.path.exists(dst) else ""
+    if new != old:
+        open(dst, "w", encoding="utf-8").write(new)
+        changed.append(dst)
+        yt_changed = True
+        print(f"已更新：{dst}")
+    else:
+        print(f"无变化：{dst}")
+if yt_changed:
+    # 脚本变了就刷新插件里的缓存版本号与更新时间，选项与功能一字不动
+    now = datetime.now(timezone(timedelta(hours=8)))
+    ts, human = now.strftime("%Y%m%d%H%M%S"), now.strftime("%Y-%m-%d %H:%M:%S")
+    for plugin in ("../../module/loon/YouTube/YouTube.plugin",
+                   "../../module/quantumultx/YouTube/YouTube.qx.conf"):
+        if not os.path.exists(plugin):
+            print(f"警告：找不到 {plugin}，未刷新缓存版本号")
+            continue
+        text = open(plugin, encoding="utf-8").read()
+        text = re.sub(r"(youtube-(?:request|response)\.min\.js\?v=)\d+", r"\g<1>" + ts, text)
+        text = re.sub(r"更新时间：\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}", f"更新时间：{human}", text, count=1)
+        open(plugin, "w", encoding="utf-8").write(text)
+        changed.append(plugin.replace("../../", ""))
+        print(f"已刷新缓存版本号：{plugin}")
 
 print("同步完成，变更文件：" + (", ".join(changed) if changed else "无"))
 sys.exit(0)
