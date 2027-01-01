@@ -1,8 +1,8 @@
 # 基于 devchristian1337 原版魔改，新增 YouTube Music 支持和歌词翻译；原作者署名保留，MIT 许可，脚本副本在仓库 scripts/upstream/，设置已译中文
 # 主页【魔改】 https://github.com/YuTalk/tool ；原作者【原版】 https://github.com/devchristian1337/loon-plugins
-# Beta3 测试版（老大测过再转正）：在 Beta2（initplayback 只拦带 &ack）基础上只关后台播放默认，单测后台改播放状态是否致画质菜单顶部清晰度空白；字幕歌词翻译仍开，其余与正式版一样。测时关正式版只开 Beta，看顶部清晰度、广告、后台是否关。
+# Beta4 测试版（老大测过再转正）：后台开回默认开，撤插件内 QUIC 硬拒和清 Alt-Svc，改靠 Loon QUIC 回退保护，initplayback 只拦带 &ack 保留；单测插件内 QUIC 硬拒是否致画质菜单顶部清晰度空白。测时关正式版只开 Beta，看顶部清晰度、广告、卡顿。
 #!name = YouTube Beta
-#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），后台播放默认关（Beta3单测）、字幕全部翻译与歌词翻译默认开、隐藏 Shorts 与底部按钮；含谷歌搜索去广告（2026-12-25 老大令合并，原 GoogleSearch 插件已删）；播放请求与播放页响应为上游原版脚本；百度字幕返回行数对不齐时顺序对齐、未对上回退谷歌；更新时间：2027-01-01 10:42:54
+#!desc = YouTube 与 YouTube Music 去广告（首页、搜索、Shorts、播放页），后台播放默认开、字幕全部翻译与歌词翻译默认开、隐藏 Shorts 与底部按钮；含谷歌搜索去广告（2026-12-25 老大令合并，原 GoogleSearch 插件已删）；播放请求与播放页响应为上游原版脚本；百度字幕返回行数对不齐时顺序对齐、未对上回退谷歌；更新时间：2027-01-01 10:46:22
 #!openUrl = https://github.com/devchristian1337/loon-plugins
 #!author = devchristian1337【原版】 YuTalk【魔改】
 #!tag = YouTube, AdBlock
@@ -13,7 +13,7 @@
 #!date=2027-01-01
 
 [Argument]
-background_playback = switch,false,type=boolean,tag=后台播放,desc=YouTube 与 YouTube Music 切到别的 App 或锁屏声音继续放；直播和受限内容仍由 YouTube 决定
+background_playback = switch,true,type=boolean,tag=后台播放,desc=YouTube 与 YouTube Music 切到别的 App 或锁屏声音继续放；直播和受限内容仍由 YouTube 决定
 translation_vendor = select,"谷歌翻译","微软翻译","百度翻译",type=string,tag=翻译来源,desc=字幕和歌词共用；谷歌免费免密钥，微软/百度需在下方填密钥，缺了弹通知提醒并自动回退谷歌翻译
 lyric_translation = switch,true,type=boolean,tag=歌词翻译,desc=歌词翻译
 translation_enabled = switch,true,type=boolean,tag=字幕翻译,desc=把已有字幕翻成下面选的语言；关掉保持原字幕
@@ -26,15 +26,8 @@ msRegion = input,"",type=string,tag=微软翻译地区,desc=选微软翻译时�
 appid = input,"",type=string,tag=百度翻译 appid,desc=选百度翻译时必填，缺了回退谷歌翻译
 securityKey = input,"",type=string,tag=百度翻译密钥,desc=选百度翻译时必填，缺了回退谷歌翻译
 
-[Rule]
-AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-
 [Rewrite]
 request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback.+&ack/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube(?:music)?\//i then reject_video(200)
-^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
 response if ${url} ~= /^https:\/\/www\.google\.com\/search(?:\?|$)/ then response.header.del("content-security-policy")
 
 [Script]
