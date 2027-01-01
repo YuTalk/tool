@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 13:59:13
+# 最后修改：2027-01-01 23:12:35
 
 payload:
 
@@ -125,6 +125,8 @@ payload:
   - DOMAIN-SUFFIX,miaozhen.com
 
   - DOMAIN,mon.zijieapi.com
+
+  - DOMAIN,mtl.alibaba-inc.com
 
   - DOMAIN-SUFFIX,mxptint.net
 

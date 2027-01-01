@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 13:59:13
+# 最后修改：2027-01-01 23:12:35
 
 # 名称：Rejects
 
@@ -129,6 +129,8 @@ DOMAIN-SUFFIX,lnk0.com,REJECT
 DOMAIN-SUFFIX,miaozhen.com,REJECT
 
 DOMAIN,mon.zijieapi.com,REJECT
+
+DOMAIN,mtl.alibaba-inc.com,REJECT
 
 DOMAIN-SUFFIX,mxptint.net,REJECT
 

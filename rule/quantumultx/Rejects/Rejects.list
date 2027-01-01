@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 13:59:13
+# 最后修改：2027-01-01 23:12:35
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -29,6 +29,8 @@ host-keyword, iadsdk, reject
 host, ingest.sentry.io, reject
 
 host, mon.zijieapi.com, reject
+
+host, mtl.alibaba-inc.com, reject
 
 host, ogads-pa.clients6.google.com, reject
 
