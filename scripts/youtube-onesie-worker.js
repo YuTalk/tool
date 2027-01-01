@@ -107,6 +107,59 @@ function cleanBody(buf) {
   return out;
 }
 
+
+// ---------- 赞助商推荐卡整条删除（Beta13） ----------
+// 播放页下方推荐在 onesie watch 的 next 内容里，不走 next 接口，手机 browse 脚本看不到。
+// 解密后明文含强标记时：列表容器递归，深度>=4 的中小条目整条删；player 在浅层受保护。
+const AD_MARKERS = ["pagead", "googleadservices", "yt-ads-web-view-id", "Sponsored", "赞助商广告"];
+let adMarkerStrs = null;
+function latin1(buf) {
+  let out = "";
+  for (let i = 0; i < buf.length; i += 8192) out += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
+  return out;
+}
+function hasAdMarker(buf) {
+  if (!adMarkerStrs) adMarkerStrs = AD_MARKERS.map(m => latin1(enc.encode(m)));
+  const s = latin1(buf);
+  return adMarkerStrs.some(m => s.includes(m));
+}
+let sponsoredDeleted = 0;
+function pruneSponsored(buf, depth) {
+  if (depth > 16 || !hasAdMarker(buf)) return buf;
+  let fields;
+  try { fields = parseFields(buf); } catch (e) { return buf; }
+  const counts = {};
+  let listLike = false;
+  for (const f of fields) {
+    if (f.wire === 2) {
+      const payload = fieldBytes(buf, f);
+      if (payload.length > 100) {
+        counts[f.no] = (counts[f.no] || 0) + 1;
+        if (counts[f.no] >= 3) listLike = true;
+      }
+    }
+  }
+  if (!listLike && depth >= 4 && buf.length <= 49152) { sponsoredDeleted++; return null; }
+  let changed = false;
+  const parts = [];
+  for (const f of fields) {
+    if (f.wire !== 2) { parts.push(buf.slice(f.start, f.end)); continue; }
+    const payload = fieldBytes(buf, f);
+    if (!hasAdMarker(payload)) { parts.push(buf.slice(f.start, f.end)); continue; }
+    const inner = pruneSponsored(payload, depth + 1);
+    if (inner === null) { changed = true; continue; }
+    if (inner !== payload) { parts.push(encodeBytesField(f.no, inner)); changed = true; continue; }
+    parts.push(buf.slice(f.start, f.end));
+  }
+  return changed ? concat(parts) : buf;
+}
+function cleanSponsored(buf) {
+  if (!hasAdMarker(buf)) return buf;
+  sponsoredDeleted = 0;
+  const out = pruneSponsored(buf, 0);
+  return out === null ? buf : out;
+}
+
 // ---------- UMP ----------
 function umpVarintSize(b) { let n = 0; while (n < 4 && (b & (0x80 >> n))) n++; return n + 1; }
 function readUmpVarint(buf, pos) {
@@ -200,7 +253,7 @@ async function processOnesie(headerData, data, clientKey) {
     let decrypted = await aesCtr(aesKey, iv, data);
     const { plain, wasGzip } = await decompress(decrypted, comp);
     // OnesieInnertubeResponse: body = field 4
-    const cleaned = mapSubField(plain, 4, cleanBody);
+    const cleaned = cleanSponsored(mapSubField(plain, 4, cleanBody));
     if (cleaned === plain) return { unchanged: true, comp };
     const { payload, comp: outComp } = await repack(cleaned, wasGzip);
     const newIv = crypto.getRandomValues(new Uint8Array(16));
@@ -226,7 +279,7 @@ async function processOnesie(headerData, data, clientKey) {
   let decrypted = await aesCtr(aesKey, fieldBytes(data, ivF), fieldBytes(data, encF));
   const { plain, wasGzip } = await decompress(decrypted, comp);
   // 明文是 Onesie Watch: contents(4) -> player(2)
-  const cleaned = mapSubField(plain, 4, content => mapSubField(content, 2, cleanPlayer));
+  const cleaned = cleanSponsored(mapSubField(plain, 4, content => mapSubField(content, 2, cleanPlayer)));
   if (cleaned === plain) return { unchanged: true, comp };
   const { payload, comp: outComp } = await repack(cleaned, wasGzip);
   const newIv = crypto.getRandomValues(new Uint8Array(16));
@@ -263,7 +316,9 @@ export default {
       headers.set(k, v);
     }
     headers.set("accept-encoding", "gzip");
+    const t0 = Date.now();
     const upstream = await fetch(targetUrl.toString(), { method: "POST", headers, body });
+    const upstreamMs = Date.now() - t0;
     const respBuf = new Uint8Array(await upstream.arrayBuffer());
     const respHeaders = new Headers(upstream.headers);
     respHeaders.delete("content-length");
@@ -282,7 +337,7 @@ export default {
             const r = await processOnesie(part.data, parts[i + 1].data, clientKey);
             if (r && r.unchanged) diag.push(`t${part.type}c${r.comp}:unchanged`);
             else if (r) {
-              diag.push(`t${part.type}c${r.comp}:cleaned`);
+              diag.push(`t${part.type}c${r.comp}:cleaned,del${sponsoredDeleted}`);
               // header 需要替换 cryptoParams 时 r.headerData 已是新 header（mapSubField 结果）
               outParts.push(encodeUmpPart(10, r.headerData));
               outParts.push(encodeUmpPart(11, r.data));
@@ -295,7 +350,7 @@ export default {
         outParts.push(part.raw);
       }
       respHeaders.set("x-yt-cleaned", changed ? "1" : "0");
-      respHeaders.set("x-yt-diag", diag.join(",").slice(0, 200) || "no-onesie");
+      respHeaders.set("x-yt-diag", (diag.join(",") + `,up${upstreamMs}ms,proc${Date.now() - t0 - upstreamMs}ms,in${respBuf.length}`).slice(0, 200));
       console.log("yt-onesie", changed ? "cleaned" : "passthrough", diag.join(","));
       if (changed) {
         return new Response(concat(outParts), { status: upstream.status, headers: respHeaders });
