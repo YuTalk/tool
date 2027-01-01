@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 22:16:15
+# 最后修改：2027-01-01 14:15:41
 
 # 名称：China
 
@@ -1193,6 +1193,8 @@ DOMAIN-SUFFIX,qq.com
 DOMAIN-SUFFIX,qqmail.com
 
 DOMAIN-SUFFIX,qqurl.com
+
+DOMAIN-SUFFIX,qrstuvwxyzab.com
 
 DOMAIN-SUFFIX,qtaeixd.com
 

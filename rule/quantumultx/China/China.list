@@ -1,4 +1,4 @@
-# 最后修改：2026-12-31 22:16:15
+# 最后修改：2027-01-01 14:15:41
 
 host-suffix, cn, direct
 
@@ -1186,6 +1186,8 @@ host-suffix, qq.com, direct
 host-suffix, qqmail.com, direct
 
 host-suffix, qqurl.com, direct
+
+host-suffix, qrstuvwxyzab.com, direct
 
 host-suffix, qtaeixd.com, direct
 
