@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 23:12:35
+# 最后修改：2027-01-02 02:44:31
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -84,6 +84,8 @@ host-suffix, app-analytics-services.com, reject
 
 host-suffix, app-measurement.com, reject
 
+host-suffix, applovin.com, reject
+
 host-suffix, appmetrica.yandex.net, reject
 
 host-suffix, appsflyer.com, reject
@@ -138,11 +140,15 @@ host-suffix, impactcdn.com, reject
 
 host-suffix, impct.site, reject
 
+host-suffix, inmobi.com, reject
+
 host-suffix, jddebug.com, reject
 
 host-suffix, lnk0.com, reject
 
 host-suffix, miaozhen.com, reject
+
+host-suffix, mtgglobals.com, reject
 
 host-suffix, mxptint.net, reject
 
@@ -163,6 +169,8 @@ host-suffix, pglstatp-toutiao.com, reject
 host-suffix, playblogs.ru, reject
 
 host-suffix, pointmediatracker.com, reject
+
+host-suffix, rayjump.com, reject
 
 host-suffix, rubiconproject.com, reject
 
@@ -189,6 +197,8 @@ host-suffix, ugdtimg.com, reject
 host-suffix, umeng.com, reject
 
 host-suffix, ut.taobao.com, reject
+
+host-suffix, vungle.com, reject
 
 host-suffix, xinqiucc.com, reject
 

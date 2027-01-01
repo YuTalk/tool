@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 23:12:35
+# 最后修改：2027-01-02 02:44:31
 
 # 名称：Rejects
 
@@ -51,6 +51,8 @@ DOMAIN-SUFFIX,app-ads-services.com,REJECT
 DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 
 DOMAIN-SUFFIX,app-measurement.com,REJECT
+
+DOMAIN-SUFFIX,applovin.com,REJECT
 
 DOMAIN-SUFFIX,appmetrica.yandex.net,REJECT
 
@@ -122,6 +124,8 @@ DOMAIN-SUFFIX,impct.site,REJECT
 
 DOMAIN,ingest.sentry.io,REJECT
 
+DOMAIN-SUFFIX,inmobi.com,REJECT
+
 DOMAIN-SUFFIX,jddebug.com,REJECT
 
 DOMAIN-SUFFIX,lnk0.com,REJECT
@@ -129,6 +133,8 @@ DOMAIN-SUFFIX,lnk0.com,REJECT
 DOMAIN-SUFFIX,miaozhen.com,REJECT
 
 DOMAIN,mon.zijieapi.com,REJECT
+
+DOMAIN-SUFFIX,mtgglobals.com,REJECT
 
 DOMAIN,mtl.alibaba-inc.com,REJECT
 
@@ -155,6 +161,8 @@ DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,playblogs.ru,REJECT
 
 DOMAIN-SUFFIX,pointmediatracker.com,REJECT
+
+DOMAIN-SUFFIX,rayjump.com,REJECT
 
 DOMAIN-SUFFIX,rubiconproject.com,REJECT
 
@@ -195,6 +203,8 @@ DOMAIN,umeng.cdn.bcebos.com,REJECT
 DOMAIN-SUFFIX,umeng.com,REJECT
 
 DOMAIN-SUFFIX,ut.taobao.com,REJECT
+
+DOMAIN-SUFFIX,vungle.com,REJECT
 
 DOMAIN-SUFFIX,xinqiucc.com,REJECT
 

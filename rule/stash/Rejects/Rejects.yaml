@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 23:12:35
+# 最后修改：2027-01-02 02:44:31
 
 payload:
 
@@ -47,6 +47,8 @@ payload:
   - DOMAIN-SUFFIX,app-analytics-services.com
 
  - DOMAIN-SUFFIX,app-measurement.com
+
+  - DOMAIN-SUFFIX,applovin.com
 
   - DOMAIN-SUFFIX,appmetrica.yandex.net
 
@@ -118,6 +120,8 @@ payload:
 
   - DOMAIN,ingest.sentry.io
 
+  - DOMAIN-SUFFIX,inmobi.com
+
   - DOMAIN-SUFFIX,jddebug.com
 
   - DOMAIN-SUFFIX,lnk0.com
@@ -125,6 +129,8 @@ payload:
   - DOMAIN-SUFFIX,miaozhen.com
 
   - DOMAIN,mon.zijieapi.com
+
+  - DOMAIN-SUFFIX,mtgglobals.com
 
   - DOMAIN,mtl.alibaba-inc.com
 
@@ -151,6 +157,8 @@ payload:
   - DOMAIN-SUFFIX,playblogs.ru
 
   - DOMAIN-SUFFIX,pointmediatracker.com
+
+  - DOMAIN-SUFFIX,rayjump.com
 
   - DOMAIN-SUFFIX,rubiconproject.com
 
@@ -191,6 +199,8 @@ payload:
   - DOMAIN-SUFFIX,umeng.com
 
   - DOMAIN-SUFFIX,ut.taobao.com
+
+  - DOMAIN-SUFFIX,vungle.com
 
   - DOMAIN-SUFFIX,xinqiucc.com
 
