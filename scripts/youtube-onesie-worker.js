@@ -94,8 +94,15 @@ function mapSubField(buf, no, fn) {
   return changed ? concat(parts) : buf;
 }
 
-// Player 响应：删 7 adPlacements、68 adSlots
-function cleanPlayer(buf) { return stripFields(buf, [7, 68]); }
+// Player 响应：删 7 adPlacements、68 adSlots、9.18 playbackTracking.pageadViewthroughconversion
+let adFieldsDeleted = 0;
+function cleanPlayer(buf) {
+  const before = parseFields(buf).filter(f => f.no === 7 || f.no === 68).length;
+  adFieldsDeleted += before;
+  let out = stripFields(buf, [7, 68]);
+  out = mapSubField(out, 9, t => stripFields(t, [18]));
+  return out;
+}
 // get_watch Watch：contents(1) -> player(2)
 function cleanWatch(buf) {
   return mapSubField(buf, 1, content => mapSubField(content, 2, cleanPlayer));
@@ -108,7 +115,7 @@ function cleanBody(buf) {
 }
 
 
-// Beta15：砍掉 watch 推荐删卡递归。Beta13/14 真机两次 exceededResources（CPU 约2秒被杀）
+// Beta16：砍掉 watch 推荐删卡递归。Beta13/14 真机两次 exceededResources（CPU 约2秒被杀）
 // 致清晰度空白、起播重试。只删 player 广告字段 7/68，推荐赞助商卡先放行保清晰度与速度。
 let sponsoredDeleted = 0;
 function cleanWatchContent(content) {
@@ -183,14 +190,21 @@ async function gzip(data) {
 // compressionType: 0=无压缩 1=gzip 2=brotli。Workers 无 brotli 解压，
 // 上游请求已强制 accept-encoding: gzip 避免拿到 brotli；仍拿到就抛错透传并在响应头标明。
 async function decompress(data, compressionType) {
-  if (compressionType === 2) throw new Error("brotli unsupported");
+  if (compressionType === 2) {
+    // Beta16：先试运行时原生 brotli，支持就直接解，不支持才抛错透传并在 diag 标明
+    try {
+      const ds = new DecompressionStream("br");
+      const buf = await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+      return { plain: new Uint8Array(buf), wasGzip: false };
+    } catch (e) { throw new Error("brotli unsupported"); }
+  }
   const isGzip = data.length > 2 && data[0] === 0x1f && data[1] === 0x8b;
   if (compressionType === 1 || isGzip) return { plain: await gunzip(data), wasGzip: true };
   return { plain: data, wasGzip: false };
 }
 // 重新打包：与原压缩方式一致，返回 {payload, comp}，comp 写回 header 必须与实际一致
 async function repack(cleaned, wasGzip) {
-  // Beta15：大明文强制 gzip 回包，响应体积和下载耗时大降；小包保持原样省 CPU
+  // Beta16：大明文强制 gzip 回包，响应体积和下载耗时大降；小包保持原样省 CPU
   if (!wasGzip && cleaned.length <= 262144) return { payload: cleaned, comp: 0 };
   return { payload: await gzip(cleaned), comp: 1 };
 }
@@ -240,8 +254,9 @@ async function processOnesie(headerData, data, clientKey) {
   const comp = compF ? Number(compF.varint) : 0;
   let decrypted = await aesCtr(aesKey, fieldBytes(data, ivF), fieldBytes(data, encF));
   const { plain, wasGzip } = await decompress(decrypted, comp);
-  // 明文是 Onesie Watch: contents(4) -> player(2)
-  const cleaned = mapSubField(plain, 4, cleanWatchContent);
+  // 明文是 Onesie Watch: contents(4) -> player(2)；Beta16 兜底再按 body 结构扫一遍
+  let cleaned = mapSubField(plain, 4, cleanWatchContent);
+  if (cleaned === plain) { try { cleaned = cleanBodyScoped(plain); } catch (e) {} }
   if (cleaned === plain) return { unchanged: true, comp };
   const { payload, comp: outComp } = await repack(cleaned, wasGzip);
   const newIv = crypto.getRandomValues(new Uint8Array(16));
@@ -291,7 +306,7 @@ export default {
       const parts = parseUmp(respBuf);
       const outParts = [];
       let changed = false;
-      const diag = [];
+      const diag = []; adFieldsDeleted = 0; diag.push("parts" + parts.map(p => p.type).join("-"));
       for (let i = 0; i < parts.length; i++) {
         const part = parts[i];
         if (part.type === 10 && i + 1 < parts.length && parts[i + 1].type === 11) {
@@ -299,7 +314,7 @@ export default {
             const r = await processOnesie(part.data, parts[i + 1].data, clientKey);
             if (r && r.unchanged) diag.push(`t${part.type}c${r.comp}:unchanged`);
             else if (r) {
-              diag.push(`t${part.type}c${r.comp}:cleaned,del${sponsoredDeleted}`);
+              diag.push(`t${part.type}c${r.comp}:cleaned,ad${adFieldsDeleted}`);
               // header 需要替换 cryptoParams 时 r.headerData 已是新 header（mapSubField 结果）
               outParts.push(encodeUmpPart(10, r.headerData));
               outParts.push(encodeUmpPart(11, r.data));
