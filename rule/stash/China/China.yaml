@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 04:55:35
+# 最后修改：2027-01-02 05:15:15
 
 payload:
 
@@ -1045,6 +1045,8 @@ payload:
   - DOMAIN-SUFFIX,miliaoios.com
 
   - DOMAIN-SUFFIX,miui.com
+
+  - DOMAIN-SUFFIX,miwifi.com
 
   - DOMAIN-SUFFIX,mmarket.com
 

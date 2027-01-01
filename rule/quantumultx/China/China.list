@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 04:55:35
+# 最后修改：2027-01-02 05:15:15
 
 host-suffix, cn, direct
 
@@ -1042,6 +1042,8 @@ host-suffix, mihoyo.com, direct
 host-suffix, miliaoios.com, direct
 
 host-suffix, miui.com, direct
+
+host-suffix, miwifi.com, direct
 
 host-suffix, mmarket.com, direct
 
