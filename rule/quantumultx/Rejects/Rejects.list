@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 04:55:35
+# 最后修改：2027-01-02 04:59:49
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -104,8 +104,6 @@ host-suffix, calltouch.ru, reject
 
 host-suffix, casalemedia.com, reject
 
-host-suffix, checktrustworthiness.com, reject
-
 host-suffix, cmicapm.com, reject
 
 host-suffix, crashlytics.com, reject
@@ -189,6 +187,8 @@ host-suffix, scorecardresearch.com, reject
 host-suffix, servedbyopenx.org, reject
 
 host-suffix, singular.net, reject
+
+host-suffix, solar-engine.com, reject
 
 host-suffix, tanx.com, reject
 

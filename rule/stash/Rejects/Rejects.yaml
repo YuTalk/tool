@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 04:55:35
+# 最后修改：2027-01-02 04:59:49
 
 payload:
 
@@ -73,8 +73,6 @@ payload:
   - DOMAIN-SUFFIX,calltouch.ru
 
   - DOMAIN-SUFFIX,casalemedia.com
-
-  - DOMAIN-SUFFIX,checktrustworthiness.com
 
   - DOMAIN-SUFFIX,cmicapm.com
 
@@ -187,6 +185,8 @@ payload:
   - DOMAIN-SUFFIX,singular.net
 
   - DOMAIN,tangram.e.qq.com
+
+  - DOMAIN-SUFFIX,solar-engine.com
 
   - DOMAIN-SUFFIX,tanx.com
 
