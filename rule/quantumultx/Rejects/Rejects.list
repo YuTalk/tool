@@ -1,4 +1,4 @@
-# 最后修改：2027-01-01 08:12:00
+# 最后修改：2027-01-01 05:59:13
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -161,8 +161,6 @@ host-suffix, pglstatp-toutiao.com, reject
 host-suffix, playblogs.ru, reject
 
 host-suffix, pointmediatracker.com, reject
-
-host-suffix, qrstuvwxyzab.com, reject
 
 host-suffix, rubiconproject.com, reject
 
