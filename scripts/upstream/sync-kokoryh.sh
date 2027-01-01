@@ -10,10 +10,10 @@ import json, hashlib, urllib.request, os, sys
 
 AUTHOR = "// 原作者：kokoryh https://github.com/kokoryh/Sparkle\n"
 MIRROR_CHRONOS = "https://rules.ousyea.com/scripts/upstream/chronos/"
+# protobuf 请求/响应两脚本为本地整理版（已删第三方片段查询功能），不自动覆盖；
+# 上游更新时手动合并并复查，确认无第三方片段查询代码后再替换 clean 版
 FILES = {
     "dist/bilibili.json.js": "bilibili.json.js",
-    "dist/bilibili.protobuf.request.js": "bilibili.protobuf.request.js",
-    "dist/bilibili.protobuf.response.js": "bilibili.protobuf.response.js",
     "dist/webpage.bilibili.js": "webpage.bilibili.js",
     "jq/bilibili.mine.jq": "bilibili.mine.jq",
     "jq/bilibili.tab.jq": "bilibili.tab.jq",
