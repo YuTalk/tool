@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 00:49:42
+# 最后修改：2027-01-02 04:55:35
 
 payload:
 
@@ -949,6 +949,8 @@ payload:
   - DOMAIN-SUFFIX,kugou.net
 
   - DOMAIN-SUFFIX,kuiniuca.com
+
+  - DOMAIN-SUFFIX,kurogames.com
 
   - DOMAIN-SUFFIX,kuwo.com
 

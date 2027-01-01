@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 00:49:42
+# 最后修改：2027-01-02 04:55:35
 
 # 名称：China
 
@@ -953,6 +953,8 @@ DOMAIN-SUFFIX,kugou.com
 DOMAIN-SUFFIX,kugou.net
 
 DOMAIN-SUFFIX,kuiniuca.com,DIRECT
+
+DOMAIN-SUFFIX,kurogames.com
 
 DOMAIN-SUFFIX,kuwo.com
 

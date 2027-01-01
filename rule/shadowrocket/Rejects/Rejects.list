@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 02:46:53
+# 最后修改：2027-01-02 04:55:35
 
 # 名称：Rejects
 
@@ -77,6 +77,8 @@ DOMAIN-SUFFIX,bwhstats.com,REJECT
 DOMAIN-SUFFIX,calltouch.ru,REJECT
 
 DOMAIN-SUFFIX,casalemedia.com,REJECT
+
+DOMAIN-SUFFIX,checktrustworthiness.com,REJECT
 
 DOMAIN-SUFFIX,cmicapm.com,REJECT
 

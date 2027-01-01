@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 02:46:53
+# 最后修改：2027-01-02 04:55:35
 
 host, ad-api.adn-plus.com.cn, reject
 
@@ -103,6 +103,8 @@ host-suffix, bwhstats.com, reject
 host-suffix, calltouch.ru, reject
 
 host-suffix, casalemedia.com, reject
+
+host-suffix, checktrustworthiness.com, reject
 
 host-suffix, cmicapm.com, reject
 
