@@ -60,7 +60,7 @@ function parseFields(buf) {
 function fieldBytes(buf, f) {
   let len, pos;
   [len, pos] = readVarint(buf, f.valueStart);
-  return buf.slice(pos, pos + Number(len));
+  return buf.subarray(pos, pos + Number(len));
 }
 function concat(parts) {
   let total = 0;
@@ -77,7 +77,7 @@ function encodeBytesField(no, bytes) {
 function stripFields(buf, nos) {
   const fields = parseFields(buf);
   if (!fields.some(f => nos.includes(f.no))) return buf;
-  return concat(fields.filter(f => !nos.includes(f.no)).map(f => buf.slice(f.start, f.end)));
+  return concat(fields.filter(f => !nos.includes(f.no)).map(f => buf.subarray(f.start, f.end)));
 }
 // 对指定字段号的子消息做 transform，重新编码
 function mapSubField(buf, no, fn) {
@@ -89,7 +89,7 @@ function mapSubField(buf, no, fn) {
       const out = fn(sub);
       if (out !== sub) { changed = true; return encodeBytesField(no, out); }
     }
-    return buf.slice(f.start, f.end);
+    return buf.subarray(f.start, f.end);
   });
   return changed ? concat(parts) : buf;
 }
@@ -108,87 +108,13 @@ function cleanBody(buf) {
 }
 
 
-// ---------- 赞助商推荐卡整条删除（Beta14） ----------
-// Beta13 对整个明文递归删卡，player 子树也在范围内：热门视频 player 里带 pagead
-// 跟踪字段，深度>=4 的中小容器会被整条删，清晰度格式信息可能被误删（顶部空白）。
-// Beta14 只在 watch 的非 player 内容（next 推荐容器）里删卡，player 整段保护，
-// 只删它自己的广告字段 7/68。标记扫描用原生 latin1 解码，不再逐字节拼字符串。
-// 只用强标记做入口门控：pagead 在 player 跟踪字段里到处都是，拿它当门控会全量递归爆 CPU
-// （Beta13 真机 13:01 Worker 两次 exceededResources、CPU 约 2 秒被杀，App 回退致清晰度空白）
-const AD_MARKERS = ["yt-ads-web-view-id", "Sponsored", "赞助商广告"];
-const latin1Decoder = new TextDecoder("iso-8859-1");
-let adMarkerStrs = null;
-function hasAdMarker(buf) {
-  if (!adMarkerStrs) adMarkerStrs = AD_MARKERS.map(m => latin1Decoder.decode(enc.encode(m)));
-  const s = latin1Decoder.decode(buf);
-  return adMarkerStrs.some(m => s.includes(m));
-}
+// Beta15：砍掉 watch 推荐删卡递归。Beta13/14 真机两次 exceededResources（CPU 约2秒被杀）
+// 致清晰度空白、起播重试。只删 player 广告字段 7/68，推荐赞助商卡先放行保清晰度与速度。
 let sponsoredDeleted = 0;
-let pruneDeadline = 0;
-let pruneNodes = 0;
-function payloadRange(buf, f) {
-  let len, pos;
-  [len, pos] = readVarint(buf, f.valueStart);
-  return [pos, pos + Number(len)];
-}
-// str 是 buf 的 latin1 解码，子串切片与子消息一一对应，避免每层全量重扫和拷贝
-function pruneSponsored(buf, depth, str) {
-  if (depth > 16) return buf;
-  // 硬预算：超了原样返回，宁可留一张广告卡也不能拖死起播和清晰度
-  if ((++pruneNodes & 63) === 0 && Date.now() > pruneDeadline) throw new Error("prune budget");
-  if (str === undefined) {
-    if (!adMarkerStrs) adMarkerStrs = AD_MARKERS.map(m => latin1Decoder.decode(enc.encode(m)));
-    str = latin1Decoder.decode(buf);
-  }
-  if (!adMarkerStrs.some(m => str.includes(m))) return buf;
-  let fields;
-  try { fields = parseFields(buf); } catch (e) { return buf; }
-  const counts = {};
-  let listLike = false;
-  for (const f of fields) {
-    if (f.wire === 2) {
-      const [a, b] = payloadRange(buf, f);
-      if (b - a > 100) {
-        counts[f.no] = (counts[f.no] || 0) + 1;
-        if (counts[f.no] >= 3) listLike = true;
-      }
-    }
-  }
-  if (!listLike && depth >= 1 && buf.length <= 49152) { sponsoredDeleted++; return null; }
-  let changed = false;
-  const parts = [];
-  for (const f of fields) {
-    if (f.wire !== 2) { parts.push(buf.slice(f.start, f.end)); continue; }
-    const [a, b] = payloadRange(buf, f);
-    const subStr = str.slice(a, b);
-    if (!adMarkerStrs.some(m => subStr.includes(m))) { parts.push(buf.slice(f.start, f.end)); continue; }
-    const inner = pruneSponsored(buf.subarray(a, b), depth + 1, subStr);
-    if (inner === null) { changed = true; continue; }
-    if (inner.length !== b - a) { parts.push(encodeBytesField(f.no, inner)); changed = true; continue; }
-    parts.push(buf.slice(f.start, f.end));
-  }
-  return changed ? concat(parts) : buf;
-}
-// watch content: player(2) 只删广告字段、其余内容（next 推荐等）才删赞助商卡
 function cleanWatchContent(content) {
   sponsoredDeleted = 0;
-  pruneNodes = 0;
-  pruneDeadline = Date.now() + 50;
-  const fields = parseFields(content);
-  let changed = false;
-  const parts = fields.map(f => {
-    if (f.wire !== 2) return content.slice(f.start, f.end);
-    const sub = fieldBytes(content, f);
-    let out;
-    if (f.no === 2) out = cleanPlayer(sub);
-    else { try { out = pruneSponsored(sub, 0); } catch (e) { out = sub; } }
-    if (out === null) { changed = true; return new Uint8Array(0); }
-    if (out !== sub) { changed = true; return encodeBytesField(f.no, out); }
-    return content.slice(f.start, f.end);
-  });
-  return changed ? concat(parts) : content;
+  return mapSubField(content, 2, cleanPlayer);
 }
-// type0 body: 直接 player 只删 7/68；watch 结构 contents(1) 走 cleanWatchContent
 function cleanBodyScoped(buf) {
   let out = cleanPlayer(buf);
   try { out = mapSubField(out, 1, cleanWatchContent); } catch (e) { /* 不是 watch 结构就跳过 */ }
@@ -224,7 +150,7 @@ function parseUmp(buf) {
     [type, pos] = readUmpVarint(buf, pos);
     [size, pos] = readUmpVarint(buf, pos);
     if (pos + size > buf.length) throw new Error("ump overflow");
-    parts.push({ type, data: buf.slice(pos, pos + size), raw: buf.slice(start, pos + size) });
+    parts.push({ type, data: buf.subarray(pos, pos + size), raw: buf.subarray(start, pos + size) });
     pos += size;
   }
   return parts;
@@ -264,7 +190,8 @@ async function decompress(data, compressionType) {
 }
 // 重新打包：与原压缩方式一致，返回 {payload, comp}，comp 写回 header 必须与实际一致
 async function repack(cleaned, wasGzip) {
-  if (!wasGzip) return { payload: cleaned, comp: 0 };
+  // Beta15：大明文强制 gzip 回包，响应体积和下载耗时大降；小包保持原样省 CPU
+  if (!wasGzip && cleaned.length <= 262144) return { payload: cleaned, comp: 0 };
   return { payload: await gzip(cleaned), comp: 1 };
 }
 
