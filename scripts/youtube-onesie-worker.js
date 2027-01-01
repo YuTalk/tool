@@ -95,7 +95,7 @@ function mapSubField(buf, no, fn) {
 }
 
 // Player 响应：删 7 adPlacements、68 adSlots、9.18 playbackTracking.pageadViewthroughconversion
-let adFieldsDeleted = 0;
+let adFieldsDeleted = 0; let lastPlainSize = 0; let lastInnerType = -1;
 function cleanPlayer(buf) {
   const before = parseFields(buf).filter(f => f.no === 7 || f.no === 68).length;
   adFieldsDeleted += before;
@@ -126,6 +126,59 @@ function cleanBodyScoped(buf) {
   let out = cleanPlayer(buf);
   try { out = mapSubField(out, 1, cleanWatchContent); } catch (e) { /* 不是 watch 结构就跳过 */ }
   return out;
+}
+
+
+// Beta18：放宽大子字段递归上限（Beta17 首次播放 plain 大子字段超 512KB 被跳过致片头漏删，日志 passthrough unchanged 实锤；密钥已缓存非回退）。
+// Beta17：有界深清理。旧版只删固定路径 contents->player 的 7/68，片头广告在别的嵌套层漏删。
+// 新版迭代式 protobuf 深走：只在含 videoDetails(11)/playbackTracking(9) 的 player 形消息里删 7/68；
+// 推荐列表条目含强标记且体积小才整条删。节点数/深度/单字段体积/时间四重预算，防 CPU 爆。
+const MARKERS = ["\u8d5e\u52a9\u5546\u5e7f\u544a", "Sponsored", "yt-ads-web-view-id"].map(m => enc.encode(m));
+function containsMarker(buf) {
+  for (const m of MARKERS) {
+    const first = m[0];
+    for (let i = buf.indexOf(first); i !== -1 && i + m.length <= buf.length; i = buf.indexOf(first, i + 1)) {
+      let ok = true;
+      for (let j = 1; j < m.length; j++) if (buf[i + j] !== m[j]) { ok = false; break; }
+      if (ok) return true;
+    }
+  }
+  return false;
+}
+let deepNodes = 0, deepDeadline = 0;
+function cleanDeep(buf, depth) {
+  if (depth > 8 || buf.length < 4) return buf;
+  if ((++deepNodes & 1023) === 0 && (deepNodes > 60000 || Date.now() > deepDeadline)) throw new Error("deep budget");
+  let fields;
+  try { fields = parseFields(buf); } catch (e) { return buf; }
+  if (!fields.length || fields.some(f => f.no > 10000)) return buf;
+  const isPlayer = fields.some(f => f.no === 11 && f.wire === 2) && fields.some(f => f.no === 9 && f.wire === 2);
+  let changed = false;
+  const parts = [];
+  for (const f of fields) {
+    if (isPlayer && (f.no === 7 || f.no === 68)) { adFieldsDeleted++; changed = true; continue; }
+    if (isPlayer && f.no === 9 && f.wire === 2) {
+      const sub = fieldBytes(buf, f);
+      const out = stripFields(sub, [18]);
+      if (out !== sub) { changed = true; parts.push(encodeBytesField(9, out)); continue; }
+    }
+    if (f.wire === 2) {
+      const sub = fieldBytes(buf, f);
+      if (depth >= 2 && sub.length > 16 && sub.length < 262144 && containsMarker(sub)) {
+        sponsoredDeleted++; changed = true; continue;
+      }
+      if (sub.length >= 4 && sub.length <= 4194304) {
+        const out = cleanDeep(sub, depth + 1);
+        if (out !== sub) { changed = true; parts.push(encodeBytesField(f.no, out)); continue; }
+      }
+    }
+    parts.push(buf.subarray(f.start, f.end));
+  }
+  return changed ? concat(parts) : buf;
+}
+function cleanDeepRoot(buf) {
+  deepNodes = 0; deepDeadline = Date.now() + 90;
+  try { return cleanDeep(buf, 0); } catch (e) { return cleanBodyScoped(buf); }
 }
 
 // ---------- UMP ----------
@@ -214,7 +267,7 @@ async function processOnesie(headerData, data, clientKey) {
   const aesKey = clientKey.slice(0, 16), hmacKey = clientKey.slice(16, 32);
   const headerFields = parseFields(headerData);
   const typeF = headerFields.find(f => f.no === 1);
-  const type = typeF ? Number(typeF.varint) : 0;
+  const type = typeF ? Number(typeF.varint) : 0; lastInnerType = type;
   if (type !== 0 && type !== 25) return null;
 
   if (type === 0) {
@@ -227,9 +280,9 @@ async function processOnesie(headerData, data, clientKey) {
     const iv = fieldBytes(fieldBytes(headerData, cryptoF), ivF);
     const comp = compF ? Number(compF.varint) : 0;
     let decrypted = await aesCtr(aesKey, iv, data);
-    const { plain, wasGzip } = await decompress(decrypted, comp);
+    const { plain, wasGzip } = await decompress(decrypted, comp); lastPlainSize = plain.length;
     // OnesieInnertubeResponse: body = field 4
-    const cleaned = mapSubField(plain, 4, cleanBodyScoped);
+    const cleaned = mapSubField(plain, 4, cleanDeepRoot);
     if (cleaned === plain) return { unchanged: true, comp };
     const { payload, comp: outComp } = await repack(cleaned, wasGzip);
     const newIv = crypto.getRandomValues(new Uint8Array(16));
@@ -253,10 +306,10 @@ async function processOnesie(headerData, data, clientKey) {
   if (!encF || !ivF) return null;
   const comp = compF ? Number(compF.varint) : 0;
   let decrypted = await aesCtr(aesKey, fieldBytes(data, ivF), fieldBytes(data, encF));
-  const { plain, wasGzip } = await decompress(decrypted, comp);
+  const { plain, wasGzip } = await decompress(decrypted, comp); lastPlainSize = plain.length;
   // 明文是 Onesie Watch: contents(4) -> player(2)；Beta16 兜底再按 body 结构扫一遍
-  let cleaned = mapSubField(plain, 4, cleanWatchContent);
-  if (cleaned === plain) { try { cleaned = cleanBodyScoped(plain); } catch (e) {} }
+  let cleaned = mapSubField(plain, 4, cleanDeepRoot);
+  if (cleaned === plain) { try { cleaned = cleanDeepRoot(plain); } catch (e) {} }
   if (cleaned === plain) return { unchanged: true, comp };
   const { payload, comp: outComp } = await repack(cleaned, wasGzip);
   const newIv = crypto.getRandomValues(new Uint8Array(16));
@@ -306,15 +359,15 @@ export default {
       const parts = parseUmp(respBuf);
       const outParts = [];
       let changed = false;
-      const diag = []; adFieldsDeleted = 0; diag.push("parts" + parts.map(p => p.type).join("-"));
+      const diag = []; adFieldsDeleted = 0; sponsoredDeleted = 0; diag.push("parts" + parts.map(p => p.type).join("-"));
       for (let i = 0; i < parts.length; i++) {
         const part = parts[i];
         if (part.type === 10 && i + 1 < parts.length && parts[i + 1].type === 11) {
           try {
             const r = await processOnesie(part.data, parts[i + 1].data, clientKey);
-            if (r && r.unchanged) diag.push(`t${part.type}c${r.comp}:unchanged`);
+            if (r && r.unchanged) diag.push(`t${part.type}i${lastInnerType}c${r.comp}:unchanged,plain${lastPlainSize}`);
             else if (r) {
-              diag.push(`t${part.type}c${r.comp}:cleaned,ad${adFieldsDeleted}`);
+              diag.push(`t${part.type}i${lastInnerType}c${r.comp}:cleaned,ad${adFieldsDeleted},sp${sponsoredDeleted},plain${lastPlainSize}`);
               // header 需要替换 cryptoParams 时 r.headerData 已是新 header（mapSubField 结果）
               outParts.push(encodeUmpPart(10, r.headerData));
               outParts.push(encodeUmpPart(11, r.data));
