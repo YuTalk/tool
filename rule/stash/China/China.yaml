@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 06:42:23
+# 最后修改：2027-01-02 12:58:45
 
 payload:
 
@@ -265,6 +265,8 @@ payload:
   - DOMAIN-SUFFIX,bootcss.com
 
   - DOMAIN-SUFFIX,bosszhipin.com
+
+  - DOMAIN-SUFFIX,byte-test.com
 
   - DOMAIN-SUFFIX,bytecdn.com
 

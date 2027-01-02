@@ -1,4 +1,4 @@
-# 最后修改：2027-01-02 06:42:23
+# 最后修改：2027-01-02 12:58:45
 
 host-suffix, cn, direct
 
@@ -263,6 +263,8 @@ host-suffix, bjmxy.net, direct
 host-suffix, bootcss.com, direct
 
 host-suffix, bosszhipin.com, direct
+
+host-suffix, byte-test.com, direct
 
 host-suffix, bytecdn.com, direct
 
